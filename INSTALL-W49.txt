@@ -1,0 +1,28 @@
+WEEK 49 CODE — November 30–December 6, 2026
+
+Extract this ZIP. Copy its contents into your existing Meal-prep repository
+root, preserving the js/, weeks/, tools/ and tests/ folder structure.
+Overwrite matching files, commit, and push through your existing GitHub Pages
+workflow. Refresh the page after deployment.
+
+This is the code update only. Existing week folders and images are left in
+place. The site defaults to Week 49 after installing this update.
+
+Included:
+- Both the nested week JSON and convenient flat JSON copy.
+- Laine's full Middle-earth UI and Hobbit meal slots.
+- Choice-once menus with browser persistence and undo.
+- Thursday road breakfast and thick ground-turkey chowder.
+- Separate Saturday and Sunday soup lunches: exactly two servings per day.
+- Friday sage-cream pork and asparagus, followed by peach-pecan crumble.
+- Recalculated ingredients, nutrition and categorized groceries.
+- Opening prep section; each recipe method covers only that meal.
+- Python source generators and validation checks.
+
+Optional rebuild/checks, from the repository root:
+  python3 tools/build_week49.py
+  python3 tests/validate-week49.py
+  node tests/meal-choices.test.cjs
+
+No npm install or compilation is required. This download does not publish
+to GitHub automatically. Meal choices and ratings stay in the same browser.

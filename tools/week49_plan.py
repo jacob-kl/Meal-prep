@@ -72,10 +72,10 @@ dinners=[
  'j':{'sausage':220,'cabbage':150,'cream':55,'butter':10,'dijon':8,'parm':15,'broth':35},
  'l':{'sausage':75,'cabbage':65,'cream':25,'butter':5,'dijon':4,'parm':7.5,'broth':20},
  'steps':['Brown mild bulk sausage thoroughly to 160 F. Lift out and discard excess rendered fat.','Add butter and sliced cabbage; cook until browned and just tender. Add thyme and broth, then cream and Dijon.','Reduce until thick enough to coat the cabbage. Return sausage, melt in Parmesan and portion onto plates.']},
- {'day':'Friday','date':'DEC 04','name':'Crisp salmon with lime brown butter & roasted asparagus','time':'25 min',
- 'j':{'salmon':230,'butter':18,'oil':7,'lime':10,'garlic':3,'asparagus':140},
- 'l':{'salmon':80,'butter':9,'oil':3,'lime':5,'garlic':1.5,'asparagus':70},
- 'steps':['Heat oven to 425 F. Toss asparagus with olive oil and salt; roast until crisp-tender, about 10-12 min.','Sear dry salmon skin-side down, then finish gently to 145 F. Keep Laine\'s smaller portion separate.','Brown butter in a small pan, remove from heat, then stir in garlic and lime. Spoon over the fish; serve peach crumble after supper.']},
+ {'day':'Friday','date':'DEC 04','name':'Pork medallions with sage cream & roasted asparagus','time':'30 min',
+ 'j':{'pork':260,'cream':50,'butter':14,'oil':7,'broth':30,'garlic':3,'asparagus':140},
+ 'l':{'pork':85,'cream':22,'butter':7,'oil':3,'broth':15,'garlic':1.5,'asparagus':70},
+ 'steps':['Heat oven to 425 F. Toss asparagus with olive oil and salt; roast 10-12 min until crisp-tender.','Slice pork into thick medallions; season with salt and pepper. Sear in half the butter to 145 F, then rest at least 3 min. Keep the two portions separate.','Lower the heat. Stir garlic and 1/2 tsp rubbed sage in the remaining butter for 30 seconds. Add broth, then cream; simmer until spoon-coating. Serve the measured pork and asparagus with the sage cream.']},
  {'day':'Saturday','date':'DEC 05','name':'Coffee-rubbed steak, garlic-butter mushrooms & Parmesan mash','time':'30 min',
  'j':{'steak':280,'mushroom':100,'cauli':120,'butter':18,'cream':40,'parm':15,'garlic':3},
  'l':{'steak':85,'mushroom':40,'cauli':60,'butter':9,'cream':20,'parm':7.5,'garlic':1.5},
@@ -117,7 +117,7 @@ shake={'whey':30,'milk':240,'cream':30}
 # for Jake. The small S/T choices still run Monday-Thursday.
 del options['B4'],options['E4']
 road_bites={'egg':4,'bacon':30,'cheddar':50,'cream':30,'butter':6}
-road_soup={'cauli':250,'roast_turkey':160,'cheddar':60,'cream':60,'creamcheese':40,'bacon':20,'butter':10,'broth':180,'garlic':3}
+road_soup={'cauli':250,'turkey':250,'cheddar':60,'cream':30,'creamcheese':40,'bacon':20,'butter':4,'broth':180,'garlic':3}
 travel={
  'TB':{'name':'Bacon-cheddar mini egg bites','batch':road_bites,'j':mul(road_bites,8/12),'l':mul(road_bites,4/12)},
  'TL':{'name':'Thick turkey, bacon & cauliflower chowder','batch':road_soup,'j':mul(road_soup,500/800),'l':mul(road_soup,300/800)}
@@ -127,6 +127,38 @@ schedule=[['B1','S1','E1','T1'],['B2','S2','E2','T2'],['B3','S3','E3','T3'],['TB
 shared['SL'][3]['pork']=110
 shared['UB'][3]['egg']=2
 weekend_snacks={5:[{'cc':150,'pecan':15},{'roast_turkey':50,'cheddar':25,'mayo':8}],6:[{'cc':150,'pecan':15},{'roast_turkey':45,'cheddar':25,'pecan':10}]}
+
+# Only ground turkey is available. Keep the small meals close to their original
+# calories/protein by using lean ground turkey and adjusting the added fat.
+update_option('E1','Ground-turkey pecan jar',{'turkey':95,'cc':30,'pecan':15,'mayo':4,'celery':20,'romaine':20,'dijon':3},'Brown turkey to 165 F; cool and chill. Mix with cottage cheese, mayo, Dijon and celery. Serve with romaine and pecans.','95 g raw ground turkey; 30 g cottage cheese; 15 g pecans; 4 g mayo; 20 g each celery and romaine; 3 g Dijon.')
+update_option('S2','Turkey-cheddar bites + celery',{'turkey':40,'cheddar':24,'ab':16,'celery':30},'Cook two small turkey patties to 165 F; top with cheddar. Serve with almond-butter-filled celery.','40 g raw ground turkey; 24 g cheddar; 16 g almond butter; 30 g celery.')
+update_option('T1','Turkey-Swiss cucumber cup',{'turkey':70,'swiss':35,'mayo':4,'dijon':3,'cuke':30},'Brown turkey to 165 F; cool and chill. Mix with mayo, Dijon, diced cucumber and Swiss cubes.','70 g raw ground turkey; 35 g Swiss; 4 g mayo; 3 g Dijon; 30 g cucumber.')
+update_option('T3','Turkey-cheddar pecan plate',{'turkey':55,'cheddar':30,'pecan':14,'cuke':40},'Cook small turkey patties to 165 F. Top with cheddar; serve with pecans and cucumber.','55 g raw ground turkey; 30 g cheddar; 14 g pecans; 40 g cucumber.')
+weekend_snacks[5][1]={'turkey':80,'cheddar':25,'mayo':2}
+weekend_snacks[6][1]={'turkey':70,'cheddar':25,'pecan':4}
+
+# Each soup is its own two-portion lunch. Neither pot supplies another day.
+aliases['chile']='Hatch diced green chiles';conv['chile']=1/113;unit['chile']='g'
+weekend_soups={
+ 'SL':{'name':'Roasted zucchini and sausage cream soup','batch':{'sausage':220,'zuc':300,'cream':50,'creamcheese':35,'parm':30,'butter':8,'broth':200,'garlic':3},'shireName':'The Green Dragon Soup',
+       'steps':['Heat oven to 425 F. Toss chopped zucchini with half the butter. Roast with the garlic until golden and tender, about 20 min.','Brown the sausage in the remaining butter to 160 F. Lift it out, keeping the cooking juices. Add broth, cream and cream cheese to the pan.','Blend the roasted zucchini and garlic with the creamy base until smooth. Stir in Parmesan and the sausage; heat gently to 165 F.','Adjust the finished soup to 800 g: add a little hot water if needed, or reduce gently if over. Serve Jake 500 g and Laine 300 g.']},
+ 'UL':{'name':'Creamy ground-turkey and mild green-chile soup','batch':{'turkey':250,'cauli':220,'cheddar':50,'cream':45,'creamcheese':25,'butter':8,'broth':200,'chile':56.5,'garlic':3},'shireName':"Samwise's Green Garden Soup",
+       'steps':['Brown the ground turkey in butter, breaking it into small pieces, until 165 F. Lift it out, keeping the cooking juices.','Add cauliflower, broth and garlic. Cover and simmer 12-15 min until very tender. Blend with cream and cream cheese until smooth.','Return to low heat. Stir in cheddar, mild green chiles, 1/4 tsp cumin and the cooked ground turkey. Heat gently to 165 F. Keep the shared pot mild.','Adjust the finished soup to 800 g: add a little hot water if needed, or reduce gently if over. Serve Jake 500 g and Laine 300 g. Add heat only to Jake\'s bowl.']}
+}
+for key,soup in weekend_soups.items():
+ soup['j']=mul(soup['batch'],500/800);soup['l']=mul(soup['batch'],300/800)
+ shared[key]=(shared[key][0],soup['name'],soup['j'],soup['l'],' '.join(soup['steps']))
+
+road_soup_steps=[
+ 'Brown the raw ground turkey in butter, breaking it into small pieces, until 165 F. Lift it out, keeping the cooking juices.',
+ 'Add cauliflower, broth and garlic. Cover and simmer 12-15 min until very tender. Blend with cream and cream cheese until smooth.',
+ 'Return to low heat; stir in cheddar gradually. Add the ground turkey, cooked bacon and 1/2 tsp smoked paprika. Heat gently to 165 F.',
+ 'Adjust the finished soup to 800 g: add a little hot water if needed, or reduce gently if over. Keep it thick and spoonable. Serve Jake 500 g and Laine 300 g.'
+]
+
+# Do not leave unavailable turkey breast in any scheduled recipe.
+assert all('roast_turkey' not in meal[2] for meal in options.values())
+assert all('roast_turkey' not in food for foods in weekend_snacks.values() for food in foods)
 days=[]
 for i,d in enumerate(dinners):
  if i<3: early=[options[k][2] for k in schedule[i]]

@@ -2,7 +2,7 @@
   "_v": 4,
   "id": "2026-W49",
   "label": "Week of November 30, 2026",
-  "_note": "Nov 30-Dec 6. Approved PDF plan, including shared Thursday PT travel meals and Friday off. All carbs are net; totalCarbs and fiber are separate. Recipe methods cover only that meal; use the opening prep schedule for cooking ahead. Nutrition is approximate; small herbs and spices are excluded.",
+  "_note": "Nov 30-Dec 6. Friday is sage-cream pork with peach crumble. Revised for ground-turkey availability and separate weekend soup lunches. All turkey is raw 93/7 ground turkey; no turkey breast is needed. Each weekend soup makes two portions for its own day only. All carbs are net; totalCarbs and fiber are separate. Recipe methods cover only that meal; use the opening prep schedule for cooking ahead. Nutrition is approximate; small herbs and spices are excluded.",
   "jakeMacros": {
     "cal": 2030,
     "protein": 203,
@@ -532,47 +532,59 @@
       "id": "w49-dinner-4",
       "day": "Friday (2026-12-04)",
       "date": "2026-12-04",
-      "name": "Crisp salmon with lime brown butter & roasted asparagus",
-      "shireName": "Rivendell Salmon",
+      "name": "Pork medallions with sage cream & roasted asparagus",
+      "shireName": "The Shire's Harvest Supper",
       "jake": {
-        "cal": 703.7,
-        "protein": 49.2,
-        "carbs": 4.3,
-        "fat": 51.8,
-        "fiber": 3.1,
-        "totalCarbs": 7.3
+        "cal": 737.4,
+        "protein": 59.5,
+        "carbs": 4.9,
+        "fat": 52.3,
+        "fiber": 3.0,
+        "totalCarbs": 7.9
       },
       "laine": {
-        "cal": 274.8,
-        "protein": 17.6,
-        "carbs": 2.1,
-        "fat": 20.9,
+        "cal": 289.9,
+        "protein": 20.2,
+        "carbs": 2.4,
+        "fat": 21.9,
         "fiber": 1.5,
-        "totalCarbs": 3.7
+        "totalCarbs": 3.9
       },
       "ingredients": [
         {
-          "item": "Salmon, raw - Jake 230 g, Laine 80 g (raw weight)",
-          "nutritionKey": "Atlantic salmon (raw)",
-          "quantity": 310.0,
-          "unit": "g_raw",
-          "displayQuantity": 310.0,
+          "item": "Pork loin, raw - Jake 260 g, Laine 85 g",
+          "nutritionKey": "Pork loin",
+          "quantity": 345.0,
+          "unit": "g",
+          "displayQuantity": 345.0,
           "displayUnit": "g",
           "personQuantities": {
-            "jake": 230,
-            "laine": 80
+            "jake": 260,
+            "laine": 85
           }
         },
         {
-          "item": "Butter - Jake 18 g, Laine 9 g",
-          "nutritionKey": "Butter",
-          "quantity": 1.928571429,
-          "unit": "tbsp",
-          "displayQuantity": 27.0,
+          "item": "Heavy cream - Jake 50 g, Laine 22 g",
+          "nutritionKey": "Heavy cream",
+          "quantity": 72.0,
+          "unit": "g",
+          "displayQuantity": 72.0,
           "displayUnit": "g",
           "personQuantities": {
-            "jake": 1.285714286,
-            "laine": 0.642857143
+            "jake": 50,
+            "laine": 22
+          }
+        },
+        {
+          "item": "Butter - Jake 14 g, Laine 7 g",
+          "nutritionKey": "Butter",
+          "quantity": 1.5,
+          "unit": "tbsp",
+          "displayQuantity": 21.0,
+          "displayUnit": "g",
+          "personQuantities": {
+            "jake": 1.0,
+            "laine": 0.5
           }
         },
         {
@@ -588,15 +600,15 @@
           }
         },
         {
-          "item": "Lime juice - Jake 10 g, Laine 5 g",
-          "nutritionKey": "Lime juice",
-          "quantity": 1.0,
-          "unit": "tbsp",
-          "displayQuantity": 15.0,
+          "item": "Low-sodium beef broth - Jake 30 g, Laine 15 g",
+          "nutritionKey": "Beef broth",
+          "quantity": 45.0,
+          "unit": "g",
+          "displayQuantity": 45.0,
           "displayUnit": "g",
           "personQuantities": {
-            "jake": 0.666666667,
-            "laine": 0.333333333
+            "jake": 30,
+            "laine": 15
           }
         },
         {
@@ -622,12 +634,16 @@
             "jake": 140,
             "laine": 70
           }
+        },
+        {
+          "item": "Dried rubbed sage - 1/2 tsp",
+          "nutritionNote": "Small seasoning quantities are excluded from approximate macros."
         }
       ],
       "steps": [
-        "Heat oven to 425 F. Toss asparagus with olive oil and salt; roast until crisp-tender, about 10-12 min.",
-        "Sear dry salmon skin-side down, then finish gently to 145 F. Keep Laine's smaller portion separate.",
-        "Brown butter in a small pan, remove from heat, then stir in garlic and lime. Spoon over the fish; serve peach crumble after supper."
+        "Heat oven to 425 F. Toss asparagus with olive oil and salt; roast 10-12 min until crisp-tender.",
+        "Slice pork into thick medallions; season with salt and pepper. Sear in half the butter to 145 F, then rest at least 3 min. Keep the two portions separate.",
+        "Lower the heat. Stir garlic and 1/2 tsp rubbed sage in the remaining butter for 30 seconds. Add broth, then cream; simmer until spoon-coating. Serve the measured pork and asparagus with the sage cream."
       ],
       "netCarbs": true,
       "recipeCategory": "Dinner",
@@ -975,11 +991,12 @@
     }
   ],
   "prepPlan": [
-    "Sunday Nov 29: Make Jake's three lunch bowls and Laine's three cold lunch choices. Keep nuts and dressings separate.",
-    "Of 615 g cooked turkey: refrigerate 165 g for Mon-Wed. Freeze 160 g for Thursday soup, 50 g for Saturday and 240 g for Sunday. Freeze 330 g raw pork for Saturday lunch. Keep chilled food at 40 F or below and use within 3-4 days.",
-    "Wednesday: Thaw the 160 g soup turkey in the refrigerator during the day. In the evening, make the road egg bites and chowder. Chill promptly in shallow containers.",
+    "Sunday evening Nov 29: Make Jake's three lunch bowls and Laine's three cold lunch choices. Prepare the ground-turkey choices from their own recipes (260 g raw turkey total). Keep nuts and dressings separate. All turkey is 93/7 ground turkey, weighed raw.",
+    "Freeze the later raw ground-turkey portions separately: 365 g for Tuesday meatloaves, 250 g for Thursday soup, 80 g for Saturday mini-meal, 250 g for Sunday soup and 70 g for Sunday mini-meal. Keep cooked food at 40 F or below and use within 3-4 days.",
+    "Wednesday: Thaw Thursday's 250 g raw ground turkey in the refrigerator. In the evening make the road egg bites and chowder; chill promptly in shallow containers.",
     "Thursday morning: Reheat soup to 165 F. Preheat food thermoses with boiling water for a few minutes; empty and immediately fill with hot soup. Seal until lunch; soup must stay at 140 F or above. Put egg bites and Laine's remaining Second Breakfast and Afternoon Tea choices in a cooler with two ice packs at 40 F or below.",
-    "Thursday night: Thaw Friday salmon in the refrigerator. Friday morning: thaw Saturday's raw pork and 50 g cooked turkey. Saturday: cook and chill the pork for lunch, and thaw Sunday's 240 g cooked turkey in the refrigerator.",
+    "Monday night: thaw Tuesday's ground turkey. Thursday night: thaw Friday's 345 g pork loin in the refrigerator. Friday: thaw Saturday's sausage and 80 g ground turkey. Saturday: thaw Sunday's 250 g soup turkey and 70 g mini-meal turkey in the refrigerator.",
+    "Saturday lunch is its own zucchini-sausage soup; Sunday lunch is its own ground-turkey and mild green-chile soup. Cook a separate pot on each day. EACH recipe makes exactly TWO lunch portions (Jake 500 g, Laine 300 g), all for that day. No soup portion is assigned to another day.",
     "Friday and weekend breakfasts are cooked fresh. Each recipe's ingredient list and method cover only that meal; all cooking ahead, freezing and thawing is kept here."
   ],
   "travelMeals": [
@@ -1065,23 +1082,23 @@
       "id": "w49-tl",
       "day": "Thursday thermos lunch (December 3)",
       "date": "2026-12-03",
-      "name": "Thick turkey, bacon and cauliflower chowder",
+      "name": "Thick ground-turkey, bacon and cauliflower chowder",
       "shireName": "The Prancing Pony Chowder",
       "jake": {
-        "cal": 662.4,
-        "protein": 50.4,
-        "carbs": 9.6,
-        "fat": 46.1,
+        "cal": 667.6,
+        "protein": 49.5,
+        "carbs": 9.1,
+        "fat": 47.8,
         "fiber": 3.2,
-        "totalCarbs": 12.8
+        "totalCarbs": 12.2
       },
       "laine": {
-        "cal": 397.5,
-        "protein": 30.2,
-        "carbs": 5.8,
-        "fat": 27.7,
+        "cal": 400.6,
+        "protein": 29.7,
+        "carbs": 5.4,
+        "fat": 28.7,
         "fiber": 1.9,
-        "totalCarbs": 7.7
+        "totalCarbs": 7.3
       },
       "ingredients": [
         {
@@ -1093,11 +1110,11 @@
           "displayUnit": "g"
         },
         {
-          "item": "Turkey breast, cooked - 160 g",
-          "nutritionKey": "Turkey breast (cooked)",
-          "quantity": 160,
-          "unit": "g",
-          "displayQuantity": 160,
+          "item": "Ground turkey 93/7, raw - 250 g",
+          "nutritionKey": "Ground turkey 93/7",
+          "quantity": 250,
+          "unit": "g_raw",
+          "displayQuantity": 250,
           "displayUnit": "g"
         },
         {
@@ -1109,11 +1126,11 @@
           "displayUnit": "g"
         },
         {
-          "item": "Heavy cream - 60 g",
+          "item": "Heavy cream - 30 g",
           "nutritionKey": "Heavy cream",
-          "quantity": 60,
+          "quantity": 30,
           "unit": "g",
-          "displayQuantity": 60,
+          "displayQuantity": 30,
           "displayUnit": "g"
         },
         {
@@ -1133,11 +1150,11 @@
           "displayUnit": "g"
         },
         {
-          "item": "Butter - 10 g",
+          "item": "Butter - 4 g",
           "nutritionKey": "Butter",
-          "quantity": 0.714285714,
+          "quantity": 0.285714286,
           "unit": "tbsp",
-          "displayQuantity": 10,
+          "displayQuantity": 4,
           "displayUnit": "g"
         },
         {
@@ -1162,7 +1179,8 @@
         }
       ],
       "ingredientMode": "batch",
-      "batchYield": "800 g finished thick soup",
+      "servings": 2,
+      "batchYield": "2 lunch portions (800 g finished soup)",
       "portions": {
         "jake": "500 g soup",
         "laine": "300 g soup"
@@ -1170,11 +1188,12 @@
       "netCarbs": true,
       "recipeCategory": "Lunch",
       "steps": [
-        "Cut cauliflower small. Simmer it in the broth with butter and garlic, covered, for 12-15 min until very tender.",
-        "Blend the cauliflower mixture with cream and cream cheese until smooth. Return to low heat and stir in cheddar gradually.",
-        "Add finely shredded cooked turkey, chopped cooked bacon and 1/2 tsp smoked paprika. Stir gently to 165 F throughout.",
-        "Weigh the finished soup; add only enough hot water to bring the batch to 800 g. Keep it thick and spoonable. Serve Jake 500 g and Laine 300 g."
-      ]
+        "Brown the raw ground turkey in butter, breaking it into small pieces, until 165 F. Lift it out, keeping the cooking juices.",
+        "Add cauliflower, broth and garlic. Cover and simmer 12-15 min until very tender. Blend with cream and cream cheese until smooth.",
+        "Return to low heat; stir in cheddar gradually. Add the ground turkey, cooked bacon and 1/2 tsp smoked paprika. Heat gently to 165 F.",
+        "Adjust the finished soup to 800 g: add a little hot water if needed, or reduce gently if over. Keep it thick and spoonable. Serve Jake 500 g and Laine 300 g."
+      ],
+      "yieldLabel": "Thursday lunch only: 2 servings total"
     }
   ],
   "weekendMeals": [
@@ -1456,115 +1475,107 @@
       "id": "w49-sl",
       "day": "Saturday Luncheon",
       "date": "2026-12-05",
-      "name": "Cold pork, cheddar & pecan crunch bowls",
-      "shireName": "The Bree Market Lunch",
+      "name": "Roasted zucchini and sausage cream soup",
+      "shireName": "The Green Dragon Soup",
       "jake": {
-        "cal": 615.8,
-        "protein": 54.2,
-        "carbs": 3.2,
-        "fat": 41.7,
-        "fiber": 2.2,
-        "totalCarbs": 5.4
+        "cal": 661.4,
+        "protein": 32.4,
+        "carbs": 7.7,
+        "fat": 53.2,
+        "fiber": 1.9,
+        "totalCarbs": 9.6
       },
       "laine": {
-        "cal": 379.7,
-        "protein": 28.3,
-        "carbs": 2.3,
-        "fat": 28.0,
-        "fiber": 1.7,
-        "totalCarbs": 4.0
+        "cal": 396.8,
+        "protein": 19.5,
+        "carbs": 4.6,
+        "fat": 31.9,
+        "fiber": 1.2,
+        "totalCarbs": 5.8
       },
       "ingredients": [
         {
-          "item": "Pork loin, raw - Jake 220 g, Laine 110 g",
-          "nutritionKey": "Pork loin",
-          "quantity": 330.0,
-          "unit": "g",
-          "displayQuantity": 330.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 220,
-            "laine": 110
-          }
+          "item": "Mild bulk pork sausage, raw - 220 g",
+          "nutritionKey": "Ground sausage (pork)",
+          "quantity": 220,
+          "unit": "g_raw",
+          "displayQuantity": 220,
+          "displayUnit": "g"
         },
         {
-          "item": "Block cheddar - Jake 25 g, Laine 15 g",
-          "nutritionKey": "Cheddar cheese",
-          "quantity": 40.0,
+          "item": "Zucchini - 300 g",
+          "nutritionKey": "Zucchini",
+          "quantity": 300,
           "unit": "g",
-          "displayQuantity": 40.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 25,
-            "laine": 15
-          }
+          "displayQuantity": 300,
+          "displayUnit": "g"
         },
         {
-          "item": "Pecans - Jake 12 g, Laine 10 g",
-          "nutritionKey": "Pecans",
-          "quantity": 22.0,
+          "item": "Heavy cream - 50 g",
+          "nutritionKey": "Heavy cream",
+          "quantity": 50,
           "unit": "g",
-          "displayQuantity": 22.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 12,
-            "laine": 10
-          }
+          "displayQuantity": 50,
+          "displayUnit": "g"
         },
         {
-          "item": "Avocado-oil mayonnaise - Jake 15 g, Laine 12 g",
-          "nutritionKey": "Mayonnaise (avocado oil)",
-          "quantity": 27.0,
-          "unit": "g",
-          "displayQuantity": 27.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 15,
-            "laine": 12
-          }
+          "item": "Cream cheese - 35 g",
+          "nutritionKey": "Cream cheese",
+          "quantity": 2.413793103,
+          "unit": "tbsp",
+          "displayQuantity": 35,
+          "displayUnit": "g"
         },
         {
-          "item": "Dijon mustard - Jake 4 g, Laine 3 g",
-          "nutritionKey": "Dijon mustard",
-          "quantity": 1.4,
-          "unit": "tsp",
-          "displayQuantity": 7.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 0.8,
-            "laine": 0.6
-          }
+          "item": "Grated Parmesan - 30 g",
+          "nutritionKey": "Parmesan cheese (grated)",
+          "quantity": 6.0,
+          "unit": "tbsp",
+          "displayQuantity": 30,
+          "displayUnit": "g"
         },
         {
-          "item": "Romaine - Jake 35 g, Laine 25 g",
-          "nutritionKey": "Romaine lettuce",
-          "quantity": 60.0,
-          "unit": "g",
-          "displayQuantity": 60.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 35,
-            "laine": 25
-          }
+          "item": "Butter - 8 g",
+          "nutritionKey": "Butter",
+          "quantity": 0.571428571,
+          "unit": "tbsp",
+          "displayQuantity": 8,
+          "displayUnit": "g"
         },
         {
-          "item": "Cucumber - Jake 35 g, Laine 25 g",
-          "nutritionKey": "English cucumber",
-          "quantity": 60.0,
+          "item": "Low-sodium beef broth - 200 g",
+          "nutritionKey": "Beef broth",
+          "quantity": 200,
           "unit": "g",
-          "displayQuantity": 60.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 35,
-            "laine": 25
-          }
+          "displayQuantity": 200,
+          "displayUnit": "g"
+        },
+        {
+          "item": "Minced garlic - 3 g",
+          "nutritionKey": "Garlic",
+          "quantity": 1.0,
+          "unit": "clove",
+          "displayQuantity": 3,
+          "displayUnit": "g"
         }
       ],
       "steps": [
-        "Cook pork to 145 F, rest 3 min, chill and slice. Stir mayo with Dijon. Pack with romaine, cucumber, cheddar and pecans. Serve cold."
+        "Heat oven to 425 F. Toss chopped zucchini with half the butter. Roast with the garlic until golden and tender, about 20 min.",
+        "Brown the sausage in the remaining butter to 160 F. Lift it out, keeping the cooking juices. Add broth, cream and cream cheese to the pan.",
+        "Blend the roasted zucchini and garlic with the creamy base until smooth. Stir in Parmesan and the sausage; heat gently to 165 F.",
+        "Adjust the finished soup to 800 g: add a little hot water if needed, or reduce gently if over. Serve Jake 500 g and Laine 300 g."
       ],
       "netCarbs": true,
-      "recipeCategory": "Lunch"
+      "recipeCategory": "Lunch",
+      "ingredientMode": "batch",
+      "servings": 2,
+      "batchYield": "2 lunch portions (800 g finished soup)",
+      "yieldLabel": "Saturday lunch only: 2 servings total",
+      "portions": {
+        "jake": "500 g soup",
+        "laine": "300 g soup"
+      },
+      "note": "Makes TWO lunch portions for Saturday only: one Jake portion and one Laine portion. The whole pot belongs to this lunch."
     },
     {
       "id": "w49-ub",
@@ -1672,106 +1683,122 @@
       "id": "w49-ul",
       "day": "Sunday Luncheon",
       "date": "2026-12-06",
-      "name": "Turkey-Swiss cucumber stacks",
-      "shireName": "The Ranger's Sunday Stacks",
+      "name": "Creamy ground-turkey and mild green-chile soup",
+      "shireName": "Samwise's Green Garden Soup",
       "jake": {
-        "cal": 430.8,
-        "protein": 49.9,
-        "carbs": 4.9,
-        "fat": 22.7,
-        "fiber": 1.1,
-        "totalCarbs": 6.1
+        "cal": 593.4,
+        "protein": 43.2,
+        "carbs": 8.5,
+        "fat": 42.7,
+        "fiber": 3.0,
+        "totalCarbs": 11.5
       },
       "laine": {
-        "cal": 277.1,
-        "protein": 27.2,
-        "carbs": 3.2,
-        "fat": 16.9,
-        "fiber": 0.7,
-        "totalCarbs": 3.9
+        "cal": 356.1,
+        "protein": 25.9,
+        "carbs": 5.1,
+        "fat": 25.6,
+        "fiber": 1.8,
+        "totalCarbs": 6.9
       },
       "ingredients": [
         {
-          "item": "Turkey breast, cooked - Jake 130 g, Laine 65 g",
-          "nutritionKey": "Turkey breast (cooked)",
-          "quantity": 195.0,
-          "unit": "g",
-          "displayQuantity": 195.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 130,
-            "laine": 65
-          }
+          "item": "Ground turkey 93/7, raw - 250 g",
+          "nutritionKey": "Ground turkey 93/7",
+          "quantity": 250,
+          "unit": "g_raw",
+          "displayQuantity": 250,
+          "displayUnit": "g"
         },
         {
-          "item": "Swiss cheese - Jake 35 g, Laine 25 g",
-          "nutritionKey": "Swiss cheese",
-          "quantity": 60.0,
+          "item": "Cauliflower - 220 g",
+          "nutritionKey": "Cauliflower",
+          "quantity": 220,
           "unit": "g",
-          "displayQuantity": 60.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 35,
-            "laine": 25
-          }
+          "displayQuantity": 220,
+          "displayUnit": "g"
         },
         {
-          "item": "Avocado-oil mayonnaise - Jake 15 g, Laine 12 g",
-          "nutritionKey": "Mayonnaise (avocado oil)",
-          "quantity": 27.0,
+          "item": "Block cheddar - 50 g",
+          "nutritionKey": "Cheddar cheese",
+          "quantity": 50,
           "unit": "g",
-          "displayQuantity": 27.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 15,
-            "laine": 12
-          }
+          "displayQuantity": 50,
+          "displayUnit": "g"
         },
         {
-          "item": "Dijon mustard - Jake 4 g, Laine 3 g",
-          "nutritionKey": "Dijon mustard",
-          "quantity": 1.4,
-          "unit": "tsp",
-          "displayQuantity": 7.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 0.8,
-            "laine": 0.6
-          }
+          "item": "Heavy cream - 45 g",
+          "nutritionKey": "Heavy cream",
+          "quantity": 45,
+          "unit": "g",
+          "displayQuantity": 45,
+          "displayUnit": "g"
         },
         {
-          "item": "Cucumber - Jake 70 g, Laine 40 g",
-          "nutritionKey": "English cucumber",
-          "quantity": 110.0,
-          "unit": "g",
-          "displayQuantity": 110.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 70,
-            "laine": 40
-          }
+          "item": "Cream cheese - 25 g",
+          "nutritionKey": "Cream cheese",
+          "quantity": 1.724137931,
+          "unit": "tbsp",
+          "displayQuantity": 25,
+          "displayUnit": "g"
         },
         {
-          "item": "Romaine - Jake 30 g, Laine 20 g",
-          "nutritionKey": "Romaine lettuce",
-          "quantity": 50.0,
+          "item": "Butter - 8 g",
+          "nutritionKey": "Butter",
+          "quantity": 0.571428571,
+          "unit": "tbsp",
+          "displayQuantity": 8,
+          "displayUnit": "g"
+        },
+        {
+          "item": "Low-sodium beef broth - 200 g",
+          "nutritionKey": "Beef broth",
+          "quantity": 200,
           "unit": "g",
-          "displayQuantity": 50.0,
-          "displayUnit": "g",
-          "personQuantities": {
-            "jake": 30,
-            "laine": 20
-          }
+          "displayQuantity": 200,
+          "displayUnit": "g"
+        },
+        {
+          "item": "Mild diced green chiles - 56.5 g",
+          "nutritionKey": "Hatch diced green chiles",
+          "quantity": 0.5,
+          "unit": "can",
+          "displayQuantity": 56.5,
+          "displayUnit": "g"
+        },
+        {
+          "item": "Minced garlic - 3 g",
+          "nutritionKey": "Garlic",
+          "quantity": 1.0,
+          "unit": "clove",
+          "displayQuantity": 3,
+          "displayUnit": "g"
+        },
+        {
+          "item": "Ground cumin - 1/4 tsp; use mild green chiles",
+          "nutritionNote": "Small seasoning quantities are excluded from approximate macros."
         }
       ],
       "steps": [
-        "Mix mayo and Dijon. Layer turkey, Swiss and cucumber on dry romaine leaves; serve the measured sauce alongside."
+        "Brown the ground turkey in butter, breaking it into small pieces, until 165 F. Lift it out, keeping the cooking juices.",
+        "Add cauliflower, broth and garlic. Cover and simmer 12-15 min until very tender. Blend with cream and cream cheese until smooth.",
+        "Return to low heat. Stir in cheddar, mild green chiles, 1/4 tsp cumin and the cooked ground turkey. Heat gently to 165 F. Keep the shared pot mild.",
+        "Adjust the finished soup to 800 g: add a little hot water if needed, or reduce gently if over. Serve Jake 500 g and Laine 300 g. Add heat only to Jake's bowl."
       ],
       "netCarbs": true,
-      "recipeCategory": "Lunch"
+      "recipeCategory": "Lunch",
+      "ingredientMode": "batch",
+      "servings": 2,
+      "batchYield": "2 lunch portions (800 g finished soup)",
+      "yieldLabel": "Sunday lunch only: 2 servings total",
+      "portions": {
+        "jake": "500 g soup",
+        "laine": "300 g soup"
+      },
+      "note": "Makes TWO lunch portions for Sunday only: one Jake portion and one Laine portion. The whole pot belongs to this lunch."
     }
   ],
-  "weekendNote": "Friday off: three shared meals. Weekend breakfasts/lunches are here; Laine's two weekend mini-meals are in her Hobbit Pantry.",
+  "weekendNote": "Friday off: three shared meals. Saturday and Sunday have separate soup recipes. Each recipe makes TWO lunch portions for that day only: Jake 500 g and Laine 300 g. Laine's two weekend mini-meals are in her Hobbit Pantry.",
   "jakeLunch": {
     "id": "w49-jake-lunch",
     "name": "Bacon-ranch chicken thighs, cheddar and sweet pepper",
@@ -2165,30 +2192,30 @@
         },
         {
           "id": "w49-s2",
-          "name": "Turkey, cheddar & almond-butter celery",
+          "name": "Turkey-cheddar bites + celery",
           "macros": {
-            "cal": 257.4,
-            "protein": 18.1,
-            "carbs": 3.2,
-            "fat": 19.2,
+            "cal": 258.7,
+            "protein": 16.8,
+            "carbs": 3.0,
+            "fat": 20.2,
             "fiber": 2.1,
-            "totalCarbs": 5.3
+            "totalCarbs": 5.1
           },
           "ingredients": [
             {
-              "item": "Turkey breast, cooked - 25 g",
-              "nutritionKey": "Turkey breast (cooked)",
-              "quantity": 25,
-              "unit": "g",
-              "displayQuantity": 25,
+              "item": "Ground turkey 93/7, raw - 40 g",
+              "nutritionKey": "Ground turkey 93/7",
+              "quantity": 40,
+              "unit": "g_raw",
+              "displayQuantity": 40,
               "displayUnit": "g"
             },
             {
-              "item": "Block cheddar - 30 g",
+              "item": "Block cheddar - 24 g",
               "nutritionKey": "Cheddar cheese",
-              "quantity": 30,
+              "quantity": 24,
               "unit": "g",
-              "displayQuantity": 30,
+              "displayQuantity": 24,
               "displayUnit": "g"
             },
             {
@@ -2209,7 +2236,7 @@
             }
           ],
           "steps": [
-            "Serve turkey and cheddar alongside almond-butter-filled celery."
+            "Cook two small turkey patties to 165 F; top with cheddar. Serve with almond-butter-filled celery."
           ],
           "netCarbs": true,
           "shireName": "Merry's Trail Plate",
@@ -2349,22 +2376,22 @@
       "options": [
         {
           "id": "w49-e1",
-          "name": "Turkey-pecan crunch jar",
+          "name": "Ground-turkey pecan jar",
           "macros": {
-            "cal": 305.2,
+            "cal": 310.4,
             "protein": 23.4,
-            "carbs": 2.4,
-            "fat": 22.0,
+            "carbs": 2.3,
+            "fat": 23.0,
             "fiber": 2.3,
-            "totalCarbs": 4.7
+            "totalCarbs": 4.6
           },
           "ingredients": [
             {
-              "item": "Turkey breast, cooked - 60 g",
-              "nutritionKey": "Turkey breast (cooked)",
-              "quantity": 60,
-              "unit": "g",
-              "displayQuantity": 60,
+              "item": "Ground turkey 93/7, raw - 95 g",
+              "nutritionKey": "Ground turkey 93/7",
+              "quantity": 95,
+              "unit": "g_raw",
+              "displayQuantity": 95,
               "displayUnit": "g"
             },
             {
@@ -2384,11 +2411,11 @@
               "displayUnit": "g"
             },
             {
-              "item": "Avocado-oil mayonnaise - 12 g",
+              "item": "Avocado-oil mayonnaise - 4 g",
               "nutritionKey": "Mayonnaise (avocado oil)",
-              "quantity": 12,
+              "quantity": 4,
               "unit": "g",
-              "displayQuantity": 12,
+              "displayQuantity": 4,
               "displayUnit": "g"
             },
             {
@@ -2417,7 +2444,7 @@
             }
           ],
           "steps": [
-            "Stir mayo and Dijon into turkey, cottage cheese and celery. Pack over romaine; add pecans at eating."
+            "Brown turkey to 165 F; cool and chill. Mix with cottage cheese, mayo, Dijon and celery. Serve with romaine and pecans."
           ],
           "netCarbs": true,
           "shireName": "Faramir's Crunch Jar",
@@ -2590,22 +2617,22 @@
       "options": [
         {
           "id": "w49-t1",
-          "name": "Turkey-Swiss roll-ups",
+          "name": "Turkey-Swiss cucumber cup",
           "macros": {
-            "cal": 256.0,
-            "protein": 23.5,
+            "cal": 271.6,
+            "protein": 23.3,
             "carbs": 3.1,
-            "fat": 16.4,
+            "fat": 18.6,
             "fiber": 0.3,
             "totalCarbs": 3.4
           },
           "ingredients": [
             {
-              "item": "Turkey breast, cooked - 45 g",
-              "nutritionKey": "Turkey breast (cooked)",
-              "quantity": 45,
-              "unit": "g",
-              "displayQuantity": 45,
+              "item": "Ground turkey 93/7, raw - 70 g",
+              "nutritionKey": "Ground turkey 93/7",
+              "quantity": 70,
+              "unit": "g_raw",
+              "displayQuantity": 70,
               "displayUnit": "g"
             },
             {
@@ -2617,11 +2644,11 @@
               "displayUnit": "g"
             },
             {
-              "item": "Avocado-oil mayonnaise - 8 g",
+              "item": "Avocado-oil mayonnaise - 4 g",
               "nutritionKey": "Mayonnaise (avocado oil)",
-              "quantity": 8,
+              "quantity": 4,
               "unit": "g",
-              "displayQuantity": 8,
+              "displayQuantity": 4,
               "displayUnit": "g"
             },
             {
@@ -2642,10 +2669,10 @@
             }
           ],
           "steps": [
-            "Spread turkey with mayo and Dijon; roll around Swiss. Serve cucumber alongside."
+            "Brown turkey to 165 F; cool and chill. Mix with mayo, Dijon, diced cucumber and Swiss cubes."
           ],
           "netCarbs": true,
-          "shireName": "The Ranger's Roll-ups",
+          "shireName": "The Ranger's Cucumber Cup",
           "person": "laine",
           "theme": "shire",
           "note": "One small serving.",
@@ -2710,38 +2737,38 @@
         },
         {
           "id": "w49-t3",
-          "name": "Turkey, cheddar & pecan plate",
+          "name": "Turkey-cheddar pecan plate",
           "macros": {
-            "cal": 305.3,
-            "protein": 20.4,
-            "carbs": 3.2,
-            "fat": 23.4,
-            "fiber": 1.7,
-            "totalCarbs": 4.9
+            "cal": 305.4,
+            "protein": 19.0,
+            "carbs": 2.9,
+            "fat": 24.4,
+            "fiber": 1.5,
+            "totalCarbs": 4.5
           },
           "ingredients": [
             {
-              "item": "Turkey breast, cooked - 35 g",
-              "nutritionKey": "Turkey breast (cooked)",
-              "quantity": 35,
-              "unit": "g",
-              "displayQuantity": 35,
+              "item": "Ground turkey 93/7, raw - 55 g",
+              "nutritionKey": "Ground turkey 93/7",
+              "quantity": 55,
+              "unit": "g_raw",
+              "displayQuantity": 55,
               "displayUnit": "g"
             },
             {
-              "item": "Block cheddar - 35 g",
+              "item": "Block cheddar - 30 g",
               "nutritionKey": "Cheddar cheese",
-              "quantity": 35,
+              "quantity": 30,
               "unit": "g",
-              "displayQuantity": 35,
+              "displayQuantity": 30,
               "displayUnit": "g"
             },
             {
-              "item": "Pecans - 16 g",
+              "item": "Pecans - 14 g",
               "nutritionKey": "Pecans",
-              "quantity": 16,
+              "quantity": 14,
               "unit": "g",
-              "displayQuantity": 16,
+              "displayQuantity": 14,
               "displayUnit": "g"
             },
             {
@@ -2754,7 +2781,7 @@
             }
           ],
           "steps": [
-            "Pack turkey, cheese and nuts dry; keep cucumber separate."
+            "Cook small turkey patties to 165 F. Top with cheddar; serve with pecans and cucumber."
           ],
           "netCarbs": true,
           "shireName": "Fellowship Trail Plate",
@@ -2877,22 +2904,22 @@
     },
     {
       "id": "w49-mini-5-1",
-      "name": "Turkey and cheddar mini plate",
+      "name": "Ground-turkey cheddar bites",
       "macros": {
-        "cal": 222.7,
-        "protein": 20.8,
+        "cal": 232.8,
+        "protein": 20.9,
         "carbs": 0.8,
-        "fat": 14.8,
+        "fat": 16.1,
         "fiber": 0.0,
         "totalCarbs": 0.8
       },
       "ingredients": [
         {
-          "item": "Turkey breast, cooked - 50 g",
-          "nutritionKey": "Turkey breast (cooked)",
-          "quantity": 50,
-          "unit": "g",
-          "displayQuantity": 50,
+          "item": "Ground turkey 93/7, raw - 80 g",
+          "nutritionKey": "Ground turkey 93/7",
+          "quantity": 80,
+          "unit": "g_raw",
+          "displayQuantity": 80,
           "displayUnit": "g"
         },
         {
@@ -2904,16 +2931,16 @@
           "displayUnit": "g"
         },
         {
-          "item": "Avocado-oil mayonnaise - 8 g",
+          "item": "Avocado-oil mayonnaise - 2 g",
           "nutritionKey": "Mayonnaise (avocado oil)",
-          "quantity": 8,
+          "quantity": 2,
           "unit": "g",
-          "displayQuantity": 8,
+          "displayQuantity": 2,
           "displayUnit": "g"
         }
       ],
       "steps": [
-        "Serve the measured ingredients together; keep nuts separate until eating."
+        "Form the raw ground turkey into small patties. Cook to 165 F and top with cheddar. Serve with the other listed ingredients."
       ],
       "netCarbs": true,
       "theme": "shire",
@@ -2963,22 +2990,22 @@
     },
     {
       "id": "w49-mini-6-1",
-      "name": "Turkey and cheddar mini plate",
+      "name": "Ground-turkey cheddar bites",
       "macros": {
-        "cal": 230.6,
-        "protein": 20.1,
-        "carbs": 1.2,
-        "fat": 15.9,
-        "fiber": 1.0,
-        "totalCarbs": 2.2
+        "cal": 232.0,
+        "protein": 19.4,
+        "carbs": 0.9,
+        "fat": 16.7,
+        "fiber": 0.4,
+        "totalCarbs": 1.3
       },
       "ingredients": [
         {
-          "item": "Turkey breast, cooked - 45 g",
-          "nutritionKey": "Turkey breast (cooked)",
-          "quantity": 45,
-          "unit": "g",
-          "displayQuantity": 45,
+          "item": "Ground turkey 93/7, raw - 70 g",
+          "nutritionKey": "Ground turkey 93/7",
+          "quantity": 70,
+          "unit": "g_raw",
+          "displayQuantity": 70,
           "displayUnit": "g"
         },
         {
@@ -2990,16 +3017,16 @@
           "displayUnit": "g"
         },
         {
-          "item": "Pecans - 10 g",
+          "item": "Pecans - 4 g",
           "nutritionKey": "Pecans",
-          "quantity": 10,
+          "quantity": 4,
           "unit": "g",
-          "displayQuantity": 10,
+          "displayQuantity": 4,
           "displayUnit": "g"
         }
       ],
       "steps": [
-        "Serve the measured ingredients together; keep nuts separate until eating."
+        "Form the raw ground turkey into small patties. Cook to 165 F and top with cheddar. Serve with the other listed ingredients."
       ],
       "netCarbs": true,
       "theme": "shire",
@@ -3267,58 +3294,59 @@
   "shopping": {
     "Produce": [
       "Avocado flesh - 80 g (Friday Breakfast)",
-      "Cucumber - 400 g (Friday Luncheon, Roast-pork Swiss crunch cup, Saturday Luncheon, Savory cottage cheese bowl, Sunday Luncheon, Swiss, bacon & cucumber, Turkey, cheddar & pecan plate, Turkey-Swiss roll-ups)",
-      "Celery - 100 g (Chicken-bacon ranch jar, Cottage-cheddar dip & celery, Turkey, cheddar & almond-butter celery, Turkey-pecan crunch jar)",
-      "Romaine - 220 g (Chicken-bacon ranch jar, Friday Luncheon, Saturday Luncheon, Sunday Luncheon, Turkey-pecan crunch jar)",
+      "Cucumber - 230 g (Friday Luncheon, Roast-pork Swiss crunch cup, Savory cottage cheese bowl, Swiss, bacon & cucumber, Turkey-Swiss cucumber cup, Turkey-cheddar pecan plate)",
+      "Celery - 100 g (Chicken-bacon ranch jar, Cottage-cheddar dip & celery, Ground-turkey pecan jar, Turkey-cheddar bites + celery)",
+      "Romaine - 110 g (Chicken-bacon ranch jar, Friday Luncheon, Ground-turkey pecan jar)",
       "Green cabbage - 430 g (Roast-pork Swiss crunch cup, Thu supper, Wed supper)",
       "Mushrooms - 280 g (Mon supper, Sat supper)",
       "Green beans - 140 g (Mon supper)",
-      "Cauliflower - 625 g (Sat supper, Thursday chowder, Tue supper)",
+      "Cauliflower - 845 g (Sat supper, Sunday Luncheon, Thursday chowder, Tue supper)",
       "Asparagus - 210 g (Fri supper)",
-      "Zucchini - 240 g (Sun supper)",
+      "Zucchini - 540 g (Saturday Luncheon, Sun supper)",
       "Bell pepper - 90 g (Jake lunch)",
       "Unsweetened peach slices - 100 g (Fri dessert)",
-      "Minced garlic - 21 g (Fri supper, Mon supper, Sat supper, Thursday chowder, Wed supper)",
-      "Lime juice - 30 g (Fri supper, Wed supper)",
+      "Minced garlic - 27 g (Fri supper, Mon supper, Sat supper, Saturday Luncheon, Sunday Luncheon, Thursday chowder, Wed supper)",
+      "Lime juice - 15 g (Wed supper)",
       "Fresh cilantro - 7 g (Wed supper)"
     ],
-    "Meat & Seafood": [
+    "Meat & Eggs": [
       "Boneless, skinless chicken thighs, raw - 2055 g raw / 4.53 lb raw (Chicken-bacon ranch jar, Friday Luncheon, Jake lunch, Sun supper, Wed supper)",
-      "Pork loin, raw - 780 g (Mon supper, Roast-pork Swiss crunch cup, Saturday Luncheon)",
-      "Turkey breast, cooked - 615 g (Sat mini-meals, Sun mini-meals, Sunday Luncheon, Thursday chowder, Turkey, cheddar & almond-butter celery, Turkey, cheddar & pecan plate, Turkey-Swiss roll-ups, Turkey-pecan crunch jar)",
-      "Ground turkey 93/7, raw - 365 g (Tue supper)",
-      "Mild bulk pork sausage, raw - 430 g (Saturday Breakfast, Sausage & Swiss egg cup, Thu supper)",
-      "Salmon, raw - 310 g (Fri supper)",
+      "Pork loin, raw - 795 g (Fri supper, Mon supper, Roast-pork Swiss crunch cup)",
+      "Ground turkey 93/7, raw - 1275 g (Ground-turkey pecan jar, Sat mini-meals, Sun mini-meals, Sunday Luncheon, Thursday chowder, Tue supper, Turkey-Swiss cucumber cup, Turkey-cheddar bites + celery, Turkey-cheddar pecan plate)",
+      "Mild bulk pork sausage, raw - 650 g (Saturday Breakfast, Saturday Luncheon, Sausage & Swiss egg cup, Thu supper)",
       "Steak, raw - 365 g (Sat supper)",
       "Bacon, cooked - 208 g cooked; buy about 1.5 lb raw, yield varies (Bacon, egg & cheddar, Chicken-bacon ranch jar, Friday Breakfast, Friday Luncheon, Jake lunch, Swiss, bacon & cucumber, Thursday chowder, Thursday egg bites, Tue supper)"
     ],
     "Dairy & Eggs": [
       "Large eggs - 18 eggs (Bacon, egg & cheddar, Friday Breakfast, Saturday Breakfast, Sausage & Swiss egg cup, Sunday Breakfast, Thursday egg bites)",
-      "Block cheddar - 585 g (Bacon, egg & cheddar, Chicken-bacon ranch jar, Cottage-cheddar dip & celery, Friday Breakfast, Friday Luncheon, Jake lunch, Sat mini-meals, Saturday Luncheon, Savory cottage cheese bowl, Sun mini-meals, Thursday chowder, Thursday egg bites, Tue supper, Turkey, cheddar & almond-butter celery, Turkey, cheddar & pecan plate)",
-      "Swiss cheese - 220 g (Roast-pork Swiss crunch cup, Saturday Breakfast, Sausage & Swiss egg cup, Sunday Luncheon, Swiss, bacon & cucumber, Turkey-Swiss roll-ups)",
-      "4% cottage cheese - 645 g (Cottage-cheddar dip & celery, Sat mini-meals, Savory cottage cheese bowl, Sun mini-meals, Sunday Breakfast, Turkey-pecan crunch jar, Vanilla cottage cheese & pecans)",
-      "Heavy cream - 851 g (Fri dessert, Jake lunch, Jake shakes, Mon supper, Oikos cheesecake bowl, Sat supper, Sausage & Swiss egg cup, Sun supper, Sunday Breakfast, Thu supper, Thursday chowder, Thursday egg bites, Tue supper, Vanilla cottage cheese & pecans, Vanilla ricotta-pecan bowl)",
-      "Butter - 244 g (Bacon, egg & cheddar, Fri dessert, Fri supper, Friday Breakfast, Jake lunch, Mon supper, Sat supper, Saturday Breakfast, Sun supper, Sunday Breakfast, Thu supper, Thursday chowder, Thursday egg bites, Tue supper, Wed supper)",
+      "Block cheddar - 584 g (Bacon, egg & cheddar, Chicken-bacon ranch jar, Cottage-cheddar dip & celery, Friday Breakfast, Friday Luncheon, Jake lunch, Sat mini-meals, Savory cottage cheese bowl, Sun mini-meals, Sunday Luncheon, Thursday chowder, Thursday egg bites, Tue supper, Turkey-cheddar bites + celery, Turkey-cheddar pecan plate)",
+      "Swiss cheese - 160 g (Roast-pork Swiss crunch cup, Saturday Breakfast, Sausage & Swiss egg cup, Swiss, bacon & cucumber, Turkey-Swiss cucumber cup)",
+      "4% cottage cheese - 645 g (Cottage-cheddar dip & celery, Ground-turkey pecan jar, Sat mini-meals, Savory cottage cheese bowl, Sun mini-meals, Sunday Breakfast, Vanilla cottage cheese & pecans)",
+      "Heavy cream - 988 g (Fri dessert, Fri supper, Jake lunch, Jake shakes, Mon supper, Oikos cheesecake bowl, Sat supper, Saturday Luncheon, Sausage & Swiss egg cup, Sun supper, Sunday Breakfast, Sunday Luncheon, Thu supper, Thursday chowder, Thursday egg bites, Tue supper, Vanilla cottage cheese & pecans, Vanilla ricotta-pecan bowl)",
+      "Butter - 248 g (Bacon, egg & cheddar, Fri dessert, Fri supper, Friday Breakfast, Jake lunch, Mon supper, Sat supper, Saturday Breakfast, Saturday Luncheon, Sun supper, Sunday Breakfast, Sunday Luncheon, Thu supper, Thursday chowder, Thursday egg bites, Tue supper, Wed supper)",
       "Part-skim ricotta - 45 g (Vanilla ricotta-pecan bowl)",
-      "Cream cheese - 130 g (Jake lunch, Oikos cheesecake bowl, Thursday chowder)",
+      "Cream cheese - 190 g (Jake lunch, Oikos cheesecake bowl, Saturday Luncheon, Sunday Luncheon, Thursday chowder)",
       "Sour cream - 104 g (Mon supper, Wed supper)",
-      "Grated Parmesan - 45 g (Sat supper, Thu supper)",
+      "Grated Parmesan - 75 g (Sat supper, Saturday Luncheon, Thu supper)",
       "Oikos Triple Zero - 130 g (Oikos cheesecake bowl, Sunday Breakfast)",
       "Unsweetened almond milk - 1680 g (Jake shakes)"
     ],
     "Pantry": [
-      "Pecans - 175 g (Fri dessert, Oikos cheesecake bowl, Sat mini-meals, Saturday Luncheon, Sun mini-meals, Swiss, bacon & cucumber, Turkey, cheddar & pecan plate, Turkey-pecan crunch jar, Vanilla cottage cheese & pecans, Vanilla ricotta-pecan bowl)",
+      "Pecans - 145 g (Fri dessert, Ground-turkey pecan jar, Oikos cheesecake bowl, Sat mini-meals, Sun mini-meals, Swiss, bacon & cucumber, Turkey-cheddar pecan plate, Vanilla cottage cheese & pecans, Vanilla ricotta-pecan bowl)",
       "Almond flour - 78 g (Fri dessert, Sunday Breakfast, Tue supper)",
       "Whey isolate - 247 g (Jake shakes, Oikos cheesecake bowl, Vanilla cottage cheese & pecans, Vanilla ricotta-pecan bowl)",
-      "Avocado-oil mayonnaise - 141 g (Chicken-bacon ranch jar, Friday Luncheon, Roast-pork Swiss crunch cup, Sat mini-meals, Saturday Luncheon, Sunday Luncheon, Turkey-Swiss roll-ups, Turkey-pecan crunch jar)",
+      "Avocado-oil mayonnaise - 69 g (Chicken-bacon ranch jar, Friday Luncheon, Ground-turkey pecan jar, Roast-pork Swiss crunch cup, Sat mini-meals, Turkey-Swiss cucumber cup)",
       "Olive oil - 43.5 g (Cottage-cheddar dip & celery, Fri supper, Savory cottage cheese bowl, Sun supper, Wed supper)",
-      "Dijon mustard - 50 g (Roast-pork Swiss crunch cup, Saturday Luncheon, Sun supper, Sunday Luncheon, Thu supper, Tue supper, Turkey-Swiss roll-ups, Turkey-pecan crunch jar)",
-      "Low-sodium beef broth - 475 g (Jake lunch, Mon supper, Sun supper, Thu supper, Thursday chowder)",
-      "Almond butter - 16 g (Turkey, cheddar & almond-butter celery)",
+      "Dijon mustard - 36 g (Ground-turkey pecan jar, Roast-pork Swiss crunch cup, Sun supper, Thu supper, Tue supper, Turkey-Swiss cucumber cup)",
+      "Low-sodium beef broth - 920 g (Fri supper, Jake lunch, Mon supper, Saturday Luncheon, Sun supper, Sunday Luncheon, Thu supper, Thursday chowder)",
+      "Almond butter - 16 g (Turkey-cheddar bites + celery)",
+      "Mild diced green chiles - 56.5 g (Sunday Luncheon)",
       "Dried dill - 1 5/8 tsp (Jake lunches, savory cottage cheese bowl, chicken-bacon ranch jar, Friday lunch)",
       "Dried parsley - 1 3/8 tsp (Jake lunches, chicken-bacon ranch jar, Friday lunch)",
       "Dried thyme - 1 tsp (Thursday supper, Sunday supper)",
-      "Ground coriander - 1/2 tsp; cumin - 1/4 tsp (Wednesday supper)",
+      "Dried rubbed sage - 1/2 tsp (Friday supper)",
+      "Ground coriander - 1/2 tsp (Wednesday supper)",
+      "Ground cumin - 1/2 tsp (Wednesday supper, Sunday soup)",
       "Smoked paprika - 1 tsp (Thursday chowder, Saturday supper)",
       "Finely ground coffee - 1/2 tsp (Saturday supper)",
       "Cinnamon - 1/2 tsp (vanilla ricotta-pecan bowl, Oikos cheesecake bowl, Friday dessert)",
@@ -3359,18 +3387,18 @@
         ],
         [
           "Lunch (daily avg)",
-          633.6,
-          58.4,
-          5.1,
-          41.5,
-          1.4
+          664.1,
+          54.2,
+          6.2,
+          46.2,
+          1.6
         ],
         [
           "Supper (daily avg)",
-          824.1,
-          61.7,
-          8.0,
-          59.0,
+          828.9,
+          63.2,
+          8.1,
+          59.1,
           3.7
         ],
         [
@@ -3383,11 +3411,11 @@
         ]
       ],
       "total": [
-        1986.0,
-        163.9,
-        17.8,
-        136.4,
-        6.6
+        2021.3,
+        161.2,
+        18.9,
+        141.2,
+        6.8
       ],
       "goal": [
         2030,
@@ -3397,20 +3425,20 @@
         12
       ],
       "avgMicros": {
-        "sodium": 955.06,
-        "potassium": 1884.51,
-        "calcium": 437.21,
-        "vitamin_d": 31.16,
-        "magnesium": 262.99,
-        "zinc": 22.6,
-        "vitamin_c": 162.2,
-        "vitamin_b12": 10.89,
-        "iron": 6.8,
-        "vitamin_a": 1385.27,
-        "folate": 553.69,
-        "phosphorus": 1195.24,
-        "selenium": 193.76,
-        "fiber": 6.6,
+        "sodium": 992.28,
+        "potassium": 1829.99,
+        "calcium": 471.54,
+        "vitamin_d": 27.55,
+        "magnesium": 257.63,
+        "zinc": 23.31,
+        "vitamin_c": 169.15,
+        "vitamin_b12": 10.49,
+        "iron": 6.84,
+        "vitamin_a": 1366.64,
+        "folate": 545.4,
+        "phosphorus": 1175.81,
+        "selenium": 185.1,
+        "fiber": 6.8,
         "vitamin_e": 15.0
       },
       "netCarbs": true,
@@ -3428,43 +3456,43 @@
         ],
         [
           "Second Breakfast (daily avg)",
-          230.7,
-          15.2,
+          230.9,
+          15.0,
           3.9,
-          17.2,
+          17.4,
           1.2
         ],
         [
           "Elevenses (daily avg)",
-          358.2,
-          29.0,
-          3.0,
-          25.0,
-          1.3
+          373.1,
+          27.4,
+          3.5,
+          27.1,
+          1.4
         ],
         [
           "Afternoon Tea (daily avg)",
-          224.3,
-          17.3,
-          2.4,
-          16.0,
-          0.7
+          228.2,
+          17.0,
+          2.3,
+          16.8,
+          0.6
         ],
         [
           "Supper (daily avg)",
-          344.7,
-          20.8,
+          346.9,
+          21.2,
           4.2,
-          26.6,
+          26.8,
           2.0
         ]
       ],
       "total": [
-        1477.8,
-        101.8,
-        16.0,
-        110.2,
-        6.1
+        1498.9,
+        100.1,
+        16.5,
+        113.3,
+        6.0
       ],
       "goal": [
         null,
@@ -3474,20 +3502,20 @@
         null
       ],
       "avgMicros": {
-        "sodium": 928.56,
-        "potassium": 1110.87,
-        "calcium": 358.16,
-        "vitamin_d": 28.12,
-        "magnesium": 127.52,
-        "zinc": 13.76,
-        "vitamin_c": 116.16,
-        "vitamin_b12": 12.28,
-        "iron": 21.83,
-        "vitamin_a": 1032.48,
-        "folate": 776.8,
-        "phosphorus": 795.8,
-        "selenium": 126.16,
-        "fiber": 6.1
+        "sodium": 976.17,
+        "potassium": 1122.93,
+        "calcium": 380.67,
+        "vitamin_d": 26.84,
+        "magnesium": 128.57,
+        "zinc": 15.08,
+        "vitamin_c": 120.62,
+        "vitamin_b12": 13.04,
+        "iron": 22.08,
+        "vitamin_a": 1018.8,
+        "folate": 774.99,
+        "phosphorus": 831.85,
+        "selenium": 124.97,
+        "fiber": 6.0
       },
       "netCarbs": true,
       "note": "Calculated menu average for the example choice rotation. Reordering choices changes individual days. No new calorie target is assigned; protein and net carbs retain the existing references."
@@ -3497,66 +3525,66 @@
     "laine": [
       {
         "date": "2026-11-30",
-        "cal": 1481.0,
-        "protein": 105.5,
-        "carbs": 15.5,
-        "fat": 109.1,
+        "cal": 1501.8,
+        "protein": 105.2,
+        "carbs": 15.4,
+        "fat": 112.3,
         "fiber": 6.5,
-        "totalCarbs": 22.0
+        "totalCarbs": 21.9
       },
       {
         "date": "2026-12-01",
-        "cal": 1492.9,
-        "protein": 103.0,
-        "carbs": 13.8,
-        "fat": 112.4,
+        "cal": 1494.1,
+        "protein": 101.7,
+        "carbs": 13.6,
+        "fat": 113.3,
         "fiber": 5.1,
-        "totalCarbs": 18.9
+        "totalCarbs": 18.7
       },
       {
         "date": "2026-12-02",
-        "cal": 1439.3,
-        "protein": 99.1,
-        "carbs": 17.8,
-        "fat": 106.2,
-        "fiber": 6.9,
-        "totalCarbs": 24.7
+        "cal": 1439.5,
+        "protein": 97.7,
+        "carbs": 17.6,
+        "fat": 107.2,
+        "fiber": 6.7,
+        "totalCarbs": 24.2
       },
       {
         "date": "2026-12-03",
-        "cal": 1563.4,
-        "protein": 96.8,
-        "carbs": 19.0,
-        "fat": 120.5,
+        "cal": 1566.5,
+        "protein": 96.3,
+        "carbs": 18.6,
+        "fat": 121.5,
         "fiber": 5.3,
-        "totalCarbs": 24.3
+        "totalCarbs": 24.0
       },
       {
         "date": "2026-12-04",
-        "cal": 1521.3,
-        "protein": 91.2,
-        "carbs": 13.8,
-        "fat": 120.2,
+        "cal": 1536.4,
+        "protein": 93.8,
+        "carbs": 14.0,
+        "fat": 121.2,
         "fiber": 7.8,
-        "totalCarbs": 21.6
+        "totalCarbs": 21.8
       },
       {
         "date": "2026-12-05",
-        "cal": 1433.4,
-        "protein": 107.4,
-        "carbs": 14.3,
-        "fat": 103.8,
-        "fiber": 4.8,
-        "totalCarbs": 19.1
+        "cal": 1460.6,
+        "protein": 98.7,
+        "carbs": 16.6,
+        "fat": 109.1,
+        "fiber": 4.3,
+        "totalCarbs": 20.9
       },
       {
         "date": "2026-12-06",
-        "cal": 1413.2,
-        "protein": 109.3,
-        "carbs": 18.2,
-        "fat": 99.0,
-        "fiber": 6.0,
-        "totalCarbs": 24.2
+        "cal": 1493.5,
+        "protein": 107.3,
+        "carbs": 19.9,
+        "fat": 108.6,
+        "fiber": 6.4,
+        "totalCarbs": 26.3
       }
     ]
   },

@@ -39,5 +39,23 @@ for cat,lines in w['shopping'].items():
     for line in lines:assert line.endswith(')') and '(' in line,(cat,line)
 assert all('team lunch' not in str(v).lower() for v in [w['_note'],w['jakeTabNote'],w['prepPlan']])
 assert w['targets']['laine']['goal'][0] is None
+assert not any(i.get('nutritionKey')=='Turkey breast (cooked)' for meal in allrecipes for i in meal.get('ingredients',[]))
+for soup_id,day in [('w49-sl','Saturday'),('w49-ul','Sunday')]:
+    soup=registry[soup_id]
+    assert soup['servings']==2 and soup['ingredientMode']=='batch'
+    assert soup['yieldLabel']==day+' lunch only: 2 servings total'
+    assert soup['portions']=={'jake':'500 g soup','laine':'300 g soup'}
+    assert 'only' in soup['note'] and 'TWO' in soup['note']
+    assert not any(other in ' '.join(soup['steps']) for other in ['Saturday','Sunday','save for','reserve for'])
+travel=registry['w49-tl']
+assert next(i['quantity'] for i in travel['ingredients'] if i.get('nutritionKey')=='Ground turkey 93/7')==250
+assert any('165 F' in step and 'raw ground turkey' in step for step in travel['steps'])
+friday=registry['w49-dinner-4']
+assert 'sage cream' in friday['name'] and 'pork' in friday['name'].lower()
+assert next(i['quantity'] for i in friday['ingredients'] if i.get('nutritionKey')=='Pork loin')==345
+assert any('sage' in i['item'] for i in friday['ingredients'])
+assert friday['desserts'][0]['id']=='w49-dessert'
+assert not any(i.get('nutritionKey')=='Atlantic salmon (raw)' for meal in allrecipes for i in meal.get('ingredients',[]))
+assert 'salmon' not in ' '.join(w['prepPlan']).lower()
 assert not any('Saturday cut' in s or 'Tuesday cut' in s for meal in allrecipes for s in meal.get('steps',[]))
 print(f'W49 validated: {len(allrecipes)} recipes, {count} nutrition references, 7 complete daily totals, 14 unique choices, reconciled shopping and native quantity units.')

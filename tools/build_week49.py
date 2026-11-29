@@ -19,6 +19,7 @@ def amount(k,q):
 def rounded(m):
     return {k:round(v,1) for k,v in {'cal':m['cal'],'protein':m['protein'],'carbs':m['net'],'fat':m['fat'],'fiber':m['fiber'],'totalCarbs':m['carbs']}.items()}
 def macro(ing):return rounded(p.macros(ing))
+N['chile']='Mild diced green chiles'
 def ingredients(ing,persons=None):
     out=[]
     for k,q in ing.items():
@@ -32,13 +33,13 @@ def ingredients(ing,persons=None):
 def recipe(id,name,ing,steps,**extras):
     return {'id':id,'name':name,'macros':macro(ing),'ingredients':ingredients(ing),'steps':steps,'netCarbs':True,**extras}
 
-themed={'B1':"Samwise's Morning Hearth",'B2':"The Green Dragon Egg Cup",'B3':"Rivendell Ricotta",'S1':"Second Breakfast at Bag End",'S2':"Merry's Trail Plate",'S3':"Pippin's Pocket Provisions",'S4':"Brandybuck's Garden Bowl",'E1':"Faramir's Crunch Jar",'E2':"Samwise's Garden Jar",'E3':"Roast Pork from Bree",'T1':"The Ranger's Roll-ups",'T2':"The Shire's Cheddar Dip",'T3':"Fellowship Trail Plate",'T4':"Lothlorien Cheesecake Bowl"}
+themed={'B1':"Samwise's Morning Hearth",'B2':"The Green Dragon Egg Cup",'B3':"Rivendell Ricotta",'S1':"Second Breakfast at Bag End",'S2':"Merry's Trail Plate",'S3':"Pippin's Pocket Provisions",'S4':"Brandybuck's Garden Bowl",'E1':"Faramir's Crunch Jar",'E2':"Samwise's Garden Jar",'E3':"Roast Pork from Bree",'T1':"The Ranger's Cucumber Cup",'T2':"The Shire's Cheddar Dip",'T3':"Fellowship Trail Plate",'T4':"Lothlorien Cheesecake Bowl"}
 options={}
 for key,(slot,name,ing,step,desc) in p.options.items():
     options[key]=recipe('w49-'+key.lower(),name,ing,[step],shireName=themed[key],person='laine',theme='shire',note='One small serving.',recipeCategory='Breakfast' if key[0]=='B' else 'Lunch' if key[0]=='E' else 'Snack',ratingKey='laine_w49_'+key)
 
 dates=['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-05','2026-12-06']
-dinner_aliases=['Supper at the Prancing Pony',"Gondor's Mini Meatloaves","Samwise's Lime Chicken",'The Green Dragon Skillet','Rivendell Salmon',"Rohan's Steak Supper",'The Bag End Sunday Roast']
+dinner_aliases=['Supper at the Prancing Pony',"Gondor's Mini Meatloaves","Samwise's Lime Chicken",'The Green Dragon Skillet',"The Shire's Harvest Supper","Rohan's Steak Supper",'The Bag End Sunday Roast']
 dinners=[]
 for i,d in enumerate(p.dinners):
     ings=ingredients(p.add(d['j'],d['l']),{'jake':d['j'],'laine':d['l']})
@@ -54,23 +55,26 @@ weekend=[]
 shared_alias={'FB':"A Bag End Breakfast",'FL':"The Green Dragon Lettuce Boats",'SB':"Merry's Saturday Scramble",'SL':"The Bree Market Lunch",'UB':"Bilbo's Sunday Waffles",'UL':"The Ranger's Sunday Stacks"}
 for key,(day,name,j,l,step) in p.shared.items():
     weekend.append({'id':'w49-'+key.lower(),'day':day,'date':dates[4 if key[0]=='F' else 5 if key[0]=='S' else 6],'name':name,'shireName':shared_alias[key],'jake':macro(j),'laine':macro(l),'ingredients':ingredients(p.add(j,l),{'jake':j,'laine':l}),'steps':[step],'netCarbs':True,'recipeCategory':'Breakfast' if key[1]=='B' else 'Lunch'})
+    if key in p.weekend_soups:
+        soup=p.weekend_soups[key];meal=weekend[-1]
+        meal.update(shireName=soup['shireName'],ingredients=ingredients(soup['batch']),steps=soup['steps'],ingredientMode='batch',servings=2,batchYield='2 lunch portions (800 g finished soup)',yieldLabel=f"{day.split()[0]} lunch only: 2 servings total",portions={'jake':'500 g soup','laine':'300 g soup'},note=f"Makes TWO lunch portions for {day.split()[0]} only: one Jake portion and one Laine portion. The whole pot belongs to this lunch.")
 
 travel=[
  {'id':'w49-tb','day':'Thursday road breakfast (December 3)','date':dates[3],'name':'Bacon-cheddar mini egg bites','shireName':"Bilbo's Road Bites",'jake':macro(p.travel['TB']['j']),'laine':macro(p.travel['TB']['l']),'ingredients':ingredients(p.road_bites,{'jake':p.travel['TB']['j'],'laine':p.travel['TB']['l']}),'ingredientMode':'batch','batchYield':'12 mini egg bites','portions':{'jake':'8 mini egg bites','laine':'4 mini egg bites'},'netCarbs':True,'recipeCategory':'Breakfast',
  'steps':['Heat oven to 350 F. Brush 12 silicone mini-muffin wells with the 6 g butter.','Whisk the 4 eggs with 30 g cream. Fold in 30 g finely chopped cooked bacon and 50 g cheddar. Divide evenly between the 12 wells.','Bake 12-16 min until set and 160 F in the center. Serve 8 bites for Jake and 4 for Laine.']},
- {'id':'w49-tl','day':'Thursday thermos lunch (December 3)','date':dates[3],'name':'Thick turkey, bacon and cauliflower chowder','shireName':'The Prancing Pony Chowder','jake':macro(p.travel['TL']['j']),'laine':macro(p.travel['TL']['l']),'ingredients':ingredients(p.road_soup,{'jake':p.travel['TL']['j'],'laine':p.travel['TL']['l']}),'ingredientMode':'batch','batchYield':'800 g finished thick soup','portions':{'jake':'500 g soup','laine':'300 g soup'},'netCarbs':True,'recipeCategory':'Lunch',
- 'steps':['Cut cauliflower small. Simmer it in the broth with butter and garlic, covered, for 12-15 min until very tender.','Blend the cauliflower mixture with cream and cream cheese until smooth. Return to low heat and stir in cheddar gradually.','Add finely shredded cooked turkey, chopped cooked bacon and 1/2 tsp smoked paprika. Stir gently to 165 F throughout.','Weigh the finished soup; add only enough hot water to bring the batch to 800 g. Keep it thick and spoonable. Serve Jake 500 g and Laine 300 g.']}
+ {'id':'w49-tl','day':'Thursday thermos lunch (December 3)','date':dates[3],'name':'Thick ground-turkey, bacon and cauliflower chowder','shireName':'The Prancing Pony Chowder','jake':macro(p.travel['TL']['j']),'laine':macro(p.travel['TL']['l']),'ingredients':ingredients(p.road_soup),'ingredientMode':'batch','servings':2,'batchYield':'2 lunch portions (800 g finished soup)','portions':{'jake':'500 g soup','laine':'300 g soup'},'netCarbs':True,'recipeCategory':'Lunch','steps':p.road_soup_steps}
 ]
 for meal in travel:
     # The method makes the complete batch, so its ingredient list must too.
     ing=p.road_bites if meal['id'].endswith('tb') else p.road_soup
     meal['ingredients']=ingredients(ing)
+travel[1]['yieldLabel']='Thursday lunch only: 2 servings total'
 
 mini=[]
 for day,foods in p.weekend_snacks.items():
     for idx,food in enumerate(foods):
-        name=('Cottage cheese and pecans' if idx==0 else 'Turkey and cheddar mini plate')
-        steps=['Serve the measured ingredients together; keep nuts separate until eating.']
+        name=('Cottage cheese and pecans' if idx==0 else 'Ground-turkey cheddar bites')
+        steps=['Serve the measured ingredients together; keep nuts separate until eating.'] if idx==0 else ['Form the raw ground turkey into small patties. Cook to 165 F and top with cheddar. Serve with the other listed ingredients.']
         mini.append(recipe(f'w49-mini-{day}-{idx}',name,food,steps,theme='shire',shireName=('Second Breakfast in the Shire' if idx==0 else "Afternoon Tea at Bag End"),person='laine',date=dates[day],recipeCategory='Snack'))
 
 menus=[]
@@ -94,20 +98,13 @@ for i in range(7):
     if i==4:meals.append(fixed('dessert','w49-dessert'))
     laine_days.append({'date':dates[i],'day':p.dinners[i]['day'],'label':p.dinners[i]['day']+' '+str(30 if i==0 else i),'travel':i==3,'sharedDay':i==4,'meals':meals})
 
-prep=[
- 'Sunday Nov 29: Make Jake\'s three lunch bowls and Laine\'s three cold lunch choices. Keep nuts and dressings separate.',
- 'Of 615 g cooked turkey: refrigerate 165 g for Mon-Wed. Freeze 160 g for Thursday soup, 50 g for Saturday and 240 g for Sunday. Freeze 330 g raw pork for Saturday lunch. Keep chilled food at 40 F or below and use within 3-4 days.',
- 'Wednesday: Thaw the 160 g soup turkey in the refrigerator during the day. In the evening, make the road egg bites and chowder. Chill promptly in shallow containers.',
- 'Thursday morning: Reheat soup to 165 F. Preheat food thermoses with boiling water for a few minutes; empty and immediately fill with hot soup. Seal until lunch; soup must stay at 140 F or above. Put egg bites and Laine\'s remaining Second Breakfast and Afternoon Tea choices in a cooler with two ice packs at 40 F or below.',
- 'Thursday night: Thaw Friday salmon in the refrigerator. Friday morning: thaw Saturday\'s raw pork and 50 g cooked turkey. Saturday: cook and chill the pork for lunch, and thaw Sunday\'s 240 g cooked turkey in the refrigerator.',
- 'Friday and weekend breakfasts are cooked fresh. Each recipe\'s ingredient list and method cover only that meal; all cooking ahead, freezing and thawing is kept here.'
-]
+prep=["Sunday evening Nov 29: Make Jake's three lunch bowls and Laine's three cold lunch choices. Prepare the ground-turkey choices from their own recipes (260 g raw turkey total). Keep nuts and dressings separate. All turkey is 93/7 ground turkey, weighed raw.", 'Freeze the later raw ground-turkey portions separately: 365 g for Tuesday meatloaves, 250 g for Thursday soup, 80 g for Saturday mini-meal, 250 g for Sunday soup and 70 g for Sunday mini-meal. Keep cooked food at 40 F or below and use within 3-4 days.', "Wednesday: Thaw Thursday's 250 g raw ground turkey in the refrigerator. In the evening make the road egg bites and chowder; chill promptly in shallow containers.", "Thursday morning: Reheat soup to 165 F. Preheat food thermoses with boiling water for a few minutes; empty and immediately fill with hot soup. Seal until lunch; soup must stay at 140 F or above. Put egg bites and Laine's remaining Second Breakfast and Afternoon Tea choices in a cooler with two ice packs at 40 F or below.", "Monday night: thaw Tuesday's ground turkey. Thursday night: thaw Friday's 345 g pork loin in the refrigerator. Friday: thaw Saturday's sausage and 80 g ground turkey. Saturday: thaw Sunday's 250 g soup turkey and 70 g mini-meal turkey in the refrigerator.", 'Saturday lunch is its own zucchini-sausage soup; Sunday lunch is its own ground-turkey and mild green-chile soup. Cook a separate pot on each day. EACH recipe makes exactly TWO lunch portions (Jake 500 g, Laine 300 g), all for that day. No soup portion is assigned to another day.', "Friday and weekend breakfasts are cooked fresh. Each recipe's ingredient list and method cover only that meal; all cooking ahead, freezing and thawing is kept here."]
 
 # Shopping: each distinct choice once, each scheduled meal once, seven shakes.
 categories={'Produce':['avocado','cuke','celery','romaine','cabbage','mushroom','beans','cauli','asparagus','zuc','pepper','peach','garlic','lime','cilantro'],
- 'Meat & Seafood':['thigh','pork','roast_turkey','turkey','sausage','salmon','steak','bacon'],
+ 'Meat & Eggs':['thigh','pork','turkey','sausage','steak','bacon'],
  'Dairy & Eggs':['egg','cheddar','swiss','cc','cream','butter','ricotta','creamcheese','sour','parm','oikos','milk'],
- 'Pantry':['pecan','flour','whey','mayo','oil','dijon','broth','ab']}
+ 'Pantry':['pecan','flour','whey','mayo','oil','dijon','broth','ab','chile']}
 use_labels={**{k:v['name'] for k,v in options.items()},'Thu soup':'Thursday chowder','Thu road breakfast':'Thursday egg bites'}
 shopping={}
 for cat,keys in categories.items():
@@ -124,7 +121,9 @@ shopping['Pantry'] += [
  'Dried dill - 1 5/8 tsp (Jake lunches, savory cottage cheese bowl, chicken-bacon ranch jar, Friday lunch)',
  'Dried parsley - 1 3/8 tsp (Jake lunches, chicken-bacon ranch jar, Friday lunch)',
  'Dried thyme - 1 tsp (Thursday supper, Sunday supper)',
- 'Ground coriander - 1/2 tsp; cumin - 1/4 tsp (Wednesday supper)',
+ 'Dried rubbed sage - 1/2 tsp (Friday supper)',
+ 'Ground coriander - 1/2 tsp (Wednesday supper)',
+ 'Ground cumin - 1/2 tsp (Wednesday supper, Sunday soup)',
  'Smoked paprika - 1 tsp (Thursday chowder, Saturday supper)',
  'Finely ground coffee - 1/2 tsp (Saturday supper)',
  'Cinnamon - 1/2 tsp (vanilla ricotta-pecan bowl, Oikos cheesecake bowl, Friday dessert)',
@@ -140,9 +139,11 @@ seasoning(options['S4'],'Dried dill - 1/4 tsp')
 seasoning(options['E2'],'Dried dill and dried parsley - 1/8 tsp each')
 seasoning(dinners[2],'Ground coriander - 1/2 tsp; cumin - 1/4 tsp')
 seasoning(dinners[3],'Dried thyme - 1/2 tsp')
+seasoning(dinners[4],'Dried rubbed sage - 1/2 tsp')
 seasoning(dinners[5],'Smoked paprika and finely ground coffee - 1/2 tsp each')
 seasoning(dinners[6],'Dried thyme - 1/2 tsp')
 seasoning(travel[1],'Smoked paprika - 1/2 tsp')
+seasoning(next(v for v in weekend if v['id']=='w49-ul'),'Ground cumin - 1/4 tsp; use mild green chiles')
 seasoning(next(v for v in weekend if v['id']=='w49-fl'),'Dried dill and parsley - 1/4 tsp each')
 seasoning(dessert,'Cinnamon - 1/4 tsp; monk fruit/erythritol blend - 1-2 tsp')
 
@@ -186,11 +187,11 @@ def targets(group,person):
             'note':('Scheduled meals plus one listed shake per day; extra snacks are outside these averages.' if person=='jake' else 'Calculated menu average for the example choice rotation. Reordering choices changes individual days. No new calorie target is assigned; protein and net carbs retain the existing references.')}
 
 week={'_v':4,'id':'2026-W49','label':'Week of November 30, 2026',
- '_note':'Nov 30-Dec 6. Approved PDF plan, including shared Thursday PT travel meals and Friday off. All carbs are net; totalCarbs and fiber are separate. Recipe methods cover only that meal; use the opening prep schedule for cooking ahead. Nutrition is approximate; small herbs and spices are excluded.',
+ '_note':'Nov 30-Dec 6. Friday is sage-cream pork with peach crumble. Revised for ground-turkey availability and separate weekend soup lunches. All turkey is raw 93/7 ground turkey; no turkey breast is needed. Each weekend soup makes two portions for its own day only. All carbs are net; totalCarbs and fiber are separate. Recipe methods cover only that meal; use the opening prep schedule for cooking ahead. Nutrition is approximate; small herbs and spices are excluded.',
  'jakeMacros':{'cal':2030,'protein':203,'carbs':20,'fat':126},
  'laineMacros':{'cal':None,'protein':103,'carbs':20,'fat':None},
  'dinners':dinners,'prepPlan':prep,'travelMeals':travel,'weekendMeals':weekend,
- 'weekendNote':'Friday off: three shared meals. Weekend breakfasts/lunches are here; Laine\'s two weekend mini-meals are in her Hobbit Pantry.',
+ 'weekendNote':'Friday off: three shared meals. Saturday and Sunday have separate soup recipes. Each recipe makes TWO lunch portions for that day only: Jake 500 g and Laine 300 g. Laine\'s two weekend mini-meals are in her Hobbit Pantry.',
  'jakeLunch':recipe('w49-jake-lunch','Bacon-ranch chicken thighs, cheddar and sweet pepper',p.mul(p.lunch,3),[
  'Season the thighs with salt, pepper, 1 tsp dried dill and 1 tsp dried parsley. Brown in butter in batches.',
  'Soften the diced pepper in the pan. Add broth, cream and cream cheese; stir smooth. Return chicken and simmer to at least 165 F.',

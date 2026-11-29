@@ -13,7 +13,7 @@ function shireMeal(week,id){
   const m=all.find(m=>m.id===id);if(!m)return null;
   if(m.macros)return {...m,theme:"shire",person:"laine"};
   return {...m,theme:"shire",person:"laine",macros:m.laine,macrosNote:m.portions?.laine?"Your serving: "+m.portions.laine:"Nutrition for Laine's portion.",
-    note:m.ingredientMode==="batch"?"The ingredient list makes the full shared batch. Your serving is listed above.":"The recipe lists both shared portions; Laine's nutrition is shown here.",ratingKey:"laine_"+m.id};
+    note:(m.note?m.note+" ":"")+(m.ingredientMode==="batch"?"The ingredient list makes the full shared batch. Your serving is listed above.":"The recipe lists both shared portions; Laine's nutrition is shown here."),ratingKey:"laine_"+m.id};
 }
 function LainePlan({week}){return <ShireSurface><LainePlanContent key={week.id} week={week}/></ShireSurface>;}
 function LainePlanContent({week}){

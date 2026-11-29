@@ -288,6 +288,11 @@ function extraRecipeEntries(week) {
 }
 
 // ── Meal Card ─────────────────────────────────────────────────────────
+function MealYield({meal}) {
+  const T=useMealTheme();
+  if(!meal.yieldLabel)return null;
+  return <div style={{background:T.goldSoft,border:`1px solid ${T.tagBorder}`,borderRadius:10,padding:"10px 12px",marginBottom:12,color:T.text,fontSize:13,lineHeight:1.5}}><strong>{meal.yieldLabel}</strong></div>;
+}
 function MealCard(props) {
   const inherited=useShire();
   const themed=inherited||props.meal.theme==="shire"||/Laine/i.test(props.personLabel||"");
@@ -307,6 +312,7 @@ function MealCardContent({meal,personLabel,personColor,forceOpen,actions}) {
         <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}>{shire?(meal.shireName||meal.name):meal.name}</div>
         {shire&&meal.shireName&&<div className="shire-plain-name">{meal.name}</div>}
       </MealHeading>
+      <MealYield meal={meal}/>
       {meal.macros&&<MacroRow macros={meal.macros} netCarbs={meal.netCarbs}/>}
       {meal.macrosNote&&<div style={{fontSize:11,color:T.textLight,marginBottom:6,fontFamily:"'DM Mono',monospace"}}>{meal.macrosNote}</div>}
       {meal.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:10,fontStyle:"italic"}}>{meal.note}</div>}
@@ -336,6 +342,7 @@ function DinnerCard({dinner,week}) {
         <div style={{fontSize:10,color:T.textLight,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{dinner.day}</div>
         <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:6}}>{dinner.name}</div>
       </MealHeading>
+      <MealYield meal={dinner}/>
       {dinner.portions&&<div style={{fontSize:12,color:T.textMid,marginBottom:10,lineHeight:1.5}}>Jake: {dinner.portions.jake} · Laine: {dinner.portions.laine}. Ingredients make the full shared batch.</div>}
       {dinner.tzatzikiRef&&<div style={{fontSize:11,background:T.greenSoft,border:`1px solid ${T.green}22`,borderRadius:8,padding:"6px 10px",marginBottom:8,color:T.green,fontFamily:"'DM Mono',monospace"}}>🥣 {(dinner.sauceLabel||"Tzatziki")} night — see recipe card in the Recipes tab</div>}
       {dinner.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:10,fontStyle:"italic"}}>{dinner.note}</div>}
