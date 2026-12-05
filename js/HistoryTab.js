@@ -31,7 +31,7 @@ function HistoryTab({allWeeks,nutritionDB}) {
 function DarkToggle({dark,setDark}) {
   const T = getT(dark);
   return (
-    <button onClick={()=>{setDark(!dark);localStorage.setItem(DARK_KEY,String(!dark));document.body.className=!dark?"dark":"light";}}
+    <button onClick={()=>{setDark(!dark);try{localStorage.setItem(DARK_KEY,String(!dark));}catch{}document.body.className=!dark?"dark":"light";}}
       style={{background:T.tag,border:`1px solid ${T.border}`,borderRadius:20,padding:"5px 14px",fontSize:11,color:T.textMid,display:"flex",alignItems:"center",gap:7,transition:"all 0.2s"}}>
       <span style={{fontSize:14}}>{dark?"☀️":"🌙"}</span>
       <span style={{fontFamily:"'DM Mono',monospace",letterSpacing:"0.06em",textTransform:"uppercase"}}>{dark?"Light":"Dark"}</span>

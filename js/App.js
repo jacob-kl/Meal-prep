@@ -1,5 +1,5 @@
 function App() {
-  const [dark,setDark]=useState(()=>{const s=localStorage.getItem(DARK_KEY);if(s!=null)return s==="true";return window.matchMedia("(prefers-color-scheme: dark)").matches;});
+  const [dark,setDark]=useState(()=>{try{const s=localStorage.getItem(DARK_KEY);if(s!=null)return s==="true";}catch{}return window.matchMedia("(prefers-color-scheme: dark)").matches;});
   const T = getT(dark);
   const [mainTab,setMainTab]=useState(0);
   const [allWeeks,setAllWeeks]=useState([]);
@@ -16,23 +16,29 @@ function App() {
   },[dark]);
  
   useEffect(()=>{
+    if(window.MEAL_PLAN_DATA){
+      setNutritionDB(window.MEAL_PLAN_DATA.nutrition);
+      setAllWeeks(window.MEAL_PLAN_DATA.weeks);
+      setLoading(false);
+      return;
+    }
     fetch("nutrition.json").then(r=>r.json()).then(setNutritionDB).catch(()=>{});
     (async()=>{
       try{
-        const results=await Promise.all(WEEK_REGISTRY.map(async({id,label})=>{
+        const results=await Promise.all(WEEK_REGISTRY.map(async({id,label,optional})=>{
           const path = `weeks/${id}/week.json`;
           const res = await fetch(path, {cache:"no-cache"});
-          if (!res.ok) throw new Error("Could not load " + path);
+          if (!res.ok) {if(optional&&res.status===404)return null;throw new Error("Could not load " + path);}
           return{...await res.json(),id,label};
         }));
-        setAllWeeks(results);
+        setAllWeeks(results.filter(Boolean));
       }catch(e){setError(e.message);}
       finally{setLoading(false);}
     })();
   },[]);
  
   const currentWeek=allWeeks.find(w=>w.id===CURRENT_WEEK_ID);
-  const MAIN_TABS=["This Week","Shopping","Nutrition","Recipes","Pantry","Past Weeks"];
+  const MAIN_TABS=["The Shire","Provisions","Nourishment","Recipe Book","Pantry","Past Journeys"];
  
   if(loading) return <div style={{minHeight:"100vh",background:T.bg,display:"flex",alignItems:"center",justifyContent:"center",color:T.textLight,fontSize:13,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em"}}>Loading…</div>;
   if(error) return <div style={{minHeight:"100vh",background:T.bg,display:"flex",alignItems:"center",justifyContent:"center"}}><div style={{textAlign:"center"}}><div style={{color:T.accent,fontFamily:"'Lora',serif",fontSize:18,marginBottom:8}}>Something's off</div><div style={{color:T.textLight,fontSize:11}}>{error}</div></div></div>;
@@ -42,14 +48,14 @@ function App() {
     <DropCtx.Provider value={{openKey,setOpenKey}}>
     <SubsCtx.Provider value={{subs,setSub}}>
     <NutCtx.Provider value={nutritionDB}>
-      <div style={{minHeight:"100vh",background:T.bg,color:T.text,padding:"40px 20px 80px",transition:"background 0.3s,color 0.3s"}}>
+      <div className="shire-app" style={{minHeight:"100vh",background:T.bg,color:T.text,padding:"40px 20px 80px",transition:"background 0.3s,color 0.3s"}}>
         <div style={{maxWidth:860,margin:"0 auto"}}>
  
           {/* Header */}
           <div style={{marginBottom:24,borderBottom:`1px solid ${T.divider}`,paddingBottom:24}}>
             <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",flexWrap:"wrap",gap:12}}>
               <div>
-                <div style={{fontSize:10,letterSpacing:"0.2em",textTransform:"uppercase",color:T.textLight,marginBottom:8,fontFamily:"'DM Mono',monospace"}}>Soup Season · Meal Plan</div>
+                <div style={{fontSize:10,letterSpacing:"0.2em",textTransform:"uppercase",color:T.textLight,marginBottom:8,fontFamily:"'DM Mono',monospace"}}>A week at the Shire table</div>
                 <h1 style={{fontFamily:"'Lora',serif",fontSize:"clamp(2rem,6vw,3.2rem)",fontWeight:400,lineHeight:1.1,color:T.text}}>
                   Jake <span style={{color:T.gold}}>&amp;</span> <span style={{color:T.accent,fontStyle:"italic"}}>Laine.</span>
                 </h1>
@@ -88,4 +94,4 @@ function App() {
     </DarkCtx.Provider>
   );
 }
-ReactDOM.render(<App/>, document.getElementById("root"));
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);

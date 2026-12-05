@@ -1,0 +1,26 @@
+/* Build a self-contained static app. Run npm install, then npm run build. */
+const fs = require('node:fs');
+const path = require('node:path');
+const ts = require('typescript');
+const root = __dirname;
+const files = ['theme','mealChoices','components','ShoppingTab','NutritionTab','ShireWeek','WeekView','RecipesTab','PantryTab','HistoryTab','App'];
+const source = files.map(name=>fs.readFileSync(path.join(root,'js',name+'.js'),'utf8')).join('\n;\n');
+const transformed = ts.transpileModule(source,{fileName:'meal-app.jsx',compilerOptions:{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.None},reportDiagnostics:true});
+const errors = (transformed.diagnostics||[]).filter(d=>d.category===ts.DiagnosticCategory.Error);
+if(errors.length)throw new Error(ts.formatDiagnosticsWithColorAndContext(errors,{getCanonicalFileName:f=>f,getCurrentDirectory:()=>root,getNewLine:()=>"\n"}));
+const modules = {'react':'react.production.cjs','react-dom':'react-dom.production.cjs','react-dom/client':'react-dom-client.production.cjs','scheduler':'scheduler.production.cjs'};
+const parts=Object.entries(modules).map(([id,file])=>JSON.stringify(id)+':function(require,module,exports){\n'+fs.readFileSync(path.join(root,'vendor',file),'utf8')+'\n}');
+const bootstrap='(function(){"use strict";const process={env:{NODE_ENV:"production"}};const modules={'+parts.join(',\n')+'};const cache={};function require(id){if(cache[id])return cache[id].exports;if(!modules[id])throw new Error("Missing bundled module: "+id);const module={exports:{}};cache[id]=module;modules[id](require,module,module.exports);return module.exports;}const React=require("react");const ReactDOM=require("react-dom/client");\n';
+fs.writeFileSync(path.join(root,'app.bundle.js'),bootstrap+transformed.outputText+'\n})();\n');
+console.log('Built app.bundle.js from '+files.length+' source files.');
+
+// A double-clickable snapshot: no web server, CDN, npm or network required.
+const weekLabels=Object.fromEntries([...fs.readFileSync(path.join(root,'js/theme.js'),'utf8').matchAll(/id:"([^"]+)", label:"([^"]+)"/g)].map(m=>[m[1],m[2]]));
+const weekDirs=fs.readdirSync(path.join(root,'weeks'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name).sort();
+const weeks=weekDirs.flatMap(id=>{const file=path.join(root,'weeks',id,'week.json');if(!fs.existsSync(file))return [];const data=JSON.parse(fs.readFileSync(file,'utf8'));return [{...data,id,label:data.label||weekLabels[id]||'Week of '+id}];});
+const payload=JSON.stringify({weeks,nutrition:JSON.parse(fs.readFileSync(path.join(root,'nutrition.json'),'utf8'))}).replace(/</g,'\\u003c');
+const css=fs.readFileSync(path.join(root,'styles.css'),'utf8');
+const bundle=fs.readFileSync(path.join(root,'app.bundle.js'),'utf8').replace(/<\/script/gi,'<\\/script');
+const html='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jake &amp; Laine — The Shire Table</title><style>'+css+'</style></head><body class="light"><div id="root"></div><script>window.MEAL_PLAN_DATA='+payload+';<\/script><script>'+bundle+'<\/script></body></html>';
+fs.writeFileSync(path.join(root,'offline.html'),html);
+console.log('Built double-clickable offline.html with '+weeks.length+' available weeks.');

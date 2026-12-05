@@ -1,116 +1,71 @@
-# Jake & Laine — Meal Plan
+# Jake & Laine — The Shire Table / Week 50
 
-A personal household meal planning app. Single-page, no server needed beyond a static file server.
+The approved December 7–13, 2026 menu, complete app source, and ready-to-open files.
 
----
+## Open the meal plan
 
-## File structure
+Unzip and open **offline.html** in a normal browser. No installation, server, CDN or network is needed. Keep the folder together for historical recipe photos.
 
-```text
-index.html
-styles.css
-js/
-nutrition.json
-weeks/
-  2026-W45/
-    week.json
-  2026-W46/
-    week.json
-    dinners-mon-thu.webp
-    dinners-fri-sun.webp
-    batch-lunches.webp
-  2026-W47/
-    week.json
-    dinners-mon-thu.webp
-    dinners-fri-sun.webp
-    batch-lunches.webp
-    chocolate-pecan-mousse.webp
+For an existing hosted app, copy this folder's contents over the app's files, retaining existing week folders. `index.html` loads the app and separate JSON files. Do not delete the whole old folder before copying.
+
+For local serving, run `python3 serve.py` (Windows: `py serve.py`). It opens http://127.0.0.1:8000. If occupied, use `python3 serve.py --port 8001`. Stop with Ctrl+C. Opening index.html directly can block JSON loading; use offline.html or the server.
+
+## Included
+
+- Seven dinners and Friday's chocolate-almond cheesecake pots, with separate portions.
+- Four Jake lunch containers: Monday–Wednesday and Friday. Thursday is team lunch.
+- No cauliflower in Jake's work lunches; cauliflower stays in dinners and Sunday's home soup.
+- Twenty ground-meat daytime choices for Laine: Breakfast, Second Breakfast, Elevenses and Afternoon Tea. Shared dinner proteins keep their normal cuts.
+- Separate Saturday and Sunday soup lunches: each makes two portions for that day only.
+- A separate prep section, ingredients, methods, ratings, water tracking, recipe search, pantry matching and dark mode.
+- Shopping in grams and pounds, package suggestions and individual cost allowances. Planned cart $173 + $20 buffer = $193; budget target $150–$200. Items marked on hand are assumed stocked.
+
+## Meal choices and saved data
+
+Pick once in each slot per weekday. Used choices leave that slot on later days: 5 → 4 → 3 → 2 → 1. Changing an earlier selection to a future pick clears the later duplicate. Slots are independent. Clear this day affects only that day. Viewing the sample rotation does not select meals.
+
+Choices, checks, custom groceries, water and ratings save in this browser; they do not sync across devices. Different profiles, file paths, local ports and hosted sites may have separate storage. If storage is blocked, picks work for the current visit only.
+
+## Nutrition
+
+Cards show approximate net carbs. Nourishment shows Laine's actual selections or the PDF's sample rotation. Unselected mini-meals are explicitly missing; weekends are assigned.
+
+Jake's numbers are partial: Thursday team lunch, the separate pretraining snack, coffee additions and extra food are uncounted. Existing supplements are listed separately, outside food totals. These menu estimates are not new calorie prescriptions. Package labels take priority.
+
+## Source and rebuilding
+
+| File | Purpose |
+| --- | --- |
+| offline.html | Self-contained snapshot; double-click to open |
+| index.html / app.bundle.js | Ready-to-host app |
+| weeks/2026-W50/week.json | Menu, schedule, shopping and nutrition |
+| nutrition.json | Ingredient data plus raw ground chicken/pork |
+| js/ShireWeek.js | Current screens and choice interaction |
+| js/mealChoices.js | Choice, nutrition and scaling helpers |
+| js/ | Other editable app components |
+| styles.css | Responsive Shire styling |
+| build.js / package.json | Bundle and offline snapshot build |
+| tests/ | Choice logic and recipe/shopping audits |
+| docs/Meal-Flavor-Profile.md | Standing preferences |
+| vendor/ | React 19.2.7, React DOM 19.2.7, Scheduler 0.27.0 and licenses |
+
+The served app reads JSON changes directly. **Rebuild offline.html after editing JSON**; it is a snapshot. Rebuild after changing JavaScript or CSS too.
+
+With Node.js installed:
+
+```sh
+npm install
+npm run build
+npm test
+python3 tests/audit_week.py
 ```
 
-From the project directory, run `python3 -m http.server 8000` and open
-`http://localhost:8000`. The app fetches each week's `week.json` over HTTP.
+Opening the already-built app needs no npm. TypeScript 5.9.3 is the only development dependency and compiles JSX. The app is static and has no backend.
 
-When updating an existing copy of the site, use the new `weeks/` directory and
-remove the old flat `weeks/2026-W*.json` files. Keep `index.html` at the site root.
+## Existing Week 49
 
-## Adding a new week
+The saved Week 49 ZIP could not be downloaded here. This package uses the available local app and history through Week 48, plus the complete Week 50 implementation. The served app also registers Week 49 as optional: it loads `weeks/2026-W49/week.json` if present in your existing installation, and does not fail if absent. Retain that folder when merging. Week 50's choice interface is implemented here; the unavailable Week 49 implementation was not copied. Rebuilding includes any retained Week 49 data in the offline snapshot.
 
-1. Create `weeks/YYYY-Www/` and put the menu in `week.json`.
-2. Put that week's images in the same folder. Use a site-relative photo path such as
-   `weeks/2026-W47/chocolate-pecan-mousse.webp` in the meal's `photo.src` field, and
-   describe the dish in `photo.alt`. For a 2 × 2 photo sheet, set `photo.tile` to
-   `0`, `1`, `2`, or `3` in reading order.
-3. Add the new ID and label to `WEEK_REGISTRY` in `js/theme.js` and set
-   `CURRENT_WEEK_ID` to that ID when the new week should open by default.
-4. For a multi-component dinner, use `stepSections`, an array of objects with a
-   `title` and an ordered `steps` array. The dinner card renders each section as
-   an expandable group under Steps. Use a flat `steps` array for a single list.
-5. Put Friday's dessert in that dinner's `desserts` array. It also appears in the
-   Dessert filter in Recipes.
-6. In `shopping`, pair the original amounts with approximate US package units
-   where useful. For example, write `Ground turkey — 435 g raw (about 0.96 lb)`.
-   Use pounds for bulk meat, ounces for smaller packages, and fluid ounces for
-   liquids. Keep simple produce measures and recipe ingredient amounts in their
-   original units.
+## Validation
 
----
-
-## Macros
-
-| | Jake | Laine |
-|---|---|---|
-| Calories | 2030 kcal | 1363 kcal |
-| Protein | 203 g | 103 g |
-| Carbs | 102 g | 152 g |
-| Fat | 90 g | 37 g |
-
----
-
-## Laine's rules
-
-- No raw onion (cooked fine, no visible chunks)
-- No mushrooms
-- Mild spice only — nothing hot directly in her portion
-- No slimy textures (eggplant, okra, overcooked zucchini out)
-- Fish is fine — cod and shrimp are favorites; salmon accepted
-- Pasta salad mason jar format works great for lunch
-- Egg whites are fine scrambled
-- Birch Benders pancakes = Sunday tradition
-
----
-
-## Lunch format
-
-Both batch-cooked Sunday for the full week (5 containers).
-
-**Jake (W23):** Chicken + chickpea bowl. Garlic basil sauce, edamame, mixed veggies, lemon herb finish. ~897 cal / 74g protein per container.
-
-**Laine:** Mason jar pasta salad. Garofalo pasta + canned tuna + chicken breast + bell pepper + cucumber + spinach. Dressing separate. 2 sittings per jar. ~597 cal / 76g protein per jar.
-
-The days selector (1–5) scales ingredient amounts automatically for partial-week batches.
-
----
-
-## Week W23 — Mediterranean Pivot (June 1–7)
-
-Key changes from previous weeks:
-- **Olive oil replaces** most other fats throughout
-- **Garlic + lemon + herbs** (oregano, paprika, cumin) are the flavor base on everything
-- **Legumes take center stage** — chickpeas Wed dinner, cannellini beans Fri, Jake's lunch switches to chickpea bowl
-- **Cherry tomatoes added** to Mon/Wed/Fri dinners — they're forgiving for Laine
-- **Taco Tuesday stays** — chicken + shrimp, corn tortillas, sour cream
-- **Saturday pasta goes olive oil + lemon** instead of jarred sauce
-- **Sunday pancake night unchanged** — it's sacred
-
----
-
-## Tech
-
-Plain HTML + React 18 (UMD CDN). No build step. State stored in `localStorage`.
-
-**New in this version:**
-- Water fill animations on the Targets tab — macro goals fill like a tank
-- SVG tab icons (plate, fork, sun, bottle, bag, bullseye) that match each section
-- Earthy warm palette: cream background, Lora serif for titles, DM Mono for data
-
-Typography: [Lora](https://fonts.google.com/specimen/Lora) + [DM Mono](https://fonts.google.com/specimen/DM+Mono) + [Barlow](https://fonts.google.com/specimen/Barlow).
+Choice depletion, duplicate prevention, scaling, Thursday exclusion, ground-meat rules, units, budget sums, soup yields and incomplete nutrition states were tested. Current screens passed server-side React rendering checks. Recipe quantities and Laine's sample totals were reconciled with the approved menu data. Interactive browser/visual preview was blocked by the environment; visual verification is not claimed.

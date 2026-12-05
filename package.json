@@ -1,0 +1,7 @@
+{
+  "name": "jake-laine-meal-plan",
+  "version": "2026.50.0",
+  "private": true,
+  "scripts": {"build": "node build.js", "test": "node tests/meal_choices.test.js", "start": "python3 serve.py"},
+  "devDependencies": {"typescript": "5.9.3"}
+}

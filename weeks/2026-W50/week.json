@@ -1,0 +1,5551 @@
+{
+  "_v": 5,
+  "id": "2026-W50",
+  "label": "Week of December 7, 2026",
+  "dateRange": "December 7–13, 2026",
+  "subtitle": "Seven suppers. Four work lunches. A little Shire comfort.",
+  "carbBasis": "net",
+  "prepPlan": [
+    "Sunday: make Jake’s FOUR work lunches for Mon–Wed and Fri. Refrigerate Mon–Wed portions. Cool Friday’s portion promptly, freeze it Sunday, then thaw in the refrigerator Thursday night. No Thursday container: team lunch.",
+    "Laine / Sunday: separately brown 100 g ground chicken (E1), 195 g ground pork (B1, B2, S2, E3) and 185 g turkey (E2, T3). Keep meat and juices together. Cook poultry to 165°F and pork to 160°F.",
+    "Portion cooked batches by their raw-weight shares: pork B1 40/195, B2 45/195, S2 35/195, E3 75/195; turkey E2 100/185 and T3 85/185. Weigh the finished cooked batch, then multiply by each share. Raw and cooked grams are not interchangeable. Keep dressings, nuts and vegetables separate.",
+    "Laine / Wednesday: brown 100 g ground chicken for E4, 65 g pork (25/65 to E4; 40/65 to B5) and 100 g turkey for E5. Reheat combined chicken/pork to 165°F. Make other Thu–Fri mini-meals fresh; do not keep Sunday’s cooked food for Friday.",
+    "Freeze later raw meat and fish in meal-size portions. Thaw in the refrigerator the evening before: Tue turkey, Wed salmon, Thu pork, Fri shrimp, Sat beef and soup turkey, Sun chicken. Buy or thaw Laine’s Wednesday meat separately. Freeze any unused ground meat promptly.",
+    "Chill perishable cooked food within 2 hours in shallow containers. Keep fridge and packed lunches at 40°F or below. Use refrigerated cooked leftovers within 3–4 days; reheat hot meals to 165°F.",
+    "Weekend soups are separate one-day pots, 900 g each: Jake 550 g and Laine 350 g. Neither pot includes another day’s lunch. Friday dessert: blend at least 2 hours before supper, divide between two 8 oz ramekins, cover and chill."
+  ],
+  "dinners": [
+    {
+      "id": "w50-dinner-0",
+      "name": "Lemon-Parmesan chicken & roasted broccoli",
+      "day": "Monday · December 7",
+      "date": "2026-12-07",
+      "note": "1/2 tsp dried thyme for the shared chicken; salt and black pepper to taste.",
+      "jake": {
+        "cal": 796.9,
+        "protein": 73.56,
+        "fat": 50.3,
+        "fiber": 3.74,
+        "carbs": 9.92,
+        "totalCarbs": 13.66,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 329.6,
+        "protein": 24.766,
+        "fat": 23.07,
+        "fiber": 1.87,
+        "carbs": 4.946,
+        "totalCarbs": 6.816,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "Boneless skinless chicken thighs, raw — Jake 300 g, Laine 90 g",
+          "nutritionKey": "Chicken thighs (boneless, skinless)",
+          "foodKey": "chicken",
+          "quantity": 390,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 300,
+            "laine": 90
+          }
+        },
+        {
+          "item": "Broccoli florets — Jake 140 g, Laine 70 g",
+          "nutritionKey": "Broccoli florets",
+          "foodKey": "broccoli",
+          "quantity": 210,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 140,
+            "laine": 70
+          }
+        },
+        {
+          "item": "Heavy cream — Jake 45 g, Laine 22 g",
+          "nutritionKey": "Heavy cream",
+          "foodKey": "cream",
+          "quantity": 67,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 45,
+            "laine": 22
+          }
+        },
+        {
+          "item": "Butter — Jake 14 g, Laine 7 g",
+          "nutritionKey": "Butter",
+          "foodKey": "butter",
+          "quantity": 21,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 14,
+            "laine": 7
+          }
+        },
+        {
+          "item": "Olive oil — Jake 5 g, Laine 3 g",
+          "nutritionKey": "Olive oil",
+          "foodKey": "oil",
+          "quantity": 8,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 5,
+            "laine": 3
+          }
+        },
+        {
+          "item": "Jarred minced garlic — Jake 3 g, Laine 1.5 g",
+          "nutritionKey": "Garlic",
+          "foodKey": "garlic",
+          "quantity": 4.5,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 3,
+            "laine": 1.5
+          }
+        },
+        {
+          "item": "Lemon juice — Jake 12 g, Laine 6 g",
+          "nutritionKey": "Lemon juice",
+          "foodKey": "lemon",
+          "quantity": 18,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 12,
+            "laine": 6
+          }
+        },
+        {
+          "item": "Grated Parmesan — Jake 20 g, Laine 10 g",
+          "nutritionKey": "Parmesan cheese (grated)",
+          "foodKey": "parmesan",
+          "quantity": 30,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 20,
+            "laine": 10
+          }
+        }
+      ],
+      "steps": [
+        "Heat oven to 425°F. Toss broccoli with the listed oil and salt; roast 12–16 min, turning once, until browned but firm.",
+        "Season chicken with thyme, salt and pepper. Sear in half the butter; lower heat, cover and finish to 165°F. Lift out.",
+        "In the same pan, soften garlic in remaining butter for 30 sec. Add cream and 30 g water; reduce, then stir in Parmesan off heat. Add lemon last. Divide chicken and broccoli by their listed portions and spoon over the sauce."
+      ],
+      "recipeCategory": "Dinner",
+      "foodQuantities": {
+        "jake": {
+          "chicken": 300,
+          "broccoli": 140,
+          "cream": 45,
+          "butter": 14,
+          "oil": 5,
+          "garlic": 3,
+          "lemon": 12,
+          "parmesan": 20
+        },
+        "laine": {
+          "chicken": 90,
+          "broccoli": 70,
+          "cream": 22,
+          "butter": 7,
+          "oil": 3,
+          "garlic": 1.5,
+          "lemon": 6,
+          "parmesan": 10
+        }
+      },
+      "time": "30 min"
+    },
+    {
+      "id": "w50-dinner-1",
+      "name": "Mild turkey fajita bowls & citrus crema",
+      "day": "Tuesday · December 8",
+      "date": "2026-12-08",
+      "note": "Shared pan: 1/2 tsp cumin, 1/2 tsp mild paprika and 1/4 tsp oregano. Hot sauce only on Jake’s plate.",
+      "jake": {
+        "cal": 826.7452,
+        "protein": 64.539,
+        "fat": 56.8238,
+        "fiber": 3.865,
+        "carbs": 10.4817,
+        "totalCarbs": 14.3467,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 321.9076,
+        "protein": 21.2575,
+        "fat": 23.0219,
+        "fiber": 2.085,
+        "carbs": 5.4203,
+        "totalCarbs": 7.5053,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "93/7 ground turkey, raw — Jake 280 g, Laine 85 g",
+          "nutritionKey": "Ground turkey 93/7",
+          "foodKey": "turkey",
+          "quantity": 365,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 280,
+            "laine": 85
+          }
+        },
+        {
+          "item": "Bell pepper — Jake 65 g, Laine 35 g",
+          "nutritionKey": "Bell pepper",
+          "foodKey": "pepper",
+          "quantity": 100,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 65,
+            "laine": 35
+          }
+        },
+        {
+          "item": "Cauliflower — Jake 120 g, Laine 65 g",
+          "nutritionKey": "Cauliflower",
+          "foodKey": "cauli",
+          "quantity": 185,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 120,
+            "laine": 65
+          }
+        },
+        {
+          "item": "Block cheddar — Jake 30 g, Laine 12 g",
+          "nutritionKey": "Cheddar cheese",
+          "foodKey": "cheddar",
+          "quantity": 42,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 30,
+            "laine": 12
+          }
+        },
+        {
+          "item": "Sour cream — Jake 40 g, Laine 20 g",
+          "nutritionKey": "Daisy sour cream",
+          "foodKey": "sour",
+          "quantity": 60,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 40,
+            "laine": 20
+          }
+        },
+        {
+          "item": "Butter — Jake 12 g, Laine 6 g",
+          "nutritionKey": "Butter",
+          "foodKey": "butter",
+          "quantity": 18,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 12,
+            "laine": 6
+          }
+        },
+        {
+          "item": "Olive oil — Jake 8 g, Laine 4 g",
+          "nutritionKey": "Olive oil",
+          "foodKey": "oil",
+          "quantity": 12,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 8,
+            "laine": 4
+          }
+        },
+        {
+          "item": "Jarred minced garlic — Jake 3 g, Laine 1.5 g",
+          "nutritionKey": "Garlic",
+          "foodKey": "garlic",
+          "quantity": 4.5,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 3,
+            "laine": 1.5
+          }
+        },
+        {
+          "item": "Lemon juice — Jake 8 g, Laine 4 g",
+          "nutritionKey": "Lemon juice",
+          "foodKey": "lemon",
+          "quantity": 12,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 8,
+            "laine": 4
+          }
+        }
+      ],
+      "steps": [
+        "Rice the cauliflower or use frozen riced cauliflower. Sauté in butter 5–7 min until excess water has cooked away.",
+        "Brown turkey in oil with cumin, paprika and oregano. Add thin pepper strips and garlic; cook to 165°F, with peppers still a little firm.",
+        "Mix sour cream with lemon and a pinch of salt. Serve turkey and peppers over the measured cauliflower rice; add cheddar and the measured crema."
+      ],
+      "recipeCategory": "Dinner",
+      "foodQuantities": {
+        "jake": {
+          "turkey": 280,
+          "pepper": 65,
+          "cauli": 120,
+          "cheddar": 30,
+          "sour": 40,
+          "butter": 12,
+          "oil": 8,
+          "garlic": 3,
+          "lemon": 8
+        },
+        "laine": {
+          "turkey": 85,
+          "pepper": 35,
+          "cauli": 65,
+          "cheddar": 12,
+          "sour": 20,
+          "butter": 6,
+          "oil": 4,
+          "garlic": 1.5,
+          "lemon": 4
+        }
+      },
+      "time": "25 min"
+    },
+    {
+      "id": "w50-dinner-2",
+      "name": "Dill-butter salmon & lemon green beans",
+      "day": "Wednesday · December 9",
+      "date": "2026-12-09",
+      "note": "1 tsp dried dill for the sauce; salt and pepper to taste.",
+      "jake": {
+        "cal": 803.8429,
+        "protein": 53.6486,
+        "fat": 57.5657,
+        "fiber": 3.88,
+        "carbs": 8.72,
+        "totalCarbs": 12.6,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 307.1857,
+        "protein": 18.8171,
+        "fat": 22.2614,
+        "fiber": 1.94,
+        "carbs": 4.36,
+        "totalCarbs": 6.3,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "Salmon fillet, raw — Jake 250 g, Laine 85 g",
+          "nutritionKey": "Atlantic salmon (raw)",
+          "foodKey": "salmon",
+          "quantity": 335,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 250,
+            "laine": 85
+          }
+        },
+        {
+          "item": "Green beans — Jake 140 g, Laine 70 g",
+          "nutritionKey": "Green beans",
+          "foodKey": "beans",
+          "quantity": 210,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 140,
+            "laine": 70
+          }
+        },
+        {
+          "item": "Butter — Jake 18 g, Laine 8 g",
+          "nutritionKey": "Butter",
+          "foodKey": "butter",
+          "quantity": 26,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 18,
+            "laine": 8
+          }
+        },
+        {
+          "item": "Sour cream — Jake 30 g, Laine 15 g",
+          "nutritionKey": "Daisy sour cream",
+          "foodKey": "sour",
+          "quantity": 45,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 30,
+            "laine": 15
+          }
+        },
+        {
+          "item": "Olive oil — Jake 5 g, Laine 2 g",
+          "nutritionKey": "Olive oil",
+          "foodKey": "oil",
+          "quantity": 7,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 5,
+            "laine": 2
+          }
+        },
+        {
+          "item": "Lemon juice — Jake 12 g, Laine 6 g",
+          "nutritionKey": "Lemon juice",
+          "foodKey": "lemon",
+          "quantity": 18,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 12,
+            "laine": 6
+          }
+        },
+        {
+          "item": "Jarred minced garlic — Jake 3 g, Laine 1.5 g",
+          "nutritionKey": "Garlic",
+          "foodKey": "garlic",
+          "quantity": 4.5,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 3,
+            "laine": 1.5
+          }
+        }
+      ],
+      "steps": [
+        "Heat oven to 400°F. Brush salmon with oil and season. Roast 12–18 min, depending on thickness, until 145°F in the thickest part.",
+        "Steam green beans 4–6 min until crisp-tender. Toss with half the butter and garlic; cook 30 sec more.",
+        "Melt the remaining butter gently. Remove from heat and whisk in sour cream, lemon and dill. Divide salmon, beans and sauce using the separate quantities."
+      ],
+      "recipeCategory": "Dinner",
+      "foodQuantities": {
+        "jake": {
+          "salmon": 250,
+          "beans": 140,
+          "butter": 18,
+          "sour": 30,
+          "oil": 5,
+          "lemon": 12,
+          "garlic": 3
+        },
+        "laine": {
+          "salmon": 85,
+          "beans": 70,
+          "butter": 8,
+          "sour": 15,
+          "oil": 2,
+          "lemon": 6,
+          "garlic": 1.5
+        }
+      },
+      "time": "25 min"
+    },
+    {
+      "id": "w50-dinner-3",
+      "name": "Pork medallions, Dijon cream & browned cabbage",
+      "day": "Thursday · December 10",
+      "date": "2026-12-10",
+      "note": "1/2 tsp dried thyme for the whole pan; salt and pepper to taste.",
+      "jake": {
+        "cal": 739.2714,
+        "protein": 63.1843,
+        "fat": 48.6529,
+        "fiber": 4.17,
+        "carbs": 7.65,
+        "totalCarbs": 11.82,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 279.5357,
+        "protein": 19.8931,
+        "fat": 19.9414,
+        "fiber": 1.96,
+        "carbs": 3.576,
+        "totalCarbs": 5.536,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "Pork loin, raw — Jake 280 g, Laine 85 g",
+          "nutritionKey": "Pork loin",
+          "foodKey": "pork",
+          "quantity": 365,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 280,
+            "laine": 85
+          }
+        },
+        {
+          "item": "Green cabbage — Jake 150 g, Laine 70 g",
+          "nutritionKey": "Green cabbage",
+          "foodKey": "cabbage",
+          "quantity": 220,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 150,
+            "laine": 70
+          }
+        },
+        {
+          "item": "Heavy cream — Jake 50 g, Laine 22 g",
+          "nutritionKey": "Heavy cream",
+          "foodKey": "cream",
+          "quantity": 72,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 50,
+            "laine": 22
+          }
+        },
+        {
+          "item": "Butter — Jake 16 g, Laine 8 g",
+          "nutritionKey": "Butter",
+          "foodKey": "butter",
+          "quantity": 24,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 16,
+            "laine": 8
+          }
+        },
+        {
+          "item": "Dijon mustard — Jake 8 g, Laine 4 g",
+          "nutritionKey": "Dijon mustard",
+          "foodKey": "mustard",
+          "quantity": 12,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 8,
+            "laine": 4
+          }
+        },
+        {
+          "item": "Low-sodium beef broth — Jake 40 g, Laine 20 g",
+          "nutritionKey": "Beef broth",
+          "foodKey": "broth",
+          "quantity": 60,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 40,
+            "laine": 20
+          }
+        },
+        {
+          "item": "Jarred minced garlic — Jake 3 g, Laine 1.5 g",
+          "nutritionKey": "Garlic",
+          "foodKey": "garlic",
+          "quantity": 4.5,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 3,
+            "laine": 1.5
+          }
+        }
+      ],
+      "steps": [
+        "Slice pork into medallions, keeping the portions separate. Sear in half the butter to 145°F; rest at least 3 min.",
+        "Brown finely sliced cabbage in remaining butter, 6–8 min. Add garlic for the last 30 sec. Lift cabbage onto the plates.",
+        "Deglaze the pan with broth. Stir in thyme, Dijon and cream; reduce to coat a spoon. Serve with each measured portion of pork and cabbage."
+      ],
+      "recipeCategory": "Dinner",
+      "foodQuantities": {
+        "jake": {
+          "pork": 280,
+          "cabbage": 150,
+          "cream": 50,
+          "butter": 16,
+          "mustard": 8,
+          "broth": 40,
+          "garlic": 3
+        },
+        "laine": {
+          "pork": 85,
+          "cabbage": 70,
+          "cream": 22,
+          "butter": 8,
+          "mustard": 4,
+          "broth": 20,
+          "garlic": 1.5
+        }
+      },
+      "time": "30 min"
+    },
+    {
+      "id": "w50-dinner-4",
+      "name": "Garlic-butter shrimp, Parmesan mash & asparagus",
+      "day": "Friday · December 11",
+      "date": "2026-12-11",
+      "note": "1/2 tsp dried parsley for the shrimp; salt and pepper to taste. Keep the shared pan mild.",
+      "jake": {
+        "cal": 705.281,
+        "protein": 78.9629,
+        "fat": 41.1486,
+        "fiber": 4.62,
+        "carbs": 8.1733,
+        "totalCarbs": 12.7933,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 293.5048,
+        "protein": 28.4323,
+        "fat": 18.6229,
+        "fiber": 2.31,
+        "carbs": 4.0247,
+        "totalCarbs": 6.3347,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "Raw peeled, deveined shrimp — Jake 280 g, Laine 95 g",
+          "nutritionKey": "Frozen shrimp",
+          "foodKey": "shrimp",
+          "quantity": 375,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 280,
+            "laine": 95
+          }
+        },
+        {
+          "item": "Cauliflower — Jake 100 g, Laine 50 g",
+          "nutritionKey": "Cauliflower",
+          "foodKey": "cauli",
+          "quantity": 150,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 100,
+            "laine": 50
+          }
+        },
+        {
+          "item": "Asparagus — Jake 120 g, Laine 60 g",
+          "nutritionKey": "Asparagus",
+          "foodKey": "asparagus",
+          "quantity": 180,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 120,
+            "laine": 60
+          }
+        },
+        {
+          "item": "Heavy cream — Jake 35 g, Laine 16 g",
+          "nutritionKey": "Heavy cream",
+          "foodKey": "cream",
+          "quantity": 51,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 35,
+            "laine": 16
+          }
+        },
+        {
+          "item": "Butter — Jake 20 g, Laine 9 g",
+          "nutritionKey": "Butter",
+          "foodKey": "butter",
+          "quantity": 29,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 20,
+            "laine": 9
+          }
+        },
+        {
+          "item": "Grated Parmesan — Jake 15 g, Laine 7 g",
+          "nutritionKey": "Parmesan cheese (grated)",
+          "foodKey": "parmesan",
+          "quantity": 22,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 15,
+            "laine": 7
+          }
+        },
+        {
+          "item": "Olive oil — Jake 5 g, Laine 2.5 g",
+          "nutritionKey": "Olive oil",
+          "foodKey": "oil",
+          "quantity": 7.5,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 5,
+            "laine": 2.5
+          }
+        },
+        {
+          "item": "Jarred minced garlic — Jake 3 g, Laine 1.5 g",
+          "nutritionKey": "Garlic",
+          "foodKey": "garlic",
+          "quantity": 4.5,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 3,
+            "laine": 1.5
+          }
+        },
+        {
+          "item": "Lemon juice — Jake 8 g, Laine 4 g",
+          "nutritionKey": "Lemon juice",
+          "foodKey": "lemon",
+          "quantity": 12,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 8,
+            "laine": 4
+          }
+        }
+      ],
+      "steps": [
+        "Heat oven to 425°F. Toss trimmed asparagus with oil and salt; roast 10–12 min. Steam cauliflower until tender, drain well, then blend with cream, Parmesan and half the butter.",
+        "Pat thawed peeled shrimp dry. Melt remaining butter over medium heat. Add shrimp in one layer, working in batches if needed; cook about 2 min per side, until pearly and opaque throughout.",
+        "Add garlic for the final 30 sec. Remove from heat and toss with lemon and parsley. Divide shrimp, pan butter, mash and asparagus using the listed amounts."
+      ],
+      "recipeCategory": "Dinner",
+      "foodQuantities": {
+        "jake": {
+          "shrimp": 280,
+          "cauli": 100,
+          "asparagus": 120,
+          "cream": 35,
+          "butter": 20,
+          "parmesan": 15,
+          "oil": 5,
+          "garlic": 3,
+          "lemon": 8
+        },
+        "laine": {
+          "shrimp": 95,
+          "cauli": 50,
+          "asparagus": 60,
+          "cream": 16,
+          "butter": 9,
+          "parmesan": 7,
+          "oil": 2.5,
+          "garlic": 1.5,
+          "lemon": 4
+        }
+      },
+      "time": "30 min",
+      "desserts": [
+        {
+          "id": "w50-dessert",
+          "name": "Chocolate-almond cheesecake pots",
+          "day": "Friday · Dessert",
+          "date": null,
+          "note": "For two partly filled 8 oz ramekins. Add 1–2 tsp cup-for-cup monk fruit/erythritol blend to taste and a pinch of salt. Vanilla 2.1 g is about 1/2 tsp. Chill at least 2 hours.",
+          "jake": {
+            "cal": 300.8483,
+            "protein": 11.049,
+            "fat": 26.6798,
+            "fiber": 2.675,
+            "carbs": 6.5715,
+            "totalCarbs": 9.2465,
+            "netCarbs": true
+          },
+          "laine": {
+            "cal": 300.8483,
+            "protein": 11.049,
+            "fat": 26.6798,
+            "fiber": 2.675,
+            "carbs": 6.5715,
+            "totalCarbs": 9.2465,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Cream cheese — Jake 30 g, Laine 30 g",
+              "nutritionKey": "Cream cheese",
+              "foodKey": "creamcheese",
+              "quantity": 60.0,
+              "unit": "g",
+              "personQuantities": {
+                "jake": 30.0,
+                "laine": 30.0
+              }
+            },
+            {
+              "item": "4% cottage cheese — Jake 50 g, Laine 50 g",
+              "nutritionKey": "Cottage cheese 4%",
+              "foodKey": "cottage",
+              "quantity": 100.0,
+              "unit": "g",
+              "personQuantities": {
+                "jake": 50.0,
+                "laine": 50.0
+              }
+            },
+            {
+              "item": "Heavy cream — Jake 25 g, Laine 25 g",
+              "nutritionKey": "Heavy cream",
+              "foodKey": "cream",
+              "quantity": 50.0,
+              "unit": "g",
+              "personQuantities": {
+                "jake": 25.0,
+                "laine": 25.0
+              }
+            },
+            {
+              "item": "Unsweetened cocoa powder — Jake 5 g, Laine 5 g",
+              "nutritionKey": "Unsweetened cocoa powder",
+              "foodKey": "cocoa",
+              "quantity": 10.0,
+              "unit": "g",
+              "personQuantities": {
+                "jake": 5.0,
+                "laine": 5.0
+              }
+            },
+            {
+              "item": "Almond butter — Jake 8 g, Laine 8 g",
+              "nutritionKey": "Almond butter",
+              "foodKey": "almondbutter",
+              "quantity": 16.0,
+              "unit": "g",
+              "personQuantities": {
+                "jake": 8.0,
+                "laine": 8.0
+              }
+            },
+            {
+              "item": "Vanilla extract — Jake 1.05 g, Laine 1.05 g",
+              "nutritionKey": "Vanilla extract",
+              "foodKey": "vanilla",
+              "quantity": 2.1,
+              "unit": "g",
+              "personQuantities": {
+                "jake": 1.05,
+                "laine": 1.05
+              }
+            }
+          ],
+          "steps": [
+            "Soften the cream cheese. Blend it with cottage cheese and cream until completely smooth; scrape down the blender once or twice.",
+            "Add cocoa, almond butter, vanilla, sweetener and salt. Blend again until smooth and evenly chocolate-colored. Taste and adjust sweetener before portioning.",
+            "Divide equally between two 8 oz ramekins, about 120 g each before sweetener. Cover and chill at least 2 hours. Serve cold; these are creamy cheesecake pots, not baked custards."
+          ],
+          "recipeCategory": "Dessert",
+          "foodQuantities": {
+            "jake": {
+              "creamcheese": 30.0,
+              "cottage": 50.0,
+              "cream": 25.0,
+              "cocoa": 5.0,
+              "almondbutter": 8.0,
+              "vanilla": 1.05
+            },
+            "laine": {
+              "creamcheese": 30.0,
+              "cottage": 50.0,
+              "cream": 25.0,
+              "cocoa": 5.0,
+              "almondbutter": 8.0,
+              "vanilla": 1.05
+            }
+          },
+          "time": "10 minutes + 2 hours chilling"
+        }
+      ]
+    },
+    {
+      "id": "w50-dinner-5",
+      "name": "Burger steaks, pan cream & cauliflower mash",
+      "day": "Saturday · December 12",
+      "date": "2026-12-12",
+      "note": "1/2 tsp dried thyme total; salt and pepper. Mushrooms are for Jake’s separate pan only.",
+      "jake": {
+        "cal": 915.3714,
+        "protein": 54.4143,
+        "fat": 70.6829,
+        "fiber": 4.14,
+        "carbs": 9.12,
+        "totalCarbs": 13.26,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 332.45,
+        "protein": 17.766,
+        "fat": 26.64,
+        "fiber": 1.57,
+        "carbs": 3.326,
+        "totalCarbs": 4.896,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "85/15 ground beef, raw — Jake 260 g, Laine 85 g",
+          "nutritionKey": "Ground beef 85/15",
+          "foodKey": "beef",
+          "quantity": 345,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 260,
+            "laine": 85
+          }
+        },
+        {
+          "item": "Cauliflower — Jake 140 g, Laine 70 g",
+          "nutritionKey": "Cauliflower",
+          "foodKey": "cauli",
+          "quantity": 210,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 140,
+            "laine": 70
+          }
+        },
+        {
+          "item": "Heavy cream — Jake 50 g, Laine 22 g",
+          "nutritionKey": "Heavy cream",
+          "foodKey": "cream",
+          "quantity": 72,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 50,
+            "laine": 22
+          }
+        },
+        {
+          "item": "Butter — Jake 16 g, Laine 7 g",
+          "nutritionKey": "Butter",
+          "foodKey": "butter",
+          "quantity": 23,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 16,
+            "laine": 7
+          }
+        },
+        {
+          "item": "Dijon mustard — Jake 6 g, Laine 3 g",
+          "nutritionKey": "Dijon mustard",
+          "foodKey": "mustard",
+          "quantity": 9,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 6,
+            "laine": 3
+          }
+        },
+        {
+          "item": "Low-sodium beef broth — Jake 40 g, Laine 20 g",
+          "nutritionKey": "Beef broth",
+          "foodKey": "broth",
+          "quantity": 60,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 40,
+            "laine": 20
+          }
+        },
+        {
+          "item": "Mushrooms (Jake only) — Jake 100 g, Laine 0 g",
+          "nutritionKey": "Cremini mushrooms",
+          "foodKey": "mushrooms",
+          "quantity": 100,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 100,
+            "laine": 0
+          }
+        },
+        {
+          "item": "Jarred minced garlic — Jake 3 g, Laine 1.5 g",
+          "nutritionKey": "Garlic",
+          "foodKey": "garlic",
+          "quantity": 4.5,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 3,
+            "laine": 1.5
+          }
+        }
+      ],
+      "steps": [
+        "Steam cauliflower until very tender; drain well. Blend with half the cream and half the butter. Keep the mash portions separate.",
+        "Form beef into two larger patties for Jake and one small patty for Laine. Season and pan-sear to 160°F. Lift out; nutrition assumes the listed beef fat is retained.",
+        "Add broth, Dijon, thyme and remaining cream to the beef pan; simmer until thick. Meanwhile brown Jake’s mushrooms in a separate small pan using his remaining butter. Stir Laine’s remaining butter into her plain sauce. Serve her plate first; finish Jake’s with mushrooms."
+      ],
+      "recipeCategory": "Dinner",
+      "foodQuantities": {
+        "jake": {
+          "beef": 260,
+          "cauli": 140,
+          "cream": 50,
+          "butter": 16,
+          "mustard": 6,
+          "broth": 40,
+          "mushrooms": 100,
+          "garlic": 3
+        },
+        "laine": {
+          "beef": 85,
+          "cauli": 70,
+          "cream": 22,
+          "butter": 7,
+          "mustard": 3,
+          "broth": 20,
+          "garlic": 1.5
+        }
+      },
+      "time": "30 min"
+    },
+    {
+      "id": "w50-dinner-6",
+      "name": "Garlic-rosemary chicken & golden zucchini",
+      "day": "Sunday · December 13",
+      "date": "2026-12-13",
+      "note": "1/2 tsp dried rosemary, crushed finely; salt and pepper to taste.",
+      "jake": {
+        "cal": 718.2548,
+        "protein": 63.7693,
+        "fat": 47.7329,
+        "fiber": 1.9333,
+        "carbs": 5.95,
+        "totalCarbs": 7.8833,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 285.8524,
+        "protein": 19.8431,
+        "fat": 21.2814,
+        "fiber": 0.9667,
+        "carbs": 2.956,
+        "totalCarbs": 3.9227,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "Boneless skinless chicken thighs, raw — Jake 300 g, Laine 90 g",
+          "nutritionKey": "Chicken thighs (boneless, skinless)",
+          "foodKey": "chicken",
+          "quantity": 390,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 300,
+            "laine": 90
+          }
+        },
+        {
+          "item": "Zucchini — Jake 160 g, Laine 80 g",
+          "nutritionKey": "Zucchini",
+          "foodKey": "zucchini",
+          "quantity": 240,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 160,
+            "laine": 80
+          }
+        },
+        {
+          "item": "Heavy cream — Jake 45 g, Laine 22 g",
+          "nutritionKey": "Heavy cream",
+          "foodKey": "cream",
+          "quantity": 67,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 45,
+            "laine": 22
+          }
+        },
+        {
+          "item": "Butter — Jake 16 g, Laine 8 g",
+          "nutritionKey": "Butter",
+          "foodKey": "butter",
+          "quantity": 24,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 16,
+            "laine": 8
+          }
+        },
+        {
+          "item": "Olive oil — Jake 6 g, Laine 3 g",
+          "nutritionKey": "Olive oil",
+          "foodKey": "oil",
+          "quantity": 9,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 6,
+            "laine": 3
+          }
+        },
+        {
+          "item": "Low-sodium beef broth — Jake 45 g, Laine 20 g",
+          "nutritionKey": "Beef broth",
+          "foodKey": "broth",
+          "quantity": 65,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 45,
+            "laine": 20
+          }
+        },
+        {
+          "item": "Dijon mustard — Jake 5 g, Laine 2.5 g",
+          "nutritionKey": "Dijon mustard",
+          "foodKey": "mustard",
+          "quantity": 7.5,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 5,
+            "laine": 2.5
+          }
+        },
+        {
+          "item": "Jarred minced garlic — Jake 4 g, Laine 2 g",
+          "nutritionKey": "Garlic",
+          "foodKey": "garlic",
+          "quantity": 6,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 4,
+            "laine": 2
+          }
+        }
+      ],
+      "steps": [
+        "Heat oven to 400°F. Season chicken with rosemary, salt and pepper. Sear in oil and finish in the oven to 165°F.",
+        "Cut zucchini into thick coins. Brown quickly in half the butter in an uncrowded pan; stop while just tender.",
+        "Remove chicken. Stir garlic into the pan for 30 sec, deglaze with broth and add cream and Dijon. Reduce, then whisk in remaining butter. Serve the measured portions."
+      ],
+      "recipeCategory": "Dinner",
+      "foodQuantities": {
+        "jake": {
+          "chicken": 300,
+          "zucchini": 160,
+          "cream": 45,
+          "butter": 16,
+          "oil": 6,
+          "broth": 45,
+          "mustard": 5,
+          "garlic": 4
+        },
+        "laine": {
+          "chicken": 90,
+          "zucchini": 80,
+          "cream": 22,
+          "butter": 8,
+          "oil": 3,
+          "broth": 20,
+          "mustard": 2.5,
+          "garlic": 2
+        }
+      },
+      "time": "30 min"
+    }
+  ],
+  "weekendMeals": [
+    {
+      "id": "w50-sat-breakfast",
+      "name": "Herbed pork-cheddar scramble",
+      "day": "Saturday · Breakfast",
+      "date": null,
+      "note": "",
+      "jake": {
+        "cal": 438.9786,
+        "protein": 27.8887,
+        "fat": 35.0711,
+        "fiber": 0.0,
+        "carbs": 0.775,
+        "totalCarbs": 0.775,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 286.9429,
+        "protein": 17.3606,
+        "fat": 23.3617,
+        "fiber": 0.0,
+        "carbs": 0.62,
+        "totalCarbs": 0.62,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "Large eggs — Jake 2 eggs, Laine 1 egg",
+          "nutritionKey": "Eggs (large)",
+          "foodKey": "egg",
+          "quantity": 3,
+          "unit": "egg",
+          "personQuantities": {
+            "jake": 2,
+            "laine": 1
+          }
+        },
+        {
+          "item": "Plain ground pork, raw — Jake 60 g, Laine 40 g",
+          "nutritionKey": "Plain ground pork (raw)",
+          "foodKey": "groundpork",
+          "quantity": 100,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 60,
+            "laine": 40
+          }
+        },
+        {
+          "item": "Block cheddar — Jake 25 g, Laine 20 g",
+          "nutritionKey": "Cheddar cheese",
+          "foodKey": "cheddar",
+          "quantity": 45,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 25,
+            "laine": 20
+          }
+        },
+        {
+          "item": "Butter — Jake 5 g, Laine 4 g",
+          "nutritionKey": "Butter",
+          "foodKey": "butter",
+          "quantity": 9,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 5,
+            "laine": 4
+          }
+        }
+      ],
+      "steps": [
+        "Brown plain ground pork with a pinch of thyme and mild paprika to 160°F. Add butter and eggs; scramble until set, then melt in cheddar."
+      ],
+      "recipeCategory": "Breakfast",
+      "foodQuantities": {
+        "jake": {
+          "egg": 2,
+          "groundpork": 60,
+          "cheddar": 25,
+          "butter": 5
+        },
+        "laine": {
+          "egg": 1,
+          "groundpork": 40,
+          "cheddar": 20,
+          "butter": 4
+        }
+      }
+    },
+    {
+      "id": "w50-soup-0",
+      "name": "Creamy broccoli-cheddar & ground turkey",
+      "day": "Saturday · Lunch",
+      "date": null,
+      "note": "One separate pot for this day only. Finished yield 900 g: Jake 550 g; Laine 350 g. 1/2 tsp mild paprika and 1/4 tsp dried thyme; salt and pepper to taste.",
+      "jake": {
+        "cal": 681.5039,
+        "protein": 47.4161,
+        "fat": 49.529,
+        "fiber": 4.1922,
+        "carbs": 11.488,
+        "totalCarbs": 15.6803,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 433.6843,
+        "protein": 30.1739,
+        "fat": 31.5184,
+        "fiber": 2.6678,
+        "carbs": 7.3106,
+        "totalCarbs": 9.9784,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "93/7 ground turkey, raw — 260 g raw",
+          "itemName": "93/7 ground turkey, raw",
+          "nutritionKey": "Ground turkey 93/7",
+          "quantity": 260,
+          "unit": "g",
+          "foodKey": "turkey",
+          "personQuantities": {}
+        },
+        {
+          "item": "Broccoli florets — 260 g",
+          "itemName": "Broccoli florets",
+          "nutritionKey": "Broccoli florets",
+          "quantity": 260,
+          "unit": "g",
+          "foodKey": "broccoli",
+          "personQuantities": {}
+        },
+        {
+          "item": "Heavy cream — 50 g",
+          "itemName": "Heavy cream",
+          "nutritionKey": "Heavy cream",
+          "quantity": 50,
+          "unit": "g",
+          "foodKey": "cream",
+          "personQuantities": {}
+        },
+        {
+          "item": "Cream cheese — 40 g",
+          "itemName": "Cream cheese",
+          "nutritionKey": "Cream cheese",
+          "quantity": 40,
+          "unit": "g",
+          "foodKey": "creamcheese",
+          "personQuantities": {}
+        },
+        {
+          "item": "Block cheddar — 60 g",
+          "itemName": "Block cheddar",
+          "nutritionKey": "Cheddar cheese",
+          "quantity": 60,
+          "unit": "g",
+          "foodKey": "cheddar",
+          "personQuantities": {}
+        },
+        {
+          "item": "Butter — 10 g",
+          "itemName": "Butter",
+          "nutritionKey": "Butter",
+          "quantity": 10,
+          "unit": "g",
+          "foodKey": "butter",
+          "personQuantities": {}
+        },
+        {
+          "item": "Low-sodium beef broth — 220 g",
+          "itemName": "Low-sodium beef broth",
+          "nutritionKey": "Beef broth",
+          "quantity": 220,
+          "unit": "g",
+          "foodKey": "broth",
+          "personQuantities": {}
+        },
+        {
+          "item": "Jarred minced garlic — 3 g",
+          "itemName": "Jarred minced garlic",
+          "nutritionKey": "Garlic",
+          "quantity": 3,
+          "unit": "g",
+          "foodKey": "garlic",
+          "personQuantities": {}
+        }
+      ],
+      "steps": [
+        "Brown turkey in butter with paprika and thyme until 165°F. Transfer to a bowl.",
+        "Add broccoli, garlic, broth and 100 g water to the pot. Cover and simmer 10–12 min, until broccoli is very tender.",
+        "Add cream and cream cheese; blend until smooth. Return to low heat, stir in cheddar gradually and return the turkey. Heat gently to 165°F.",
+        "Weigh the finished soup without the pot. Reduce gently or add hot water to make 900 g total. Stir thoroughly, then serve Jake 550 g and Laine 350 g."
+      ],
+      "recipeCategory": "Lunch",
+      "foodQuantities": {
+        "jake": {
+          "turkey": 158.8888888888889,
+          "broccoli": 158.8888888888889,
+          "cream": 30.555555555555557,
+          "creamcheese": 24.444444444444446,
+          "cheddar": 36.66666666666667,
+          "butter": 6.111111111111112,
+          "broth": 134.44444444444446,
+          "garlic": 1.8333333333333335
+        },
+        "laine": {
+          "turkey": 101.11111111111111,
+          "broccoli": 101.11111111111111,
+          "cream": 19.444444444444446,
+          "creamcheese": 15.555555555555555,
+          "cheddar": 23.333333333333332,
+          "butter": 3.888888888888889,
+          "broth": 85.55555555555556,
+          "garlic": 1.1666666666666667
+        }
+      },
+      "servings": {
+        "jake": 550,
+        "laine": 350,
+        "batch": 900
+      }
+    },
+    {
+      "id": "w50-sun-breakfast",
+      "name": "Almond waffles with yogurt cream",
+      "day": "Sunday · Breakfast",
+      "date": null,
+      "note": "",
+      "jake": {
+        "cal": 450.6643,
+        "protein": 27.2529,
+        "fat": 34.5486,
+        "fiber": 2.675,
+        "carbs": 6.455,
+        "totalCarbs": 9.13,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 368.2229,
+        "protein": 24.0456,
+        "fat": 27.3907,
+        "fiber": 1.926,
+        "carbs": 4.996,
+        "totalCarbs": 6.922,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "Large eggs — Jake 2 eggs, Laine 2 eggs",
+          "nutritionKey": "Eggs (large)",
+          "foodKey": "egg",
+          "quantity": 4,
+          "unit": "egg",
+          "personQuantities": {
+            "jake": 2,
+            "laine": 2
+          }
+        },
+        {
+          "item": "Almond flour — Jake 25 g, Laine 18 g",
+          "nutritionKey": "Almond flour",
+          "foodKey": "flour",
+          "quantity": 43,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 25,
+            "laine": 18
+          }
+        },
+        {
+          "item": "4% cottage cheese — Jake 40 g, Laine 35 g",
+          "nutritionKey": "Cottage cheese 4%",
+          "foodKey": "cottage",
+          "quantity": 75,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 40,
+            "laine": 35
+          }
+        },
+        {
+          "item": "Butter — Jake 6 g, Laine 4 g",
+          "nutritionKey": "Butter",
+          "foodKey": "butter",
+          "quantity": 10,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 6,
+            "laine": 4
+          }
+        },
+        {
+          "item": "Oikos Triple Zero yogurt — Jake 50 g, Laine 40 g",
+          "nutritionKey": "Oikos Triple Zero yogurt",
+          "foodKey": "yogurt",
+          "quantity": 90,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 50,
+            "laine": 40
+          }
+        },
+        {
+          "item": "Heavy cream — Jake 15 g, Laine 10 g",
+          "nutritionKey": "Heavy cream",
+          "foodKey": "cream",
+          "quantity": 25,
+          "unit": "g",
+          "personQuantities": {
+            "jake": 15,
+            "laine": 10
+          }
+        }
+      ],
+      "steps": [
+        "Separate the eggs. Blend yolks, cottage cheese, almond flour and melted butter. Fold in stiffly beaten whites. Cook in a waffle iron until set, golden and 160°F in the egg mixture. Mix yogurt and cream for the topping."
+      ],
+      "recipeCategory": "Breakfast",
+      "foodQuantities": {
+        "jake": {
+          "egg": 2,
+          "flour": 25,
+          "cottage": 40,
+          "butter": 6,
+          "yogurt": 50,
+          "cream": 15
+        },
+        "laine": {
+          "egg": 2,
+          "flour": 18,
+          "cottage": 35,
+          "butter": 4,
+          "yogurt": 40,
+          "cream": 10
+        }
+      }
+    },
+    {
+      "id": "w50-soup-1",
+      "name": "Roasted pepper, chicken & Parmesan cream soup",
+      "day": "Sunday · Lunch",
+      "date": null,
+      "note": "One separate pot for this day only. Finished yield 900 g: Jake 550 g; Laine 350 g. 1/2 tsp dried basil and 1/4 tsp mild smoked paprika; salt and pepper to taste.",
+      "jake": {
+        "cal": 607.8426,
+        "protein": 51.1375,
+        "fat": 38.2593,
+        "fiber": 4.0781,
+        "carbs": 11.6684,
+        "totalCarbs": 15.7466,
+        "netCarbs": true
+      },
+      "laine": {
+        "cal": 386.8089,
+        "protein": 32.542,
+        "fat": 24.3468,
+        "fiber": 2.5952,
+        "carbs": 7.4254,
+        "totalCarbs": 10.0205,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "Boneless skinless chicken thighs, raw — 300 g raw",
+          "itemName": "Boneless skinless chicken thighs, raw",
+          "nutritionKey": "Chicken thighs (boneless, skinless)",
+          "quantity": 300,
+          "unit": "g",
+          "foodKey": "chicken",
+          "personQuantities": {}
+        },
+        {
+          "item": "Bell pepper — 140 g",
+          "itemName": "Bell pepper",
+          "nutritionKey": "Bell pepper",
+          "quantity": 140,
+          "unit": "g",
+          "foodKey": "pepper",
+          "personQuantities": {}
+        },
+        {
+          "item": "Cauliflower — 180 g",
+          "itemName": "Cauliflower",
+          "nutritionKey": "Cauliflower",
+          "quantity": 180,
+          "unit": "g",
+          "foodKey": "cauli",
+          "personQuantities": {}
+        },
+        {
+          "item": "Heavy cream — 55 g",
+          "itemName": "Heavy cream",
+          "nutritionKey": "Heavy cream",
+          "quantity": 55,
+          "unit": "g",
+          "foodKey": "cream",
+          "personQuantities": {}
+        },
+        {
+          "item": "Cream cheese — 35 g",
+          "itemName": "Cream cheese",
+          "nutritionKey": "Cream cheese",
+          "quantity": 35,
+          "unit": "g",
+          "foodKey": "creamcheese",
+          "personQuantities": {}
+        },
+        {
+          "item": "Grated Parmesan — 30 g",
+          "itemName": "Grated Parmesan",
+          "nutritionKey": "Parmesan cheese (grated)",
+          "quantity": 30,
+          "unit": "g",
+          "foodKey": "parmesan",
+          "personQuantities": {}
+        },
+        {
+          "item": "Butter — 12 g",
+          "itemName": "Butter",
+          "nutritionKey": "Butter",
+          "quantity": 12,
+          "unit": "g",
+          "foodKey": "butter",
+          "personQuantities": {}
+        },
+        {
+          "item": "Low-sodium beef broth — 240 g",
+          "itemName": "Low-sodium beef broth",
+          "nutritionKey": "Beef broth",
+          "quantity": 240,
+          "unit": "g",
+          "foodKey": "broth",
+          "personQuantities": {}
+        },
+        {
+          "item": "Jarred minced garlic — 4 g",
+          "itemName": "Jarred minced garlic",
+          "nutritionKey": "Garlic",
+          "quantity": 4,
+          "unit": "g",
+          "foodKey": "garlic",
+          "personQuantities": {}
+        }
+      ],
+      "steps": [
+        "Heat oven to 425°F. Toss pepper pieces and cauliflower with half the butter; roast 20–25 min until browned and tender.",
+        "Dice chicken small. Sauté in remaining butter until 165°F, adding garlic for the last 30 sec. Lift chicken out.",
+        "Add roasted vegetables, broth, cream, cream cheese and herbs to the pot. Simmer 5 min, then blend smooth. Stir in Parmesan and chicken; heat gently to 165°F.",
+        "Weigh the finished soup without the pot. Adjust with hot water or gentle reduction to 900 g total. Stir well; serve Jake 550 g and Laine 350 g."
+      ],
+      "recipeCategory": "Lunch",
+      "foodQuantities": {
+        "jake": {
+          "chicken": 183.33333333333334,
+          "pepper": 85.55555555555556,
+          "cauli": 110.00000000000001,
+          "cream": 33.611111111111114,
+          "creamcheese": 21.38888888888889,
+          "parmesan": 18.333333333333336,
+          "butter": 7.333333333333334,
+          "broth": 146.66666666666669,
+          "garlic": 2.4444444444444446
+        },
+        "laine": {
+          "chicken": 116.66666666666667,
+          "pepper": 54.44444444444444,
+          "cauli": 70.0,
+          "cream": 21.38888888888889,
+          "creamcheese": 13.61111111111111,
+          "parmesan": 11.666666666666666,
+          "butter": 4.666666666666667,
+          "broth": 93.33333333333333,
+          "garlic": 1.5555555555555556
+        }
+      },
+      "servings": {
+        "jake": 550,
+        "laine": 350,
+        "batch": 900
+      }
+    }
+  ],
+  "laineChoices": [
+    {
+      "id": "breakfast",
+      "label": "Breakfast",
+      "description": "A small start",
+      "options": [
+        {
+          "id": "B1",
+          "name": "Ground pork, egg & cheddar",
+          "macros": {
+            "cal": 307.0929,
+            "protein": 18.5056,
+            "fat": 25.0117,
+            "fiber": 0.0,
+            "carbs": 0.775,
+            "totalCarbs": 0.775,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Large eggs — 1 egg",
+              "itemName": "Large eggs",
+              "nutritionKey": "Eggs (large)",
+              "quantity": 1,
+              "unit": "egg",
+              "foodKey": "egg",
+              "personQuantities": {
+                "laine": 1
+              }
+            },
+            {
+              "item": "Plain ground pork, raw — 40 g raw",
+              "itemName": "Plain ground pork, raw",
+              "nutritionKey": "Plain ground pork (raw)",
+              "quantity": 40,
+              "unit": "g",
+              "foodKey": "groundpork",
+              "personQuantities": {
+                "laine": 40
+              }
+            },
+            {
+              "item": "Block cheddar — 25 g",
+              "itemName": "Block cheddar",
+              "nutritionKey": "Cheddar cheese",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "cheddar",
+              "personQuantities": {
+                "laine": 25
+              }
+            },
+            {
+              "item": "Butter — 4 g",
+              "itemName": "Butter",
+              "nutritionKey": "Butter",
+              "quantity": 4,
+              "unit": "g",
+              "foodKey": "butter",
+              "personQuantities": {
+                "laine": 4
+              }
+            }
+          ],
+          "steps": [
+            "Brown pork in a nonstick pan to 160°F. Fry the egg in butter until firm; serve with pork and cheddar."
+          ],
+          "note": "",
+          "recipeCategory": "Breakfast",
+          "foodQuantities": {
+            "egg": 1,
+            "groundpork": 40,
+            "cheddar": 25,
+            "butter": 4
+          }
+        },
+        {
+          "id": "B2",
+          "name": "Herbed pork-Swiss egg cup",
+          "macros": {
+            "cal": 300.35,
+            "protein": 19.276,
+            "fat": 23.7355,
+            "fiber": 0.0,
+            "carbs": 1.36,
+            "totalCarbs": 1.36,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Large eggs — 1 egg",
+              "itemName": "Large eggs",
+              "nutritionKey": "Eggs (large)",
+              "quantity": 1,
+              "unit": "egg",
+              "foodKey": "egg",
+              "personQuantities": {
+                "laine": 1
+              }
+            },
+            {
+              "item": "Plain ground pork, raw — 45 g raw",
+              "itemName": "Plain ground pork, raw",
+              "nutritionKey": "Plain ground pork (raw)",
+              "quantity": 45,
+              "unit": "g",
+              "foodKey": "groundpork",
+              "personQuantities": {
+                "laine": 45
+              }
+            },
+            {
+              "item": "Swiss cheese — 20 g",
+              "itemName": "Swiss cheese",
+              "nutritionKey": "Swiss cheese",
+              "quantity": 20,
+              "unit": "g",
+              "foodKey": "swiss",
+              "personQuantities": {
+                "laine": 20
+              }
+            },
+            {
+              "item": "Heavy cream — 10 g",
+              "itemName": "Heavy cream",
+              "nutritionKey": "Heavy cream",
+              "quantity": 10,
+              "unit": "g",
+              "foodKey": "cream",
+              "personQuantities": {
+                "laine": 10
+              }
+            }
+          ],
+          "steps": [
+            "Brown pork with a pinch of thyme and mild paprika to 160°F. Mix with egg, cream and Swiss; bake in a silicone cup at 350°F for 18–22 min, to 160°F."
+          ],
+          "note": "",
+          "recipeCategory": "Breakfast",
+          "foodQuantities": {
+            "egg": 1,
+            "groundpork": 45,
+            "swiss": 20,
+            "cream": 10
+          }
+        },
+        {
+          "id": "B3",
+          "name": "Vanilla cottage-cheese pecan bowl",
+          "macros": {
+            "cal": 327.2,
+            "protein": 21.66,
+            "fat": 24.43,
+            "fiber": 1.92,
+            "carbs": 5.01,
+            "totalCarbs": 6.93,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "4% cottage cheese — 100 g",
+              "itemName": "4% cottage cheese",
+              "nutritionKey": "Cottage cheese 4%",
+              "quantity": 100,
+              "unit": "g",
+              "foodKey": "cottage",
+              "personQuantities": {
+                "laine": 100
+              }
+            },
+            {
+              "item": "Pecans — 20 g",
+              "itemName": "Pecans",
+              "nutritionKey": "Pecans",
+              "quantity": 20,
+              "unit": "g",
+              "foodKey": "pecans",
+              "personQuantities": {
+                "laine": 20
+              }
+            },
+            {
+              "item": "Heavy cream — 15 g",
+              "itemName": "Heavy cream",
+              "nutritionKey": "Heavy cream",
+              "quantity": 15,
+              "unit": "g",
+              "foodKey": "cream",
+              "personQuantities": {
+                "laine": 15
+              }
+            },
+            {
+              "item": "Whey isolate — 10 g",
+              "itemName": "Whey isolate",
+              "nutritionKey": "Whey protein isolate",
+              "quantity": 10,
+              "unit": "g",
+              "foodKey": "whey",
+              "personQuantities": {
+                "laine": 10
+              }
+            }
+          ],
+          "steps": [
+            "Stir vanilla whey and cream into cottage cheese. Top with pecans and a pinch of cinnamon."
+          ],
+          "note": "",
+          "recipeCategory": "Breakfast",
+          "foodQuantities": {
+            "cottage": 100,
+            "pecans": 20,
+            "cream": 15,
+            "whey": 10
+          }
+        },
+        {
+          "id": "B4",
+          "name": "Cheddar scramble & cucumber",
+          "macros": {
+            "cal": 294.8643,
+            "protein": 18.1679,
+            "fat": 23.1786,
+            "fiber": 0.2,
+            "carbs": 2.175,
+            "totalCarbs": 2.375,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Large eggs — 2 eggs",
+              "itemName": "Large eggs",
+              "nutritionKey": "Eggs (large)",
+              "quantity": 2,
+              "unit": "egg",
+              "foodKey": "egg",
+              "personQuantities": {
+                "laine": 2
+              }
+            },
+            {
+              "item": "Block cheddar — 25 g",
+              "itemName": "Block cheddar",
+              "nutritionKey": "Cheddar cheese",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "cheddar",
+              "personQuantities": {
+                "laine": 25
+              }
+            },
+            {
+              "item": "Butter — 6 g",
+              "itemName": "Butter",
+              "nutritionKey": "Butter",
+              "quantity": 6,
+              "unit": "g",
+              "foodKey": "butter",
+              "personQuantities": {
+                "laine": 6
+              }
+            },
+            {
+              "item": "Cucumber — 40 g",
+              "itemName": "Cucumber",
+              "nutritionKey": "Cucumber",
+              "quantity": 40,
+              "unit": "g",
+              "foodKey": "cucumber",
+              "personQuantities": {
+                "laine": 40
+              }
+            }
+          ],
+          "steps": [
+            "Scramble eggs in butter until set, melt in cheddar and serve cucumber separately."
+          ],
+          "note": "",
+          "recipeCategory": "Breakfast",
+          "foodQuantities": {
+            "egg": 2,
+            "cheddar": 25,
+            "butter": 6,
+            "cucumber": 40
+          }
+        },
+        {
+          "id": "B5",
+          "name": "Ground pork & Swiss egg plate",
+          "macros": {
+            "cal": 308.6286,
+            "protein": 19.5377,
+            "fat": 24.5831,
+            "fiber": 0.0,
+            "carbs": 1.35,
+            "totalCarbs": 1.35,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Large eggs — 1 egg",
+              "itemName": "Large eggs",
+              "nutritionKey": "Eggs (large)",
+              "quantity": 1,
+              "unit": "egg",
+              "foodKey": "egg",
+              "personQuantities": {
+                "laine": 1
+              }
+            },
+            {
+              "item": "Plain ground pork, raw — 40 g raw",
+              "itemName": "Plain ground pork, raw",
+              "nutritionKey": "Plain ground pork (raw)",
+              "quantity": 40,
+              "unit": "g",
+              "foodKey": "groundpork",
+              "personQuantities": {
+                "laine": 40
+              }
+            },
+            {
+              "item": "Swiss cheese — 25 g",
+              "itemName": "Swiss cheese",
+              "nutritionKey": "Swiss cheese",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "swiss",
+              "personQuantities": {
+                "laine": 25
+              }
+            },
+            {
+              "item": "Butter — 5 g",
+              "itemName": "Butter",
+              "nutritionKey": "Butter",
+              "quantity": 5,
+              "unit": "g",
+              "foodKey": "butter",
+              "personQuantities": {
+                "laine": 5
+              }
+            }
+          ],
+          "steps": [
+            "Brown pork to 160°F. Cook the egg in butter until firm. Serve with pork and Swiss."
+          ],
+          "note": "",
+          "recipeCategory": "Breakfast",
+          "foodQuantities": {
+            "egg": 1,
+            "groundpork": 40,
+            "swiss": 25,
+            "butter": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondBreakfast",
+      "label": "Second Breakfast",
+      "description": "A little more",
+      "options": [
+        {
+          "id": "S1",
+          "name": "Cinnamon-vanilla cottage cheese",
+          "macros": {
+            "cal": 324.02,
+            "protein": 21.704,
+            "fat": 24.07,
+            "fiber": 2.112,
+            "carbs": 4.956,
+            "totalCarbs": 7.068,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "4% cottage cheese — 100 g",
+              "itemName": "4% cottage cheese",
+              "nutritionKey": "Cottage cheese 4%",
+              "quantity": 100,
+              "unit": "g",
+              "foodKey": "cottage",
+              "personQuantities": {
+                "laine": 100
+              }
+            },
+            {
+              "item": "Pecans — 22 g",
+              "itemName": "Pecans",
+              "nutritionKey": "Pecans",
+              "quantity": 22,
+              "unit": "g",
+              "foodKey": "pecans",
+              "personQuantities": {
+                "laine": 22
+              }
+            },
+            {
+              "item": "Heavy cream — 10 g",
+              "itemName": "Heavy cream",
+              "nutritionKey": "Heavy cream",
+              "quantity": 10,
+              "unit": "g",
+              "foodKey": "cream",
+              "personQuantities": {
+                "laine": 10
+              }
+            },
+            {
+              "item": "Whey isolate — 10 g",
+              "itemName": "Whey isolate",
+              "nutritionKey": "Whey protein isolate",
+              "quantity": 10,
+              "unit": "g",
+              "foodKey": "whey",
+              "personQuantities": {
+                "laine": 10
+              }
+            }
+          ],
+          "steps": [
+            "Stir vanilla whey and cream into cottage cheese; add pecans and a pinch of cinnamon."
+          ],
+          "note": "",
+          "recipeCategory": "Snack",
+          "foodQuantities": {
+            "cottage": 100,
+            "pecans": 22,
+            "cream": 10,
+            "whey": 10
+          }
+        },
+        {
+          "id": "S2",
+          "name": "Ground pork, Swiss & cucumber",
+          "macros": {
+            "cal": 305.73,
+            "protein": 17.844,
+            "fat": 24.3765,
+            "fiber": 0.968,
+            "carbs": 3.904,
+            "totalCarbs": 4.872,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Swiss cheese — 40 g",
+              "itemName": "Swiss cheese",
+              "nutritionKey": "Swiss cheese",
+              "quantity": 40,
+              "unit": "g",
+              "foodKey": "swiss",
+              "personQuantities": {
+                "laine": 40
+              }
+            },
+            {
+              "item": "Plain ground pork, raw — 35 g raw",
+              "itemName": "Plain ground pork, raw",
+              "nutritionKey": "Plain ground pork (raw)",
+              "quantity": 35,
+              "unit": "g",
+              "foodKey": "groundpork",
+              "personQuantities": {
+                "laine": 35
+              }
+            },
+            {
+              "item": "Cucumber — 40 g",
+              "itemName": "Cucumber",
+              "nutritionKey": "Cucumber",
+              "quantity": 40,
+              "unit": "g",
+              "foodKey": "cucumber",
+              "personQuantities": {
+                "laine": 40
+              }
+            },
+            {
+              "item": "Pecans — 8 g",
+              "itemName": "Pecans",
+              "nutritionKey": "Pecans",
+              "quantity": 8,
+              "unit": "g",
+              "foodKey": "pecans",
+              "personQuantities": {
+                "laine": 8
+              }
+            }
+          ],
+          "steps": [
+            "Brown pork to 160°F and chill. Pack with Swiss, cucumber and pecans; eat as a small cold plate."
+          ],
+          "note": "",
+          "recipeCategory": "Snack",
+          "foodQuantities": {
+            "swiss": 40,
+            "groundpork": 35,
+            "cucumber": 40,
+            "pecans": 8
+          }
+        },
+        {
+          "id": "S3",
+          "name": "Savory cottage-cheddar bowl",
+          "macros": {
+            "cal": 291.7,
+            "protein": 18.27,
+            "fat": 22.2,
+            "fiber": 0.15,
+            "carbs": 5.38,
+            "totalCarbs": 5.53,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "4% cottage cheese — 100 g",
+              "itemName": "4% cottage cheese",
+              "nutritionKey": "Cottage cheese 4%",
+              "quantity": 100,
+              "unit": "g",
+              "foodKey": "cottage",
+              "personQuantities": {
+                "laine": 100
+              }
+            },
+            {
+              "item": "Block cheddar — 30 g",
+              "itemName": "Block cheddar",
+              "nutritionKey": "Cheddar cheese",
+              "quantity": 30,
+              "unit": "g",
+              "foodKey": "cheddar",
+              "personQuantities": {
+                "laine": 30
+              }
+            },
+            {
+              "item": "Cucumber — 30 g",
+              "itemName": "Cucumber",
+              "nutritionKey": "Cucumber",
+              "quantity": 30,
+              "unit": "g",
+              "foodKey": "cucumber",
+              "personQuantities": {
+                "laine": 30
+              }
+            },
+            {
+              "item": "Olive oil — 8 g",
+              "itemName": "Olive oil",
+              "nutritionKey": "Olive oil",
+              "quantity": 8,
+              "unit": "g",
+              "foodKey": "oil",
+              "personQuantities": {
+                "laine": 8
+              }
+            }
+          ],
+          "steps": [
+            "Fold diced cucumber and cheddar into cottage cheese. Finish with oil and a pinch of dill."
+          ],
+          "note": "",
+          "recipeCategory": "Snack",
+          "foodQuantities": {
+            "cottage": 100,
+            "cheddar": 30,
+            "cucumber": 30,
+            "oil": 8
+          }
+        },
+        {
+          "id": "S4",
+          "name": "Vanilla yogurt & almond butter",
+          "macros": {
+            "cal": 306.0,
+            "protein": 25.63,
+            "fat": 19.296,
+            "fiber": 2.475,
+            "carbs": 7.591,
+            "totalCarbs": 10.066,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Oikos Triple Zero yogurt — 100 g",
+              "itemName": "Oikos Triple Zero yogurt",
+              "nutritionKey": "Oikos Triple Zero yogurt",
+              "quantity": 100,
+              "unit": "g",
+              "foodKey": "yogurt",
+              "personQuantities": {
+                "laine": 100
+              }
+            },
+            {
+              "item": "Almond butter — 24 g",
+              "itemName": "Almond butter",
+              "nutritionKey": "Almond butter",
+              "quantity": 24,
+              "unit": "g",
+              "foodKey": "almondbutter",
+              "personQuantities": {
+                "laine": 24
+              }
+            },
+            {
+              "item": "Whey isolate — 12 g",
+              "itemName": "Whey isolate",
+              "nutritionKey": "Whey protein isolate",
+              "quantity": 12,
+              "unit": "g",
+              "foodKey": "whey",
+              "personQuantities": {
+                "laine": 12
+              }
+            },
+            {
+              "item": "Heavy cream — 15 g",
+              "itemName": "Heavy cream",
+              "nutritionKey": "Heavy cream",
+              "quantity": 15,
+              "unit": "g",
+              "foodKey": "cream",
+              "personQuantities": {
+                "laine": 15
+              }
+            }
+          ],
+          "steps": [
+            "Whisk vanilla whey into yogurt and cream; swirl in almond butter."
+          ],
+          "note": "",
+          "recipeCategory": "Snack",
+          "foodQuantities": {
+            "yogurt": 100,
+            "almondbutter": 24,
+            "whey": 12,
+            "cream": 15
+          }
+        },
+        {
+          "id": "S5",
+          "name": "Cheddar-pecan cottage cup",
+          "macros": {
+            "cal": 232.9,
+            "protein": 14.68,
+            "fat": 17.24,
+            "fiber": 1.11,
+            "carbs": 4.82,
+            "totalCarbs": 5.93,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "4% cottage cheese — 80 g",
+              "itemName": "4% cottage cheese",
+              "nutritionKey": "Cottage cheese 4%",
+              "quantity": 80,
+              "unit": "g",
+              "foodKey": "cottage",
+              "personQuantities": {
+                "laine": 80
+              }
+            },
+            {
+              "item": "Block cheddar — 20 g",
+              "itemName": "Block cheddar",
+              "nutritionKey": "Cheddar cheese",
+              "quantity": 20,
+              "unit": "g",
+              "foodKey": "cheddar",
+              "personQuantities": {
+                "laine": 20
+              }
+            },
+            {
+              "item": "Pecans — 10 g",
+              "itemName": "Pecans",
+              "nutritionKey": "Pecans",
+              "quantity": 10,
+              "unit": "g",
+              "foodKey": "pecans",
+              "personQuantities": {
+                "laine": 10
+              }
+            },
+            {
+              "item": "Cucumber — 30 g",
+              "itemName": "Cucumber",
+              "nutritionKey": "Cucumber",
+              "quantity": 30,
+              "unit": "g",
+              "foodKey": "cucumber",
+              "personQuantities": {
+                "laine": 30
+              }
+            }
+          ],
+          "steps": [
+            "Serve cottage cheese with cheddar cubes and cucumber. Keep pecans separate until eating."
+          ],
+          "note": "",
+          "recipeCategory": "Snack",
+          "foodQuantities": {
+            "cottage": 80,
+            "cheddar": 20,
+            "pecans": 10,
+            "cucumber": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "elevenses",
+      "label": "Elevenses",
+      "description": "A cold, crunchy lunch",
+      "options": [
+        {
+          "id": "E1",
+          "name": "Lemon-herb ground chicken jar",
+          "macros": {
+            "cal": 343.9167,
+            "protein": 19.015,
+            "fat": 28.925,
+            "fiber": 1.885,
+            "carbs": 1.5613,
+            "totalCarbs": 3.4463,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Plain ground chicken, raw — 100 g raw",
+              "itemName": "Plain ground chicken, raw",
+              "nutritionKey": "Plain ground chicken (raw)",
+              "quantity": 100,
+              "unit": "g",
+              "foodKey": "groundchicken",
+              "personQuantities": {
+                "laine": 100
+              }
+            },
+            {
+              "item": "Avocado-oil mayo — 18 g",
+              "itemName": "Avocado-oil mayo",
+              "nutritionKey": "Mayonnaise (avocado oil)",
+              "quantity": 18,
+              "unit": "g",
+              "foodKey": "mayo",
+              "personQuantities": {
+                "laine": 18
+              }
+            },
+            {
+              "item": "Pecans — 10 g",
+              "itemName": "Pecans",
+              "nutritionKey": "Pecans",
+              "quantity": 10,
+              "unit": "g",
+              "foodKey": "pecans",
+              "personQuantities": {
+                "laine": 10
+              }
+            },
+            {
+              "item": "Celery — 25 g",
+              "itemName": "Celery",
+              "nutritionKey": "Celery",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "celery",
+              "personQuantities": {
+                "laine": 25
+              }
+            },
+            {
+              "item": "Romaine lettuce — 25 g",
+              "itemName": "Romaine lettuce",
+              "nutritionKey": "Romaine lettuce",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "romaine",
+              "personQuantities": {
+                "laine": 25
+              }
+            },
+            {
+              "item": "Lemon juice — 5 g",
+              "itemName": "Lemon juice",
+              "nutritionKey": "Lemon juice",
+              "quantity": 5,
+              "unit": "g",
+              "foodKey": "lemon",
+              "personQuantities": {
+                "laine": 5
+              }
+            }
+          ],
+          "steps": [
+            "Brown ground chicken to 165°F and chill. Mix mayo, lemon, dill and parsley. Pack dressing and pecans separately from the chicken and crunchy vegetables."
+          ],
+          "note": "",
+          "recipeCategory": "Lunch",
+          "foodQuantities": {
+            "groundchicken": 100,
+            "mayo": 18,
+            "pecans": 10,
+            "celery": 25,
+            "romaine": 25,
+            "lemon": 5
+          }
+        },
+        {
+          "id": "E2",
+          "name": "Turkey-cheddar taco crunch cup",
+          "macros": {
+            "cal": 344.95,
+            "protein": 25.9817,
+            "fat": 24.6133,
+            "fiber": 1.17,
+            "carbs": 3.4117,
+            "totalCarbs": 4.5817,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "93/7 ground turkey, raw — 100 g raw",
+              "itemName": "93/7 ground turkey, raw",
+              "nutritionKey": "Ground turkey 93/7",
+              "quantity": 100,
+              "unit": "g",
+              "foodKey": "turkey",
+              "personQuantities": {
+                "laine": 100
+              }
+            },
+            {
+              "item": "Block cheddar — 25 g",
+              "itemName": "Block cheddar",
+              "nutritionKey": "Cheddar cheese",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "cheddar",
+              "personQuantities": {
+                "laine": 25
+              }
+            },
+            {
+              "item": "Sour cream — 20 g",
+              "itemName": "Sour cream",
+              "nutritionKey": "Daisy sour cream",
+              "quantity": 20,
+              "unit": "g",
+              "foodKey": "sour",
+              "personQuantities": {
+                "laine": 20
+              }
+            },
+            {
+              "item": "Green cabbage — 30 g",
+              "itemName": "Green cabbage",
+              "nutritionKey": "Green cabbage",
+              "quantity": 30,
+              "unit": "g",
+              "foodKey": "cabbage",
+              "personQuantities": {
+                "laine": 30
+              }
+            },
+            {
+              "item": "Bell pepper — 20 g",
+              "itemName": "Bell pepper",
+              "nutritionKey": "Bell pepper",
+              "quantity": 20,
+              "unit": "g",
+              "foodKey": "pepper",
+              "personQuantities": {
+                "laine": 20
+              }
+            },
+            {
+              "item": "Olive oil — 5 g",
+              "itemName": "Olive oil",
+              "nutritionKey": "Olive oil",
+              "quantity": 5,
+              "unit": "g",
+              "foodKey": "oil",
+              "personQuantities": {
+                "laine": 5
+              }
+            }
+          ],
+          "steps": [
+            "Brown turkey in oil with 1/8 tsp each cumin and mild paprika, to 165°F. Chill. Pack with shredded cabbage, pepper, cheddar and separate sour cream."
+          ],
+          "note": "",
+          "recipeCategory": "Lunch",
+          "foodQuantities": {
+            "turkey": 100,
+            "cheddar": 25,
+            "sour": 20,
+            "cabbage": 30,
+            "pepper": 20,
+            "oil": 5
+          }
+        },
+        {
+          "id": "E3",
+          "name": "Ground pork-Swiss Dijon jar",
+          "macros": {
+            "cal": 390.25,
+            "protein": 20.49,
+            "fat": 32.2125,
+            "fiber": 0.9,
+            "carbs": 3.682,
+            "totalCarbs": 4.582,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Plain ground pork, raw — 75 g raw",
+              "itemName": "Plain ground pork, raw",
+              "nutritionKey": "Plain ground pork (raw)",
+              "quantity": 75,
+              "unit": "g",
+              "foodKey": "groundpork",
+              "personQuantities": {
+                "laine": 75
+              }
+            },
+            {
+              "item": "Swiss cheese — 25 g",
+              "itemName": "Swiss cheese",
+              "nutritionKey": "Swiss cheese",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "swiss",
+              "personQuantities": {
+                "laine": 25
+              }
+            },
+            {
+              "item": "Avocado-oil mayo — 12 g",
+              "itemName": "Avocado-oil mayo",
+              "nutritionKey": "Mayonnaise (avocado oil)",
+              "quantity": 12,
+              "unit": "g",
+              "foodKey": "mayo",
+              "personQuantities": {
+                "laine": 12
+              }
+            },
+            {
+              "item": "Dijon mustard — 5 g",
+              "itemName": "Dijon mustard",
+              "nutritionKey": "Dijon mustard",
+              "quantity": 5,
+              "unit": "g",
+              "foodKey": "mustard",
+              "personQuantities": {
+                "laine": 5
+              }
+            },
+            {
+              "item": "Cucumber — 40 g",
+              "itemName": "Cucumber",
+              "nutritionKey": "Cucumber",
+              "quantity": 40,
+              "unit": "g",
+              "foodKey": "cucumber",
+              "personQuantities": {
+                "laine": 40
+              }
+            },
+            {
+              "item": "Green cabbage — 20 g",
+              "itemName": "Green cabbage",
+              "nutritionKey": "Green cabbage",
+              "quantity": 20,
+              "unit": "g",
+              "foodKey": "cabbage",
+              "personQuantities": {
+                "laine": 20
+              }
+            }
+          ],
+          "steps": [
+            "Brown ground pork to 160°F and chill. Mix mayo and Dijon; pack separately from the pork, Swiss and crunchy vegetables."
+          ],
+          "note": "",
+          "recipeCategory": "Lunch",
+          "foodQuantities": {
+            "groundpork": 75,
+            "swiss": 25,
+            "mayo": 12,
+            "mustard": 5,
+            "cucumber": 40,
+            "cabbage": 20
+          }
+        },
+        {
+          "id": "E4",
+          "name": "Ground chicken-pork crunch jar",
+          "macros": {
+            "cal": 379.2,
+            "protein": 26.835,
+            "fat": 29.1225,
+            "fiber": 0.925,
+            "carbs": 1.382,
+            "totalCarbs": 2.307,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Plain ground chicken, raw — 100 g raw",
+              "itemName": "Plain ground chicken, raw",
+              "nutritionKey": "Plain ground chicken (raw)",
+              "quantity": 100,
+              "unit": "g",
+              "foodKey": "groundchicken",
+              "personQuantities": {
+                "laine": 100
+              }
+            },
+            {
+              "item": "Plain ground pork, raw — 25 g raw",
+              "itemName": "Plain ground pork, raw",
+              "nutritionKey": "Plain ground pork (raw)",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "groundpork",
+              "personQuantities": {
+                "laine": 25
+              }
+            },
+            {
+              "item": "Block cheddar — 20 g",
+              "itemName": "Block cheddar",
+              "nutritionKey": "Cheddar cheese",
+              "quantity": 20,
+              "unit": "g",
+              "foodKey": "cheddar",
+              "personQuantities": {
+                "laine": 20
+              }
+            },
+            {
+              "item": "Avocado-oil mayo — 12 g",
+              "itemName": "Avocado-oil mayo",
+              "nutritionKey": "Mayonnaise (avocado oil)",
+              "quantity": 12,
+              "unit": "g",
+              "foodKey": "mayo",
+              "personQuantities": {
+                "laine": 12
+              }
+            },
+            {
+              "item": "Celery — 25 g",
+              "itemName": "Celery",
+              "nutritionKey": "Celery",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "celery",
+              "personQuantities": {
+                "laine": 25
+              }
+            },
+            {
+              "item": "Romaine lettuce — 25 g",
+              "itemName": "Romaine lettuce",
+              "nutritionKey": "Romaine lettuce",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "romaine",
+              "personQuantities": {
+                "laine": 25
+              }
+            }
+          ],
+          "steps": [
+            "Brown chicken and pork together to 165°F, then chill. Mix mayo with dill and parsley; pack separately from meat, cheddar and vegetables."
+          ],
+          "note": "",
+          "recipeCategory": "Lunch",
+          "foodQuantities": {
+            "groundchicken": 100,
+            "groundpork": 25,
+            "cheddar": 20,
+            "mayo": 12,
+            "celery": 25,
+            "romaine": 25
+          }
+        },
+        {
+          "id": "E5",
+          "name": "Turkey-Swiss cucumber cup",
+          "macros": {
+            "cal": 338.2,
+            "protein": 26.65,
+            "fat": 24.28,
+            "fiber": 0.68,
+            "carbs": 3.262,
+            "totalCarbs": 3.942,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "93/7 ground turkey, raw — 100 g raw",
+              "itemName": "93/7 ground turkey, raw",
+              "nutritionKey": "Ground turkey 93/7",
+              "quantity": 100,
+              "unit": "g",
+              "foodKey": "turkey",
+              "personQuantities": {
+                "laine": 100
+              }
+            },
+            {
+              "item": "Swiss cheese — 25 g",
+              "itemName": "Swiss cheese",
+              "nutritionKey": "Swiss cheese",
+              "quantity": 25,
+              "unit": "g",
+              "foodKey": "swiss",
+              "personQuantities": {
+                "laine": 25
+              }
+            },
+            {
+              "item": "Avocado-oil mayo — 12 g",
+              "itemName": "Avocado-oil mayo",
+              "nutritionKey": "Mayonnaise (avocado oil)",
+              "quantity": 12,
+              "unit": "g",
+              "foodKey": "mayo",
+              "personQuantities": {
+                "laine": 12
+              }
+            },
+            {
+              "item": "Dijon mustard — 4 g",
+              "itemName": "Dijon mustard",
+              "nutritionKey": "Dijon mustard",
+              "quantity": 4,
+              "unit": "g",
+              "foodKey": "mustard",
+              "personQuantities": {
+                "laine": 4
+              }
+            },
+            {
+              "item": "Cucumber — 40 g",
+              "itemName": "Cucumber",
+              "nutritionKey": "Cucumber",
+              "quantity": 40,
+              "unit": "g",
+              "foodKey": "cucumber",
+              "personQuantities": {
+                "laine": 40
+              }
+            },
+            {
+              "item": "Celery — 20 g",
+              "itemName": "Celery",
+              "nutritionKey": "Celery",
+              "quantity": 20,
+              "unit": "g",
+              "foodKey": "celery",
+              "personQuantities": {
+                "laine": 20
+              }
+            }
+          ],
+          "steps": [
+            "Brown turkey to 165°F, then chill. Mix mayo and Dijon; pack with turkey, Swiss cubes and dry chopped vegetables."
+          ],
+          "note": "",
+          "recipeCategory": "Lunch",
+          "foodQuantities": {
+            "turkey": 100,
+            "swiss": 25,
+            "mayo": 12,
+            "mustard": 4,
+            "cucumber": 40,
+            "celery": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "afternoonTea",
+      "label": "Afternoon Tea",
+      "description": "Something before supper",
+      "options": [
+        {
+          "id": "T1",
+          "name": "Cheesecake yogurt & pecans",
+          "macros": {
+            "cal": 302.6155,
+            "protein": 20.9993,
+            "fat": 21.6926,
+            "fiber": 1.44,
+            "carbs": 5.9003,
+            "totalCarbs": 7.3403,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Oikos Triple Zero yogurt — 80 g",
+              "itemName": "Oikos Triple Zero yogurt",
+              "nutritionKey": "Oikos Triple Zero yogurt",
+              "quantity": 80,
+              "unit": "g",
+              "foodKey": "yogurt",
+              "personQuantities": {
+                "laine": 80
+              }
+            },
+            {
+              "item": "Cream cheese — 20 g",
+              "itemName": "Cream cheese",
+              "nutritionKey": "Cream cheese",
+              "quantity": 20,
+              "unit": "g",
+              "foodKey": "creamcheese",
+              "personQuantities": {
+                "laine": 20
+              }
+            },
+            {
+              "item": "Whey isolate — 12 g",
+              "itemName": "Whey isolate",
+              "nutritionKey": "Whey protein isolate",
+              "quantity": 12,
+              "unit": "g",
+              "foodKey": "whey",
+              "personQuantities": {
+                "laine": 12
+              }
+            },
+            {
+              "item": "Pecans — 15 g",
+              "itemName": "Pecans",
+              "nutritionKey": "Pecans",
+              "quantity": 15,
+              "unit": "g",
+              "foodKey": "pecans",
+              "personQuantities": {
+                "laine": 15
+              }
+            },
+            {
+              "item": "Heavy cream — 10 g",
+              "itemName": "Heavy cream",
+              "nutritionKey": "Heavy cream",
+              "quantity": 10,
+              "unit": "g",
+              "foodKey": "cream",
+              "personQuantities": {
+                "laine": 10
+              }
+            }
+          ],
+          "steps": [
+            "Soften cream cheese, then whisk with yogurt, vanilla whey and cream. Top with pecans."
+          ],
+          "note": "",
+          "recipeCategory": "Snack",
+          "foodQuantities": {
+            "yogurt": 80,
+            "creamcheese": 20,
+            "whey": 12,
+            "pecans": 15,
+            "cream": 10
+          }
+        },
+        {
+          "id": "T2",
+          "name": "Cheddar-cottage dip & celery",
+          "macros": {
+            "cal": 304.15,
+            "protein": 19.36,
+            "fat": 22.92,
+            "fiber": 0.56,
+            "carbs": 4.975,
+            "totalCarbs": 5.535,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "4% cottage cheese — 100 g",
+              "itemName": "4% cottage cheese",
+              "nutritionKey": "Cottage cheese 4%",
+              "quantity": 100,
+              "unit": "g",
+              "foodKey": "cottage",
+              "personQuantities": {
+                "laine": 100
+              }
+            },
+            {
+              "item": "Block cheddar — 35 g",
+              "itemName": "Block cheddar",
+              "nutritionKey": "Cheddar cheese",
+              "quantity": 35,
+              "unit": "g",
+              "foodKey": "cheddar",
+              "personQuantities": {
+                "laine": 35
+              }
+            },
+            {
+              "item": "Olive oil — 7 g",
+              "itemName": "Olive oil",
+              "nutritionKey": "Olive oil",
+              "quantity": 7,
+              "unit": "g",
+              "foodKey": "oil",
+              "personQuantities": {
+                "laine": 7
+              }
+            },
+            {
+              "item": "Celery — 35 g",
+              "itemName": "Celery",
+              "nutritionKey": "Celery",
+              "quantity": 35,
+              "unit": "g",
+              "foodKey": "celery",
+              "personQuantities": {
+                "laine": 35
+              }
+            }
+          ],
+          "steps": [
+            "Blend cottage cheese with oil and a pinch of dill; fold in cheddar. Dip celery into it."
+          ],
+          "note": "",
+          "recipeCategory": "Snack",
+          "foodQuantities": {
+            "cottage": 100,
+            "cheddar": 35,
+            "oil": 7,
+            "celery": 35
+          }
+        },
+        {
+          "id": "T3",
+          "name": "Turkey-cheddar pecan bites",
+          "macros": {
+            "cal": 320.6,
+            "protein": 24.24,
+            "fat": 23.9,
+            "fiber": 1.11,
+            "carbs": 2.41,
+            "totalCarbs": 3.52,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "93/7 ground turkey, raw — 85 g raw",
+              "itemName": "93/7 ground turkey, raw",
+              "nutritionKey": "Ground turkey 93/7",
+              "quantity": 85,
+              "unit": "g",
+              "foodKey": "turkey",
+              "personQuantities": {
+                "laine": 85
+              }
+            },
+            {
+              "item": "Block cheddar — 30 g",
+              "itemName": "Block cheddar",
+              "nutritionKey": "Cheddar cheese",
+              "quantity": 30,
+              "unit": "g",
+              "foodKey": "cheddar",
+              "personQuantities": {
+                "laine": 30
+              }
+            },
+            {
+              "item": "Pecans — 10 g",
+              "itemName": "Pecans",
+              "nutritionKey": "Pecans",
+              "quantity": 10,
+              "unit": "g",
+              "foodKey": "pecans",
+              "personQuantities": {
+                "laine": 10
+              }
+            },
+            {
+              "item": "Cucumber — 30 g",
+              "itemName": "Cucumber",
+              "nutritionKey": "Cucumber",
+              "quantity": 30,
+              "unit": "g",
+              "foodKey": "cucumber",
+              "personQuantities": {
+                "laine": 30
+              }
+            }
+          ],
+          "steps": [
+            "Form turkey into small patties and cook to 165°F. Melt cheddar on top; serve pecans and cucumber alongside."
+          ],
+          "note": "",
+          "recipeCategory": "Snack",
+          "foodQuantities": {
+            "turkey": 85,
+            "cheddar": 30,
+            "pecans": 10,
+            "cucumber": 30
+          }
+        },
+        {
+          "id": "T4",
+          "name": "Swiss & almond-butter celery",
+          "macros": {
+            "cal": 274.15,
+            "protein": 14.5425,
+            "fat": 22.255,
+            "fiber": 2.9087,
+            "carbs": 4.9938,
+            "totalCarbs": 7.9025,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "Swiss cheese — 35 g",
+              "itemName": "Swiss cheese",
+              "nutritionKey": "Swiss cheese",
+              "quantity": 35,
+              "unit": "g",
+              "foodKey": "swiss",
+              "personQuantities": {
+                "laine": 35
+              }
+            },
+            {
+              "item": "Almond butter — 22 g",
+              "itemName": "Almond butter",
+              "nutritionKey": "Almond butter",
+              "quantity": 22,
+              "unit": "g",
+              "foodKey": "almondbutter",
+              "personQuantities": {
+                "laine": 22
+              }
+            },
+            {
+              "item": "Celery — 40 g",
+              "itemName": "Celery",
+              "nutritionKey": "Celery",
+              "quantity": 40,
+              "unit": "g",
+              "foodKey": "celery",
+              "personQuantities": {
+                "laine": 40
+              }
+            }
+          ],
+          "steps": [
+            "Fill celery with almond butter and serve with Swiss slices."
+          ],
+          "note": "",
+          "recipeCategory": "Snack",
+          "foodQuantities": {
+            "swiss": 35,
+            "almondbutter": 22,
+            "celery": 40
+          }
+        },
+        {
+          "id": "T5",
+          "name": "Vanilla cottage-cheese cream",
+          "macros": {
+            "cal": 206.55,
+            "protein": 20.14,
+            "fat": 11.83,
+            "fiber": 0.48,
+            "carbs": 4.225,
+            "totalCarbs": 4.705,
+            "netCarbs": true
+          },
+          "ingredients": [
+            {
+              "item": "4% cottage cheese — 100 g",
+              "itemName": "4% cottage cheese",
+              "nutritionKey": "Cottage cheese 4%",
+              "quantity": 100,
+              "unit": "g",
+              "foodKey": "cottage",
+              "personQuantities": {
+                "laine": 100
+              }
+            },
+            {
+              "item": "Whey isolate — 10 g",
+              "itemName": "Whey isolate",
+              "nutritionKey": "Whey protein isolate",
+              "quantity": 10,
+              "unit": "g",
+              "foodKey": "whey",
+              "personQuantities": {
+                "laine": 10
+              }
+            },
+            {
+              "item": "Heavy cream — 10 g",
+              "itemName": "Heavy cream",
+              "nutritionKey": "Heavy cream",
+              "quantity": 10,
+              "unit": "g",
+              "foodKey": "cream",
+              "personQuantities": {
+                "laine": 10
+              }
+            },
+            {
+              "item": "Pecans — 5 g",
+              "itemName": "Pecans",
+              "nutritionKey": "Pecans",
+              "quantity": 5,
+              "unit": "g",
+              "foodKey": "pecans",
+              "personQuantities": {
+                "laine": 5
+              }
+            }
+          ],
+          "steps": [
+            "Mix vanilla whey and cream into cottage cheese. Top with pecans and a pinch of cinnamon."
+          ],
+          "note": "",
+          "recipeCategory": "Snack",
+          "foodQuantities": {
+            "cottage": 100,
+            "whey": 10,
+            "cream": 10,
+            "pecans": 5
+          }
+        }
+      ]
+    }
+  ],
+  "dayDates": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "plannedDays": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "jakeLunchDays": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "standingPreferences": {
+    "laineDaytimeGroundMeat": true,
+    "jakeLunchNoCauliflower": true,
+    "cauliflowerDinners": true,
+    "thursdayTeamLunch": true,
+    "shoppingWeightUnits": [
+      "g",
+      "lbs"
+    ],
+    "budgetTarget": [
+      150,
+      200
+    ]
+  },
+  "nutritionNote": "Approximate net carbs. Food-only totals exclude usual supplements, unconfirmed training snacks and coffee additions. Package labels take priority.",
+  "feedbackNote": "December 4 sage-cream pork and peach crumble are favorites; the peaches included your Truvia brown sugar addition. Feedback guides future flavors without automatically repeating a meal.",
+  "samplePicks": [
+    {
+      "breakfast": "B1",
+      "secondBreakfast": "S1",
+      "elevenses": "E1",
+      "afternoonTea": "T1"
+    },
+    {
+      "breakfast": "B2",
+      "secondBreakfast": "S2",
+      "elevenses": "E2",
+      "afternoonTea": "T2"
+    },
+    {
+      "breakfast": "B3",
+      "secondBreakfast": "S3",
+      "elevenses": "E3",
+      "afternoonTea": "T3"
+    },
+    {
+      "breakfast": "B4",
+      "secondBreakfast": "S4",
+      "elevenses": "E4",
+      "afternoonTea": "T4"
+    },
+    {
+      "breakfast": "B5",
+      "secondBreakfast": "S5",
+      "elevenses": "E5",
+      "afternoonTea": "T5"
+    }
+  ],
+  "jakeLunch": {
+    "id": "w50-jake-lunch",
+    "name": "Smoky garlic chicken bowls",
+    "macros": {
+      "cal": 729.15,
+      "protein": 64.67,
+      "fat": 46.38,
+      "fiber": 3.535,
+      "carbs": 8.975,
+      "totalCarbs": 12.51,
+      "netCarbs": true
+    },
+    "ingredients": [
+      {
+        "item": "Boneless skinless chicken thighs, raw — 1200 g raw",
+        "itemName": "Boneless skinless chicken thighs, raw",
+        "nutritionKey": "Chicken thighs (boneless, skinless)",
+        "quantity": 1200,
+        "unit": "g",
+        "foodKey": "chicken",
+        "personQuantities": {
+          "jake": 1200
+        }
+      },
+      {
+        "item": "Green beans — 400 g",
+        "itemName": "Green beans",
+        "nutritionKey": "Green beans",
+        "quantity": 400,
+        "unit": "g",
+        "foodKey": "beans",
+        "personQuantities": {
+          "jake": 400
+        }
+      },
+      {
+        "item": "Bell pepper — 140 g",
+        "itemName": "Bell pepper",
+        "nutritionKey": "Bell pepper",
+        "quantity": 140,
+        "unit": "g",
+        "foodKey": "pepper",
+        "personQuantities": {
+          "jake": 140
+        }
+      },
+      {
+        "item": "Heavy cream — 140 g",
+        "itemName": "Heavy cream",
+        "nutritionKey": "Heavy cream",
+        "quantity": 140,
+        "unit": "g",
+        "foodKey": "cream",
+        "personQuantities": {
+          "jake": 140
+        }
+      },
+      {
+        "item": "Sour cream — 120 g",
+        "itemName": "Sour cream",
+        "nutritionKey": "Daisy sour cream",
+        "quantity": 120,
+        "unit": "g",
+        "foodKey": "sour",
+        "personQuantities": {
+          "jake": 120
+        }
+      },
+      {
+        "item": "Butter — 56 g",
+        "itemName": "Butter",
+        "nutritionKey": "Butter",
+        "quantity": 56,
+        "unit": "g",
+        "foodKey": "butter",
+        "personQuantities": {
+          "jake": 56
+        }
+      },
+      {
+        "item": "Olive oil — 20 g",
+        "itemName": "Olive oil",
+        "nutritionKey": "Olive oil",
+        "quantity": 20,
+        "unit": "g",
+        "foodKey": "oil",
+        "personQuantities": {
+          "jake": 20
+        }
+      },
+      {
+        "item": "Low-sodium beef broth — 160 g",
+        "itemName": "Low-sodium beef broth",
+        "nutritionKey": "Beef broth",
+        "quantity": 160,
+        "unit": "g",
+        "foodKey": "broth",
+        "personQuantities": {
+          "jake": 160
+        }
+      },
+      {
+        "item": "Jarred minced garlic — 12 g",
+        "itemName": "Jarred minced garlic",
+        "nutritionKey": "Garlic",
+        "quantity": 12,
+        "unit": "g",
+        "foodKey": "garlic",
+        "personQuantities": {
+          "jake": 12
+        }
+      }
+    ],
+    "steps": [
+      "Season 1,200 g chicken with 1 1/2 tsp mild smoked paprika, 3/4 tsp dried oregano, salt and black pepper. Brown in the measured oil in batches; finish to 165°F. Remove and cut into bite-size pieces.",
+      "Cut green beans into bite-size lengths. Steam 4–6 min until just tender, then drain. Melt butter in the chicken pan and soften diced pepper 3–4 min. Add beans, then garlic for the final 30 sec.",
+      "Add broth and cream; simmer until the sauce lightly coats the vegetables. Remove from heat and stir in sour cream. Return chicken and divide all chicken, vegetables and sauce evenly among four containers.",
+      "Follow the fridge/freezer split on page 2. Reheat a thawed container covered, with a splash of water, stirring until 165°F throughout. Add hot sauce to your own serving if wanted."
+    ],
+    "note": "Four containers: Monday–Wednesday and Friday. Thursday is team lunch. No cauliflower or spinach.",
+    "recipeCategory": "Lunch",
+    "foodQuantities": {
+      "chicken": 300,
+      "beans": 100,
+      "pepper": 35,
+      "cream": 35,
+      "sour": 30,
+      "butter": 14,
+      "oil": 5,
+      "broth": 40,
+      "garlic": 3
+    },
+    "batchDays": 4,
+    "servingDays": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "batchQuantities": {
+      "chicken": 1200,
+      "beans": 400,
+      "pepper": 140,
+      "cream": 140,
+      "sour": 120,
+      "butter": 56,
+      "oil": 20,
+      "broth": 160,
+      "garlic": 12
+    },
+    "batchMethodTemplates": [
+      "Season {chicken} g chicken with {paprika} tsp mild smoked paprika, {oregano} tsp dried oregano, salt and pepper. Brown in the measured oil in batches and cook to 165°F. Cut into bite-size pieces.",
+      "Cut green beans into bite-size lengths. Steam 4–6 minutes until just tender, then drain. Melt the measured butter in the chicken pan and soften diced pepper 3–4 minutes. Add beans, then garlic for the final 30 seconds.",
+      "Add the measured broth and cream; simmer until the sauce lightly coats the vegetables. Remove from heat and stir in sour cream. Return chicken and divide all chicken, vegetables and sauce evenly among {count} containers.",
+      "For the planned four-container batch: refrigerate Monday–Wednesday portions; cool and freeze Friday’s portion Sunday. Thaw Friday’s portion in the refrigerator Thursday night. Reheat to 165°F throughout."
+    ]
+  },
+  "jakeSnacks": [
+    {
+      "id": "w50-shake",
+      "name": "Usual shake example",
+      "macros": {
+        "cal": 258.0,
+        "protein": 27.18,
+        "fat": 14.67,
+        "fiber": 0.72,
+        "carbs": 2.55,
+        "totalCarbs": 3.27,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "Whey isolate — 30 g",
+          "itemName": "Whey isolate",
+          "nutritionKey": "Whey protein isolate",
+          "quantity": 30,
+          "unit": "g",
+          "foodKey": "whey",
+          "personQuantities": {
+            "jake": 30
+          }
+        },
+        {
+          "item": "Unsweetened almond milk — 240 g",
+          "itemName": "Unsweetened almond milk",
+          "nutritionKey": "Almond milk (unsweetened)",
+          "quantity": 240,
+          "unit": "g",
+          "foodKey": "almondmilk",
+          "personQuantities": {
+            "jake": 240
+          }
+        },
+        {
+          "item": "Heavy cream — 30 g",
+          "itemName": "Heavy cream",
+          "nutritionKey": "Heavy cream",
+          "quantity": 30,
+          "unit": "g",
+          "foodKey": "cream",
+          "personQuantities": {
+            "jake": 30
+          }
+        }
+      ],
+      "steps": [
+        "Blend until smooth."
+      ],
+      "note": "30 g whey + 240 g unsweetened almond milk + 30 g cream. Groceries include seven servings.",
+      "recipeCategory": "Snack",
+      "foodQuantities": {
+        "whey": 30,
+        "almondmilk": 240,
+        "cream": 30
+      }
+    }
+  ],
+  "jakeSnacksOptional": false,
+  "weekendMiniMeals": [
+    {
+      "id": "w50-weekend-second",
+      "name": "Cottage cheese, pecans & vanilla whey",
+      "macros": {
+        "cal": 290.65,
+        "protein": 26.33,
+        "fat": 17.58,
+        "fiber": 1.44,
+        "carbs": 6.075,
+        "totalCarbs": 7.515,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "4% cottage cheese — 150 g",
+          "itemName": "4% cottage cheese",
+          "nutritionKey": "Cottage cheese 4%",
+          "quantity": 150,
+          "unit": "g",
+          "foodKey": "cottage",
+          "personQuantities": {
+            "laine": 150
+          }
+        },
+        {
+          "item": "Pecans — 15 g",
+          "itemName": "Pecans",
+          "nutritionKey": "Pecans",
+          "quantity": 15,
+          "unit": "g",
+          "foodKey": "pecans",
+          "personQuantities": {
+            "laine": 15
+          }
+        },
+        {
+          "item": "Whey isolate — 10 g",
+          "itemName": "Whey isolate",
+          "nutritionKey": "Whey protein isolate",
+          "quantity": 10,
+          "unit": "g",
+          "foodKey": "whey",
+          "personQuantities": {
+            "laine": 10
+          }
+        }
+      ],
+      "steps": [
+        "Mix whey into cottage cheese; add pecans."
+      ],
+      "note": "One mini-meal for Laine; make a separate serving on each weekend day.",
+      "recipeCategory": "Snack",
+      "foodQuantities": {
+        "cottage": 150,
+        "pecans": 15,
+        "whey": 10
+      }
+    },
+    {
+      "id": "w50-weekend-tea",
+      "name": "Ground-turkey cheddar bites",
+      "macros": {
+        "cal": 232.75,
+        "protein": 20.945,
+        "fat": 16.15,
+        "fiber": 0.0,
+        "carbs": 0.787,
+        "totalCarbs": 0.787,
+        "netCarbs": true
+      },
+      "ingredients": [
+        {
+          "item": "93/7 ground turkey, raw — 80 g raw",
+          "itemName": "93/7 ground turkey, raw",
+          "nutritionKey": "Ground turkey 93/7",
+          "quantity": 80,
+          "unit": "g",
+          "foodKey": "turkey",
+          "personQuantities": {
+            "laine": 80
+          }
+        },
+        {
+          "item": "Block cheddar — 25 g",
+          "itemName": "Block cheddar",
+          "nutritionKey": "Cheddar cheese",
+          "quantity": 25,
+          "unit": "g",
+          "foodKey": "cheddar",
+          "personQuantities": {
+            "laine": 25
+          }
+        },
+        {
+          "item": "Avocado-oil mayo — 2 g",
+          "itemName": "Avocado-oil mayo",
+          "nutritionKey": "Mayonnaise (avocado oil)",
+          "quantity": 2,
+          "unit": "g",
+          "foodKey": "mayo",
+          "personQuantities": {
+            "laine": 2
+          }
+        }
+      ],
+      "steps": [
+        "Form turkey into small patties, cook to 165°F and melt cheddar on top. Serve with the measured mayo."
+      ],
+      "note": "One mini-meal for Laine; make a separate serving on each weekend day.",
+      "recipeCategory": "Snack",
+      "foodQuantities": {
+        "turkey": 80,
+        "cheddar": 25,
+        "mayo": 2
+      }
+    }
+  ],
+  "extras": [],
+  "shopping": {
+    "MEAT, FISH & EGGS": [
+      {
+        "id": "chicken",
+        "display": "Boneless skinless chicken thighs, raw — 2280 g (5.03 lbs). Buy about 5–5.5 lb boneless skinless thighs. Estimated package cost $22.",
+        "itemName": "Boneless skinless chicken thighs, raw",
+        "grams": 2280.0,
+        "lbs": 5.026539577815209,
+        "recipeQuantity": 2280.0,
+        "unit": "g",
+        "package": "Buy about 5–5.5 lb boneless skinless thighs.",
+        "allowance": 22,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "groundchicken",
+        "display": "Plain ground chicken, raw — 200 g (0.44 lbs). Buy 1 × 1 lb pack; freeze the unused part. Estimated package cost $5.",
+        "itemName": "Plain ground chicken, raw",
+        "grams": 200.0,
+        "lbs": 0.44092452436975516,
+        "recipeQuantity": 200.0,
+        "unit": "g",
+        "package": "Buy 1 × 1 lb pack; freeze the unused part.",
+        "allowance": 5,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "pork",
+        "display": "Pork loin, raw — 365 g (0.80 lbs). Buy about 1 lb pork loin for Thursday supper. Estimated package cost $5.",
+        "itemName": "Pork loin, raw",
+        "grams": 365.0,
+        "lbs": 0.8046872569748031,
+        "recipeQuantity": 365.0,
+        "unit": "g",
+        "package": "Buy about 1 lb pork loin for Thursday supper.",
+        "allowance": 5,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "groundpork",
+        "display": "Plain ground pork, raw — 360 g (0.79 lbs). Buy 1 × 1 lb pack; includes breakfasts. No separate sausage pack. Estimated package cost $5.",
+        "itemName": "Plain ground pork, raw",
+        "grams": 360.0,
+        "lbs": 0.7936641438655593,
+        "recipeQuantity": 360.0,
+        "unit": "g",
+        "package": "Buy 1 × 1 lb pack; includes breakfasts. No separate sausage pack.",
+        "allowance": 5,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "turkey",
+        "display": "93/7 ground turkey, raw — 1070 g (2.36 lbs). Buy 3 × 1 lb packs. Estimated package cost $15.",
+        "itemName": "93/7 ground turkey, raw",
+        "grams": 1070.0,
+        "lbs": 2.35894620537819,
+        "recipeQuantity": 1070.0,
+        "unit": "g",
+        "package": "Buy 3 × 1 lb packs.",
+        "allowance": 15,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "beef",
+        "display": "85/15 ground beef, raw — 345 g (0.76 lbs). Buy 1 × 1 lb pack. Estimated package cost $6.",
+        "itemName": "85/15 ground beef, raw",
+        "grams": 345.0,
+        "lbs": 0.7605948045378276,
+        "recipeQuantity": 345.0,
+        "unit": "g",
+        "package": "Buy 1 × 1 lb pack.",
+        "allowance": 6,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "salmon",
+        "display": "Salmon fillet, raw — 335 g (0.74 lbs). Buy about 0.8–1 lb (two portions). Estimated package cost $12.",
+        "itemName": "Salmon fillet, raw",
+        "grams": 335.0,
+        "lbs": 0.7385485783193398,
+        "recipeQuantity": 335.0,
+        "unit": "g",
+        "package": "Buy about 0.8–1 lb (two portions).",
+        "allowance": 12,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "shrimp",
+        "display": "Raw peeled, deveined shrimp — 375 g (0.83 lbs). Buy 1 × 1 lb bag, raw peeled/deveined; weigh thawed and drained. Estimated package cost $11.",
+        "itemName": "Raw peeled, deveined shrimp",
+        "grams": 375.0,
+        "lbs": 0.8267334831932909,
+        "recipeQuantity": 375.0,
+        "unit": "g",
+        "package": "Buy 1 × 1 lb bag, raw peeled/deveined; weigh thawed and drained.",
+        "allowance": 11,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "egg",
+        "display": "Large eggs — 12 eggs; 600 g (1.32 lbs) edible weight. Buy 1 dozen large eggs. Estimated package cost $4.",
+        "itemName": "Large eggs",
+        "grams": 600.0,
+        "lbs": 1.3227735731092654,
+        "recipeQuantity": 12.0,
+        "unit": "egg",
+        "package": "Buy 1 dozen large eggs.",
+        "allowance": 4,
+        "onHand": false,
+        "count": 1
+      }
+    ],
+    "DAIRY & CHILLED": [
+      {
+        "id": "cream",
+        "display": "Heavy cream — 929 g (2.05 lbs). Buy 1 quart (32 fl oz); enough for the listed 929 g. Estimated package cost $6.",
+        "itemName": "Heavy cream",
+        "grams": 929.0,
+        "lbs": 2.0480944156975127,
+        "recipeQuantity": 929.0,
+        "unit": "g",
+        "package": "Buy 1 quart (32 fl oz); enough for the listed 929 g.",
+        "allowance": 6,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "butter",
+        "display": "Butter — 277 g (0.61 lbs). Buy 1 × 1 lb pack. Estimated package cost $5.",
+        "itemName": "Butter",
+        "grams": 277.0,
+        "lbs": 0.6106804662521109,
+        "recipeQuantity": 277.0,
+        "unit": "g",
+        "package": "Buy 1 × 1 lb pack.",
+        "allowance": 5,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "cheddar",
+        "display": "Block cheddar — 407 g (0.90 lbs). Buy 1 × 1 lb block. Estimated package cost $5.",
+        "itemName": "Block cheddar",
+        "grams": 407.0,
+        "lbs": 0.8972814070924517,
+        "recipeQuantity": 407.0,
+        "unit": "g",
+        "package": "Buy 1 × 1 lb block.",
+        "allowance": 5,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "swiss",
+        "display": "Swiss cheese — 170 g (0.37 lbs). Buy 1 × 8 oz pack. Estimated package cost $4.",
+        "itemName": "Swiss cheese",
+        "grams": 170.0,
+        "lbs": 0.37478584571429185,
+        "recipeQuantity": 170.0,
+        "unit": "g",
+        "package": "Buy 1 × 8 oz pack.",
+        "allowance": 4,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "parmesan",
+        "display": "Grated Parmesan — 82 g (0.18 lbs). Buy 1 × 5 oz tub. Estimated package cost $4.",
+        "itemName": "Grated Parmesan",
+        "grams": 82.0,
+        "lbs": 0.1807790549915996,
+        "recipeQuantity": 82.0,
+        "unit": "g",
+        "package": "Buy 1 × 5 oz tub.",
+        "allowance": 4,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "cottage",
+        "display": "4% cottage cheese — 1055 g (2.33 lbs). Buy 1 × 24 oz + 1 × 16 oz tub. Estimated package cost $8.",
+        "itemName": "4% cottage cheese",
+        "grams": 1055.0,
+        "lbs": 2.3258768660504585,
+        "recipeQuantity": 1055.0,
+        "unit": "g",
+        "package": "Buy 1 × 24 oz + 1 × 16 oz tub.",
+        "allowance": 8,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "creamcheese",
+        "display": "Cream cheese — 155 g (0.34 lbs). Buy 1 × 8 oz block. Estimated package cost $3.",
+        "itemName": "Cream cheese",
+        "grams": 155.0,
+        "lbs": 0.34171650638656026,
+        "recipeQuantity": 155.0,
+        "unit": "g",
+        "package": "Buy 1 × 8 oz block.",
+        "allowance": 3,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "sour",
+        "display": "Sour cream — 245 g (0.54 lbs). Buy 1 × 16 oz tub. Estimated package cost $3.",
+        "itemName": "Sour cream",
+        "grams": 245.0,
+        "lbs": 0.54013254235295,
+        "recipeQuantity": 245.0,
+        "unit": "g",
+        "package": "Buy 1 × 16 oz tub.",
+        "allowance": 3,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "yogurt",
+        "display": "Oikos Triple Zero yogurt — 270 g (0.60 lbs). Buy 2 × 150 g cups. Estimated package cost $3.",
+        "itemName": "Oikos Triple Zero yogurt",
+        "grams": 270.0,
+        "lbs": 0.5952481078991695,
+        "recipeQuantity": 270.0,
+        "unit": "g",
+        "package": "Buy 2 × 150 g cups.",
+        "allowance": 3,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "almondmilk",
+        "display": "Unsweetened almond milk — 1680 g (3.70 lbs). Buy 1 half-gallon carton. Estimated package cost $3.",
+        "itemName": "Unsweetened almond milk",
+        "grams": 1680.0,
+        "lbs": 3.703766004705943,
+        "recipeQuantity": 1680.0,
+        "unit": "g",
+        "package": "Buy 1 half-gallon carton.",
+        "allowance": 3,
+        "onHand": false,
+        "count": 1
+      }
+    ],
+    "PRODUCE & FROZEN VEGETABLES": [
+      {
+        "id": "cauli",
+        "display": "Cauliflower — 725 g (1.60 lbs). Buy 2 × 1 lb bags, plain florets/rice. Estimated package cost $5.",
+        "itemName": "Cauliflower",
+        "grams": 725.0,
+        "lbs": 1.5983514008403623,
+        "recipeQuantity": 725.0,
+        "unit": "g",
+        "package": "Buy 2 × 1 lb bags, plain florets/rice.",
+        "allowance": 5,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "broccoli",
+        "display": "Broccoli florets — 470 g (1.04 lbs). Buy 2 × 12 oz bags or equivalent. Estimated package cost $3.",
+        "itemName": "Broccoli florets",
+        "grams": 470.0,
+        "lbs": 1.0361726322689246,
+        "recipeQuantity": 470.0,
+        "unit": "g",
+        "package": "Buy 2 × 12 oz bags or equivalent.",
+        "allowance": 3,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "beans",
+        "display": "Green beans — 610 g (1.34 lbs). Buy 2 × 12–16 oz bags, plain green beans. Estimated package cost $4.",
+        "itemName": "Green beans",
+        "grams": 610.0,
+        "lbs": 1.344819799327753,
+        "recipeQuantity": 610.0,
+        "unit": "g",
+        "package": "Buy 2 × 12–16 oz bags, plain green beans.",
+        "allowance": 4,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "cabbage",
+        "display": "Green cabbage — 270 g (0.60 lbs). Buy 1 small head. Estimated package cost $2.",
+        "itemName": "Green cabbage",
+        "grams": 270.0,
+        "lbs": 0.5952481078991695,
+        "recipeQuantity": 270.0,
+        "unit": "g",
+        "package": "Buy 1 small head.",
+        "allowance": 2,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "zucchini",
+        "display": "Zucchini — 240 g (0.53 lbs). Buy 2 small zucchini; need 240 g. Estimated package cost $2.",
+        "itemName": "Zucchini",
+        "grams": 240.0,
+        "lbs": 0.5291094292437062,
+        "recipeQuantity": 240.0,
+        "unit": "g",
+        "package": "Buy 2 small zucchini; need 240 g.",
+        "allowance": 2,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "pepper",
+        "display": "Bell pepper — 400 g (0.88 lbs). Buy about 3 medium peppers. Estimated package cost $4.",
+        "itemName": "Bell pepper",
+        "grams": 400.0,
+        "lbs": 0.8818490487395103,
+        "recipeQuantity": 400.0,
+        "unit": "g",
+        "package": "Buy about 3 medium peppers.",
+        "allowance": 4,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "cucumber",
+        "display": "Cucumber — 250 g (0.55 lbs). Buy 1 large English cucumber. Estimated package cost $2.",
+        "itemName": "Cucumber",
+        "grams": 250.0,
+        "lbs": 0.5511556554621939,
+        "recipeQuantity": 250.0,
+        "unit": "g",
+        "package": "Buy 1 large English cucumber.",
+        "allowance": 2,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "celery",
+        "display": "Celery — 145 g (0.32 lbs). Buy 1 bunch. Estimated package cost $2.",
+        "itemName": "Celery",
+        "grams": 145.0,
+        "lbs": 0.3196702801680725,
+        "recipeQuantity": 145.0,
+        "unit": "g",
+        "package": "Buy 1 bunch.",
+        "allowance": 2,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "romaine",
+        "display": "Romaine lettuce — 50 g (0.11 lbs). Buy 1 small head or use one heart. Estimated package cost $2.",
+        "itemName": "Romaine lettuce",
+        "grams": 50.0,
+        "lbs": 0.11023113109243879,
+        "recipeQuantity": 50.0,
+        "unit": "g",
+        "package": "Buy 1 small head or use one heart.",
+        "allowance": 2,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "mushrooms",
+        "display": "Mushrooms (Jake only) — 100 g (0.22 lbs). Buy 1 × 8 oz pack; Jake’s portion only. Estimated package cost $3.",
+        "itemName": "Mushrooms (Jake only)",
+        "grams": 100.0,
+        "lbs": 0.22046226218487758,
+        "recipeQuantity": 100.0,
+        "unit": "g",
+        "package": "Buy 1 × 8 oz pack; Jake’s portion only.",
+        "allowance": 3,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "asparagus",
+        "display": "Asparagus — 180 g (0.40 lbs). Buy 1 bunch. Estimated package cost $4.",
+        "itemName": "Asparagus",
+        "grams": 180.0,
+        "lbs": 0.39683207193277964,
+        "recipeQuantity": 180.0,
+        "unit": "g",
+        "package": "Buy 1 bunch.",
+        "allowance": 4,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "garlic",
+        "display": "Jarred minced garlic — 52 g (0.11 lbs). Use your jar; buy a small jar only if low. On hand; $0 budgeted.",
+        "itemName": "Jarred minced garlic",
+        "grams": 52.0,
+        "lbs": 0.11464037633613634,
+        "recipeQuantity": 52.0,
+        "unit": "g",
+        "package": "Use your jar; buy a small jar only if low.",
+        "allowance": 0,
+        "onHand": true,
+        "count": 1
+      },
+      {
+        "id": "lemon",
+        "display": "Lemon juice — 65 g (0.14 lbs). Buy 3 lemons or use bottled juice. Estimated package cost $2.",
+        "itemName": "Lemon juice",
+        "grams": 65.0,
+        "lbs": 0.1433004704201704,
+        "recipeQuantity": 65.0,
+        "unit": "g",
+        "package": "Buy 3 lemons or use bottled juice.",
+        "allowance": 2,
+        "onHand": false,
+        "count": 1
+      }
+    ],
+    "PANTRY / CHECK BEFORE BUYING": [
+      {
+        "id": "pecans",
+        "display": "Pecans — 130 g (0.29 lbs). Buy/check one 6 oz bag. Estimated package cost $6.",
+        "itemName": "Pecans",
+        "grams": 130.0,
+        "lbs": 0.2866009408403408,
+        "recipeQuantity": 130.0,
+        "unit": "g",
+        "package": "Buy/check one 6 oz bag.",
+        "allowance": 6,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "flour",
+        "display": "Almond flour — 43 g (0.09 lbs). Pantry: at least 43 g. On hand; $0 budgeted.",
+        "itemName": "Almond flour",
+        "grams": 43.0,
+        "lbs": 0.09479877273949736,
+        "recipeQuantity": 43.0,
+        "unit": "g",
+        "package": "Pantry: at least 43 g.",
+        "allowance": 0,
+        "onHand": true,
+        "count": 1
+      },
+      {
+        "id": "whey",
+        "display": "Whey isolate — 284 g (0.63 lbs). Pantry: see exact total; vanilla for Laine’s bowls. On hand; $0 budgeted.",
+        "itemName": "Whey isolate",
+        "grams": 284.0,
+        "lbs": 0.6261128246050524,
+        "recipeQuantity": 284.0,
+        "unit": "g",
+        "package": "Pantry: see exact total; vanilla for Laine’s bowls.",
+        "allowance": 0,
+        "onHand": true,
+        "count": 1
+      },
+      {
+        "id": "oil",
+        "display": "Olive oil — 83.5 g (0.18 lbs). Pantry: olive oil. On hand; $0 budgeted.",
+        "itemName": "Olive oil",
+        "grams": 83.5,
+        "lbs": 0.18408598892437278,
+        "recipeQuantity": 83.5,
+        "unit": "g",
+        "package": "Pantry: olive oil.",
+        "allowance": 0,
+        "onHand": true,
+        "count": 1
+      },
+      {
+        "id": "mayo",
+        "display": "Avocado-oil mayo — 58 g (0.13 lbs). Pantry: avocado-oil mayo. On hand; $0 budgeted.",
+        "itemName": "Avocado-oil mayo",
+        "grams": 58.0,
+        "lbs": 0.12786811206722898,
+        "recipeQuantity": 58.0,
+        "unit": "g",
+        "package": "Pantry: avocado-oil mayo.",
+        "allowance": 0,
+        "onHand": true,
+        "count": 1
+      },
+      {
+        "id": "mustard",
+        "display": "Dijon mustard — 37.5 g (0.08 lbs). Pantry: Dijon mustard. On hand; $0 budgeted.",
+        "itemName": "Dijon mustard",
+        "grams": 37.5,
+        "lbs": 0.08267334831932908,
+        "recipeQuantity": 37.5,
+        "unit": "g",
+        "package": "Pantry: Dijon mustard.",
+        "allowance": 0,
+        "onHand": true,
+        "count": 1
+      },
+      {
+        "id": "broth",
+        "display": "Low-sodium beef broth — 805 g (1.77 lbs). Buy 1 × 32 fl oz carton or equivalent prepared broth. Estimated package cost $3.",
+        "itemName": "Low-sodium beef broth",
+        "grams": 805.0,
+        "lbs": 1.7747212105882644,
+        "recipeQuantity": 805.0,
+        "unit": "g",
+        "package": "Buy 1 × 32 fl oz carton or equivalent prepared broth.",
+        "allowance": 3,
+        "onHand": false,
+        "count": 1
+      },
+      {
+        "id": "almondbutter",
+        "display": "Almond butter — 62 g (0.14 lbs). Pantry: plain almond butter. On hand; $0 budgeted.",
+        "itemName": "Almond butter",
+        "grams": 62.0,
+        "lbs": 0.1366866025546241,
+        "recipeQuantity": 62.0,
+        "unit": "g",
+        "package": "Pantry: plain almond butter.",
+        "allowance": 0,
+        "onHand": true,
+        "count": 1
+      },
+      {
+        "id": "cocoa",
+        "display": "Unsweetened cocoa powder — 10 g (0.02 lbs). Pantry: unsweetened cocoa, at least 10 g. On hand; $0 budgeted.",
+        "itemName": "Unsweetened cocoa powder",
+        "grams": 10.0,
+        "lbs": 0.022046226218487758,
+        "recipeQuantity": 10.0,
+        "unit": "g",
+        "package": "Pantry: unsweetened cocoa, at least 10 g.",
+        "allowance": 0,
+        "onHand": true,
+        "count": 1
+      },
+      {
+        "id": "vanilla",
+        "display": "Vanilla extract — 2.1 g (0.005 lbs). Pantry: vanilla extract, about 1/2 tsp. On hand; $0 budgeted.",
+        "itemName": "Vanilla extract",
+        "grams": 2.1,
+        "lbs": 0.004629707505882429,
+        "recipeQuantity": 2.1,
+        "unit": "g",
+        "package": "Pantry: vanilla extract, about 1/2 tsp.",
+        "allowance": 0,
+        "onHand": true,
+        "count": 1
+      }
+    ]
+  },
+  "shoppingItems": [
+    {
+      "id": "chicken",
+      "display": "Boneless skinless chicken thighs, raw — 2280 g (5.03 lbs). Buy about 5–5.5 lb boneless skinless thighs. Estimated package cost $22.",
+      "itemName": "Boneless skinless chicken thighs, raw",
+      "grams": 2280.0,
+      "lbs": 5.026539577815209,
+      "recipeQuantity": 2280.0,
+      "unit": "g",
+      "package": "Buy about 5–5.5 lb boneless skinless thighs.",
+      "allowance": 22,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "groundchicken",
+      "display": "Plain ground chicken, raw — 200 g (0.44 lbs). Buy 1 × 1 lb pack; freeze the unused part. Estimated package cost $5.",
+      "itemName": "Plain ground chicken, raw",
+      "grams": 200.0,
+      "lbs": 0.44092452436975516,
+      "recipeQuantity": 200.0,
+      "unit": "g",
+      "package": "Buy 1 × 1 lb pack; freeze the unused part.",
+      "allowance": 5,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "pork",
+      "display": "Pork loin, raw — 365 g (0.80 lbs). Buy about 1 lb pork loin for Thursday supper. Estimated package cost $5.",
+      "itemName": "Pork loin, raw",
+      "grams": 365.0,
+      "lbs": 0.8046872569748031,
+      "recipeQuantity": 365.0,
+      "unit": "g",
+      "package": "Buy about 1 lb pork loin for Thursday supper.",
+      "allowance": 5,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "groundpork",
+      "display": "Plain ground pork, raw — 360 g (0.79 lbs). Buy 1 × 1 lb pack; includes breakfasts. No separate sausage pack. Estimated package cost $5.",
+      "itemName": "Plain ground pork, raw",
+      "grams": 360.0,
+      "lbs": 0.7936641438655593,
+      "recipeQuantity": 360.0,
+      "unit": "g",
+      "package": "Buy 1 × 1 lb pack; includes breakfasts. No separate sausage pack.",
+      "allowance": 5,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "turkey",
+      "display": "93/7 ground turkey, raw — 1070 g (2.36 lbs). Buy 3 × 1 lb packs. Estimated package cost $15.",
+      "itemName": "93/7 ground turkey, raw",
+      "grams": 1070.0,
+      "lbs": 2.35894620537819,
+      "recipeQuantity": 1070.0,
+      "unit": "g",
+      "package": "Buy 3 × 1 lb packs.",
+      "allowance": 15,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "beef",
+      "display": "85/15 ground beef, raw — 345 g (0.76 lbs). Buy 1 × 1 lb pack. Estimated package cost $6.",
+      "itemName": "85/15 ground beef, raw",
+      "grams": 345.0,
+      "lbs": 0.7605948045378276,
+      "recipeQuantity": 345.0,
+      "unit": "g",
+      "package": "Buy 1 × 1 lb pack.",
+      "allowance": 6,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "salmon",
+      "display": "Salmon fillet, raw — 335 g (0.74 lbs). Buy about 0.8–1 lb (two portions). Estimated package cost $12.",
+      "itemName": "Salmon fillet, raw",
+      "grams": 335.0,
+      "lbs": 0.7385485783193398,
+      "recipeQuantity": 335.0,
+      "unit": "g",
+      "package": "Buy about 0.8–1 lb (two portions).",
+      "allowance": 12,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "shrimp",
+      "display": "Raw peeled, deveined shrimp — 375 g (0.83 lbs). Buy 1 × 1 lb bag, raw peeled/deveined; weigh thawed and drained. Estimated package cost $11.",
+      "itemName": "Raw peeled, deveined shrimp",
+      "grams": 375.0,
+      "lbs": 0.8267334831932909,
+      "recipeQuantity": 375.0,
+      "unit": "g",
+      "package": "Buy 1 × 1 lb bag, raw peeled/deveined; weigh thawed and drained.",
+      "allowance": 11,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "egg",
+      "display": "Large eggs — 12 eggs; 600 g (1.32 lbs) edible weight. Buy 1 dozen large eggs. Estimated package cost $4.",
+      "itemName": "Large eggs",
+      "grams": 600.0,
+      "lbs": 1.3227735731092654,
+      "recipeQuantity": 12.0,
+      "unit": "egg",
+      "package": "Buy 1 dozen large eggs.",
+      "allowance": 4,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "cream",
+      "display": "Heavy cream — 929 g (2.05 lbs). Buy 1 quart (32 fl oz); enough for the listed 929 g. Estimated package cost $6.",
+      "itemName": "Heavy cream",
+      "grams": 929.0,
+      "lbs": 2.0480944156975127,
+      "recipeQuantity": 929.0,
+      "unit": "g",
+      "package": "Buy 1 quart (32 fl oz); enough for the listed 929 g.",
+      "allowance": 6,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "butter",
+      "display": "Butter — 277 g (0.61 lbs). Buy 1 × 1 lb pack. Estimated package cost $5.",
+      "itemName": "Butter",
+      "grams": 277.0,
+      "lbs": 0.6106804662521109,
+      "recipeQuantity": 277.0,
+      "unit": "g",
+      "package": "Buy 1 × 1 lb pack.",
+      "allowance": 5,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "cheddar",
+      "display": "Block cheddar — 407 g (0.90 lbs). Buy 1 × 1 lb block. Estimated package cost $5.",
+      "itemName": "Block cheddar",
+      "grams": 407.0,
+      "lbs": 0.8972814070924517,
+      "recipeQuantity": 407.0,
+      "unit": "g",
+      "package": "Buy 1 × 1 lb block.",
+      "allowance": 5,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "swiss",
+      "display": "Swiss cheese — 170 g (0.37 lbs). Buy 1 × 8 oz pack. Estimated package cost $4.",
+      "itemName": "Swiss cheese",
+      "grams": 170.0,
+      "lbs": 0.37478584571429185,
+      "recipeQuantity": 170.0,
+      "unit": "g",
+      "package": "Buy 1 × 8 oz pack.",
+      "allowance": 4,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "parmesan",
+      "display": "Grated Parmesan — 82 g (0.18 lbs). Buy 1 × 5 oz tub. Estimated package cost $4.",
+      "itemName": "Grated Parmesan",
+      "grams": 82.0,
+      "lbs": 0.1807790549915996,
+      "recipeQuantity": 82.0,
+      "unit": "g",
+      "package": "Buy 1 × 5 oz tub.",
+      "allowance": 4,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "cottage",
+      "display": "4% cottage cheese — 1055 g (2.33 lbs). Buy 1 × 24 oz + 1 × 16 oz tub. Estimated package cost $8.",
+      "itemName": "4% cottage cheese",
+      "grams": 1055.0,
+      "lbs": 2.3258768660504585,
+      "recipeQuantity": 1055.0,
+      "unit": "g",
+      "package": "Buy 1 × 24 oz + 1 × 16 oz tub.",
+      "allowance": 8,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "creamcheese",
+      "display": "Cream cheese — 155 g (0.34 lbs). Buy 1 × 8 oz block. Estimated package cost $3.",
+      "itemName": "Cream cheese",
+      "grams": 155.0,
+      "lbs": 0.34171650638656026,
+      "recipeQuantity": 155.0,
+      "unit": "g",
+      "package": "Buy 1 × 8 oz block.",
+      "allowance": 3,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "sour",
+      "display": "Sour cream — 245 g (0.54 lbs). Buy 1 × 16 oz tub. Estimated package cost $3.",
+      "itemName": "Sour cream",
+      "grams": 245.0,
+      "lbs": 0.54013254235295,
+      "recipeQuantity": 245.0,
+      "unit": "g",
+      "package": "Buy 1 × 16 oz tub.",
+      "allowance": 3,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "yogurt",
+      "display": "Oikos Triple Zero yogurt — 270 g (0.60 lbs). Buy 2 × 150 g cups. Estimated package cost $3.",
+      "itemName": "Oikos Triple Zero yogurt",
+      "grams": 270.0,
+      "lbs": 0.5952481078991695,
+      "recipeQuantity": 270.0,
+      "unit": "g",
+      "package": "Buy 2 × 150 g cups.",
+      "allowance": 3,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "almondmilk",
+      "display": "Unsweetened almond milk — 1680 g (3.70 lbs). Buy 1 half-gallon carton. Estimated package cost $3.",
+      "itemName": "Unsweetened almond milk",
+      "grams": 1680.0,
+      "lbs": 3.703766004705943,
+      "recipeQuantity": 1680.0,
+      "unit": "g",
+      "package": "Buy 1 half-gallon carton.",
+      "allowance": 3,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "cauli",
+      "display": "Cauliflower — 725 g (1.60 lbs). Buy 2 × 1 lb bags, plain florets/rice. Estimated package cost $5.",
+      "itemName": "Cauliflower",
+      "grams": 725.0,
+      "lbs": 1.5983514008403623,
+      "recipeQuantity": 725.0,
+      "unit": "g",
+      "package": "Buy 2 × 1 lb bags, plain florets/rice.",
+      "allowance": 5,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "broccoli",
+      "display": "Broccoli florets — 470 g (1.04 lbs). Buy 2 × 12 oz bags or equivalent. Estimated package cost $3.",
+      "itemName": "Broccoli florets",
+      "grams": 470.0,
+      "lbs": 1.0361726322689246,
+      "recipeQuantity": 470.0,
+      "unit": "g",
+      "package": "Buy 2 × 12 oz bags or equivalent.",
+      "allowance": 3,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "beans",
+      "display": "Green beans — 610 g (1.34 lbs). Buy 2 × 12–16 oz bags, plain green beans. Estimated package cost $4.",
+      "itemName": "Green beans",
+      "grams": 610.0,
+      "lbs": 1.344819799327753,
+      "recipeQuantity": 610.0,
+      "unit": "g",
+      "package": "Buy 2 × 12–16 oz bags, plain green beans.",
+      "allowance": 4,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "cabbage",
+      "display": "Green cabbage — 270 g (0.60 lbs). Buy 1 small head. Estimated package cost $2.",
+      "itemName": "Green cabbage",
+      "grams": 270.0,
+      "lbs": 0.5952481078991695,
+      "recipeQuantity": 270.0,
+      "unit": "g",
+      "package": "Buy 1 small head.",
+      "allowance": 2,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "zucchini",
+      "display": "Zucchini — 240 g (0.53 lbs). Buy 2 small zucchini; need 240 g. Estimated package cost $2.",
+      "itemName": "Zucchini",
+      "grams": 240.0,
+      "lbs": 0.5291094292437062,
+      "recipeQuantity": 240.0,
+      "unit": "g",
+      "package": "Buy 2 small zucchini; need 240 g.",
+      "allowance": 2,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "pepper",
+      "display": "Bell pepper — 400 g (0.88 lbs). Buy about 3 medium peppers. Estimated package cost $4.",
+      "itemName": "Bell pepper",
+      "grams": 400.0,
+      "lbs": 0.8818490487395103,
+      "recipeQuantity": 400.0,
+      "unit": "g",
+      "package": "Buy about 3 medium peppers.",
+      "allowance": 4,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "cucumber",
+      "display": "Cucumber — 250 g (0.55 lbs). Buy 1 large English cucumber. Estimated package cost $2.",
+      "itemName": "Cucumber",
+      "grams": 250.0,
+      "lbs": 0.5511556554621939,
+      "recipeQuantity": 250.0,
+      "unit": "g",
+      "package": "Buy 1 large English cucumber.",
+      "allowance": 2,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "celery",
+      "display": "Celery — 145 g (0.32 lbs). Buy 1 bunch. Estimated package cost $2.",
+      "itemName": "Celery",
+      "grams": 145.0,
+      "lbs": 0.3196702801680725,
+      "recipeQuantity": 145.0,
+      "unit": "g",
+      "package": "Buy 1 bunch.",
+      "allowance": 2,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "romaine",
+      "display": "Romaine lettuce — 50 g (0.11 lbs). Buy 1 small head or use one heart. Estimated package cost $2.",
+      "itemName": "Romaine lettuce",
+      "grams": 50.0,
+      "lbs": 0.11023113109243879,
+      "recipeQuantity": 50.0,
+      "unit": "g",
+      "package": "Buy 1 small head or use one heart.",
+      "allowance": 2,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "mushrooms",
+      "display": "Mushrooms (Jake only) — 100 g (0.22 lbs). Buy 1 × 8 oz pack; Jake’s portion only. Estimated package cost $3.",
+      "itemName": "Mushrooms (Jake only)",
+      "grams": 100.0,
+      "lbs": 0.22046226218487758,
+      "recipeQuantity": 100.0,
+      "unit": "g",
+      "package": "Buy 1 × 8 oz pack; Jake’s portion only.",
+      "allowance": 3,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "asparagus",
+      "display": "Asparagus — 180 g (0.40 lbs). Buy 1 bunch. Estimated package cost $4.",
+      "itemName": "Asparagus",
+      "grams": 180.0,
+      "lbs": 0.39683207193277964,
+      "recipeQuantity": 180.0,
+      "unit": "g",
+      "package": "Buy 1 bunch.",
+      "allowance": 4,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "garlic",
+      "display": "Jarred minced garlic — 52 g (0.11 lbs). Use your jar; buy a small jar only if low. On hand; $0 budgeted.",
+      "itemName": "Jarred minced garlic",
+      "grams": 52.0,
+      "lbs": 0.11464037633613634,
+      "recipeQuantity": 52.0,
+      "unit": "g",
+      "package": "Use your jar; buy a small jar only if low.",
+      "allowance": 0,
+      "onHand": true,
+      "count": 1
+    },
+    {
+      "id": "lemon",
+      "display": "Lemon juice — 65 g (0.14 lbs). Buy 3 lemons or use bottled juice. Estimated package cost $2.",
+      "itemName": "Lemon juice",
+      "grams": 65.0,
+      "lbs": 0.1433004704201704,
+      "recipeQuantity": 65.0,
+      "unit": "g",
+      "package": "Buy 3 lemons or use bottled juice.",
+      "allowance": 2,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "pecans",
+      "display": "Pecans — 130 g (0.29 lbs). Buy/check one 6 oz bag. Estimated package cost $6.",
+      "itemName": "Pecans",
+      "grams": 130.0,
+      "lbs": 0.2866009408403408,
+      "recipeQuantity": 130.0,
+      "unit": "g",
+      "package": "Buy/check one 6 oz bag.",
+      "allowance": 6,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "flour",
+      "display": "Almond flour — 43 g (0.09 lbs). Pantry: at least 43 g. On hand; $0 budgeted.",
+      "itemName": "Almond flour",
+      "grams": 43.0,
+      "lbs": 0.09479877273949736,
+      "recipeQuantity": 43.0,
+      "unit": "g",
+      "package": "Pantry: at least 43 g.",
+      "allowance": 0,
+      "onHand": true,
+      "count": 1
+    },
+    {
+      "id": "whey",
+      "display": "Whey isolate — 284 g (0.63 lbs). Pantry: see exact total; vanilla for Laine’s bowls. On hand; $0 budgeted.",
+      "itemName": "Whey isolate",
+      "grams": 284.0,
+      "lbs": 0.6261128246050524,
+      "recipeQuantity": 284.0,
+      "unit": "g",
+      "package": "Pantry: see exact total; vanilla for Laine’s bowls.",
+      "allowance": 0,
+      "onHand": true,
+      "count": 1
+    },
+    {
+      "id": "oil",
+      "display": "Olive oil — 83.5 g (0.18 lbs). Pantry: olive oil. On hand; $0 budgeted.",
+      "itemName": "Olive oil",
+      "grams": 83.5,
+      "lbs": 0.18408598892437278,
+      "recipeQuantity": 83.5,
+      "unit": "g",
+      "package": "Pantry: olive oil.",
+      "allowance": 0,
+      "onHand": true,
+      "count": 1
+    },
+    {
+      "id": "mayo",
+      "display": "Avocado-oil mayo — 58 g (0.13 lbs). Pantry: avocado-oil mayo. On hand; $0 budgeted.",
+      "itemName": "Avocado-oil mayo",
+      "grams": 58.0,
+      "lbs": 0.12786811206722898,
+      "recipeQuantity": 58.0,
+      "unit": "g",
+      "package": "Pantry: avocado-oil mayo.",
+      "allowance": 0,
+      "onHand": true,
+      "count": 1
+    },
+    {
+      "id": "mustard",
+      "display": "Dijon mustard — 37.5 g (0.08 lbs). Pantry: Dijon mustard. On hand; $0 budgeted.",
+      "itemName": "Dijon mustard",
+      "grams": 37.5,
+      "lbs": 0.08267334831932908,
+      "recipeQuantity": 37.5,
+      "unit": "g",
+      "package": "Pantry: Dijon mustard.",
+      "allowance": 0,
+      "onHand": true,
+      "count": 1
+    },
+    {
+      "id": "broth",
+      "display": "Low-sodium beef broth — 805 g (1.77 lbs). Buy 1 × 32 fl oz carton or equivalent prepared broth. Estimated package cost $3.",
+      "itemName": "Low-sodium beef broth",
+      "grams": 805.0,
+      "lbs": 1.7747212105882644,
+      "recipeQuantity": 805.0,
+      "unit": "g",
+      "package": "Buy 1 × 32 fl oz carton or equivalent prepared broth.",
+      "allowance": 3,
+      "onHand": false,
+      "count": 1
+    },
+    {
+      "id": "almondbutter",
+      "display": "Almond butter — 62 g (0.14 lbs). Pantry: plain almond butter. On hand; $0 budgeted.",
+      "itemName": "Almond butter",
+      "grams": 62.0,
+      "lbs": 0.1366866025546241,
+      "recipeQuantity": 62.0,
+      "unit": "g",
+      "package": "Pantry: plain almond butter.",
+      "allowance": 0,
+      "onHand": true,
+      "count": 1
+    },
+    {
+      "id": "cocoa",
+      "display": "Unsweetened cocoa powder — 10 g (0.02 lbs). Pantry: unsweetened cocoa, at least 10 g. On hand; $0 budgeted.",
+      "itemName": "Unsweetened cocoa powder",
+      "grams": 10.0,
+      "lbs": 0.022046226218487758,
+      "recipeQuantity": 10.0,
+      "unit": "g",
+      "package": "Pantry: unsweetened cocoa, at least 10 g.",
+      "allowance": 0,
+      "onHand": true,
+      "count": 1
+    },
+    {
+      "id": "vanilla",
+      "display": "Vanilla extract — 2.1 g (0.005 lbs). Pantry: vanilla extract, about 1/2 tsp. On hand; $0 budgeted.",
+      "itemName": "Vanilla extract",
+      "grams": 2.1,
+      "lbs": 0.004629707505882429,
+      "recipeQuantity": 2.1,
+      "unit": "g",
+      "package": "Pantry: vanilla extract, about 1/2 tsp.",
+      "allowance": 0,
+      "onHand": true,
+      "count": 1
+    }
+  ],
+  "shoppingSeasonings": "Mild smoked paprika, cumin, oregano, thyme, dill, parsley, rosemary, basil, cinnamon, salt, black pepper and cup-for-cup monk fruit/erythritol blend.",
+  "budget": {
+    "targetLow": 150,
+    "targetHigh": 200,
+    "smallOverage": 205,
+    "packageCart": 173,
+    "buffer": 20,
+    "workingEstimate": 193,
+    "categoryAllowances": {
+      "MEAT, FISH & EGGS": 85,
+      "DAIRY & CHILLED": 44,
+      "PRODUCE & FROZEN VEGETABLES": 35,
+      "PANTRY / CHECK BEFORE BUYING": 9
+    },
+    "basis": "Whole-package planning allowances, before rewards; not a verified local checkout quote. Whey and the other items marked on hand are already stocked. The usual separate pretraining snack, coffee, Thursday team lunch and nonfood items are additional.",
+    "packageSavings": "One ground-pork pack covers daytime mini-meals and weekend breakfasts; one quart cream, one pound cheddar, a dozen eggs, two yogurt cups, one cucumber and one broth carton."
+  },
+  "dailySupplements": {
+    "jake": [
+      {
+        "name": "One A Day Men's Multi",
+        "nutritionKey": "One A Day Men's Multi",
+        "desc": "1 tablet daily with food."
+      }
+    ],
+    "laine": [
+      {
+        "name": "One A Day Women's Multi",
+        "nutritionKey": "One A Day Women's Multi",
+        "desc": "1 tablet daily with food."
+      }
+    ]
+  },
+  "nutritionDays": {
+    "jake": [
+      {
+        "day": "Monday",
+        "date": "2026-12-07",
+        "meals": [
+          {
+            "name": "Lemon-Parmesan chicken & roasted broccoli",
+            "macros": {
+              "cal": 796.9,
+              "protein": 73.56,
+              "fat": 50.3,
+              "fiber": 3.74,
+              "carbs": 9.92,
+              "totalCarbs": 13.66,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Usual shake example",
+            "macros": {
+              "cal": 258.0,
+              "protein": 27.18,
+              "fat": 14.67,
+              "fiber": 0.72,
+              "carbs": 2.55,
+              "totalCarbs": 3.27,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Smoky garlic chicken bowls",
+            "macros": {
+              "cal": 729.15,
+              "protein": 64.67,
+              "fat": 46.38,
+              "fiber": 3.535,
+              "carbs": 8.975,
+              "totalCarbs": 12.51,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": false,
+        "note": "Usual extra training snacks and coffee additions are uncounted."
+      },
+      {
+        "day": "Tuesday",
+        "date": "2026-12-08",
+        "meals": [
+          {
+            "name": "Mild turkey fajita bowls & citrus crema",
+            "macros": {
+              "cal": 826.7452,
+              "protein": 64.539,
+              "fat": 56.8238,
+              "fiber": 3.865,
+              "carbs": 10.4817,
+              "totalCarbs": 14.3467,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Usual shake example",
+            "macros": {
+              "cal": 258.0,
+              "protein": 27.18,
+              "fat": 14.67,
+              "fiber": 0.72,
+              "carbs": 2.55,
+              "totalCarbs": 3.27,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Smoky garlic chicken bowls",
+            "macros": {
+              "cal": 729.15,
+              "protein": 64.67,
+              "fat": 46.38,
+              "fiber": 3.535,
+              "carbs": 8.975,
+              "totalCarbs": 12.51,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": false,
+        "note": "Usual extra training snacks and coffee additions are uncounted."
+      },
+      {
+        "day": "Wednesday",
+        "date": "2026-12-09",
+        "meals": [
+          {
+            "name": "Dill-butter salmon & lemon green beans",
+            "macros": {
+              "cal": 803.8429,
+              "protein": 53.6486,
+              "fat": 57.5657,
+              "fiber": 3.88,
+              "carbs": 8.72,
+              "totalCarbs": 12.6,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Usual shake example",
+            "macros": {
+              "cal": 258.0,
+              "protein": 27.18,
+              "fat": 14.67,
+              "fiber": 0.72,
+              "carbs": 2.55,
+              "totalCarbs": 3.27,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Smoky garlic chicken bowls",
+            "macros": {
+              "cal": 729.15,
+              "protein": 64.67,
+              "fat": 46.38,
+              "fiber": 3.535,
+              "carbs": 8.975,
+              "totalCarbs": 12.51,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": false,
+        "note": "Usual extra training snacks and coffee additions are uncounted."
+      },
+      {
+        "day": "Thursday",
+        "date": "2026-12-10",
+        "meals": [
+          {
+            "name": "Pork medallions, Dijon cream & browned cabbage",
+            "macros": {
+              "cal": 739.2714,
+              "protein": 63.1843,
+              "fat": 48.6529,
+              "fiber": 4.17,
+              "carbs": 7.65,
+              "totalCarbs": 11.82,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Usual shake example",
+            "macros": {
+              "cal": 258.0,
+              "protein": 27.18,
+              "fat": 14.67,
+              "fiber": 0.72,
+              "carbs": 2.55,
+              "totalCarbs": 3.27,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": false,
+        "note": "Thursday team lunch is uncounted. Usual extra training snacks and coffee additions are uncounted."
+      },
+      {
+        "day": "Friday",
+        "date": "2026-12-11",
+        "meals": [
+          {
+            "name": "Garlic-butter shrimp, Parmesan mash & asparagus",
+            "macros": {
+              "cal": 705.281,
+              "protein": 78.9629,
+              "fat": 41.1486,
+              "fiber": 4.62,
+              "carbs": 8.1733,
+              "totalCarbs": 12.7933,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Usual shake example",
+            "macros": {
+              "cal": 258.0,
+              "protein": 27.18,
+              "fat": 14.67,
+              "fiber": 0.72,
+              "carbs": 2.55,
+              "totalCarbs": 3.27,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Smoky garlic chicken bowls",
+            "macros": {
+              "cal": 729.15,
+              "protein": 64.67,
+              "fat": 46.38,
+              "fiber": 3.535,
+              "carbs": 8.975,
+              "totalCarbs": 12.51,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Chocolate-almond cheesecake pots",
+            "macros": {
+              "cal": 300.8483,
+              "protein": 11.049,
+              "fat": 26.6798,
+              "fiber": 2.675,
+              "carbs": 6.5715,
+              "totalCarbs": 9.2465,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": false,
+        "note": "Usual extra training snacks and coffee additions are uncounted."
+      },
+      {
+        "day": "Saturday",
+        "date": "2026-12-12",
+        "meals": [
+          {
+            "name": "Burger steaks, pan cream & cauliflower mash",
+            "macros": {
+              "cal": 915.3714,
+              "protein": 54.4143,
+              "fat": 70.6829,
+              "fiber": 4.14,
+              "carbs": 9.12,
+              "totalCarbs": 13.26,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Usual shake example",
+            "macros": {
+              "cal": 258.0,
+              "protein": 27.18,
+              "fat": 14.67,
+              "fiber": 0.72,
+              "carbs": 2.55,
+              "totalCarbs": 3.27,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Herbed pork-cheddar scramble",
+            "macros": {
+              "cal": 438.9786,
+              "protein": 27.8887,
+              "fat": 35.0711,
+              "fiber": 0.0,
+              "carbs": 0.775,
+              "totalCarbs": 0.775,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Creamy broccoli-cheddar & ground turkey",
+            "macros": {
+              "cal": 681.5039,
+              "protein": 47.4161,
+              "fat": 49.529,
+              "fiber": 4.1922,
+              "carbs": 11.488,
+              "totalCarbs": 15.6803,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": false,
+        "note": "Usual extra training snacks and coffee additions are uncounted."
+      },
+      {
+        "day": "Sunday",
+        "date": "2026-12-13",
+        "meals": [
+          {
+            "name": "Garlic-rosemary chicken & golden zucchini",
+            "macros": {
+              "cal": 718.2548,
+              "protein": 63.7693,
+              "fat": 47.7329,
+              "fiber": 1.9333,
+              "carbs": 5.95,
+              "totalCarbs": 7.8833,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Usual shake example",
+            "macros": {
+              "cal": 258.0,
+              "protein": 27.18,
+              "fat": 14.67,
+              "fiber": 0.72,
+              "carbs": 2.55,
+              "totalCarbs": 3.27,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Almond waffles with yogurt cream",
+            "macros": {
+              "cal": 450.6643,
+              "protein": 27.2529,
+              "fat": 34.5486,
+              "fiber": 2.675,
+              "carbs": 6.455,
+              "totalCarbs": 9.13,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Roasted pepper, chicken & Parmesan cream soup",
+            "macros": {
+              "cal": 607.8426,
+              "protein": 51.1375,
+              "fat": 38.2593,
+              "fiber": 4.0781,
+              "carbs": 11.6684,
+              "totalCarbs": 15.7466,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": false,
+        "note": "Usual extra training snacks and coffee additions are uncounted."
+      }
+    ],
+    "laine": [
+      {
+        "day": "Monday",
+        "date": "2026-12-07",
+        "meals": [
+          {
+            "name": "Lemon-Parmesan chicken & roasted broccoli",
+            "macros": {
+              "cal": 329.6,
+              "protein": 24.766,
+              "fat": 23.07,
+              "fiber": 1.87,
+              "carbs": 4.946,
+              "totalCarbs": 6.816,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Ground pork, egg & cheddar",
+            "macros": {
+              "cal": 307.0929,
+              "protein": 18.5056,
+              "fat": 25.0117,
+              "fiber": 0.0,
+              "carbs": 0.775,
+              "totalCarbs": 0.775,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Cinnamon-vanilla cottage cheese",
+            "macros": {
+              "cal": 324.02,
+              "protein": 21.704,
+              "fat": 24.07,
+              "fiber": 2.112,
+              "carbs": 4.956,
+              "totalCarbs": 7.068,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Lemon-herb ground chicken jar",
+            "macros": {
+              "cal": 343.9167,
+              "protein": 19.015,
+              "fat": 28.925,
+              "fiber": 1.885,
+              "carbs": 1.5613,
+              "totalCarbs": 3.4463,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Cheesecake yogurt & pecans",
+            "macros": {
+              "cal": 302.6155,
+              "protein": 20.9993,
+              "fat": 21.6926,
+              "fiber": 1.44,
+              "carbs": 5.9003,
+              "totalCarbs": 7.3403,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": true,
+        "note": "Sample weekday rotation; actual picks may change totals."
+      },
+      {
+        "day": "Tuesday",
+        "date": "2026-12-08",
+        "meals": [
+          {
+            "name": "Mild turkey fajita bowls & citrus crema",
+            "macros": {
+              "cal": 321.9076,
+              "protein": 21.2575,
+              "fat": 23.0219,
+              "fiber": 2.085,
+              "carbs": 5.4203,
+              "totalCarbs": 7.5053,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Herbed pork-Swiss egg cup",
+            "macros": {
+              "cal": 300.35,
+              "protein": 19.276,
+              "fat": 23.7355,
+              "fiber": 0.0,
+              "carbs": 1.36,
+              "totalCarbs": 1.36,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Ground pork, Swiss & cucumber",
+            "macros": {
+              "cal": 305.73,
+              "protein": 17.844,
+              "fat": 24.3765,
+              "fiber": 0.968,
+              "carbs": 3.904,
+              "totalCarbs": 4.872,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Turkey-cheddar taco crunch cup",
+            "macros": {
+              "cal": 344.95,
+              "protein": 25.9817,
+              "fat": 24.6133,
+              "fiber": 1.17,
+              "carbs": 3.4117,
+              "totalCarbs": 4.5817,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Cheddar-cottage dip & celery",
+            "macros": {
+              "cal": 304.15,
+              "protein": 19.36,
+              "fat": 22.92,
+              "fiber": 0.56,
+              "carbs": 4.975,
+              "totalCarbs": 5.535,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": true,
+        "note": "Sample weekday rotation; actual picks may change totals."
+      },
+      {
+        "day": "Wednesday",
+        "date": "2026-12-09",
+        "meals": [
+          {
+            "name": "Dill-butter salmon & lemon green beans",
+            "macros": {
+              "cal": 307.1857,
+              "protein": 18.8171,
+              "fat": 22.2614,
+              "fiber": 1.94,
+              "carbs": 4.36,
+              "totalCarbs": 6.3,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Vanilla cottage-cheese pecan bowl",
+            "macros": {
+              "cal": 327.2,
+              "protein": 21.66,
+              "fat": 24.43,
+              "fiber": 1.92,
+              "carbs": 5.01,
+              "totalCarbs": 6.93,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Savory cottage-cheddar bowl",
+            "macros": {
+              "cal": 291.7,
+              "protein": 18.27,
+              "fat": 22.2,
+              "fiber": 0.15,
+              "carbs": 5.38,
+              "totalCarbs": 5.53,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Ground pork-Swiss Dijon jar",
+            "macros": {
+              "cal": 390.25,
+              "protein": 20.49,
+              "fat": 32.2125,
+              "fiber": 0.9,
+              "carbs": 3.682,
+              "totalCarbs": 4.582,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Turkey-cheddar pecan bites",
+            "macros": {
+              "cal": 320.6,
+              "protein": 24.24,
+              "fat": 23.9,
+              "fiber": 1.11,
+              "carbs": 2.41,
+              "totalCarbs": 3.52,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": true,
+        "note": "Sample weekday rotation; actual picks may change totals."
+      },
+      {
+        "day": "Thursday",
+        "date": "2026-12-10",
+        "meals": [
+          {
+            "name": "Pork medallions, Dijon cream & browned cabbage",
+            "macros": {
+              "cal": 279.5357,
+              "protein": 19.8931,
+              "fat": 19.9414,
+              "fiber": 1.96,
+              "carbs": 3.576,
+              "totalCarbs": 5.536,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Cheddar scramble & cucumber",
+            "macros": {
+              "cal": 294.8643,
+              "protein": 18.1679,
+              "fat": 23.1786,
+              "fiber": 0.2,
+              "carbs": 2.175,
+              "totalCarbs": 2.375,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Vanilla yogurt & almond butter",
+            "macros": {
+              "cal": 306.0,
+              "protein": 25.63,
+              "fat": 19.296,
+              "fiber": 2.475,
+              "carbs": 7.591,
+              "totalCarbs": 10.066,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Ground chicken-pork crunch jar",
+            "macros": {
+              "cal": 379.2,
+              "protein": 26.835,
+              "fat": 29.1225,
+              "fiber": 0.925,
+              "carbs": 1.382,
+              "totalCarbs": 2.307,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Swiss & almond-butter celery",
+            "macros": {
+              "cal": 274.15,
+              "protein": 14.5425,
+              "fat": 22.255,
+              "fiber": 2.9087,
+              "carbs": 4.9938,
+              "totalCarbs": 7.9025,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": true,
+        "note": "Sample weekday rotation; actual picks may change totals."
+      },
+      {
+        "day": "Friday",
+        "date": "2026-12-11",
+        "meals": [
+          {
+            "name": "Garlic-butter shrimp, Parmesan mash & asparagus",
+            "macros": {
+              "cal": 293.5048,
+              "protein": 28.4323,
+              "fat": 18.6229,
+              "fiber": 2.31,
+              "carbs": 4.0247,
+              "totalCarbs": 6.3347,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Ground pork & Swiss egg plate",
+            "macros": {
+              "cal": 308.6286,
+              "protein": 19.5377,
+              "fat": 24.5831,
+              "fiber": 0.0,
+              "carbs": 1.35,
+              "totalCarbs": 1.35,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Cheddar-pecan cottage cup",
+            "macros": {
+              "cal": 232.9,
+              "protein": 14.68,
+              "fat": 17.24,
+              "fiber": 1.11,
+              "carbs": 4.82,
+              "totalCarbs": 5.93,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Turkey-Swiss cucumber cup",
+            "macros": {
+              "cal": 338.2,
+              "protein": 26.65,
+              "fat": 24.28,
+              "fiber": 0.68,
+              "carbs": 3.262,
+              "totalCarbs": 3.942,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Vanilla cottage-cheese cream",
+            "macros": {
+              "cal": 206.55,
+              "protein": 20.14,
+              "fat": 11.83,
+              "fiber": 0.48,
+              "carbs": 4.225,
+              "totalCarbs": 4.705,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Chocolate-almond cheesecake pots",
+            "macros": {
+              "cal": 300.8483,
+              "protein": 11.049,
+              "fat": 26.6798,
+              "fiber": 2.675,
+              "carbs": 6.5715,
+              "totalCarbs": 9.2465,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": true,
+        "note": "Sample weekday rotation; actual picks may change totals."
+      },
+      {
+        "day": "Saturday",
+        "date": "2026-12-12",
+        "meals": [
+          {
+            "name": "Burger steaks, pan cream & cauliflower mash",
+            "macros": {
+              "cal": 332.45,
+              "protein": 17.766,
+              "fat": 26.64,
+              "fiber": 1.57,
+              "carbs": 3.326,
+              "totalCarbs": 4.896,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Herbed pork-cheddar scramble",
+            "macros": {
+              "cal": 286.9429,
+              "protein": 17.3606,
+              "fat": 23.3617,
+              "fiber": 0.0,
+              "carbs": 0.62,
+              "totalCarbs": 0.62,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Creamy broccoli-cheddar & ground turkey",
+            "macros": {
+              "cal": 433.6843,
+              "protein": 30.1739,
+              "fat": 31.5184,
+              "fiber": 2.6678,
+              "carbs": 7.3106,
+              "totalCarbs": 9.9784,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Cottage cheese, pecans & vanilla whey",
+            "macros": {
+              "cal": 290.65,
+              "protein": 26.33,
+              "fat": 17.58,
+              "fiber": 1.44,
+              "carbs": 6.075,
+              "totalCarbs": 7.515,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Ground-turkey cheddar bites",
+            "macros": {
+              "cal": 232.75,
+              "protein": 20.945,
+              "fat": 16.15,
+              "fiber": 0.0,
+              "carbs": 0.787,
+              "totalCarbs": 0.787,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": true,
+        "note": "Sample weekday rotation; actual picks may change totals."
+      },
+      {
+        "day": "Sunday",
+        "date": "2026-12-13",
+        "meals": [
+          {
+            "name": "Garlic-rosemary chicken & golden zucchini",
+            "macros": {
+              "cal": 285.8524,
+              "protein": 19.8431,
+              "fat": 21.2814,
+              "fiber": 0.9667,
+              "carbs": 2.956,
+              "totalCarbs": 3.9227,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Almond waffles with yogurt cream",
+            "macros": {
+              "cal": 368.2229,
+              "protein": 24.0456,
+              "fat": 27.3907,
+              "fiber": 1.926,
+              "carbs": 4.996,
+              "totalCarbs": 6.922,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Roasted pepper, chicken & Parmesan cream soup",
+            "macros": {
+              "cal": 386.8089,
+              "protein": 32.542,
+              "fat": 24.3468,
+              "fiber": 2.5952,
+              "carbs": 7.4254,
+              "totalCarbs": 10.0205,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Cottage cheese, pecans & vanilla whey",
+            "macros": {
+              "cal": 290.65,
+              "protein": 26.33,
+              "fat": 17.58,
+              "fiber": 1.44,
+              "carbs": 6.075,
+              "totalCarbs": 7.515,
+              "netCarbs": true
+            }
+          },
+          {
+            "name": "Ground-turkey cheddar bites",
+            "macros": {
+              "cal": 232.75,
+              "protein": 20.945,
+              "fat": 16.15,
+              "fiber": 0.0,
+              "carbs": 0.787,
+              "totalCarbs": 0.787,
+              "netCarbs": true
+            }
+          }
+        ],
+        "complete": true,
+        "note": "Sample weekday rotation; actual picks may change totals."
+      }
+    ]
+  }
+}
