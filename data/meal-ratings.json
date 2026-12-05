@@ -1,0 +1,89 @@
+{
+  "ratings": [
+    {
+      "meal": "Turkey & ricotta zucchini rollatini",
+      "score": 7,
+      "scale": 10,
+      "source": "Week 47 review",
+      "rater": null
+    },
+    {
+      "meal": "Pork loin with thyme jus & spinach",
+      "score": 8,
+      "scale": 10,
+      "source": "Week 47 review",
+      "rater": null
+    },
+    {
+      "meal": "Cheddar turkey smash patties & Dijon slaw",
+      "score": 8,
+      "scale": 10,
+      "source": "Week 47 review",
+      "rater": null
+    },
+    {
+      "meal": "Chocolate mousse with toasted pecan crunch",
+      "score": 10,
+      "scale": 10,
+      "source": "Week 47 review",
+      "rater": null
+    },
+    {
+      "meal": "Sausage-stuffed zucchini boats",
+      "score": 9,
+      "scale": 10,
+      "source": "Earlier Week 47 planning",
+      "rater": null
+    },
+    {
+      "meal": "Earlier lunch (unidentified recipe)",
+      "score": 9,
+      "scale": 10,
+      "source": "Week 49 preview",
+      "rater": null
+    },
+    {
+      "meal": "Thanksgiving meal",
+      "score": 10,
+      "scale": 10,
+      "source": "Week 49 preview",
+      "rater": null
+    },
+    {
+      "meal": "Salmon",
+      "score": 8,
+      "scale": 10,
+      "source": "Week 49 preview",
+      "rater": null
+    },
+    {
+      "meal": "Paprika chicken",
+      "score": 7,
+      "scale": 10,
+      "source": "Week 49 preview",
+      "rater": null
+    },
+    {
+      "meal": "Turkey meatballs",
+      "score": 7,
+      "scale": 10,
+      "source": "Week 49 preview",
+      "rater": null
+    },
+    {
+      "meal": "Carnitas",
+      "score": 5,
+      "scale": 10,
+      "source": "Week 49 preview",
+      "rater": null
+    },
+    {
+      "meal": "Week 48 lunch, no cheese + extra-hot Bueno green chile",
+      "score": 10,
+      "scale": 10,
+      "source": "Direct feedback November 23",
+      "rater": null
+    }
+  ],
+  "note": "Recovered summaries do not identify an individual numeric rater. Do not merge the unidentified 9/10 lunch with the separate Week 48 10/10 lunch."
+}

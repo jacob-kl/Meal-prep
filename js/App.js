@@ -48,7 +48,7 @@ function App() {
     <DropCtx.Provider value={{openKey,setOpenKey}}>
     <SubsCtx.Provider value={{subs,setSub}}>
     <NutCtx.Provider value={nutritionDB}>
-      <div className="shire-app" style={{minHeight:"100vh",background:T.bg,color:T.text,padding:"40px 20px 80px",transition:"background 0.3s,color 0.3s"}}>
+      <div className="shire-app" style={{minHeight:"100vh",background:"transparent",color:T.text,padding:"40px 20px 80px",transition:"background 0.3s,color 0.3s"}}>
         <div style={{maxWidth:860,margin:"0 auto"}}>
  
           {/* Header */}

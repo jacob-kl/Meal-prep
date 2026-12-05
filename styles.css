@@ -18,7 +18,13 @@ body {font-family:system-ui,-apple-system,'Segoe UI',sans-serif;}
 button,input,select {font:inherit;}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {outline:3px solid #b28a43;outline-offset:3px;}
 body.light {--paper:#fffdf7;--ink:#283d2e;--muted:#616b57;--forest:#3d613f;--line:#ded7c3;--soft:#e9efdf;--gold:#b08c4c;}
-body.dark {--paper:#202d22;--ink:#e8e0d0;--muted:#bec8a9;--forest:#c7d3a4;--line:#46523d;--soft:#2d3c2c;--gold:#c4a86e;}
+body.dark {--paper:#202d22;--ink:#f0eddf;--muted:#c4ccb8;--forest:#c7d3a4;--line:#617056;--soft:#2d3c2c;--gold:#dfc68f;}
+body.light {background-color:#f3efe3;background-image:url('assets/shire-day.svg');}
+body.dark {background-color:#142018;background-image:url('assets/shire-night.svg');}
+body.light,body.dark {background-size:1600px 800px;background-position:center bottom;background-repeat:repeat-x;background-attachment:fixed;}
+.shire-app {background:transparent!important;}
+.meal-description {font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:13px;color:var(--muted);line-height:1.7;margin:10px 0 12px;}
+.shopping-uses {display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.6;text-decoration:none;}
 .shire-app h2,.shire-app h3,.shire-app h4 {font-family:Georgia,'Times New Roman',serif;font-weight:400;color:var(--ink);}
 .shire-app h2 {font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15;}
 .shire-app h3 {font-size:1.35rem;line-height:1.3;}
@@ -79,4 +85,7 @@ details[open]>summary {margin-bottom:12px;}
   .choice-card {padding:15px;}
   .choice-card.selected {padding:14px;}
   .shire-table th,.shire-table td {padding:9px 7px;}
+}
+@media(max-width:400px) {
+  .dinner-portions {grid-template-columns:1fr!important;}
 }

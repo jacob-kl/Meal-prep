@@ -18,7 +18,8 @@ for slot in week['laineChoices']:
     for meal in slot['options']:
         add(meal['foodQuantities'])
 add(week['jakeLunch']['foodQuantities'], 4)
-add(week['jakeSnacks'][0]['foodQuantities'], 7)
+for meal in week.get('jakePlannedExtras', []):
+    add(meal['foodQuantities'], len(meal.get('days', [])))
 for meal in week['weekendMeals']:
     for person in ['jake', 'laine']:
         add(meal['foodQuantities'][person])
@@ -28,4 +29,4 @@ assert set(total) == {item['id'] for item in week['shoppingItems']}
 for item in week['shoppingItems']:
     assert abs(total[item['id']] - item['recipeQuantity']) < 1e-6, item['id']
 assert week['budget']['packageCart'] == sum(item['allowance'] for item in week['shoppingItems'])
-print(f'Reconciled all recipes against {len(total)} shopping quantities; package cart $173, working estimate $193.')
+print(f"Reconciled all recipes against {len(total)} shopping quantities; package cart ${week['budget']['packageCart']}, working estimate ${week['budget']['workingEstimate']}.")

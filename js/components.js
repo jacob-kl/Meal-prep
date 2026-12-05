@@ -89,7 +89,7 @@ function WaterGlass({ full, onClick, index }) {
         <path d={`M4 3 L${W-4} 3 L${W-6} ${H-3} L6 ${H-3} Z`} fill="none" stroke={full?"#5a9ec0":T.text} strokeWidth={full?1.5:2} strokeLinejoin="round"/>
         {!full&&<text x={W/2} y={H/2+5} textAnchor="middle" fontSize="12" fill={T.text} fontWeight="bold">✓</text>}
       </svg>
-      <span style={{fontSize:8,color:full?"#2e5a7a":T.textMid,fontFamily:"monospace"}}>{(index+1)*WATER_OZ_EACH}oz</span>
+      <span style={{fontSize:8,color:full?T.blue:T.textMid,fontFamily:"monospace"}}>{(index+1)*WATER_OZ_EACH}oz</span>
     </button>
   );
 }
@@ -110,7 +110,7 @@ function WaterTracker() {
     <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"16px 20px",marginBottom:24}}>
       <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:12}}>
         <div>
-          <div style={{fontSize:11,letterSpacing:"0.12em",textTransform:"uppercase",color:"#2e5a7a",fontFamily:"'DM Mono',monospace",marginBottom:3}}>The Shire’s waters</div>
+          <div style={{fontSize:11,letterSpacing:"0.12em",textTransform:"uppercase",color:T.blue,fontFamily:"'DM Mono',monospace",marginBottom:3}}>The Shire’s waters</div>
           <div style={{fontSize:13,fontFamily:"'Lora',serif",color:T.text}}>
             {allDone?"✓ Full gallon — nice.":`${ozDone}oz of ${WATER_TOTAL_OZ}oz · ${WATER_TOTAL_OZ-ozDone}oz to go`}
           </div>
@@ -246,7 +246,7 @@ function IngList({ingredients}) {
       {resolved.map((ing,i)=>(
         <li key={i} style={{fontSize:13,color:T.textMid,display:"flex",alignItems:"flex-start"}}>
           <span style={{color:T.gold,marginRight:8,fontSize:10,marginTop:3,flexShrink:0}}>◆</span>
-          <span>{ing.item}{ing.subKey&&ing.substitutions&&<SubDropdown ing={ing}/>}</span>
+          <span>{recipeIngredientText(ing)}{ing.subKey&&ing.substitutions&&<SubDropdown ing={ing}/>}</span>
         </li>
       ))}
     </ul>
@@ -314,7 +314,8 @@ function MealCard({meal,personLabel,personColor,forceOpen}) {
  
 // ── Dinner Card ───────────────────────────────────────────────────────
 function DinnerCard({dinner,week}) {
-  const T = getT(useDark());
+  const dark = useDark();
+  const T = getT(dark);
   const [showIng,setShowIng]=useState(false);
   const [showSteps,setShowSteps]=useState(false);
   const hasGroupedSteps=Boolean(dinner.stepSections?.length);
@@ -327,13 +328,13 @@ function DinnerCard({dinner,week}) {
       </MealHeading>
       {dinner.tzatzikiRef&&<div style={{fontSize:11,background:T.greenSoft,border:`1px solid ${T.green}22`,borderRadius:8,padding:"6px 10px",marginBottom:8,color:T.green,fontFamily:"'DM Mono',monospace"}}>🥣 {(dinner.sauceLabel||"Tzatziki")} night — see recipe card in the Recipes tab</div>}
       {dinner.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:10,fontStyle:"italic"}}>{dinner.note}</div>}
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12}}>
+      <div className="dinner-portions" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12}}>
         {[["Jake",dinner.jake,T.blue,T.blueSoft],["Laine",dinner.laine,T.accent,T.accentSoft]].map(([name,m,clr,bg])=>m&&(
           <div key={name} style={{background:bg,borderRadius:10,padding:"10px 12px"}}>
             <div style={{fontSize:10,color:clr,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:6}}>{name}</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:4}}>
               {[["cal",m.cal,"kcal"],["pro",m.protein,"g"],["carbs",m.carbs,"g"],["fat",m.fat,"g"]].map(([k,v,u])=>(
-                <span key={k} style={{fontSize:10,fontFamily:"'DM Mono',monospace",color:clr,background:"rgba(255,255,255,0.5)",borderRadius:4,padding:"1px 6px"}}>{k==="carbs"&&m.netCarbs?"net":k} {typeof v==="number"?Math.round(v*10)/10:v}{u}</span>
+                <span key={k} style={{fontSize:10,fontFamily:"'DM Mono',monospace",color:clr,background:dark?"rgba(0,0,0,0.16)":"rgba(255,255,255,0.6)",borderRadius:4,padding:"1px 6px"}}>{k==="carbs"&&m.netCarbs?"net":k} {typeof v==="number"?Math.round(v*10)/10:v}{u}</span>
               ))}
             </div>
           </div>

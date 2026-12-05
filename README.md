@@ -1,10 +1,10 @@
 # Jake & Laine — The Shire Table / Week 50
 
-The approved December 7–13, 2026 menu, complete app source, and ready-to-open files.
+The December 7–13, 2026 menu with the latest meal, calorie, shopping and theme revisions. Complete source and ready-to-open files; this revision does not create a PDF.
 
 ## Open the meal plan
 
-Unzip and open **offline.html** in a normal browser. No installation, server, CDN or network is needed. Keep the folder together for historical recipe photos.
+Unzip and open **offline.html** in a normal browser. No installation, server, CDN or network is needed. Keep the folder together for the Shire backgrounds and historical recipe photos.
 
 For an existing hosted app, copy this folder's contents over the app's files, retaining existing week folders. `index.html` loads the app and separate JSON files. Do not delete the whole old folder before copying.
 
@@ -17,8 +17,8 @@ For local serving, run `python3 serve.py` (Windows: `py serve.py`). It opens htt
 - No cauliflower in Jake's work lunches; cauliflower stays in dinners and Sunday's home soup.
 - Twenty ground-meat daytime choices for Laine: Breakfast, Second Breakfast, Elevenses and Afternoon Tea. Shared dinner proteins keep their normal cuts.
 - Separate Saturday and Sunday soup lunches: each makes two portions for that day only.
-- A separate prep section, ingredients, methods, ratings, water tracking, recipe search, pantry matching and dark mode.
-- Shopping in grams and pounds, package suggestions and individual cost allowances. Planned cart $173 + $20 buffer = $193; budget target $150–$200. Items marked on hand are assumed stocked.
+- A separate prep section, lightly Hobbit-themed descriptions, ingredients, methods, ratings, water tracking, recipe search, pantry matching and dark mode. The redundant supper-rule banner is removed. Subtle day/night Shire backgrounds and higher-contrast dark text are included.
+- Shopping in grams and pounds, meal-use labels, package suggestions and individual cost allowances. Planned cart $174 + $20 buffer = $194; budget target $150–$200. Items marked on hand are assumed stocked.
 
 ## Meal choices and saved data
 
@@ -28,9 +28,9 @@ Choices, checks, custom groceries, water and ratings save in this browser; they 
 
 ## Nutrition
 
-Cards show approximate net carbs. Nourishment shows Laine's actual selections or the PDF's sample rotation. Unselected mini-meals are explicitly missing; weekends are assigned.
+Cards show approximate net carbs. Nourishment shows Laine’s actual weekday choices or the current sample rotation. Unselected mini-meals are explicitly missing. On weekends and Fridays off, Laine has only Breakfast, Luncheon and Supper, providing about 1,200 calories (80% of the current 1,500-calorie planning reference) and leaving around 300 calories for snacks. Friday December 11 remains a workday in this menu.
 
-Jake's numbers are partial: Thursday team lunch, the separate pretraining snack, coffee additions and extra food are uncounted. Existing supplements are listed separately, outside food totals. These menu estimates are not new calorie prescriptions. Package labels take priority.
+Jake’s planned food totals 1,750–1,850 calories every day, excluding shakes and discretionary snacks. Thursday includes a 750-calorie team-lunch allowance and a small cheddar-pecan plate; lunch macros are unknown and are shown as known minimums rather than invented values. No meal exceeds 950 calories, counting Friday dinner and dessert together. Existing supplements are separate from food totals. Package labels take priority. Butter is displayed in tablespoons in recipes (14 g per tablespoon internally), while shopping keeps grams and pounds.
 
 ## Source and rebuilding
 
@@ -46,7 +46,9 @@ Jake's numbers are partial: Thursday team lunch, the separate pretraining snack,
 | styles.css | Responsive Shire styling |
 | build.js / package.json | Bundle and offline snapshot build |
 | tests/ | Choice logic and recipe/shopping audits |
-| docs/Meal-Flavor-Profile.md | Standing preferences |
+| docs/Meal-Flavor-Profile.md | Standing preferences and recovered meal ratings |
+| data/meal-ratings.json | Structured historical ratings, with source notes |
+| assets/shire-day.svg / shire-night.svg | Subtle light and dark background artwork |
 | vendor/ | React 19.2.7, React DOM 19.2.7, Scheduler 0.27.0 and licenses |
 
 The served app reads JSON changes directly. **Rebuild offline.html after editing JSON**; it is a snapshot. Rebuild after changing JavaScript or CSS too.
@@ -68,4 +70,4 @@ The saved Week 49 ZIP could not be downloaded here. This package uses the availa
 
 ## Validation
 
-Choice depletion, duplicate prevention, scaling, Thursday exclusion, ground-meat rules, units, budget sums, soup yields and incomplete nutrition states were tested. Current screens passed server-side React rendering checks. Recipe quantities and Laine's sample totals were reconciled with the approved menu data. Interactive browser/visual preview was blocked by the environment; visual verification is not claimed.
+Checks cover choice depletion, duplicate prevention, scaling, Thursday exclusion, ground-meat rules, butter units, use labels, shopping sums, one-day soup yields, the daily calorie range, the 950-calorie meal ceiling and three-meal weekend days. Text/background combinations in both themes pass a 4.5:1 contrast check. Current screens passed server-side React rendering checks. Interactive browser/visual preview was blocked by the environment; visual verification is not claimed.

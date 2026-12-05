@@ -1,7 +1,13 @@
 {
   "name": "jake-laine-meal-plan",
-  "version": "2026.50.0",
+  "version": "2026.50.1",
   "private": true,
-  "scripts": {"build": "node build.js", "test": "node tests/meal_choices.test.js", "start": "python3 serve.py"},
-  "devDependencies": {"typescript": "5.9.3"}
+  "scripts": {
+    "build": "node build.js",
+    "test": "node tests/meal_choices.test.js && node tests/contrast.test.js",
+    "start": "python3 serve.py"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
 }

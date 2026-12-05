@@ -17198,16 +17198,16 @@ function getT(dark) {
     return dark ? {
         bg: "#131e17", card: "#202d22", border: "#46523d",
         accent: "#c7d3a4", accentSoft: "#2d3c2c",
-        gold: "#c4a86e", goldSoft: "#231e14",
-        green: "#5a9e6a", greenSoft: "#162018",
-        blue: "#5a8eb0", blueSoft: "#131e28",
-        text: "#e8e0d0", textMid: "#b8a888", textLight: "#7a6a58",
-        divider: "#3a3428", tag: "#2a2418", tagBorder: "#4a3e2c",
-        inputBg: "#2a2418",
+        gold: "#dfc68f", goldSoft: "#302b1e",
+        green: "#9dd0aa", greenSoft: "#203928",
+        blue: "#a7d6f4", blueSoft: "#182c3b",
+        text: "#f0eddf", textMid: "#d1d5c6", textLight: "#bac4b0",
+        divider: "#52604b", tag: "#2d3929", tagBorder: "#617056",
+        inputBg: "#273326",
     } : {
         bg: "#f4f0e5", card: "#fffdf7", border: "#ded7c3",
         accent: "#3d613f", accentSoft: "#e9efdf",
-        gold: "#c4a86e", goldSoft: "#fdf4e3",
+        gold: "#87612b", goldSoft: "#fdf4e3",
         green: "#3a6b4a", greenSoft: "#edf5ed",
         blue: "#2e5a7a", blueSoft: "#eef3f7",
         text: "#283d2e", textMid: "#58624c", textLight: "#69705c",
@@ -17267,7 +17267,7 @@ function normalizeWeekPicks(week, raw) {
     for (const slot of week.laineChoices || []) {
         const valid = new Set(slot.options.map(o => o.id));
         const used = new Set();
-        for (let day = 0; day < 5; day++) {
+        for (const day of (week.laineChoiceDays || [0, 1, 2, 3, 4])) {
             const code = raw?.[day]?.[slot.id];
             if (valid.has(code) && !used.has(code)) {
                 (result[day] || (result[day] = {}))[slot.id] = code;
@@ -17284,7 +17284,7 @@ function availableWeekChoices(week, picks, day, slotId) {
 }
 function assignWeekPick(week, raw, day, slotId, code) {
     const next = normalizeWeekPicks(week, raw);
-    if (!Number.isInteger(day) || day < 0 || day > 4)
+    if (!Number.isInteger(day) || !(week.laineChoiceDays || [0, 1, 2, 3, 4]).includes(day))
         return next;
     if (!availableWeekChoices(week, next, day, slotId).some(o => o.id === code))
         return next;
@@ -17298,9 +17298,12 @@ function assignWeekPick(week, raw, day, slotId, code) {
 }
 function sumMealMacros(meals) {
     const sum = { cal: 0, protein: 0, carbs: 0, totalCarbs: 0, fat: 0, fiber: 0, netCarbs: true };
-    for (const m of meals)
+    for (const m of meals) {
+        if (m?.macros?.estimatedCaloriesOnly || m?.macros?.macrosPartial)
+            sum.macrosPartial = true;
         for (const k of ['cal', 'protein', 'carbs', 'totalCarbs', 'fat', 'fiber'])
             sum[k] += Number(m?.macros?.[k]) || 0;
+    }
     return sum;
 }
 function weekChoiceKey(week) { return 'jl_meal_choices_' + week.id; }
@@ -17317,7 +17320,7 @@ function choiceOption(week, id) {
 }
 function nutritionForWeekDay(week, person, day, picks, sample = false) {
     const base = week.nutritionDays[person][day];
-    if (person === 'jake' || day >= 5 || sample)
+    if (person === 'jake' || (week.laineSharedDays || [5, 6]).includes(day) || sample)
         return { ...base, total: sumMealMacros(base.meals) };
     const dinner = week.dinners[day];
     const meals = [{ name: dinner.name, macros: dinner.laine }];
@@ -17337,13 +17340,27 @@ function scaledLunchIngredients(lunch, count) {
     const factor = count / lunch.batchDays;
     return lunch.ingredients.map(i => {
         const quantity = Math.round(i.quantity * factor * 100) / 100;
-        return { ...i, quantity, item: `${i.itemName} — ${quantity} ${i.unit}${['chicken', 'pork', 'turkey', 'beef'].includes(i.foodKey) ? ' raw' : ''}` };
+        return { ...i, quantity, item: i.foodKey === 'butter' ? `${i.itemName} — ${formatButterTablespoons(quantity)}` : `${i.itemName} — ${quantity} ${i.unit}${['chicken', 'pork', 'turkey', 'beef'].includes(i.foodKey) ? ' raw' : ''}` };
     });
 }
 function scaledLunchSteps(lunch, count) {
     const f = count / lunch.batchDays;
     const values = { chicken: lunch.batchQuantities.chicken * f, paprika: Math.round(1.5 * f * 100) / 100, oregano: Math.round(.75 * f * 100) / 100, count };
     return lunch.batchMethodTemplates.map(s => s.replace(/\{(\w+)\}/g, (_, k) => values[k]));
+}
+// Recipe butter is sliced by the tablespoon. Nutrition quantities remain in grams.
+function formatButterTablespoons(grams) {
+    const eighths = Math.round(Number(grams) / 14 * 8), whole = Math.floor(eighths / 8), rest = eighths % 8;
+    const fractions = ['', '1/8', '1/4', '3/8', '1/2', '5/8', '3/4', '7/8'];
+    return (whole ? (String(whole) + (rest ? ' ' : '')) : '') + (fractions[rest] || (!whole ? '0' : '')) + ' tbsp';
+}
+function recipeIngredientText(ing) {
+    if (!(ing.foodKey === 'butter' || ing.nutritionKey === 'Butter') || !['g', 'g_raw'].includes(ing.unit))
+        return ing.item;
+    const pq = ing.personQuantities || {};
+    if (pq.jake != null && pq.laine != null)
+        return 'Butter — Jake ' + formatButterTablespoons(pq.jake) + ', Laine ' + formatButterTablespoons(pq.laine);
+    return 'Butter — ' + formatButterTablespoons(ing.quantity);
 }
 ;
 // ── Rating Slider ─────────────────────────────────────────────────────
@@ -17415,7 +17432,7 @@ function WaterGlass({ full, onClick, index }) {
             full && React.createElement("line", { x1: "7", y1: "10", x2: W - 7, y2: "10", stroke: "#a8d4ea", strokeWidth: "1", strokeOpacity: "0.6" }),
             React.createElement("path", { d: `M4 3 L${W - 4} 3 L${W - 6} ${H - 3} L6 ${H - 3} Z`, fill: "none", stroke: full ? "#5a9ec0" : T.text, strokeWidth: full ? 1.5 : 2, strokeLinejoin: "round" }),
             !full && React.createElement("text", { x: W / 2, y: H / 2 + 5, textAnchor: "middle", fontSize: "12", fill: T.text, fontWeight: "bold" }, "\u2713")),
-        React.createElement("span", { style: { fontSize: 8, color: full ? "#2e5a7a" : T.textMid, fontFamily: "monospace" } },
+        React.createElement("span", { style: { fontSize: 8, color: full ? T.blue : T.textMid, fontFamily: "monospace" } },
             (index + 1) * WATER_OZ_EACH,
             "oz")));
 }
@@ -17435,7 +17452,7 @@ function WaterTracker() {
     return (React.createElement("div", { style: { background: T.card, border: `1px solid ${T.border}`, borderRadius: 16, padding: "16px 20px", marginBottom: 24 } },
         React.createElement("div", { style: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 12 } },
             React.createElement("div", null,
-                React.createElement("div", { style: { fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#2e5a7a", fontFamily: "'DM Mono',monospace", marginBottom: 3 } }, "The Shire\u2019s waters"),
+                React.createElement("div", { style: { fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: T.blue, fontFamily: "'DM Mono',monospace", marginBottom: 3 } }, "The Shire\u2019s waters"),
                 React.createElement("div", { style: { fontSize: 13, fontFamily: "'Lora',serif", color: T.text } }, allDone ? "✓ Full gallon — nice." : `${ozDone}oz of ${WATER_TOTAL_OZ}oz · ${WATER_TOTAL_OZ - ozDone}oz to go`)),
             React.createElement("span", { style: { fontSize: 10, color: T.textLight, fontFamily: "'DM Mono',monospace", textAlign: "right", lineHeight: 1.6 } },
                 "Tap when",
@@ -17542,7 +17559,7 @@ function IngList({ ingredients }) {
     return (React.createElement("ul", { style: { listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 6 } }, resolved.map((ing, i) => (React.createElement("li", { key: i, style: { fontSize: 13, color: T.textMid, display: "flex", alignItems: "flex-start" } },
         React.createElement("span", { style: { color: T.gold, marginRight: 8, fontSize: 10, marginTop: 3, flexShrink: 0 } }, "\u25C6"),
         React.createElement("span", null,
-            ing.item,
+            recipeIngredientText(ing),
             ing.subKey && ing.substitutions && React.createElement(SubDropdown, { ing: ing })))))));
 }
 function MealHeading({ photo, children }) {
@@ -17605,7 +17622,8 @@ function MealCard({ meal, personLabel, personColor, forceOpen }) {
 }
 // ── Dinner Card ───────────────────────────────────────────────────────
 function DinnerCard({ dinner, week }) {
-    const T = getT(useDark());
+    const dark = useDark();
+    const T = getT(dark);
     const [showIng, setShowIng] = useState(false);
     const [showSteps, setShowSteps] = useState(false);
     const hasGroupedSteps = Boolean(dinner.stepSections?.length);
@@ -17619,9 +17637,9 @@ function DinnerCard({ dinner, week }) {
             (dinner.sauceLabel || "Tzatziki"),
             " night \u2014 see recipe card in the Recipes tab"),
         dinner.note && React.createElement("div", { style: { fontSize: 12, color: T.textLight, lineHeight: 1.65, marginBottom: 10, fontStyle: "italic" } }, dinner.note),
-        React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 } }, [["Jake", dinner.jake, T.blue, T.blueSoft], ["Laine", dinner.laine, T.accent, T.accentSoft]].map(([name, m, clr, bg]) => m && (React.createElement("div", { key: name, style: { background: bg, borderRadius: 10, padding: "10px 12px" } },
+        React.createElement("div", { className: "dinner-portions", style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 } }, [["Jake", dinner.jake, T.blue, T.blueSoft], ["Laine", dinner.laine, T.accent, T.accentSoft]].map(([name, m, clr, bg]) => m && (React.createElement("div", { key: name, style: { background: bg, borderRadius: 10, padding: "10px 12px" } },
             React.createElement("div", { style: { fontSize: 10, color: clr, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 6 } }, name),
-            React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 4 } }, [["cal", m.cal, "kcal"], ["pro", m.protein, "g"], ["carbs", m.carbs, "g"], ["fat", m.fat, "g"]].map(([k, v, u]) => (React.createElement("span", { key: k, style: { fontSize: 10, fontFamily: "'DM Mono',monospace", color: clr, background: "rgba(255,255,255,0.5)", borderRadius: 4, padding: "1px 6px" } },
+            React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 4 } }, [["cal", m.cal, "kcal"], ["pro", m.protein, "g"], ["carbs", m.carbs, "g"], ["fat", m.fat, "g"]].map(([k, v, u]) => (React.createElement("span", { key: k, style: { fontSize: 10, fontFamily: "'DM Mono',monospace", color: clr, background: dark ? "rgba(0,0,0,0.16)" : "rgba(255,255,255,0.6)", borderRadius: 4, padding: "1px 6px" } },
                 k === "carbs" && m.netCarbs ? "net" : k,
                 " ",
                 typeof v === "number" ? Math.round(v * 10) / 10 : v,
@@ -18096,22 +18114,23 @@ function ChoiceCard({ meal, slot, selected, onChoose }) {
                 React.createElement("span", { className: "shire-eyebrow" }, meal.id),
                 React.createElement("h4", null, meal.name)),
             React.createElement("button", { className: selected ? 'shire-button selected' : 'shire-button', "aria-label": 'Choose ' + meal.id, "aria-pressed": selected, onClick: onChoose }, selected ? '✓ Selected' : 'Choose')),
+        React.createElement("p", { className: "meal-description" }, meal.description || meal.note),
         React.createElement(MacroRow, { macros: meal.macros }),
         React.createElement(ShireRecipeDetails, { meal: meal }),
         React.createElement(MealRating, { mealKey: '2026-W50_choice_' + meal.id }));
 }
 function HobbitMenu({ week, onWeekend }) {
-    const [day, setDay] = useState(0);
+    const [day, setDay] = useState((week.laineChoiceDays || [0, 1, 2, 3, 4])[0]);
     const [sample, setSample] = useState(false);
     const { picks, save, temporary } = useWeekPicks(week);
     const selected = week.laineChoices.filter(s => picks[day]?.[s.id]).length;
     return React.createElement("section", null,
-        React.createElement(ShireHeading, { eyebrow: "Laine\u2019s table", title: "A little of what you fancy." }, "Breakfast, Second Breakfast, Elevenses, Afternoon Tea and a smaller Supper. Daytime meats are ground; shared dinner proteins keep their normal cuts."),
+        React.createElement(ShireHeading, { eyebrow: "Laine\u2019s table", title: "A little of what you fancy." }, "Breakfast, Second Breakfast, Elevenses, Afternoon Tea and a smaller Supper: a little of what you fancy from the hobbit pantry."),
         React.createElement(ShireNote, null,
             "Choose once in each slot. Monday begins with five options; used choices leave the later days\u2019 menus. Picks save on this browser for this week.",
             temporary && React.createElement("strong", null, " Browser storage is unavailable; these picks last for this visit only.")),
-        React.createElement("div", { className: "day-tabs", role: "group", "aria-label": "Meal choice day" }, week.plannedDays.slice(0, 5).map((d, i) => React.createElement("button", { key: d, "aria-label": d + ' choices', "aria-pressed": day === i, className: 'shire-button' + (day === i ? ' selected' : ''), onClick: () => setDay(i) },
-            d,
+        React.createElement("div", { className: "day-tabs", role: "group", "aria-label": "Meal choice day" }, (week.laineChoiceDays || [0, 1, 2, 3, 4]).map(i => React.createElement("button", { key: i, "aria-label": week.plannedDays[i] + ' choices', "aria-pressed": day === i, className: 'shire-button' + (day === i ? ' selected' : ''), onClick: () => setDay(i) },
+            week.plannedDays[i],
             React.createElement("small", null,
                 "Dec ",
                 7 + i)))),
@@ -18152,8 +18171,8 @@ function HobbitMenu({ week, onWeekend }) {
                         row[s.id],
                         " \u00B7 ",
                         choiceOption(week, row[s.id]).name)))))),
-            React.createElement("p", { className: "muted" }, "The PDF uses this example. Viewing it does not select meals for you.")),
-        React.createElement("p", { className: "muted" }, "Saturday and Sunday have shared breakfasts and separate soup lunches, plus two small meals for Laine."),
+            React.createElement("p", { className: "muted" }, "Viewing this example does not select meals for you.")),
+        React.createElement("p", { className: "muted" }, "On weekends and Fridays off, Laine has Breakfast, Luncheon and Supper, with room left for unplanned snacks."),
         React.createElement("button", { className: "shire-button", onClick: onWeekend }, "See the weekend table"));
 }
 function ShireLunch({ lunch }) {
@@ -18180,7 +18199,6 @@ function ShireWeekView({ week }) {
         React.createElement(TabBar, { tabs: tabs, active: tab, setActive: setTab }),
         tab === 0 && React.createElement(React.Fragment, null,
             React.createElement(ShireHeading, { eyebrow: week.dateRange, title: "At the Shire table." }, week.subtitle),
-            React.createElement(ShireNote, null, "Thursday is Jake\u2019s team lunch. Cauliflower stays at dinner and out of his work lunches. Laine\u2019s mini-meals use ground meats."),
             week.dinners.map(d => React.createElement(React.Fragment, { key: d.id },
                 React.createElement(DinnerCard, { dinner: d, week: week }),
                 (d.desserts || []).map(m => React.createElement(DinnerCard, { key: m.id, dinner: m, week: week })))),
@@ -18188,14 +18206,14 @@ function ShireWeekView({ week }) {
                 React.createElement("summary", null, "Flavor notes for future menus"),
                 React.createElement("p", null, week.feedbackNote))),
         tab === 1 && React.createElement(React.Fragment, null,
-            React.createElement(ShireHeading, { eyebrow: "Saturday & Sunday", title: "The weekend table." }, "Each soup recipe is one lunch for two, for that day only. Laine keeps all five eating occasions."),
-            [5, 6].map(day => React.createElement("section", { key: day },
+            React.createElement(ShireHeading, { eyebrow: "Shared days at home", title: "The weekend table." }, "Each soup is one luncheon for two, for that day only. Laine\u2019s three meals total about 1,200 calories, leaving roughly 300 for snacks against the 1,500-calorie planning reference."),
+            (week.laineSharedDays || [5, 6]).map(day => React.createElement("section", { key: day },
                 React.createElement("h3", { className: "weekend-heading" },
                     week.plannedDays[day],
                     " \u00B7 December ",
                     7 + day),
                 week.weekendMeals.filter(m => m.day.startsWith(week.plannedDays[day])).map(m => React.createElement(DinnerCard, { key: m.id, dinner: m, week: week })),
-                week.weekendMiniMeals.map(m => React.createElement(MealCard, { key: day + m.id, meal: { ...m, day: week.plannedDays[day] + ' · ' + (m.id.includes('second') ? 'Second Breakfast' : 'Afternoon Tea') }, personLabel: "Laine \uD83C\uDF51" })),
+                (week.weekendMiniMeals || []).map(m => React.createElement(MealCard, { key: day + m.id, meal: { ...m, day: week.plannedDays[day] + ' · ' + (m.id.includes('second') ? 'Second Breakfast' : 'Afternoon Tea') }, personLabel: "Laine \uD83C\uDF51" })),
                 React.createElement(ShireNote, null,
                     "Supper is ",
                     week.dinners[day].name,
@@ -18203,8 +18221,10 @@ function ShireWeekView({ week }) {
         tab === 2 && React.createElement(React.Fragment, null,
             React.createElement(ShireHeading, { eyebrow: "Jake \uD83C\uDF46", title: "Four lunches for the road." }, "Monday, Tuesday, Wednesday and Friday. Thursday is team lunch; no container is assigned."),
             React.createElement(ShireLunch, { lunch: week.jakeLunch }),
+            (week.jakePlannedExtras || []).map(m => React.createElement(MealCard, { key: m.id, meal: m, personLabel: "Jake \uD83C\uDF46" })),
+            React.createElement("h3", { className: "weekend-heading" }, "Optional shake"),
             week.jakeSnacks.map(m => React.createElement(MealCard, { key: m.id, meal: m, personLabel: "Jake \uD83C\uDF46" })),
-            React.createElement(ShireNote, null, "Your usual separate pretraining snack and coffee additions are not counted here. The shake is the established example, not a new fueling target.")),
+            React.createElement(ShireNote, null, "The planned food totals 1,750\u20131,850 calories each day. Shakes and discretionary snacks are outside that plan. Thursday includes a 750-calorie team-luncheon allowance and the little pantry plate above.")),
         tab === 3 && React.createElement(HobbitMenu, { week: week, onWeekend: () => setTab(1) }),
         tab === 4 && React.createElement(React.Fragment, null,
             React.createElement(ShireHeading, { eyebrow: "Before the week begins", title: "A little preparation." }, "Sunday handles the early week; Wednesday refreshes Laine\u2019s later meals. Packing and storage stay in this section."),
@@ -18226,7 +18246,7 @@ function ShireNutrition({ week }) {
         person === 'laine' && React.createElement("div", { className: "button-row" },
             React.createElement("button", { className: 'shire-button' + (!sample ? ' selected' : ''), onClick: () => setSample(false) }, "Selected meals"),
             React.createElement("button", { className: 'shire-button' + (sample ? ' selected' : ''), onClick: () => setSample(true) }, "Sample rotation")),
-        React.createElement(ShireNote, null, person === 'jake' ? 'Partial totals: Thursday’s team lunch, usual separate pretraining snacks, coffee additions and other food are uncounted. These are not complete daily intake totals.' : sample ? 'Sample rotation from the approved PDF. These are menu estimates, not a new calorie target.' : complete ? 'All weekday mini-meals are selected. These totals use your picks and the fixed weekend menu.' : 'Some weekday mini-meals are not selected. The table shows only selected meals and the fixed supper; incomplete days are marked.'),
+        React.createElement(ShireNote, null, person === 'jake' ? 'Planned food: 1,750–1,850 calories daily, excluding shakes. Thursday includes a 750-calorie team-lunch allowance; its protein and other macros are unknown, so those values show the known minimum.' : sample ? 'The current sample rotation includes three meals on each weekend day, leaving snack room. Weekday picks can be reordered within their slots.' : complete ? 'All weekday mini-meals are selected. Weekend totals include only Breakfast, Luncheon and Supper.' : 'Some weekday mini-meals are not selected. The table shows only selected meals and the fixed supper; incomplete days are marked.'),
         React.createElement("div", { className: "table-scroll" },
             React.createElement("table", { className: "shire-table" },
                 React.createElement("thead", null,
@@ -18240,12 +18260,16 @@ function ShireNutrition({ week }) {
                         React.createElement("th", null, "Status"))),
                 React.createElement("tbody", null, rows.map((r, i) => React.createElement("tr", { key: i },
                     React.createElement("th", null, r.day),
-                    ['cal', 'protein', 'carbs', 'totalCarbs', 'fat'].map(k => React.createElement("td", { key: k }, Number(r.total[k]).toFixed(k === 'cal' ? 0 : 1))),
-                    React.createElement("td", null, r.complete ? 'Planned' : person === 'jake' ? 'Partial' : `${r.missingChoices} mini-meals missing`)))),
+                    ['cal', 'protein', 'carbs', 'totalCarbs', 'fat'].map(k => React.createElement("td", { key: k },
+                        r.total.macrosPartial && k !== 'cal' ? '≥' : '',
+                        Number(r.total[k]).toFixed(k === 'cal' ? 0 : 1))),
+                    React.createElement("td", null, r.calorieAllowance ? 'Includes lunch allowance' : r.complete ? (person === 'laine' && week.laineSharedDays.includes(i) ? '3 meals' : 'Planned') : `${r.missingChoices} mini-meals missing`)))),
                 React.createElement("tfoot", null,
                     React.createElement("tr", null,
                         React.createElement("th", null, complete ? 'Daily average' : 'Listed average'),
-                        ['cal', 'protein', 'carbs', 'totalCarbs', 'fat'].map(k => React.createElement("td", { key: k }, average[k].toFixed(k === 'cal' ? 0 : 1))),
+                        ['cal', 'protein', 'carbs', 'totalCarbs', 'fat'].map(k => React.createElement("td", { key: k },
+                            average.macrosPartial && k !== 'cal' ? '≥' : '',
+                            average[k].toFixed(k === 'cal' ? 0 : 1))),
                         React.createElement("td", null, complete ? '7 days' : 'Partial'))))),
         rows.map(r => React.createElement("details", { className: "choice-card", key: r.day },
             React.createElement("summary", null,
@@ -18323,7 +18347,11 @@ function ShireShopping({ week }) {
             React.createElement("h3", { className: "weekend-heading" }, cat),
             items.map(i => React.createElement("label", { className: 'shopping-row' + (checked[i.id] ? ' done' : ''), key: i.id },
                 React.createElement("input", { type: "checkbox", checked: !!checked[i.id], onChange: () => save({ ...checked, [i.id]: !checked[i.id] }) }),
-                React.createElement("span", null, i.display))))),
+                React.createElement("span", null,
+                    i.display,
+                    i.uses?.length > 0 && React.createElement("small", { className: "shopping-uses" },
+                        "Used in: ",
+                        i.uses.join(" · "))))))),
         React.createElement(ShireNote, null,
             React.createElement("strong", null, "Pantry seasonings:"),
             " ",
@@ -18865,7 +18893,7 @@ function App() {
         React.createElement(DropCtx.Provider, { value: { openKey, setOpenKey } },
             React.createElement(SubsCtx.Provider, { value: { subs, setSub } },
                 React.createElement(NutCtx.Provider, { value: nutritionDB },
-                    React.createElement("div", { className: "shire-app", style: { minHeight: "100vh", background: T.bg, color: T.text, padding: "40px 20px 80px", transition: "background 0.3s,color 0.3s" } },
+                    React.createElement("div", { className: "shire-app", style: { minHeight: "100vh", background: "transparent", color: T.text, padding: "40px 20px 80px", transition: "background 0.3s,color 0.3s" } },
                         React.createElement("div", { style: { maxWidth: 860, margin: "0 auto" } },
                             React.createElement("div", { style: { marginBottom: 24, borderBottom: `1px solid ${T.divider}`, paddingBottom: 24 } },
                                 React.createElement("div", { style: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12 } },

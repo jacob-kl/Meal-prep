@@ -23,8 +23,8 @@ const corrupt=ctx.normalizeWeekPicks(week,{0:{breakfast:'B1'},1:{breakfast:'B1'}
 assert.equal(corrupt[0].breakfast,'B1');assert.equal(corrupt[1],undefined);assert.equal(corrupt[2],undefined);
 // Scaling changes food and seasonings, never safe cooking temperatures.
 const scaled=ctx.scaledLunchIngredients(week.jakeLunch,3);
-assert.equal(scaled.find(i=>i.foodKey==='chicken').quantity,900);
-assert.match(ctx.scaledLunchSteps(week.jakeLunch,3)[0],/900 g chicken/);
+assert.equal(scaled.find(i=>i.foodKey==='chicken').quantity,1050);
+assert.match(ctx.scaledLunchSteps(week.jakeLunch,3)[0],/1050 g chicken/);
 assert.match(ctx.scaledLunchSteps(week.jakeLunch,3)[0],/165°F/);
 assert.ok(!week.jakeLunch.ingredients.some(i=>i.foodKey==='cauli'));
 assert.deepEqual(week.jakeLunchDays,[0,1,2,4]);assert.equal(week.jakeLunch.batchDays,4);
@@ -40,8 +40,30 @@ for(const item of week.shoppingItems){assert.match(item.display,/\d+(?:\.\d+)? g
 assert.equal(ctx.nutritionForWeekDay(week,'laine',0,{},false).complete,false);
 assert.equal(ctx.nutritionForWeekDay(week,'laine',0,{},false).missingChoices,4);
 assert.equal(ctx.nutritionForWeekDay(week,'laine',0,week.samplePicks,false).complete,true);
-assert.equal(ctx.nutritionForWeekDay(week,'jake',3,{},false).complete,false);
+assert.equal(ctx.nutritionForWeekDay(week,'jake',3,{},false).complete,true);
+assert.equal(ctx.nutritionForWeekDay(week,'jake',3,{},false).total.macrosPartial,true);
+assert.equal(ctx.formatButterTablespoons(14),'1 tbsp');
+assert.equal(ctx.formatButterTablespoons(7),'1/2 tbsp');
+assert.match(ctx.scaledLunchIngredients(week.jakeLunch,3).find(i=>i.foodKey==='butter').item,/3 tbsp/);
 const allSoups=week.weekendMeals.filter(m=>m.servings);
 assert.equal(allSoups.length,2);
 for(const soup of allSoups)assert.equal(soup.servings.jake+soup.servings.laine,soup.servings.batch);
 console.log('Passed choice depletion, duplicate handling, scaling, schedule, ingredient rules, budget, units and nutrition completeness checks.');
+
+for(let day=0;day<7;day++){
+ const row=ctx.nutritionForWeekDay(week,'jake',day,{},false);
+ assert.ok(row.total.cal>=1750&&row.total.cal<=1850,day+': '+row.total.cal);
+ assert.ok(!row.meals.some(m=>m.id==='w50-shake'));
+ const supper=week.dinners[day].jake.cal+(week.dinners[day].desserts||[]).reduce((n,m)=>n+m.jake.cal,0);
+ assert.ok(supper<=950,day+': supper '+supper);
+ for(const m of row.meals)assert.ok(m.macros.cal<=950,m.name);
+}
+for(const day of [5,6]){
+ const meals=week.nutritionDays.laine[day].meals;
+ assert.equal(meals.length,3);assert.ok(Math.abs(meals.reduce((n,m)=>n+m.macros.cal,0)-1200)<25);
+}
+assert.equal(week.weekendMiniMeals.length,0);
+for(const item of week.shoppingItems)assert.ok(item.uses.length>0,item.id);
+const future={...week,laineChoiceDays:[0,1,2,3],laineSharedDays:[4,5,6]};
+assert.equal(ctx.assignWeekPick(future,{},4,'breakfast','B1')[4],undefined);
+console.log('Passed daily calorie range, 950-calorie meal ceiling, three-meal weekend, butter units, use labels and Friday-off choice rules.');
