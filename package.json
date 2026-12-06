@@ -1,6 +1,6 @@
 {
   "name": "jake-laine-meal-plan",
-  "version": "2026.50.1",
+  "version": "2026.50.2",
   "private": true,
   "scripts": {
     "build": "node build.js",

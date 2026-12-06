@@ -3949,5 +3949,17 @@
     "fat": 21.19,
     "fiber": 0,
     "source": "USDA SR Legacy, raw ground meat; package labels take priority."
+  },
+  "Ribeye steak (raw, lean and fat)": {
+    "serving_qty": 100,
+    "serving_unit": "g_raw",
+    "serving": "100 g raw edible boneless meat, including lean and fat",
+    "cal": 253,
+    "protein": 18.4,
+    "carbs": 0,
+    "fat": 19.95,
+    "fiber": 0,
+    "source": "USDA SR Legacy reference 23202 / FoodData Central 173393: boneless rib eye, lip-on, lean and fat, choice, raw. Representative estimate; package label and actual trimming take priority.",
+    "source_url": "https://fdc.nal.usda.gov/food-details/173393/nutrients"
   }
 }

@@ -67,3 +67,17 @@ for(const item of week.shoppingItems)assert.ok(item.uses.length>0,item.id);
 const future={...week,laineChoiceDays:[0,1,2,3],laineSharedDays:[4,5,6]};
 assert.equal(ctx.assignWeekPick(future,{},4,'breakfast','B1')[4],undefined);
 console.log('Passed daily calorie range, 950-calorie meal ceiling, three-meal weekend, butter units, use labels and Friday-off choice rules.');
+
+assert.match(week.dinners[2].name,/Ribeye/);
+assert.ok(!week.shoppingItems.some(i=>i.id==='salmon'));
+assert.equal(week.shoppingItems.find(i=>i.id==='ribeye').grams,335);
+assert.equal(week.shoppingItems.find(i=>i.id==='ribeye').onHand,true);
+assert.equal(week.shoppingItems.find(i=>i.id==='cream').onHand,true);
+assert.equal(week.shoppingItems.find(i=>i.id==='broth').onHand,true);
+assert.equal(week.dinners[2].foodQuantities.jake.beans,140);
+assert.equal(week.dinners[2].foodQuantities.laine.beans,70);
+assert.equal(week.budget.actualCheckout,208.90);
+assert.ok(!week.dinners.some(m=>m.ingredients.some(i=>i.foodKey==='salmon')));
+assert.ok(!week.nutritionDays.jake[2].meals.some(m=>/salmon/i.test(m.name)));
+assert.ok(!week.nutritionDays.laine[2].meals.some(m=>/salmon/i.test(m.name)));
+console.log('Passed ribeye substitution, pantry-only sauce, preserved green beans and receipt-state checks.');

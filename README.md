@@ -18,7 +18,7 @@ For local serving, run `python3 serve.py` (Windows: `py serve.py`). It opens htt
 - Twenty ground-meat daytime choices for Laine: Breakfast, Second Breakfast, Elevenses and Afternoon Tea. Shared dinner proteins keep their normal cuts.
 - Separate Saturday and Sunday soup lunches: each makes two portions for that day only.
 - A separate prep section, lightly Hobbit-themed descriptions, ingredients, methods, ratings, water tracking, recipe search, pantry matching and dark mode. The redundant supper-rule banner is removed. Subtle day/night Shire backgrounds and higher-contrast dark text are included.
-- Shopping in grams and pounds, meal-use labels, package suggestions and individual cost allowances. Planned cart $174 + $20 buffer = $194; budget target $150–$200. Items marked on hand are assumed stocked.
+- Shopping in grams and pounds, meal-use labels, package suggestions and individual cost allowances. Budget target $150–$200; recorded checkout $208.90. Wednesday uses already-purchased ribeye and stocked heavy cream/bouillon. The other per-item costs remain estimates; the receipt is the actual total.
 
 ## Meal choices and saved data
 
@@ -71,3 +71,9 @@ The saved Week 49 ZIP could not be downloaded here. This package uses the availa
 ## Validation
 
 Checks cover choice depletion, duplicate prevention, scaling, Thursday exclusion, ground-meat rules, butter units, use labels, shopping sums, one-day soup yields, the daily calorie range, the 950-calorie meal ceiling and three-meal weekend days. Text/background combinations in both themes pass a 4.5:1 contrast check. Current screens passed server-side React rendering checks. Interactive browser/visual preview was blocked by the environment; visual verification is not claimed.
+
+## December 6 pantry substitution
+
+Wednesday’s salmon is replaced by ribeye with beef-cream pan sauce and garlic-butter green beans. Use 250 g raw edible steak for Jake and 85 g for Laine. The sauce for two uses 80 g heavy cream and 100 mL prepared beef bouillon, plus the pan juices; divide it 70%/30%. Butter is for the beans: 1/2 tbsp Jake, 1/4 tbsp Laine. No new sauce ingredients are required.
+
+Estimated Wednesday supper is 926 kcal for Jake and 348 kcal for Laine. Jake’s day is about 1,774 planned food calories, excluding shakes. The ribeye estimate includes lean and fat; actual trimming and the package label can change nutrition. Steak weights exclude bone.

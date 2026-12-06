@@ -13,7 +13,8 @@
     "Freeze later raw meat and seafood promptly, then thaw each dinner’s portions in the refrigerator the evening before. Freeze unused ground meat from opened packs.",
     "Chill cooked perishables in shallow containers within 2 hours. Keep the fridge and lunch cooler at 40°F or below. Use refrigerated cooked food within 3–4 days; reheat hot food to 165°F throughout.",
     "Each weekend soup is its own one-day pot for two. Serve Jake 550 g and Laine 350 g. Laine has breakfast, lunch and supper only on these days; unplanned snacks have their own room.",
-    "Make Friday’s chocolate pots at least 2 hours ahead. Recipes measure butter in tablespoons; 1 tbsp is counted as 14 g for nutrition and shopping."
+    "Make Friday’s chocolate pots at least 2 hours ahead. Recipes measure butter in tablespoons; 1 tbsp is counted as 14 g for nutrition and shopping.",
+    "Wednesday: if the ribeye is frozen, thaw it in the refrigerator the evening before. The sauce uses your stocked heavy cream and 100 mL beef bouillon prepared at its package dilution."
   ],
   "dinners": [
     {
@@ -346,38 +347,38 @@
     },
     {
       "id": "w50-dinner-2",
-      "name": "Dill-butter salmon & lemon green beans",
+      "name": "Ribeye, beef-cream pan sauce & garlic green beans",
       "day": "Wednesday · December 9",
       "date": "2026-12-09",
-      "note": "A riverside supper of buttery salmon and crisp green beans, finished with dill and a squeeze of lemon.",
+      "note": "A proper inn supper by the hearth: browned ribeye, a rich beef-cream pan sauce and green beans glistening with garlic butter.",
       "jake": {
-        "cal": 914.6,
-        "protein": 64.645,
-        "fat": 64.305,
+        "cal": 926.2,
+        "protein": 50.908,
+        "fat": 76.205,
         "fiber": 3.88,
-        "carbs": 8.72,
-        "totalCarbs": 12.6,
+        "carbs": 8.628,
+        "totalCarbs": 12.508,
         "netCarbs": true
       },
       "laine": {
-        "cal": 312.65,
-        "protein": 18.8225,
-        "fat": 22.8775,
+        "cal": 347.95,
+        "protein": 17.927,
+        "fat": 28.6725,
         "fiber": 1.94,
-        "carbs": 4.36,
-        "totalCarbs": 6.3,
+        "carbs": 4.192,
+        "totalCarbs": 6.132,
         "netCarbs": true
       },
       "ingredients": [
         {
-          "item": "Salmon fillet, raw — Jake 305 g, Laine 85 g",
-          "itemName": "Salmon fillet, raw",
-          "nutritionKey": "Atlantic salmon (raw)",
-          "foodKey": "salmon",
-          "quantity": 390.0,
+          "item": "Ribeye steak, raw edible meat — Jake 250 g, Laine 85 g",
+          "itemName": "Ribeye steak, raw edible meat",
+          "nutritionKey": "Ribeye steak (raw, lean and fat)",
+          "foodKey": "ribeye",
+          "quantity": 335,
           "unit": "g",
           "personQuantities": {
-            "jake": 305,
+            "jake": 250,
             "laine": 85
           }
         },
@@ -386,7 +387,7 @@
           "itemName": "Green beans",
           "nutritionKey": "Green beans",
           "foodKey": "beans",
-          "quantity": 210.0,
+          "quantity": 210,
           "unit": "g",
           "personQuantities": {
             "jake": 140,
@@ -394,51 +395,39 @@
           }
         },
         {
-          "item": "Butter — Jake 1 1/4 tbsp, Laine 5/8 tbsp",
+          "item": "Butter — Jake 1/2 tbsp, Laine 1/4 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
-          "quantity": 26.25,
+          "quantity": 10.5,
           "unit": "g",
           "personQuantities": {
-            "jake": 17.5,
-            "laine": 8.75
+            "jake": 7,
+            "laine": 3.5
           }
         },
         {
-          "item": "Sour cream — Jake 30 g, Laine 15 g",
-          "itemName": "Sour cream",
-          "nutritionKey": "Daisy sour cream",
-          "foodKey": "sour",
-          "quantity": 45.0,
+          "item": "Heavy cream — Jake 56 g, Laine 24 g",
+          "itemName": "Heavy cream",
+          "nutritionKey": "Heavy cream",
+          "foodKey": "cream",
+          "quantity": 80,
           "unit": "g",
           "personQuantities": {
-            "jake": 30,
-            "laine": 15
+            "jake": 56,
+            "laine": 24
           }
         },
         {
-          "item": "Olive oil — Jake 5 g, Laine 2 g",
-          "itemName": "Olive oil",
-          "nutritionKey": "Olive oil",
-          "foodKey": "oil",
-          "quantity": 7.0,
+          "item": "Prepared beef bouillon — Jake 70 g, Laine 30 g",
+          "itemName": "Prepared beef bouillon",
+          "nutritionKey": "Beef broth",
+          "foodKey": "broth",
+          "quantity": 100,
           "unit": "g",
           "personQuantities": {
-            "jake": 5,
-            "laine": 2
-          }
-        },
-        {
-          "item": "Lemon juice — Jake 12 g, Laine 6 g",
-          "itemName": "Lemon juice",
-          "nutritionKey": "Lemon juice",
-          "foodKey": "lemon",
-          "quantity": 18.0,
-          "unit": "g",
-          "personQuantities": {
-            "jake": 12,
-            "laine": 6
+            "jake": 70,
+            "laine": 30
           }
         },
         {
@@ -454,38 +443,38 @@
           }
         },
         {
-          "item": "Seasoning — 1 tsp dried dill for the sauce; salt and pepper to taste."
+          "item": "Seasoning — black pepper and salt to taste. Bouillon is prepared from your existing supply, using the package dilution."
         }
       ],
       "steps": [
-        "Heat oven to 400°F. Brush salmon with oil and season. Roast 12–18 min, depending on thickness, until 145°F in the thickest part.",
-        "Steam green beans 4–6 min until crisp-tender. Toss with half the butter and garlic; cook 30 sec more.",
-        "Melt the remaining butter gently. Remove from heat and whisk in sour cream, lemon and dill. Divide salmon, beans and sauce using the separate quantities."
+        "Pat the ribeye very dry and season with black pepper and a little salt. The listed weights are raw edible meat, excluding any bone. Heat a heavy skillet over medium-high heat. Hold the steak’s fatty edge against the pan first to render a little fat, then sear the broad sides. Turn as needed; for a thick steak, finish in a 400°F oven. Cook to 145°F, then rest at least 3 minutes.",
+        "Meanwhile, steam the green beans 4–6 minutes until crisp-tender and drain. Toss with the measured butter (1/2 tbsp for Jake, 1/4 tbsp for Laine) and garlic; cook gently about 30 seconds more.",
+        "While the steak rests, prepare 100 mL beef bouillon using the dilution printed on your package. Carefully pour excess rendered fat from the steak pan, leaving a thin film and the browned bits. Lower the heat, add all 100 mL bouillon and scrape the browned bits loose. Simmer 1–2 minutes to reduce slightly.",
+        "Add 80 g heavy cream and simmer gently 2–4 minutes, stirring, until it lightly coats a spoon. Stir in any resting steak juices and add black pepper. Taste before adding salt. If it becomes too thick, loosen with a splash of water.",
+        "Serve the listed steak and green-bean portions. Divide the finished pan sauce about 70% for Jake and 30% for Laine. The pan sauce uses only beef bouillon, water, heavy cream and steak pan juices; no additional shopping is needed."
       ],
       "recipeCategory": "Dinner",
       "foodQuantities": {
         "jake": {
-          "salmon": 305,
+          "ribeye": 250,
           "beans": 140,
-          "butter": 17.5,
-          "sour": 30,
-          "oil": 5,
-          "lemon": 12,
+          "butter": 7,
+          "cream": 56,
+          "broth": 70,
           "garlic": 3
         },
         "laine": {
-          "salmon": 85,
+          "ribeye": 85,
           "beans": 70,
-          "butter": 8.75,
-          "sour": 15,
-          "oil": 2,
-          "lemon": 6,
+          "butter": 3.5,
+          "cream": 24,
+          "broth": 30,
           "garlic": 1.5
         }
       },
-      "time": "25 min",
-      "seasoningNote": "1 tsp dried dill for the sauce; salt and pepper to taste.",
-      "description": "A riverside supper of buttery salmon and crisp green beans, finished with dill and a squeeze of lemon."
+      "time": "25–30 min",
+      "seasoningNote": "Black pepper and salt to taste. Prepare the bouillon at the dilution on your package; taste the finished sauce before salting.",
+      "description": "A proper inn supper by the hearth: browned ribeye, a rich beef-cream pan sauce and green beans glistening with garlic butter."
     },
     {
       "id": "w50-dinner-3",
@@ -3591,21 +3580,23 @@
         ]
       },
       {
-        "id": "salmon",
-        "display": "Salmon fillet, raw — 390 g (0.86 lbs). Buy about 0.8–1 lb (two portions). Estimated package cost $12.",
-        "itemName": "Salmon fillet, raw",
-        "grams": 390.0,
-        "lbs": 0.8598028225210226,
-        "recipeQuantity": 390.0,
+        "id": "ribeye",
+        "itemName": "Ribeye steak, raw edible meat",
         "unit": "g",
-        "package": "Buy about 0.8–1 lb (two portions).",
-        "allowance": 12,
-        "onHand": false,
+        "package": "Already purchased: use 335 g edible steak for Wednesday; reserve the rest.",
+        "allowance": 0,
+        "onHand": true,
         "count": 1,
-        "uses": [
+        "purchased": true,
+        "actualPackagePaid": 40.44,
+        "recipeQuantity": 335.0,
+        "grams": 335.0,
+        "lbs": 0.7385485783193398,
+        "display": "Ribeye steak, raw edible meat — 335 g (0.74 lbs). Already purchased: use 335 g edible steak for Wednesday; reserve the rest. On hand.",
+        "mealUses": [
           "Wednesday dinner"
         ],
-        "mealUses": [
+        "uses": [
           "Wednesday dinner"
         ]
       },
@@ -3655,18 +3646,18 @@
     "DAIRY & CHILLED": [
       {
         "id": "cream",
-        "display": "Heavy cream — 762 g (1.68 lbs). Buy 1 quart (32 fl oz). Estimated package cost $6.",
+        "display": "Heavy cream — 842 g (1.86 lbs). Use your existing heavy cream; no extra carton for this sauce. On hand.",
         "itemName": "Heavy cream",
-        "grams": 762.0,
-        "lbs": 1.6799224378487672,
-        "recipeQuantity": 762.0,
+        "grams": 842.0,
+        "lbs": 1.8562922475966692,
+        "recipeQuantity": 842.0,
         "unit": "g",
-        "package": "Buy 1 quart (32 fl oz).",
-        "allowance": 6,
-        "onHand": false,
+        "package": "Use your existing heavy cream; no extra carton for this sauce.",
+        "allowance": 0,
+        "onHand": true,
         "count": 1,
         "uses": [
-          "Dinners (Fri, Mon, Sat, Sun, Thu)",
+          "Dinners (Fri, Mon, Sat, Sun, Thu, Wed)",
           "Friday dessert",
           "Jake’s lunches",
           "Laine’s daytime meals",
@@ -3685,16 +3676,17 @@
           "Sunday breakfast",
           "Sunday dinner",
           "Sunday lunch",
-          "Thursday dinner"
+          "Thursday dinner",
+          "Wednesday dinner"
         ]
       },
       {
         "id": "butter",
-        "display": "Butter — 280 g (0.62 lbs). Buy 1 × 1 lb pack. Estimated package cost $5.",
+        "display": "Butter — 264.25 g (0.58 lbs). Buy 1 × 1 lb pack. Estimated package cost $5.",
         "itemName": "Butter",
-        "grams": 280.0,
-        "lbs": 0.6172943341176572,
-        "recipeQuantity": 280.0,
+        "grams": 264.25,
+        "lbs": 0.5825715278235389,
+        "recipeQuantity": 264.25,
         "unit": "g",
         "package": "Buy 1 × 1 lb pack.",
         "allowance": 5,
@@ -3844,11 +3836,11 @@
       },
       {
         "id": "sour",
-        "display": "Sour cream — 245 g (0.54 lbs). Buy 1 × 16 oz tub. Estimated package cost $3.",
+        "display": "Sour cream — 200 g (0.44 lbs). Buy 1 × 16 oz tub. Estimated package cost $3.",
         "itemName": "Sour cream",
-        "grams": 245.0,
-        "lbs": 0.54013254235295,
-        "recipeQuantity": 245.0,
+        "grams": 200.0,
+        "lbs": 0.44092452436975516,
+        "recipeQuantity": 200.0,
         "unit": "g",
         "package": "Buy 1 × 16 oz tub.",
         "allowance": 3,
@@ -3856,15 +3848,13 @@
         "count": 1,
         "uses": [
           "Tuesday dinner",
-          "Wednesday dinner",
           "Jake’s lunches",
           "Laine’s daytime meals"
         ],
         "mealUses": [
           "Jake’s lunches",
           "Laine’s daytime meals",
-          "Tuesday dinner",
-          "Wednesday dinner"
+          "Tuesday dinner"
         ]
       },
       {
@@ -4148,26 +4138,25 @@
       },
       {
         "id": "lemon",
-        "display": "Lemon juice — 65 g (0.14 lbs). Buy 3 lemons or use bottled juice. Estimated package cost $2.",
+        "display": "Lemon juice — 47 g (0.10 lbs). Buy 3 lemons or use bottled juice. Estimated package cost $2.",
         "itemName": "Lemon juice",
-        "grams": 65.0,
-        "lbs": 0.1433004704201704,
-        "recipeQuantity": 65.0,
+        "grams": 47.0,
+        "lbs": 0.10361726322689246,
+        "recipeQuantity": 47.0,
         "unit": "g",
         "package": "Buy 3 lemons or use bottled juice.",
         "allowance": 2,
         "onHand": false,
         "count": 1,
         "uses": [
-          "Dinners (Fri, Mon, Tue, Wed)",
+          "Dinners (Fri, Mon, Tue)",
           "Laine’s daytime meals"
         ],
         "mealUses": [
           "Friday dinner",
           "Laine’s daytime meals",
           "Monday dinner",
-          "Tuesday dinner",
-          "Wednesday dinner"
+          "Tuesday dinner"
         ]
       }
     ],
@@ -4233,18 +4222,18 @@
       },
       {
         "id": "oil",
-        "display": "Olive oil — 87.5 g (0.19 lbs). Pantry: olive oil. On hand.",
+        "display": "Olive oil — 80.5 g (0.18 lbs). Pantry: olive oil. On hand.",
         "itemName": "Olive oil",
-        "grams": 87.5,
-        "lbs": 0.1929044794117679,
-        "recipeQuantity": 87.5,
+        "grams": 80.5,
+        "lbs": 0.17747212105882645,
+        "recipeQuantity": 80.5,
         "unit": "g",
         "package": "Pantry: olive oil.",
         "allowance": 0,
         "onHand": true,
         "count": 1,
         "uses": [
-          "Dinners (Fri, Mon, Sun, Tue, Wed)",
+          "Dinners (Fri, Mon, Sun, Tue)",
           "Jake’s lunches",
           "Laine’s daytime meals"
         ],
@@ -4254,8 +4243,7 @@
           "Laine’s daytime meals",
           "Monday dinner",
           "Sunday dinner",
-          "Tuesday dinner",
-          "Wednesday dinner"
+          "Tuesday dinner"
         ]
       },
       {
@@ -4302,18 +4290,18 @@
       },
       {
         "id": "broth",
-        "display": "Low-sodium beef broth — 805 g (1.77 lbs). Buy 1 × 32 fl oz carton or equivalent prepared broth. Estimated package cost $3.",
-        "itemName": "Low-sodium beef broth",
-        "grams": 805.0,
-        "lbs": 1.7747212105882644,
-        "recipeQuantity": 805.0,
+        "display": "Prepared beef broth / bouillon — 905 g (2.00 lbs). Prepare from your beef bouillon at the package dilution; no new broth carton. On hand.",
+        "itemName": "Prepared beef broth / bouillon",
+        "grams": 905.0,
+        "lbs": 1.9951834727731421,
+        "recipeQuantity": 905.0,
         "unit": "g",
-        "package": "Buy 1 × 32 fl oz carton or equivalent prepared broth.",
-        "allowance": 3,
-        "onHand": false,
+        "package": "Prepare from your beef bouillon at the package dilution; no new broth carton.",
+        "allowance": 0,
+        "onHand": true,
         "count": 1,
         "uses": [
-          "Dinners (Sat, Sun, Thu)",
+          "Dinners (Sat, Sun, Thu, Wed)",
           "Jake’s lunches",
           "Saturday lunch",
           "Sunday lunch"
@@ -4324,7 +4312,8 @@
           "Saturday lunch",
           "Sunday dinner",
           "Sunday lunch",
-          "Thursday dinner"
+          "Thursday dinner",
+          "Wednesday dinner"
         ]
       },
       {
@@ -4516,21 +4505,23 @@
       ]
     },
     {
-      "id": "salmon",
-      "display": "Salmon fillet, raw — 390 g (0.86 lbs). Buy about 0.8–1 lb (two portions). Estimated package cost $12.",
-      "itemName": "Salmon fillet, raw",
-      "grams": 390.0,
-      "lbs": 0.8598028225210226,
-      "recipeQuantity": 390.0,
+      "id": "ribeye",
+      "itemName": "Ribeye steak, raw edible meat",
       "unit": "g",
-      "package": "Buy about 0.8–1 lb (two portions).",
-      "allowance": 12,
-      "onHand": false,
+      "package": "Already purchased: use 335 g edible steak for Wednesday; reserve the rest.",
+      "allowance": 0,
+      "onHand": true,
       "count": 1,
-      "uses": [
+      "purchased": true,
+      "actualPackagePaid": 40.44,
+      "recipeQuantity": 335.0,
+      "grams": 335.0,
+      "lbs": 0.7385485783193398,
+      "display": "Ribeye steak, raw edible meat — 335 g (0.74 lbs). Already purchased: use 335 g edible steak for Wednesday; reserve the rest. On hand.",
+      "mealUses": [
         "Wednesday dinner"
       ],
-      "mealUses": [
+      "uses": [
         "Wednesday dinner"
       ]
     },
@@ -4578,18 +4569,18 @@
     },
     {
       "id": "cream",
-      "display": "Heavy cream — 762 g (1.68 lbs). Buy 1 quart (32 fl oz). Estimated package cost $6.",
+      "display": "Heavy cream — 842 g (1.86 lbs). Use your existing heavy cream; no extra carton for this sauce. On hand.",
       "itemName": "Heavy cream",
-      "grams": 762.0,
-      "lbs": 1.6799224378487672,
-      "recipeQuantity": 762.0,
+      "grams": 842.0,
+      "lbs": 1.8562922475966692,
+      "recipeQuantity": 842.0,
       "unit": "g",
-      "package": "Buy 1 quart (32 fl oz).",
-      "allowance": 6,
-      "onHand": false,
+      "package": "Use your existing heavy cream; no extra carton for this sauce.",
+      "allowance": 0,
+      "onHand": true,
       "count": 1,
       "uses": [
-        "Dinners (Fri, Mon, Sat, Sun, Thu)",
+        "Dinners (Fri, Mon, Sat, Sun, Thu, Wed)",
         "Friday dessert",
         "Jake’s lunches",
         "Laine’s daytime meals",
@@ -4608,16 +4599,17 @@
         "Sunday breakfast",
         "Sunday dinner",
         "Sunday lunch",
-        "Thursday dinner"
+        "Thursday dinner",
+        "Wednesday dinner"
       ]
     },
     {
       "id": "butter",
-      "display": "Butter — 280 g (0.62 lbs). Buy 1 × 1 lb pack. Estimated package cost $5.",
+      "display": "Butter — 264.25 g (0.58 lbs). Buy 1 × 1 lb pack. Estimated package cost $5.",
       "itemName": "Butter",
-      "grams": 280.0,
-      "lbs": 0.6172943341176572,
-      "recipeQuantity": 280.0,
+      "grams": 264.25,
+      "lbs": 0.5825715278235389,
+      "recipeQuantity": 264.25,
       "unit": "g",
       "package": "Buy 1 × 1 lb pack.",
       "allowance": 5,
@@ -4767,11 +4759,11 @@
     },
     {
       "id": "sour",
-      "display": "Sour cream — 245 g (0.54 lbs). Buy 1 × 16 oz tub. Estimated package cost $3.",
+      "display": "Sour cream — 200 g (0.44 lbs). Buy 1 × 16 oz tub. Estimated package cost $3.",
       "itemName": "Sour cream",
-      "grams": 245.0,
-      "lbs": 0.54013254235295,
-      "recipeQuantity": 245.0,
+      "grams": 200.0,
+      "lbs": 0.44092452436975516,
+      "recipeQuantity": 200.0,
       "unit": "g",
       "package": "Buy 1 × 16 oz tub.",
       "allowance": 3,
@@ -4779,15 +4771,13 @@
       "count": 1,
       "uses": [
         "Tuesday dinner",
-        "Wednesday dinner",
         "Jake’s lunches",
         "Laine’s daytime meals"
       ],
       "mealUses": [
         "Jake’s lunches",
         "Laine’s daytime meals",
-        "Tuesday dinner",
-        "Wednesday dinner"
+        "Tuesday dinner"
       ]
     },
     {
@@ -5069,26 +5059,25 @@
     },
     {
       "id": "lemon",
-      "display": "Lemon juice — 65 g (0.14 lbs). Buy 3 lemons or use bottled juice. Estimated package cost $2.",
+      "display": "Lemon juice — 47 g (0.10 lbs). Buy 3 lemons or use bottled juice. Estimated package cost $2.",
       "itemName": "Lemon juice",
-      "grams": 65.0,
-      "lbs": 0.1433004704201704,
-      "recipeQuantity": 65.0,
+      "grams": 47.0,
+      "lbs": 0.10361726322689246,
+      "recipeQuantity": 47.0,
       "unit": "g",
       "package": "Buy 3 lemons or use bottled juice.",
       "allowance": 2,
       "onHand": false,
       "count": 1,
       "uses": [
-        "Dinners (Fri, Mon, Tue, Wed)",
+        "Dinners (Fri, Mon, Tue)",
         "Laine’s daytime meals"
       ],
       "mealUses": [
         "Friday dinner",
         "Laine’s daytime meals",
         "Monday dinner",
-        "Tuesday dinner",
-        "Wednesday dinner"
+        "Tuesday dinner"
       ]
     },
     {
@@ -5152,18 +5141,18 @@
     },
     {
       "id": "oil",
-      "display": "Olive oil — 87.5 g (0.19 lbs). Pantry: olive oil. On hand.",
+      "display": "Olive oil — 80.5 g (0.18 lbs). Pantry: olive oil. On hand.",
       "itemName": "Olive oil",
-      "grams": 87.5,
-      "lbs": 0.1929044794117679,
-      "recipeQuantity": 87.5,
+      "grams": 80.5,
+      "lbs": 0.17747212105882645,
+      "recipeQuantity": 80.5,
       "unit": "g",
       "package": "Pantry: olive oil.",
       "allowance": 0,
       "onHand": true,
       "count": 1,
       "uses": [
-        "Dinners (Fri, Mon, Sun, Tue, Wed)",
+        "Dinners (Fri, Mon, Sun, Tue)",
         "Jake’s lunches",
         "Laine’s daytime meals"
       ],
@@ -5173,8 +5162,7 @@
         "Laine’s daytime meals",
         "Monday dinner",
         "Sunday dinner",
-        "Tuesday dinner",
-        "Wednesday dinner"
+        "Tuesday dinner"
       ]
     },
     {
@@ -5221,18 +5209,18 @@
     },
     {
       "id": "broth",
-      "display": "Low-sodium beef broth — 805 g (1.77 lbs). Buy 1 × 32 fl oz carton or equivalent prepared broth. Estimated package cost $3.",
-      "itemName": "Low-sodium beef broth",
-      "grams": 805.0,
-      "lbs": 1.7747212105882644,
-      "recipeQuantity": 805.0,
+      "display": "Prepared beef broth / bouillon — 905 g (2.00 lbs). Prepare from your beef bouillon at the package dilution; no new broth carton. On hand.",
+      "itemName": "Prepared beef broth / bouillon",
+      "grams": 905.0,
+      "lbs": 1.9951834727731421,
+      "recipeQuantity": 905.0,
       "unit": "g",
-      "package": "Buy 1 × 32 fl oz carton or equivalent prepared broth.",
-      "allowance": 3,
-      "onHand": false,
+      "package": "Prepare from your beef bouillon at the package dilution; no new broth carton.",
+      "allowance": 0,
+      "onHand": true,
       "count": 1,
       "uses": [
-        "Dinners (Sat, Sun, Thu)",
+        "Dinners (Sat, Sun, Thu, Wed)",
         "Jake’s lunches",
         "Saturday lunch",
         "Sunday lunch"
@@ -5243,7 +5231,8 @@
         "Saturday lunch",
         "Sunday dinner",
         "Sunday lunch",
-        "Thursday dinner"
+        "Thursday dinner",
+        "Wednesday dinner"
       ]
     },
     {
@@ -5311,17 +5300,19 @@
     "targetLow": 150,
     "targetHigh": 200,
     "smallOverage": 205,
-    "packageCart": 174,
+    "packageCart": 153,
     "buffer": 20,
-    "workingEstimate": 194,
+    "workingEstimate": 173,
     "categoryAllowances": {
-      "MEAT, FISH & EGGS": 91,
-      "DAIRY & CHILLED": 39,
+      "MEAT, FISH & EGGS": 79,
+      "DAIRY & CHILLED": 33,
       "PRODUCE & FROZEN VEGETABLES": 35,
-      "PANTRY / CHECK BEFORE BUYING": 9
+      "PANTRY / CHECK BEFORE BUYING": 6
     },
-    "basis": "Whole-package planning allowances, before rewards. Pantry items marked on hand are stocked. Shakes, discretionary snacks, the purchased Thursday team lunch and nonfood items are outside the shopping estimate.",
-    "packageSavings": "One ground-pork pack covers the daytime portions and Saturday breakfast. Buy one quart cream, one pound cheddar, two 16 oz cottage-cheese tubs and one broth carton."
+    "basis": "Recorded checkout: $208.90, including the ribeye package at $40.44. Recipe quantities now use the purchased ribeye and stocked cream/bouillon. Other package costs remain planning allowances; the recorded receipt is the actual shopping total.",
+    "packageSavings": "Wednesday uses the ribeye, heavy cream and beef bouillon you already have; no salmon, additional cream carton or new sauce ingredients are needed.",
+    "actualCheckout": 208.9,
+    "receiptRibeyePaid": 40.44
   },
   "dailySupplements": {
     "jake": [
@@ -5423,14 +5414,14 @@
         "meals": [
           {
             "id": "w50-dinner-2",
-            "name": "Dill-butter salmon & lemon green beans",
+            "name": "Ribeye, beef-cream pan sauce & garlic green beans",
             "macros": {
-              "cal": 914.6,
-              "protein": 64.645,
-              "fat": 64.305,
+              "cal": 926.2,
+              "protein": 50.908,
+              "fat": 76.205,
               "fiber": 3.88,
-              "carbs": 8.72,
-              "totalCarbs": 12.6,
+              "carbs": 8.628,
+              "totalCarbs": 12.508,
               "netCarbs": true
             },
             "kind": "food"
@@ -5451,7 +5442,7 @@
           }
         ],
         "complete": true,
-        "plannedCalories": 1762.75,
+        "plannedCalories": 1774.35,
         "calorieAllowance": 0,
         "note": "Shakes and discretionary snacks are outside the food plan."
       },
@@ -5831,14 +5822,14 @@
         "meals": [
           {
             "id": "w50-dinner-2",
-            "name": "Dill-butter salmon & lemon green beans",
+            "name": "Ribeye, beef-cream pan sauce & garlic green beans",
             "macros": {
-              "cal": 312.65,
-              "protein": 18.8225,
-              "fat": 22.8775,
+              "cal": 347.95,
+              "protein": 17.927,
+              "fat": 28.6725,
               "fiber": 1.94,
-              "carbs": 4.36,
-              "totalCarbs": 6.3,
+              "carbs": 4.192,
+              "totalCarbs": 6.132,
               "netCarbs": true
             },
             "kind": "food"
@@ -5901,7 +5892,7 @@
           }
         ],
         "complete": true,
-        "plannedCalories": 1642.4,
+        "plannedCalories": 1677.7,
         "calorieAllowance": 0,
         "note": "Sample rotation; actual weekday picks change totals."
       },
