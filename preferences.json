@@ -1,0 +1,792 @@
+{
+  "schema_version": 1,
+  "description": "Household planning source of truth; explicit rules override inferred trends. Raw feedback preserved; unknowns are null.",
+  "sources": [
+    "meal-prep-memory.pdf (2026-11-08)",
+    "Meal-Flavor-Profile.md (2026-12-04)",
+    "Laine-meal-planning-preferences.txt (2026-11-25)",
+    "User screenshots (2026-12-12)",
+    "Recovered earlier receipt conversation summaries",
+    "data/meal-ratings.json: all 12 rows matched existing historical records; original labels and provenance retained in legacy_sources."
+  ],
+  "planning_rules": {
+    "household": {
+      "diet": "keto",
+      "net_carbs_target_g": 20,
+      "total_carbs_target_direction": "gradually move toward 20 g total; not yet a hard limit",
+      "variety": "Positive ratings inform flavors, not automatic dish repeats; new dessert weekly",
+      "monday_no_fish": true,
+      "weekly_treat_nights": "one fish and one steak or equivalent, adapt to bargains",
+      "avoid": [
+        "farro",
+        "lentils",
+        "okra",
+        "eggplant",
+        "raw onion",
+        "raw scallion garnish",
+        "jalapeños",
+        "paneer (unavailable)"
+      ],
+      "onion": "cooked only",
+      "shopping": "use pantry/freezer; avoid waste; weights g and lb, counts/packages as appropriate; each line meal-use tags",
+      "butter": "tbsp in recipes, 14 g per tbsp for calculations",
+      "presentation": "Hobbit/Shire theme, plain steps, separate prep instructions",
+      "supplements": "existing daily multivitamins; do not stack supplements without review"
+    },
+    "Jake": {
+      "planned_kcal_range": [
+        1750,
+        1850
+      ],
+      "excludes_optional_shakes_and_discretionary_snacks": true,
+      "thursday_team_lunch_kcal_reserved": 750,
+      "max_single_meal_kcal": 950,
+      "friday_supper_plus_dessert_counts_as_one_meal": true,
+      "breakfast": "coffee, no planned weekday breakfast",
+      "work_lunch_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Friday (unless off)"
+      ],
+      "work_lunch_avoid": [
+        "cauliflower",
+        "spinach",
+        "fish",
+        "quinoa",
+        "pork rinds",
+        "delicate garnishes"
+      ],
+      "work_lunch_prefer": [
+        "boneless skinless chicken thighs",
+        "pork tenderloin",
+        "moist cooked-in sauce",
+        "smoky garlic",
+        "green chile"
+      ],
+      "shakes": "almond milk or similar, not water",
+      "likes": [
+        "mushrooms",
+        "green chile",
+        "savory cream sauces",
+        "bacon"
+      ],
+      "sweetener": "monk fruit; avoid stevia",
+      "historical_protein_target_g": 203,
+      "protein_target_status": "historical, not a new prescription"
+    },
+    "Laine": {
+      "weekday_meals": [
+        "Breakfast",
+        "Second Breakfast",
+        "Luncheon",
+        "Afternoon Tea",
+        "Supper"
+      ],
+      "weekday_dinner_portion": "half previous portion, redistribute calories and protein earlier",
+      "weekday_options": "offer five choices per slot Monday, remove selected options during week",
+      "daytime_mini_meat": "ground chicken, pork or turkey; not shared dinners",
+      "weekends_and_flex_friday_meals": [
+        "Breakfast",
+        "Luncheon",
+        "Supper"
+      ],
+      "weekend_reference_kcal": 1500,
+      "weekend_planned_fraction": 0.8,
+      "weekend_daily_soup": "separate fresh lunch pot for each day, two portions",
+      "avoid": [
+        "raw onion",
+        "mushrooms",
+        "slimy textures",
+        "pancakes",
+        "eggs in prepped lunches",
+        "reheated chicken lunch",
+        "ground beef for now (burnout)"
+      ],
+      "likes": [
+        "4% cottage cheese",
+        "Oikos yogurt",
+        "cauliflower mash",
+        "cabbage",
+        "cold crunchy jars",
+        "almond-flour waffles",
+        "mild spice"
+      ],
+      "weekday_lunch": "cold grab-and-go, vary proteins; avoid canned fish/egg monotony"
+    },
+    "budget": {
+      "weekly_grocery_target_usd": [
+        150,
+        200
+      ],
+      "small_overage_allowed": true,
+      "estimate_basis": "whole packages needed, pantry assumptions explicit, store rewards separate from ordinary discounts; compare like-for-like food checkout"
+    }
+  },
+  "feedback": [
+    {
+      "id": "history-001",
+      "week": "2026-W47",
+      "date": null,
+      "meal": "Turkey & ricotta zucchini rollatini",
+      "meal_key": null,
+      "rater": null,
+      "rating": 7,
+      "notes": "",
+      "tags": [
+        "turkey",
+        "ricotta",
+        "zucchini"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Turkey & ricotta zucchini rollatini",
+          "score": 7,
+          "scale": 10,
+          "source": "Week 47 review",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-002",
+      "week": "2026-W47",
+      "date": null,
+      "meal": "Pan-roasted pork loin, thyme jus & sautéed spinach",
+      "meal_key": null,
+      "rater": null,
+      "rating": 8,
+      "notes": "",
+      "tags": [
+        "pork",
+        "thyme",
+        "spinach"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Pork loin with thyme jus & spinach",
+          "score": 8,
+          "scale": 10,
+          "source": "Week 47 review",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-003",
+      "week": "2026-W47",
+      "date": null,
+      "meal": "Cheddar turkey smash patties & Dijon slaw",
+      "meal_key": null,
+      "rater": null,
+      "rating": 8,
+      "notes": "",
+      "tags": [
+        "turkey",
+        "cheddar",
+        "dijon",
+        "cabbage"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Cheddar turkey smash patties & Dijon slaw",
+          "score": 8,
+          "scale": 10,
+          "source": "Week 47 review",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-004",
+      "week": "2026-W47",
+      "date": null,
+      "meal": "Dark chocolate mousse with toasted pecan crunch",
+      "meal_key": null,
+      "rater": null,
+      "rating": 10,
+      "notes": "Loved it; original portion too small, doubled; Laine added sugar-free toasted graham syrup.",
+      "tags": [
+        "chocolate",
+        "pecan",
+        "dessert"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Chocolate mousse with toasted pecan crunch",
+          "score": 10,
+          "scale": 10,
+          "source": "Week 47 review",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-005",
+      "week": null,
+      "date": null,
+      "meal": "Sausage-stuffed zucchini boats",
+      "meal_key": null,
+      "rater": null,
+      "rating": 9,
+      "notes": "",
+      "tags": [
+        "sausage",
+        "zucchini"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Sausage-stuffed zucchini boats",
+          "score": 9,
+          "scale": 10,
+          "source": "Earlier Week 47 planning",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-006",
+      "week": null,
+      "date": null,
+      "meal": "Earlier lunch (recipe unidentified)",
+      "meal_key": null,
+      "rater": null,
+      "rating": 9,
+      "notes": "",
+      "tags": [],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Earlier lunch (unidentified recipe)",
+          "score": 9,
+          "scale": 10,
+          "source": "Week 49 preview",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-007",
+      "week": "2026-W48",
+      "date": null,
+      "meal": "Thanksgiving meal",
+      "meal_key": null,
+      "rater": null,
+      "rating": 10,
+      "notes": "",
+      "tags": [
+        "surf_and_turf"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Thanksgiving meal",
+          "score": 10,
+          "scale": 10,
+          "source": "Week 49 preview",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-008",
+      "week": null,
+      "date": null,
+      "meal": "Salmon",
+      "meal_key": null,
+      "rater": null,
+      "rating": 8,
+      "notes": "",
+      "tags": [
+        "salmon"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Salmon",
+          "score": 8,
+          "scale": 10,
+          "source": "Week 49 preview",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-009",
+      "week": null,
+      "date": null,
+      "meal": "Paprika chicken",
+      "meal_key": null,
+      "rater": null,
+      "rating": 7,
+      "notes": "",
+      "tags": [
+        "chicken",
+        "paprika"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Paprika chicken",
+          "score": 7,
+          "scale": 10,
+          "source": "Week 49 preview",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-010",
+      "week": null,
+      "date": null,
+      "meal": "Turkey meatballs",
+      "meal_key": null,
+      "rater": null,
+      "rating": 7,
+      "notes": "",
+      "tags": [
+        "turkey"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Turkey meatballs",
+          "score": 7,
+          "scale": 10,
+          "source": "Week 49 preview",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-011",
+      "week": null,
+      "date": null,
+      "meal": "Carnitas",
+      "meal_key": null,
+      "rater": null,
+      "rating": 5,
+      "notes": "",
+      "tags": [
+        "pork"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Carnitas",
+          "score": 5,
+          "scale": 10,
+          "source": "Week 49 preview",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-012",
+      "week": "2026-W48",
+      "date": null,
+      "meal": "Week 48 work lunch (modified)",
+      "meal_key": null,
+      "rater": "Jake",
+      "rating": 10,
+      "notes": "Amazing. Omitted cheese and added an entire small tub of extra-hot Bueno green chile to the batch.",
+      "tags": [
+        "green_chile",
+        "work_lunch",
+        "spicy"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null,
+      "legacy_sources": [
+        {
+          "file": "data/meal-ratings.json",
+          "meal": "Week 48 lunch, no cheese + extra-hot Bueno green chile",
+          "score": 10,
+          "scale": 10,
+          "source": "Direct feedback November 23",
+          "rater": null
+        }
+      ]
+    },
+    {
+      "id": "history-013",
+      "week": null,
+      "date": "2026-10-27",
+      "meal": "BLT wraps",
+      "meal_key": null,
+      "rater": null,
+      "rating": 10,
+      "notes": "",
+      "tags": [
+        "bacon",
+        "wrap"
+      ],
+      "source": "meal-prep-memory.pdf p.3 (Oct 27–28 feedback)",
+      "updated_at": null
+    },
+    {
+      "id": "history-014",
+      "week": null,
+      "date": "2026-10-28",
+      "meal": "Herb-butter steak",
+      "meal_key": null,
+      "rater": null,
+      "rating": 10,
+      "notes": "",
+      "tags": [
+        "beef",
+        "butter",
+        "herbs"
+      ],
+      "source": "meal-prep-memory.pdf p.3 (Oct 27–28 feedback)",
+      "updated_at": null
+    },
+    {
+      "id": "history-015",
+      "week": "2026-W50",
+      "date": "2026-12-07",
+      "meal": "Lemon-Parmesan chicken & roasted broccoli",
+      "meal_key": null,
+      "rater": null,
+      "rating": 7,
+      "notes": "",
+      "tags": [
+        "chicken",
+        "lemon",
+        "parmesan",
+        "broccoli"
+      ],
+      "source": "User screenshots 2026-12-12",
+      "updated_at": null
+    },
+    {
+      "id": "history-016",
+      "week": "2026-W50",
+      "date": "2026-12-08",
+      "meal": "Mild turkey fajita bowls & citrus crema",
+      "meal_key": null,
+      "rater": null,
+      "rating": 6,
+      "notes": "",
+      "tags": [
+        "turkey",
+        "citrus",
+        "fajita",
+        "crema"
+      ],
+      "source": "User screenshots 2026-12-12",
+      "updated_at": null
+    },
+    {
+      "id": "history-017",
+      "week": "2026-W50",
+      "date": "2026-12-09",
+      "meal": "Ribeye, beef-cream pan sauce & garlic green beans",
+      "meal_key": null,
+      "rater": null,
+      "rating": 10,
+      "notes": "",
+      "tags": [
+        "beef",
+        "cream_sauce",
+        "garlic",
+        "green_beans"
+      ],
+      "source": "User screenshots 2026-12-12",
+      "updated_at": null
+    },
+    {
+      "id": "history-018",
+      "week": "2026-W50",
+      "date": "2026-12-10",
+      "meal": "Pork medallions, Dijon cream & browned cabbage",
+      "meal_key": null,
+      "rater": null,
+      "rating": 10,
+      "notes": "",
+      "tags": [
+        "pork",
+        "dijon",
+        "cream_sauce",
+        "cabbage"
+      ],
+      "source": "User screenshots 2026-12-12",
+      "updated_at": null
+    },
+    {
+      "id": "history-019",
+      "week": "2026-W50",
+      "date": "2026-12-11",
+      "meal": "Garlic-butter shrimp, Parmesan mash & asparagus",
+      "meal_key": null,
+      "rater": null,
+      "rating": 7,
+      "notes": "",
+      "tags": [
+        "shrimp",
+        "garlic",
+        "butter",
+        "parmesan",
+        "asparagus"
+      ],
+      "source": "User screenshots 2026-12-12",
+      "updated_at": null
+    },
+    {
+      "id": "history-020",
+      "week": "2026-W50",
+      "date": "2026-12-12",
+      "meal": "Creamy broccoli-cheddar & ground turkey",
+      "meal_key": null,
+      "rater": null,
+      "rating": 10,
+      "notes": "",
+      "tags": [
+        "broccoli",
+        "cheddar",
+        "turkey",
+        "thick_soup"
+      ],
+      "source": "User screenshots 2026-12-12",
+      "updated_at": null
+    },
+    {
+      "id": "history-021",
+      "week": "2026-W50",
+      "date": null,
+      "meal": "Smoky garlic chicken bowls",
+      "meal_key": null,
+      "rater": null,
+      "rating": 9,
+      "notes": "",
+      "tags": [
+        "chicken",
+        "smoky",
+        "garlic",
+        "work_lunch"
+      ],
+      "source": "User screenshots 2026-12-12",
+      "updated_at": null
+    },
+    {
+      "id": "history-022",
+      "week": "2026-W49",
+      "date": "2026-12-04",
+      "meal": "Pork medallions with sage cream and roasted asparagus",
+      "meal_key": null,
+      "rater": null,
+      "rating": null,
+      "notes": "Loved dinner.",
+      "tags": [
+        "pork",
+        "sage",
+        "cream_sauce",
+        "asparagus"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null
+    },
+    {
+      "id": "history-023",
+      "week": "2026-W49",
+      "date": "2026-12-04",
+      "meal": "Peach-pecan crumble with cold cream",
+      "meal_key": null,
+      "rater": null,
+      "rating": null,
+      "notes": "Loved dessert. Added Truvia brown sugar substitute to peaches; quantity unknown.",
+      "tags": [
+        "peach",
+        "pecan",
+        "dessert",
+        "brown_sugar"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null
+    },
+    {
+      "id": "history-024",
+      "week": "2026-W47",
+      "date": "2026-11-22",
+      "meal": "Creamy roasted poblano chicken, cheddar and bacon soup",
+      "meal_key": null,
+      "rater": null,
+      "rating": null,
+      "notes": "Liked; prefer thick, rich, hearty, chowder-like soups over brothy soup.",
+      "tags": [
+        "thick_soup",
+        "poblano",
+        "chicken",
+        "cheddar",
+        "bacon"
+      ],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null
+    },
+    {
+      "id": "history-025",
+      "week": "2026-W47",
+      "date": "2026-11-16",
+      "meal": "November 16 dinner (recipe unidentified)",
+      "meal_key": null,
+      "rater": null,
+      "rating": null,
+      "notes": "Perfect.",
+      "tags": [],
+      "source": "Meal-Flavor-Profile.md (2026-12-04)",
+      "updated_at": null
+    }
+  ],
+  "receipts": [
+    {
+      "id": "receipt-2026-11-08",
+      "date": "2026-11-08",
+      "planned_week": "2026-W46",
+      "store": "Albertsons",
+      "checkout_paid": 234.7,
+      "reported_savings": 33.64,
+      "item_count": 40,
+      "store_rewards": null,
+      "source": "Earlier user receipt discussion; W47 JSON price references",
+      "items": [
+        {
+          "item": "six snack cheeses",
+          "paid": 33.94,
+          "category": "snacks"
+        },
+        {
+          "item": "pecan halves",
+          "paid": 6.63
+        },
+        {
+          "item": "Asiago Fresco",
+          "paid": 5.99
+        }
+      ],
+      "notes": "Item amounts may overlap; do not sum as a full receipt. Ground turkey 2 × 1 lb; chicken thighs 4 lb; pork loin, lamb chops, green/purple cabbage, half-and-half.",
+      "nonfood_and_tax": null,
+      "food_before_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null
+    },
+    {
+      "id": "receipt-2026-11-15",
+      "date": "2026-11-15",
+      "planned_week": "2026-W47",
+      "checkout_paid": 269.3,
+      "allocated_week_food_value": 109.17,
+      "source": "Prior assistant receipt summary, not independently re-read",
+      "items": [
+        {
+          "item": "chicken thighs",
+          "paid": 37.61
+        },
+        {
+          "item": "zucchini",
+          "paid": 11.1,
+          "quantity_lb": 5.89
+        }
+      ],
+      "notes": "Allocated food value is not checkout price.",
+      "store": null,
+      "store_rewards": null,
+      "nonfood_and_tax": null,
+      "food_before_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null,
+      "reported_savings": null
+    },
+    {
+      "id": "receipt-2026-11-29",
+      "date": "2026-11-29",
+      "planned_week": "2026-W49",
+      "checkout_paid": 221.6,
+      "store_rewards": 25.0,
+      "nonfood_and_tax": 27.58,
+      "food_before_rewards": 219.02,
+      "estimate_low": 135,
+      "estimate_high": 150,
+      "source": "Prior assistant receipt reconciliation; user confirmed $25 earned store rewards",
+      "notes": "Food before rewards = checkout + rewards − nonfood/tax, retaining ordinary discounts. Estimate assumes listed pantry staples.",
+      "store": null,
+      "reported_savings": null
+    },
+    {
+      "id": "receipt-2026-12-06",
+      "date": "2026-12-06",
+      "planned_week": "2026-W50",
+      "checkout_paid": 208.9,
+      "source": "Prior assistant receipt summary, not independently re-read",
+      "items": [
+        {
+          "item": "ribeye",
+          "original": 67.41,
+          "paid": 40.44,
+          "savings": 26.97
+        }
+      ],
+      "notes": "Salmon not purchased; markdown ribeye substituted. Checkout is $8.90 over $200 ceiling; food-only total not established.",
+      "store": null,
+      "store_rewards": null,
+      "nonfood_and_tax": null,
+      "food_before_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null,
+      "reported_savings": null
+    }
+  ],
+  "qualitative_preferences": [
+    {
+      "topic": "reheating",
+      "observation": "Chicken thighs hold up; cooked spinach gets bitter; cauliflower smells at office.",
+      "source": "Explicit user feedback"
+    },
+    {
+      "topic": "portion",
+      "observation": "Chocolate mousse was doubled; Laine struggled to finish dinner and requested smaller dinners with calories redistributed.",
+      "source": "Meal-Flavor-Profile.md and Nov 25 notes"
+    },
+    {
+      "topic": "soups",
+      "observation": "Thick, creamy chowder-like soups preferred; each weekend lunch is its own pot.",
+      "source": "Explicit user feedback"
+    },
+    {
+      "topic": "budget",
+      "observation": "Package-based estimates must be realistic; $25 earned rewards should not be treated as ordinary grocery discounts.",
+      "source": "Nov 29 receipt discussion"
+    },
+    {
+      "topic": "variety",
+      "observation": "Rich cream sauces, bacon, lamb shoulder, browned cabbage, heat/acid/crunch in Asian bowls; Laine prefers mild heat.",
+      "source": "meal-prep-memory.pdf"
+    }
+  ]
+}

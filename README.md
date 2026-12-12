@@ -47,7 +47,8 @@ Jake’s planned food totals 1,750–1,850 calories every day, excluding shakes 
 | build.js / package.json | Bundle and offline snapshot build |
 | tests/ | Choice logic and recipe/shopping audits |
 | docs/Meal-Flavor-Profile.md | Standing preferences and recovered meal ratings |
-| data/meal-ratings.json | Structured historical ratings, with source notes |
+| preferences.json | Canonical historical ratings, notes, rules and grocery receipts |
+| sync/ | Optional shared feedback backend (see PREFERENCES.md) |
 | assets/shire-day.svg / shire-night.svg | Subtle light and dark background artwork |
 | vendor/ | React 19.2.7, React DOM 19.2.7, Scheduler 0.27.0 and licenses |
 

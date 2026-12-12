@@ -1,0 +1,10 @@
+name = "shire-meal-feedback"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+[vars]
+# Include null only if you want authenticated sync from file:// offline snapshots.
+ALLOWED_ORIGINS = "https://jacob-kl.github.io,null,http://localhost:8000,http://127.0.0.1:8000"
+[[d1_databases]]
+binding = "DB"
+database_name = "shire-meal-feedback"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

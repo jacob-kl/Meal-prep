@@ -1,45 +1,49 @@
 // ── Rating Slider ─────────────────────────────────────────────────────
-function MealRating({ mealKey }) {
+function MealRating({ mealKey, mealName }) {
   const T = getT(useDark());
-  const [ratings, setRatings] = useState(loadRatings);
-  const [pending, setPending] = useState(null);
-  const [dragging, setDragging] = useState(false);
-  const [showSaved, setShowSaved] = useState(false);
-  const [btn] = useState(()=>SUBMIT_BTNS[Math.floor(Math.random()*SUBMIT_BTNS.length)]);
-  const trackRef = useRef(null);
-  const timerRef = useRef(null);
-  const saved = ratings[mealKey];
-  const draft = pending!=null ? pending : saved;
-  const isChanged = pending!=null && pending!==saved;
- 
+  const fb=useContext(FeedbackContext), week=useContext(FeedbackWeekContext);
+  const person=fb.config.person;
+  const identity=fbId(week,mealKey,person);
+  const existing=fb.rows.find(r=>r.id===identity);
+  const historical=fb.rows.filter(r=>r.week===week && (r.meal_key===mealKey || (!r.meal_key && fbNorm(r.meal)===fbNorm(mealName))) && r.id!==identity);
+  const legacyRatings=fbRead('jl_ratings');const legacy=legacyRatings[mealKey]??legacyRatings[week+'_'+mealKey];
+  const [pending,setPending]=useState(null), [note,setNote]=useState(null);
+  const [dragging,setDragging]=useState(false), [showSaved,setShowSaved]=useState(false), [error,setError]=useState('');
+  const [btn]=useState(()=>SUBMIT_BTNS[Math.floor(Math.random()*SUBMIT_BTNS.length)]);
+  const trackRef=useRef(null),timerRef=useRef(null);
+  useEffect(()=>{setPending(null);setNote(null);setShowSaved(false);setError('');},[identity]);
+  useEffect(()=>()=>clearTimeout(timerRef.current),[]);
+  const saved=existing?.rating??null, draft=pending??saved, notes=note??existing?.notes??'';
+  const isChanged=(pending!==null&&pending!==saved)||(note!==null&&note!==(existing?.notes||''));
+  const enabled=!!week && ['Jake','Laine'].includes(person);
+  if(!week)return null; // Recipe book is not a dated meal occurrence.
+
   const valFromE = e => {
     if(!trackRef.current) return 0;
     const r = trackRef.current.getBoundingClientRect();
     const cx = e.touches ? e.touches[0].clientX : e.clientX;
     return Math.round(Math.max(0,Math.min(1,(cx-r.left)/r.width))*10);
   };
-  const onStart = e => { setDragging(true); setPending(valFromE(e)); };
+  const onStart = e => { if(!enabled)return; setDragging(true); setPending(valFromE(e)); };
   const onMove  = e => { if(!dragging) return; e.preventDefault(); setPending(valFromE(e)); };
   const onEnd   = () => setDragging(false);
-  const commit  = () => {
-    if(pending==null) return;
-    const next={...loadRatings(),[mealKey]:pending};
-    saveRatings(next); setRatings(next); setPending(null);
-    clearTimeout(timerRef.current);
-    setShowSaved(true); timerRef.current=setTimeout(()=>setShowSaved(false),2200);
+  const commit=()=>{
+    if(!enabled){setError('Choose your name in Meal feedback settings first.');return;}
+    if(draft===null&&!notes.trim()){setError('Enter a rating or note first.');return;}
+    try{fb.save({id:identity,week,meal_key:mealKey,meal:mealName||mealKey,rater:person,rating:draft,notes:notes.trim(),tags:[],source:'App feedback',updated_at:new Date().toISOString()});setPending(null);setNote(null);setError('');clearTimeout(timerRef.current);setShowSaved(true);timerRef.current=setTimeout(()=>setShowSaved(false),2200);}catch(e){setError('Not saved: '+e.message);}
   };
   const ratingClr = v => v==null?T.textLight:v<=3?"#c05050":v<=6?T.gold:T.green;
  
   return (
     <div style={{marginTop:14,paddingTop:12,borderTop:`1px solid ${T.divider}`}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10}}>
-        <span style={{fontSize:11,color:T.textLight,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase"}}>Rate this meal</span>
+        <span style={{fontSize:11,color:T.textLight,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase"}}>Rate this meal {person?" · "+person:""}</span>
         <span style={{fontSize:11,fontWeight:500,color:showSaved?T.green:ratingClr(draft??null),transition:"color 0.2s",fontStyle:draft==null?"italic":"normal"}}>
-          {showSaved?"✓ saved!":draft!=null?`${draft}/10 — ${RATING_LABELS[draft]}`:"drag to score"}
+          {showSaved?"✓ saved on device":draft!=null?`${draft}/10 — ${RATING_LABELS[draft]}`:"drag to score"}
         </span>
       </div>
       <div ref={trackRef} style={{position:"relative",height:36,cursor:"ew-resize",userSelect:"none",touchAction:"none"}}
-        onMouseDown={onStart} onMouseMove={onMove} onMouseUp={onEnd} onMouseLeave={onEnd}
+        role="slider" tabIndex={enabled?0:-1} aria-label="Meal rating" aria-valuemin={0} aria-valuemax={10} aria-valuenow={draft??5} aria-disabled={!enabled} onKeyDown={e=>{if(!enabled)return;const v=draft??5;const next={ArrowLeft:v-1,ArrowDown:v-1,ArrowRight:v+1,ArrowUp:v+1,Home:0,End:10}[e.key];if(next!==undefined){e.preventDefault();setPending(Math.max(0,Math.min(10,next)));}}} onMouseDown={onStart} onMouseMove={onMove} onMouseUp={onEnd} onMouseLeave={onEnd}
         onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd}>
         <div style={{position:"absolute",top:"50%",left:0,right:0,height:6,transform:"translateY(-50%)",background:T.divider,borderRadius:3}}>
           {draft!=null&&<div style={{height:"100%",width:`${(draft/10)*100}%`,background:`linear-gradient(to right,#c05050,${T.gold},${T.green})`,borderRadius:3,opacity:isChanged?0.6:1,transition:dragging?"none":"width 0.1s"}}/>}
@@ -58,19 +62,13 @@ function MealRating({ mealKey }) {
         <span style={{fontSize:9,color:T.textLight,fontFamily:"monospace"}}>0</span>
         <span style={{fontSize:9,color:T.textLight,fontFamily:"monospace"}}>10</span>
       </div>
-      <div style={{overflow:"hidden",maxHeight:isChanged?48:0,opacity:isChanged?1:0,transition:"max-height 0.25s ease,opacity 0.2s ease"}}>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"flex-end",gap:10}}>
-          <button onClick={()=>setPending(saved??null)} style={{background:"none",border:"none",fontSize:11,color:T.textLight,padding:"4px 8px"}}>Cancel</button>
-          <button onClick={commit} style={{background:T.accentSoft,border:`1px solid ${T.accent}`,borderRadius:20,padding:"7px 16px",fontSize:12,fontWeight:500,color:T.accent}}>
-            {btn}
-          </button>
-        </div>
-      </div>
-      {saved!=null&&!isChanged&&!showSaved&&(
-        <div style={{display:"flex",justifyContent:"flex-end"}}>
-          <button onClick={()=>setPending(saved)} style={{background:"none",border:"none",fontSize:10,color:T.textLight,padding:0,textDecoration:"underline"}}>edit rating</button>
-        </div>
-      )}
+      {!enabled&&<p className="muted">Choose your name in Meal feedback settings to rate.</p>}
+      {historical.map(r=><div key={r.id} style={{fontSize:11,color:T.textMid,marginBottom:4}}>{r.rater||'Historical (rater unknown)'}: {r.rating==null?'note only':r.rating+'/10'}{r.notes?' · '+r.notes:''}</div>)}
+      {!existing&&Number.isInteger(legacy)&&legacy>=0&&legacy<=10&&<div style={{fontSize:11,color:T.textMid}}>Previous device rating: {legacy}/10 (week/rater unverified). {enabled&&<button className="quiet-button" onClick={()=>setPending(legacy)}>Use as my rating</button>}</div>}
+      {enabled&&<details style={{marginTop:8,color:T.textMid}}><summary style={{cursor:'pointer',fontSize:12}}>{notes?'Notes (saved or edited)':'Add notes (optional)'}</summary><textarea aria-label="Meal feedback notes" rows={3} maxLength={4000} value={notes} onChange={e=>setNote(e.target.value)} placeholder="Flavor, portion, reheating, texture, or what to change…" style={{width:'100%',boxSizing:'border-box',padding:8,marginTop:8,background:T.card,color:T.text,border:`1px solid ${T.border}`,borderRadius:8,font:'inherit'}}/></details>}
+      {isChanged&&enabled&&<div style={{display:'flex',justifyContent:'flex-end',gap:10,marginTop:8}}><button className="quiet-button" onClick={()=>{setPending(null);setNote(null);setError('');}}>Cancel</button><button className="shire-button" onClick={commit}>{btn} · Save feedback</button></div>}
+      {existing&&<div style={{fontSize:11,color:T.textLight,marginTop:5}}>{fb.acks[existing.id]===existing.updated_at?'Synced':fb.local[existing.id]?'Saved locally · pending sync':'In repository'}</div>}
+      {error&&<p role="alert" className="muted">{error}</p>}
     </div>
   );
 }
@@ -307,7 +305,7 @@ function MealCard({meal,personLabel,personColor,forceOpen}) {
       </div>
       {showIng&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Ingredients</SectionLabel><IngList ingredients={meal.ingredients}/></div>}
       {showSteps&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Method</SectionLabel><Steps items={meal.steps}/></div>}
-      <MealRating mealKey={mealKey}/>
+      <MealRating mealKey={mealKey} mealName={meal.name}/>
     </div>
   );
 }
@@ -348,7 +346,7 @@ function DinnerCard({dinner,week}) {
       {showSteps&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Method</SectionLabel>
         {hasGroupedSteps?<GroupedSteps sections={dinner.stepSections}/>:<Steps items={dinner.steps}/>}
       </div>}
-      <MealRating mealKey={mealKey}/>
+      <MealRating mealKey={mealKey} mealName={dinner.name}/>
     </div>
   );
 }
@@ -424,7 +422,7 @@ function LunchSection({lunch,label,labelColor,personColor}) {
           {showSteps&&<div style={{marginTop:showIng?12:0}}><SectionLabel>Method</SectionLabel><Steps items={sSteps}/></div>}
         </div>
       )}
-      <MealRating mealKey={"lunch_"+label+"_"+(lunch.name||"")}/>
+      <MealRating mealKey={"lunch_"+label+"_"+(lunch.name||"")} mealName={lunch.name}/>
     </div>
   );
 }

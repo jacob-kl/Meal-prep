@@ -17363,19 +17363,168 @@ function recipeIngredientText(ing) {
     return 'Butter — ' + formatButterTablespoons(ing.quantity);
 }
 ;
-// ── Rating Slider ─────────────────────────────────────────────────────
-function MealRating({ mealKey }) {
+// Feedback is local-first; the optional Worker syncs independent person/meal records.
+const FeedbackWeekContext = React.createContext(null);
+const FeedbackContext = React.createContext(null);
+const FB_KEY = 'jl_feedback_v2', FB_CONFIG = 'jl_feedback_config_v2', FB_ACK = 'jl_feedback_ack_v2';
+const fbRead = (key, fallback = {}) => { try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+}
+catch {
+    return fallback;
+} };
+const fbWrite = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+const fbNorm = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const fbId = (week, key, person) => 'meal:' + encodeURIComponent(week) + ':' + encodeURIComponent(key) + ':' + person;
+const fbTime = r => Date.parse(r?.updated_at || '') || 0;
+const fbMerge = (a, b) => { const result = { ...a }; for (const r of b) {
+    if (!result[r.id] || fbTime(r) > fbTime(result[r.id]))
+        result[r.id] = r;
+} return result; };
+const fbPending = (rows, acks, person) => Object.values(rows).filter(r => r.rater === person && acks[r.id] !== r.updated_at);
+function fbDownload(data, name) { const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+function FeedbackProvider({ children }) {
+    const [config, setConfig] = useState(() => fbRead(FB_CONFIG));
+    const [local, setLocal] = useState(() => fbRead(FB_KEY));
+    const [acks, setAcks] = useState(() => fbRead(FB_ACK));
+    const [seed, setSeed] = useState(() => window.MEAL_PLAN_DATA?.preferences?.feedback || []);
+    const [status, setStatus] = useState('');
+    const busy = useRef(false);
+    useEffect(() => { if (window.MEAL_PLAN_DATA)
+        return; fetch('preferences.json', { cache: 'no-cache' }).then(r => { if (!r.ok)
+        throw Error('HTTP ' + r.status); return r.json(); }).then(d => setSeed(d.feedback || [])).catch(() => setStatus('Historical feedback unavailable; local feedback still works.')); }, []);
+    useEffect(() => { const handler = e => { if (e.key === FB_KEY)
+        setLocal(fbRead(FB_KEY)); if (e.key === FB_ACK)
+        setAcks(fbRead(FB_ACK)); }; window.addEventListener('storage', handler); return () => window.removeEventListener('storage', handler); }, []);
+    function configure(c) { fbWrite(FB_CONFIG, c); setConfig(c); setStatus('Settings saved.'); }
+    const sync = useCallback(async () => {
+        if (busy.current || !config.url || !config.code || !['Jake', 'Laine'].includes(config.person))
+            return;
+        busy.current = true;
+        setStatus('Syncing…');
+        try {
+            const pending = fbPending(fbRead(FB_KEY), fbRead(FB_ACK), config.person);
+            const url = config.url.replace(/\/+$/, '') + '/feedback';
+            const headers = { 'Authorization': 'Bearer ' + config.code, 'Content-Type': 'application/json' };
+            const request = async (method, body) => { const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); if (!res.ok)
+                throw Error('HTTP ' + res.status); return res.json(); };
+            // Send one at a time: acknowledgement only follows a successful write.
+            for (const r of pending) {
+                const response = await request('POST', r);
+                if (response.person !== config.person || response.record?.id !== r.id)
+                    throw Error('Wrong identity or invalid acknowledgement');
+                const current = fbRead(FB_KEY);
+                const next = fbMerge(current, [response.record]);
+                if (current[r.id]?.updated_at === r.updated_at)
+                    next[r.id] = response.record;
+                fbWrite(FB_KEY, next);
+                setLocal(next);
+                const ack = { ...fbRead(FB_ACK), [r.id]: response.record.updated_at };
+                fbWrite(FB_ACK, ack);
+                setAcks(ack);
+            }
+            const remote = await request('GET');
+            if (remote.person !== config.person)
+                throw Error('Access code belongs to another person');
+            if (!Array.isArray(remote.feedback))
+                throw Error('Invalid response');
+            const next = fbMerge(fbRead(FB_KEY), remote.feedback);
+            const ack = { ...fbRead(FB_ACK) };
+            for (const r of remote.feedback)
+                ack[r.id] = r.updated_at;
+            fbWrite(FB_KEY, next);
+            fbWrite(FB_ACK, ack);
+            setLocal(next);
+            setAcks(ack);
+            setStatus('Synced · ' + new Date().toLocaleTimeString());
+        }
+        catch (e) {
+            setStatus('Sync unavailable: ' + e.message + '. Saved feedback remains on this device.');
+        }
+        finally {
+            busy.current = false;
+        }
+    }, [config]);
+    useEffect(() => { sync(); const online = () => sync(); window.addEventListener('online', online); const timer = setInterval(sync, 60000); return () => { window.removeEventListener('online', online); clearInterval(timer); }; }, [sync]);
+    function save(r) { const next = { ...fbRead(FB_KEY), [r.id]: r }; fbWrite(FB_KEY, next); setLocal(next); setStatus('Saved on this device.'); sync(); }
+    const all = fbMerge(Object.fromEntries(seed.map(r => [r.id, r])), Object.values(local));
+    return React.createElement(FeedbackContext.Provider, { value: { config, configure, local, acks, rows: Object.values(all), status, sync, save } }, children);
+}
+function FeedbackSettings() {
+    const fb = useContext(FeedbackContext);
     const T = getT(useDark());
-    const [ratings, setRatings] = useState(loadRatings);
-    const [pending, setPending] = useState(null);
-    const [dragging, setDragging] = useState(false);
-    const [showSaved, setShowSaved] = useState(false);
+    const [person, setPerson] = useState(fb.config.person || '');
+    const [url, setUrl] = useState(fb.config.url || '');
+    const [code, setCode] = useState(fb.config.code || '');
+    const [msg, setMsg] = useState('');
+    function apply() { try {
+        if (url.trim()) {
+            const u = new URL(url.trim());
+            if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash)
+                throw Error('Enter an HTTPS Worker URL without credentials or query.');
+        }
+        if ((url.trim() && !code.trim()) || (!url.trim() && code.trim()))
+            throw Error('Enter both URL and access code, or leave both blank.');
+        if (!person)
+            throw Error('Choose a person.');
+        fb.configure({ person, url: url.trim().replace(/\/+$/, ''), code: code.trim() });
+        setMsg('Saved.');
+    }
+    catch (e) {
+        setMsg(e.message);
+    } }
+    const pending = fbPending(fb.local, fb.acks, fb.config.person).length;
+    const style = { width: '100%', boxSizing: 'border-box', padding: 8, margin: '5px 0 10px', background: T.card, color: T.text, border: `1px solid ${T.border}`, borderRadius: 8 };
+    return React.createElement("details", { className: "choice-card", style: { marginBottom: 18 } },
+        React.createElement("summary", null,
+            "Meal feedback \u00B7 ",
+            fb.config.person || 'choose your name',
+            pending ? ' · ' + pending + ' unsynced' : ''),
+        React.createElement("p", { className: "muted" }, "Set your identity once on this phone. Ratings and optional notes are saved separately. Feedback syncs when connected; no GitHub credentials required."),
+        React.createElement("label", null,
+            "Who is rating?",
+            React.createElement("select", { style: style, value: person, onChange: e => setPerson(e.target.value) },
+                React.createElement("option", { value: "" }, "Select"),
+                React.createElement("option", null, "Jake"),
+                React.createElement("option", null, "Laine"))),
+        React.createElement("label", null,
+            "Shared sync URL",
+            React.createElement("input", { style: style, type: "url", value: url, onChange: e => setUrl(e.target.value), placeholder: "https://\u2026workers.dev" })),
+        React.createElement("label", null,
+            "Personal access code",
+            React.createElement("input", { style: style, type: "password", autoComplete: "off", value: code, onChange: e => setCode(e.target.value) })),
+        React.createElement("div", { style: { display: 'flex', gap: 8, flexWrap: 'wrap' } },
+            React.createElement("button", { className: "shire-button", onClick: apply }, "Save settings"),
+            React.createElement("button", { className: "shire-button", onClick: fb.sync }, "Sync now"),
+            React.createElement("button", { className: "shire-button", onClick: () => fbDownload({ schema_version: 1, export_type: 'meal_feedback', feedback: [...Object.values(fbRead('jl_feedback_v1')), ...Object.values(fb.local)], legacy_ratings: fbRead('jl_ratings') }, 'meal-feedback-' + new Date().toISOString().slice(0, 10) + '.json') }, "Export feedback")),
+        React.createElement("p", { role: "status", className: "muted" },
+            msg,
+            " ",
+            fb.status),
+        React.createElement("p", { className: "muted" }, "Notes may become public in the GitHub repository. The access code is stored on this device only; do not share it or commit it."));
+}
+;
+// ── Rating Slider ─────────────────────────────────────────────────────
+function MealRating({ mealKey, mealName }) {
+    const T = getT(useDark());
+    const fb = useContext(FeedbackContext), week = useContext(FeedbackWeekContext);
+    const person = fb.config.person;
+    const identity = fbId(week, mealKey, person);
+    const existing = fb.rows.find(r => r.id === identity);
+    const historical = fb.rows.filter(r => r.week === week && (r.meal_key === mealKey || (!r.meal_key && fbNorm(r.meal) === fbNorm(mealName))) && r.id !== identity);
+    const legacyRatings = fbRead('jl_ratings');
+    const legacy = legacyRatings[mealKey] ?? legacyRatings[week + '_' + mealKey];
+    const [pending, setPending] = useState(null), [note, setNote] = useState(null);
+    const [dragging, setDragging] = useState(false), [showSaved, setShowSaved] = useState(false), [error, setError] = useState('');
     const [btn] = useState(() => SUBMIT_BTNS[Math.floor(Math.random() * SUBMIT_BTNS.length)]);
-    const trackRef = useRef(null);
-    const timerRef = useRef(null);
-    const saved = ratings[mealKey];
-    const draft = pending != null ? pending : saved;
-    const isChanged = pending != null && pending !== saved;
+    const trackRef = useRef(null), timerRef = useRef(null);
+    useEffect(() => { setPending(null); setNote(null); setShowSaved(false); setError(''); }, [identity]);
+    useEffect(() => () => clearTimeout(timerRef.current), []);
+    const saved = existing?.rating ?? null, draft = pending ?? saved, notes = note ?? existing?.notes ?? '';
+    const isChanged = (pending !== null && pending !== saved) || (note !== null && note !== (existing?.notes || ''));
+    const enabled = !!week && ['Jake', 'Laine'].includes(person);
+    if (!week)
+        return null; // Recipe book is not a dated meal occurrence.
     const valFromE = e => {
         if (!trackRef.current)
             return 0;
@@ -17383,27 +17532,45 @@ function MealRating({ mealKey }) {
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
         return Math.round(Math.max(0, Math.min(1, (cx - r.left) / r.width)) * 10);
     };
-    const onStart = e => { setDragging(true); setPending(valFromE(e)); };
+    const onStart = e => { if (!enabled)
+        return; setDragging(true); setPending(valFromE(e)); };
     const onMove = e => { if (!dragging)
         return; e.preventDefault(); setPending(valFromE(e)); };
     const onEnd = () => setDragging(false);
     const commit = () => {
-        if (pending == null)
+        if (!enabled) {
+            setError('Choose your name in Meal feedback settings first.');
             return;
-        const next = { ...loadRatings(), [mealKey]: pending };
-        saveRatings(next);
-        setRatings(next);
-        setPending(null);
-        clearTimeout(timerRef.current);
-        setShowSaved(true);
-        timerRef.current = setTimeout(() => setShowSaved(false), 2200);
+        }
+        if (draft === null && !notes.trim()) {
+            setError('Enter a rating or note first.');
+            return;
+        }
+        try {
+            fb.save({ id: identity, week, meal_key: mealKey, meal: mealName || mealKey, rater: person, rating: draft, notes: notes.trim(), tags: [], source: 'App feedback', updated_at: new Date().toISOString() });
+            setPending(null);
+            setNote(null);
+            setError('');
+            clearTimeout(timerRef.current);
+            setShowSaved(true);
+            timerRef.current = setTimeout(() => setShowSaved(false), 2200);
+        }
+        catch (e) {
+            setError('Not saved: ' + e.message);
+        }
     };
     const ratingClr = v => v == null ? T.textLight : v <= 3 ? "#c05050" : v <= 6 ? T.gold : T.green;
     return (React.createElement("div", { style: { marginTop: 14, paddingTop: 12, borderTop: `1px solid ${T.divider}` } },
         React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 } },
-            React.createElement("span", { style: { fontSize: 11, color: T.textLight, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em", textTransform: "uppercase" } }, "Rate this meal"),
-            React.createElement("span", { style: { fontSize: 11, fontWeight: 500, color: showSaved ? T.green : ratingClr(draft ?? null), transition: "color 0.2s", fontStyle: draft == null ? "italic" : "normal" } }, showSaved ? "✓ saved!" : draft != null ? `${draft}/10 — ${RATING_LABELS[draft]}` : "drag to score")),
-        React.createElement("div", { ref: trackRef, style: { position: "relative", height: 36, cursor: "ew-resize", userSelect: "none", touchAction: "none" }, onMouseDown: onStart, onMouseMove: onMove, onMouseUp: onEnd, onMouseLeave: onEnd, onTouchStart: onStart, onTouchMove: onMove, onTouchEnd: onEnd },
+            React.createElement("span", { style: { fontSize: 11, color: T.textLight, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em", textTransform: "uppercase" } },
+                "Rate this meal ",
+                person ? " · " + person : ""),
+            React.createElement("span", { style: { fontSize: 11, fontWeight: 500, color: showSaved ? T.green : ratingClr(draft ?? null), transition: "color 0.2s", fontStyle: draft == null ? "italic" : "normal" } }, showSaved ? "✓ saved on device" : draft != null ? `${draft}/10 — ${RATING_LABELS[draft]}` : "drag to score")),
+        React.createElement("div", { ref: trackRef, style: { position: "relative", height: 36, cursor: "ew-resize", userSelect: "none", touchAction: "none" }, role: "slider", tabIndex: enabled ? 0 : -1, "aria-label": "Meal rating", "aria-valuemin": 0, "aria-valuemax": 10, "aria-valuenow": draft ?? 5, "aria-disabled": !enabled, onKeyDown: e => { if (!enabled)
+                return; const v = draft ?? 5; const next = { ArrowLeft: v - 1, ArrowDown: v - 1, ArrowRight: v + 1, ArrowUp: v + 1, Home: 0, End: 10 }[e.key]; if (next !== undefined) {
+                e.preventDefault();
+                setPending(Math.max(0, Math.min(10, next)));
+            } }, onMouseDown: onStart, onMouseMove: onMove, onMouseUp: onEnd, onMouseLeave: onEnd, onTouchStart: onStart, onTouchMove: onMove, onTouchEnd: onEnd },
             React.createElement("div", { style: { position: "absolute", top: "50%", left: 0, right: 0, height: 6, transform: "translateY(-50%)", background: T.divider, borderRadius: 3 } }, draft != null && React.createElement("div", { style: { height: "100%", width: `${(draft / 10) * 100}%`, background: `linear-gradient(to right,#c05050,${T.gold},${T.green})`, borderRadius: 3, opacity: isChanged ? 0.6 : 1, transition: dragging ? "none" : "width 0.1s" } })),
             Array.from({ length: 11 }, (_, i) => (React.createElement("div", { key: i, style: { position: "absolute", top: "50%", left: `${(i / 10) * 100}%`, transform: "translate(-50%,-50%)", width: i === 0 || i === 10 ? 3 : 2, height: i === 0 || i === 10 ? 12 : 7, background: T.divider, borderRadius: 1 } }))),
             draft != null
@@ -17413,12 +17580,27 @@ function MealRating({ mealKey }) {
         React.createElement("div", { style: { display: "flex", justifyContent: "space-between", marginTop: 2, marginBottom: 10 } },
             React.createElement("span", { style: { fontSize: 9, color: T.textLight, fontFamily: "monospace" } }, "0"),
             React.createElement("span", { style: { fontSize: 9, color: T.textLight, fontFamily: "monospace" } }, "10")),
-        React.createElement("div", { style: { overflow: "hidden", maxHeight: isChanged ? 48 : 0, opacity: isChanged ? 1 : 0, transition: "max-height 0.25s ease,opacity 0.2s ease" } },
-            React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 } },
-                React.createElement("button", { onClick: () => setPending(saved ?? null), style: { background: "none", border: "none", fontSize: 11, color: T.textLight, padding: "4px 8px" } }, "Cancel"),
-                React.createElement("button", { onClick: commit, style: { background: T.accentSoft, border: `1px solid ${T.accent}`, borderRadius: 20, padding: "7px 16px", fontSize: 12, fontWeight: 500, color: T.accent } }, btn))),
-        saved != null && !isChanged && !showSaved && (React.createElement("div", { style: { display: "flex", justifyContent: "flex-end" } },
-            React.createElement("button", { onClick: () => setPending(saved), style: { background: "none", border: "none", fontSize: 10, color: T.textLight, padding: 0, textDecoration: "underline" } }, "edit rating")))));
+        !enabled && React.createElement("p", { className: "muted" }, "Choose your name in Meal feedback settings to rate."),
+        historical.map(r => React.createElement("div", { key: r.id, style: { fontSize: 11, color: T.textMid, marginBottom: 4 } },
+            r.rater || 'Historical (rater unknown)',
+            ": ",
+            r.rating == null ? 'note only' : r.rating + '/10',
+            r.notes ? ' · ' + r.notes : '')),
+        !existing && Number.isInteger(legacy) && legacy >= 0 && legacy <= 10 && React.createElement("div", { style: { fontSize: 11, color: T.textMid } },
+            "Previous device rating: ",
+            legacy,
+            "/10 (week/rater unverified). ",
+            enabled && React.createElement("button", { className: "quiet-button", onClick: () => setPending(legacy) }, "Use as my rating")),
+        enabled && React.createElement("details", { style: { marginTop: 8, color: T.textMid } },
+            React.createElement("summary", { style: { cursor: 'pointer', fontSize: 12 } }, notes ? 'Notes (saved or edited)' : 'Add notes (optional)'),
+            React.createElement("textarea", { "aria-label": "Meal feedback notes", rows: 3, maxLength: 4000, value: notes, onChange: e => setNote(e.target.value), placeholder: "Flavor, portion, reheating, texture, or what to change\u2026", style: { width: '100%', boxSizing: 'border-box', padding: 8, marginTop: 8, background: T.card, color: T.text, border: `1px solid ${T.border}`, borderRadius: 8, font: 'inherit' } })),
+        isChanged && enabled && React.createElement("div", { style: { display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 8 } },
+            React.createElement("button", { className: "quiet-button", onClick: () => { setPending(null); setNote(null); setError(''); } }, "Cancel"),
+            React.createElement("button", { className: "shire-button", onClick: commit },
+                btn,
+                " \u00B7 Save feedback")),
+        existing && React.createElement("div", { style: { fontSize: 11, color: T.textLight, marginTop: 5 } }, fb.acks[existing.id] === existing.updated_at ? 'Synced' : fb.local[existing.id] ? 'Saved locally · pending sync' : 'In repository'),
+        error && React.createElement("p", { role: "alert", className: "muted" }, error)));
 }
 // ── Water Tracker ─────────────────────────────────────────────────────
 function WaterGlass({ full, onClick, index }) {
@@ -17618,7 +17800,7 @@ function MealCard({ meal, personLabel, personColor, forceOpen }) {
         showSteps && React.createElement("div", { style: { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${T.divider}` } },
             React.createElement(SectionLabel, null, "Method"),
             React.createElement(Steps, { items: meal.steps })),
-        React.createElement(MealRating, { mealKey: mealKey })));
+        React.createElement(MealRating, { mealKey: mealKey, mealName: meal.name })));
 }
 // ── Dinner Card ───────────────────────────────────────────────────────
 function DinnerCard({ dinner, week }) {
@@ -17657,7 +17839,7 @@ function DinnerCard({ dinner, week }) {
         showSteps && React.createElement("div", { style: { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${T.divider}` } },
             React.createElement(SectionLabel, null, "Method"),
             hasGroupedSteps ? React.createElement(GroupedSteps, { sections: dinner.stepSections }) : React.createElement(Steps, { items: dinner.steps })),
-        React.createElement(MealRating, { mealKey: mealKey })));
+        React.createElement(MealRating, { mealKey: mealKey, mealName: dinner.name })));
 }
 // ── Tab Bar ───────────────────────────────────────────────────────────
 const ICONS = {
@@ -17765,7 +17947,7 @@ function LunchSection({ lunch, label, labelColor, personColor }) {
             showSteps && React.createElement("div", { style: { marginTop: showIng ? 12 : 0 } },
                 React.createElement(SectionLabel, null, "Method"),
                 React.createElement(Steps, { items: sSteps })))),
-        React.createElement(MealRating, { mealKey: "lunch_" + label + "_" + (lunch.name || "") })));
+        React.createElement(MealRating, { mealKey: "lunch_" + label + "_" + (lunch.name || ""), mealName: lunch.name })));
 }
 ;
 // ── Shopping ──────────────────────────────────────────────────────────
@@ -18117,7 +18299,7 @@ function ChoiceCard({ meal, slot, selected, onChoose }) {
         React.createElement("p", { className: "meal-description" }, meal.description || meal.note),
         React.createElement(MacroRow, { macros: meal.macros }),
         React.createElement(ShireRecipeDetails, { meal: meal }),
-        React.createElement(MealRating, { mealKey: '2026-W50_choice_' + meal.id }));
+        React.createElement(MealRating, { mealKey: 'choice_' + meal.id, mealName: meal.name }));
 }
 function HobbitMenu({ week, onWeekend }) {
     const [day, setDay] = useState((week.laineChoiceDays || [0, 1, 2, 3, 4])[0]);
@@ -18190,7 +18372,7 @@ function ShireLunch({ lunch }) {
                 n === 1 ? '' : 's')))),
         React.createElement("p", { className: "muted" }, "Nutrition is per container. The shopping list covers the four planned portions."),
         React.createElement(ShireRecipeDetails, { meal: meal }),
-        React.createElement(MealRating, { mealKey: 'lunch_Jake_' + lunch.name }));
+        React.createElement(MealRating, { mealKey: 'lunch_Jake_' + lunch.name, mealName: lunch.name }));
 }
 function ShireWeekView({ week }) {
     const [tab, setTab] = useState(0);
@@ -18410,7 +18592,7 @@ function LegacyWeekView({ week, nutritionDB }) {
                     React.createElement("div", { style: { fontSize: 15, fontWeight: 500, color: T.text, fontFamily: "'Lora',serif", marginBottom: 4 } }, s.name),
                     React.createElement(MacroRow, { macros: s.macros }),
                     React.createElement("div", { style: { fontSize: 12, color: T.textMid, lineHeight: 1.6 } }, s.desc),
-                    React.createElement(MealRating, { mealKey: "jsnack_" + (s.name || "") })))))))),
+                    React.createElement(MealRating, { mealKey: "jsnack_" + (s.name || ""), mealName: s.name })))))))),
         tab === laineTabIdx && (React.createElement("div", null,
             React.createElement("div", { style: { fontSize: 12, color: T.textLight, lineHeight: 1.65, marginBottom: 16, background: T.accentSoft, border: `1px solid ${T.accent}22`, borderRadius: 10, padding: "10px 14px" } }, week.laineTabNote || "Mason jars batch-made Sunday. Dressing separate. Two sittings per jar."),
             week.laineLunch && React.createElement(LunchSection, { lunch: week.laineLunch, label: "Laine", labelColor: T.accent, personColor: T.accent }),
@@ -18422,7 +18604,7 @@ function LegacyWeekView({ week, nutritionDB }) {
                     React.createElement("div", { style: { fontSize: 15, fontWeight: 500, color: T.text, fontFamily: "'Lora',serif", marginBottom: 4 } }, s.name),
                     React.createElement(MacroRow, { macros: s.macros }),
                     React.createElement("div", { style: { fontSize: 12, color: T.textMid, lineHeight: 1.6 } }, s.desc),
-                    React.createElement(MealRating, { mealKey: "lsnack_" + (s.name || "") }))))))),
+                    React.createElement(MealRating, { mealKey: "lsnack_" + (s.name || ""), mealName: s.name }))))))),
         tab === bfTabIdx && (React.createElement("div", null,
             React.createElement("div", { style: { fontSize: 12, color: T.textLight, lineHeight: 1.65, marginBottom: 16, background: T.goldSoft, border: `1px solid ${T.tagBorder}`, borderRadius: 10, padding: "10px 14px" } }, week.laineBreakfasts?.length
                 ? (week.jakeBreakfast ? "Laine's weekday rotation below. Jake's breakfast this week is on his tab — see Jake." : "Laine only — Jake has coffee.")
@@ -18436,16 +18618,16 @@ function LegacyWeekView({ week, nutritionDB }) {
                     React.createElement("div", { style: { fontSize: 15, fontWeight: 500, color: T.text, fontFamily: "'Lora',serif", marginBottom: 4 } }, s.name),
                     React.createElement(MacroRow, { macros: s.macros }),
                     React.createElement("div", { style: { fontSize: 12, color: T.textMid, lineHeight: 1.6 } }, s.desc),
-                    React.createElement(MealRating, { mealKey: "jsnack_" + (s.name || "") })))))),
+                    React.createElement(MealRating, { mealKey: "jsnack_" + (s.name || ""), mealName: s.name })))))),
             React.createElement("div", { style: { fontSize: 10, color: T.textLight, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em", textTransform: "uppercase", marginTop: 20, marginBottom: 12 } }, "Laine's Snacks"),
             week.laineSnackPrep && React.createElement(MealCard, { meal: week.laineSnackPrep, personLabel: "Laine", personColor: T.accent }),
             (week.laineSnacks || []).map((s, i) => (React.createElement("div", { key: i, style: { background: T.card, border: `1px solid ${T.border}`, borderRadius: 14, padding: "14px 18px", marginBottom: 10 } },
                 React.createElement("div", { style: { fontSize: 15, fontWeight: 500, color: T.text, fontFamily: "'Lora',serif", marginBottom: 4 } }, s.name),
                 React.createElement(MacroRow, { macros: s.macros }),
                 React.createElement("div", { style: { fontSize: 12, color: T.textMid, lineHeight: 1.6 } }, s.desc),
-                React.createElement(MealRating, { mealKey: "lsnack_" + (s.name || "") }))))))));
+                React.createElement(MealRating, { mealKey: "lsnack_" + (s.name || ""), mealName: s.name }))))))));
 }
-function WeekView(props) { return props.week.laineChoices ? React.createElement(ShireWeekView, { ...props }) : React.createElement(LegacyWeekView, { ...props }); }
+function WeekView(props) { return React.createElement(FeedbackWeekContext.Provider, { value: props.week.id }, props.week.laineChoices ? React.createElement(ShireWeekView, { ...props }) : React.createElement(LegacyWeekView, { ...props })); }
 ;
 // ── Recipes ───────────────────────────────────────────────────────────
 const THEME_ORDER = ["Chicken", "Turkey", "Beef", "Pork", "Fish", "Shrimp", "Eggs", "Paneer", "Beans", "Pasta", "Vegetarian"];
@@ -18900,31 +19082,33 @@ function App() {
         React.createElement(DropCtx.Provider, { value: { openKey, setOpenKey } },
             React.createElement(SubsCtx.Provider, { value: { subs, setSub } },
                 React.createElement(NutCtx.Provider, { value: nutritionDB },
-                    React.createElement("div", { className: "shire-app", style: { minHeight: "100vh", background: "transparent", color: T.text, padding: "40px 20px 80px", transition: "background 0.3s,color 0.3s" } },
-                        React.createElement("div", { style: { maxWidth: 860, margin: "0 auto" } },
-                            React.createElement("div", { style: { marginBottom: 24, borderBottom: `1px solid ${T.divider}`, paddingBottom: 24 } },
-                                React.createElement("div", { style: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12 } },
-                                    React.createElement("div", null,
-                                        React.createElement("div", { style: { fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: T.textLight, marginBottom: 8, fontFamily: "'DM Mono',monospace" } }, "A week at the Shire table"),
-                                        React.createElement("h1", { style: { fontFamily: "'Lora',serif", fontSize: "clamp(2rem,6vw,3.2rem)", fontWeight: 400, lineHeight: 1.1, color: T.text } },
-                                            "Jake ",
-                                            React.createElement("span", { style: { color: T.gold } }, "&"),
-                                            " ",
-                                            React.createElement("span", { style: { color: T.accent, fontStyle: "italic" } }, "Laine.")),
-                                        currentWeek && React.createElement("div", { style: { fontSize: 11, color: T.textLight, fontFamily: "'DM Mono',monospace", textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 10 } }, currentWeek.label)),
-                                    React.createElement(DarkToggle, { dark: dark, setDark: setDark }))),
-                            React.createElement(WaterTracker, null),
-                            React.createElement("div", { className: "main-tabs", style: { display: "flex", gap: 3, background: T.tag, border: `1px solid ${T.border}`, borderRadius: 14, padding: 4, marginBottom: 28, overflowX: "auto" } }, MAIN_TABS.map((t, i) => (React.createElement("button", { key: t, onClick: () => setMainTab(i), style: { flexShrink: 0, padding: "9px 14px", background: mainTab === i ? T.card : "none", border: `1px solid ${mainTab === i ? T.border : "transparent"}`, borderRadius: 10, color: mainTab === i ? T.text : T.textLight, fontSize: 12, fontWeight: mainTab === i ? 500 : 400, transition: "all 0.15s", whiteSpace: "nowrap" } }, t)))),
-                            mainTab === 0 && currentWeek && React.createElement(WeekView, { week: currentWeek, nutritionDB: nutritionDB }),
-                            mainTab === 1 && currentWeek && React.createElement(ShoppingTab, { week: currentWeek }),
-                            mainTab === 2 && currentWeek && React.createElement(NutritionTab, { week: currentWeek, nutritionDB: nutritionDB }),
-                            mainTab === 3 && React.createElement(RecipesTab, { allWeeks: allWeeks }),
-                            mainTab === 4 && React.createElement(PantryTab, { allWeeks: allWeeks }),
-                            mainTab === 5 && React.createElement(HistoryTab, { allWeeks: allWeeks, nutritionDB: nutritionDB }),
-                            React.createElement("div", { style: { marginTop: 64, paddingTop: 28, borderTop: `1px solid ${T.divider}`, textAlign: "center" } },
-                                React.createElement("div", { style: { fontFamily: "'Lora',serif", fontSize: "clamp(1.1rem,3vw,1.4rem)", fontWeight: 400, fontStyle: "italic", color: T.textLight } },
-                                    "Love you both. ",
-                                    React.createElement("span", { style: { color: T.accent } }, "\u2665"))))))))));
+                    React.createElement(FeedbackProvider, null,
+                        React.createElement("div", { className: "shire-app", style: { minHeight: "100vh", background: "transparent", color: T.text, padding: "40px 20px 80px", transition: "background 0.3s,color 0.3s" } },
+                            React.createElement("div", { style: { maxWidth: 860, margin: "0 auto" } },
+                                React.createElement("div", { style: { marginBottom: 24, borderBottom: `1px solid ${T.divider}`, paddingBottom: 24 } },
+                                    React.createElement("div", { style: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12 } },
+                                        React.createElement("div", null,
+                                            React.createElement("div", { style: { fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: T.textLight, marginBottom: 8, fontFamily: "'DM Mono',monospace" } }, "A week at the Shire table"),
+                                            React.createElement("h1", { style: { fontFamily: "'Lora',serif", fontSize: "clamp(2rem,6vw,3.2rem)", fontWeight: 400, lineHeight: 1.1, color: T.text } },
+                                                "Jake ",
+                                                React.createElement("span", { style: { color: T.gold } }, "&"),
+                                                " ",
+                                                React.createElement("span", { style: { color: T.accent, fontStyle: "italic" } }, "Laine.")),
+                                            currentWeek && React.createElement("div", { style: { fontSize: 11, color: T.textLight, fontFamily: "'DM Mono',monospace", textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 10 } }, currentWeek.label)),
+                                        React.createElement(DarkToggle, { dark: dark, setDark: setDark }))),
+                                React.createElement(WaterTracker, null),
+                                React.createElement(FeedbackSettings, null),
+                                React.createElement("div", { className: "main-tabs", style: { display: "flex", gap: 3, background: T.tag, border: `1px solid ${T.border}`, borderRadius: 14, padding: 4, marginBottom: 28, overflowX: "auto" } }, MAIN_TABS.map((t, i) => (React.createElement("button", { key: t, onClick: () => setMainTab(i), style: { flexShrink: 0, padding: "9px 14px", background: mainTab === i ? T.card : "none", border: `1px solid ${mainTab === i ? T.border : "transparent"}`, borderRadius: 10, color: mainTab === i ? T.text : T.textLight, fontSize: 12, fontWeight: mainTab === i ? 500 : 400, transition: "all 0.15s", whiteSpace: "nowrap" } }, t)))),
+                                mainTab === 0 && currentWeek && React.createElement(WeekView, { week: currentWeek, nutritionDB: nutritionDB }),
+                                mainTab === 1 && currentWeek && React.createElement(ShoppingTab, { week: currentWeek }),
+                                mainTab === 2 && currentWeek && React.createElement(NutritionTab, { week: currentWeek, nutritionDB: nutritionDB }),
+                                mainTab === 3 && React.createElement(RecipesTab, { allWeeks: allWeeks }),
+                                mainTab === 4 && React.createElement(PantryTab, { allWeeks: allWeeks }),
+                                mainTab === 5 && React.createElement(HistoryTab, { allWeeks: allWeeks, nutritionDB: nutritionDB }),
+                                React.createElement("div", { style: { marginTop: 64, paddingTop: 28, borderTop: `1px solid ${T.divider}`, textAlign: "center" } },
+                                    React.createElement("div", { style: { fontFamily: "'Lora',serif", fontSize: "clamp(1.1rem,3vw,1.4rem)", fontWeight: 400, fontStyle: "italic", color: T.textLight } },
+                                        "Love you both. ",
+                                        React.createElement("span", { style: { color: T.accent } }, "\u2665")))))))))));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App, null));
 

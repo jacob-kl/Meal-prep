@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "method": "lexicon-v1; descriptive, no causal or calibrated prediction; title tags are associations, not ingredient endorsements",
+  "rating_summary": {
+    "n": 21,
+    "mean": 8.43,
+    "min": 5,
+    "max": 10
+  },
+  "by_week": {
+    "2026-W47": {
+      "n": 4,
+      "mean": 8.25,
+      "min": 7,
+      "max": 10
+    },
+    "2026-W48": {
+      "n": 2,
+      "mean": 10,
+      "min": 10,
+      "max": 10
+    },
+    "2026-W50": {
+      "n": 7,
+      "mean": 8.43,
+      "min": 6,
+      "max": 10
+    }
+  },
+  "by_rater": {
+    "Jake": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10
+    },
+    "unspecified": {
+      "n": 20,
+      "mean": 8.35,
+      "min": 5,
+      "max": 10
+    }
+  },
+  "tag_stats": {
+    "asparagus": {
+      "n": 1,
+      "mean": 7,
+      "min": 7,
+      "max": 7,
+      "evidence": "single observation"
+    },
+    "bacon": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "beef": {
+      "n": 2,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "limited sample"
+    },
+    "broccoli": {
+      "n": 2,
+      "mean": 8.5,
+      "min": 7,
+      "max": 10,
+      "evidence": "limited sample"
+    },
+    "butter": {
+      "n": 2,
+      "mean": 8.5,
+      "min": 7,
+      "max": 10,
+      "evidence": "limited sample"
+    },
+    "cabbage": {
+      "n": 2,
+      "mean": 9,
+      "min": 8,
+      "max": 10,
+      "evidence": "limited sample"
+    },
+    "cheddar": {
+      "n": 2,
+      "mean": 9,
+      "min": 8,
+      "max": 10,
+      "evidence": "limited sample"
+    },
+    "chicken": {
+      "n": 3,
+      "mean": 7.67,
+      "min": 7,
+      "max": 9,
+      "evidence": "limited sample"
+    },
+    "chocolate": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "citrus": {
+      "n": 2,
+      "mean": 6.5,
+      "min": 6,
+      "max": 7,
+      "evidence": "limited sample"
+    },
+    "cream_sauce": {
+      "n": 2,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "limited sample"
+    },
+    "crema": {
+      "n": 1,
+      "mean": 6,
+      "min": 6,
+      "max": 6,
+      "evidence": "single observation"
+    },
+    "dessert": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "dijon": {
+      "n": 2,
+      "mean": 9,
+      "min": 8,
+      "max": 10,
+      "evidence": "limited sample"
+    },
+    "fajita": {
+      "n": 1,
+      "mean": 6,
+      "min": 6,
+      "max": 6,
+      "evidence": "single observation"
+    },
+    "garlic": {
+      "n": 3,
+      "mean": 8.67,
+      "min": 7,
+      "max": 10,
+      "evidence": "limited sample"
+    },
+    "green_beans": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "green_chile": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "herbs": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "lemon": {
+      "n": 1,
+      "mean": 7,
+      "min": 7,
+      "max": 7,
+      "evidence": "single observation"
+    },
+    "paprika": {
+      "n": 1,
+      "mean": 7,
+      "min": 7,
+      "max": 7,
+      "evidence": "single observation"
+    },
+    "parmesan": {
+      "n": 2,
+      "mean": 7,
+      "min": 7,
+      "max": 7,
+      "evidence": "limited sample"
+    },
+    "pecan": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "pork": {
+      "n": 3,
+      "mean": 7.67,
+      "min": 5,
+      "max": 10,
+      "evidence": "limited sample"
+    },
+    "ricotta": {
+      "n": 1,
+      "mean": 7,
+      "min": 7,
+      "max": 7,
+      "evidence": "single observation"
+    },
+    "salmon": {
+      "n": 1,
+      "mean": 8,
+      "min": 8,
+      "max": 8,
+      "evidence": "single observation"
+    },
+    "sausage": {
+      "n": 1,
+      "mean": 9,
+      "min": 9,
+      "max": 9,
+      "evidence": "single observation"
+    },
+    "seafood": {
+      "n": 2,
+      "mean": 7.5,
+      "min": 7,
+      "max": 8,
+      "evidence": "limited sample"
+    },
+    "shrimp": {
+      "n": 1,
+      "mean": 7,
+      "min": 7,
+      "max": 7,
+      "evidence": "single observation"
+    },
+    "smoky": {
+      "n": 1,
+      "mean": 9,
+      "min": 9,
+      "max": 9,
+      "evidence": "single observation"
+    },
+    "spicy": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "spinach": {
+      "n": 1,
+      "mean": 8,
+      "min": 8,
+      "max": 8,
+      "evidence": "single observation"
+    },
+    "surf_and_turf": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "thick_soup": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "thyme": {
+      "n": 1,
+      "mean": 8,
+      "min": 8,
+      "max": 8,
+      "evidence": "single observation"
+    },
+    "turkey": {
+      "n": 5,
+      "mean": 7.6,
+      "min": 6,
+      "max": 10,
+      "evidence": "descriptive sample"
+    },
+    "work_lunch": {
+      "n": 2,
+      "mean": 9.5,
+      "min": 9,
+      "max": 10,
+      "evidence": "limited sample"
+    },
+    "wrap": {
+      "n": 1,
+      "mean": 10,
+      "min": 10,
+      "max": 10,
+      "evidence": "single observation"
+    },
+    "zucchini": {
+      "n": 2,
+      "mean": 8,
+      "min": 7,
+      "max": 9,
+      "evidence": "limited sample"
+    }
+  },
+  "note_sentiment_counts": {
+    "missing": 19,
+    "mixed": 1,
+    "positive": 5
+  },
+  "feedback_analysis": [
+    {
+      "id": "history-001",
+      "meal": "Turkey & ricotta zucchini rollatini",
+      "week": "2026-W47",
+      "rating": 7,
+      "tags": [
+        "ricotta",
+        "turkey",
+        "zucchini"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-002",
+      "meal": "Pan-roasted pork loin, thyme jus & sautéed spinach",
+      "week": "2026-W47",
+      "rating": 8,
+      "tags": [
+        "pork",
+        "spinach",
+        "thyme"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-003",
+      "meal": "Cheddar turkey smash patties & Dijon slaw",
+      "week": "2026-W47",
+      "rating": 8,
+      "tags": [
+        "cabbage",
+        "cheddar",
+        "dijon",
+        "turkey"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-004",
+      "meal": "Dark chocolate mousse with toasted pecan crunch",
+      "week": "2026-W47",
+      "rating": 10,
+      "tags": [
+        "chocolate",
+        "dessert",
+        "pecan"
+      ],
+      "sentiment": {
+        "label": "mixed",
+        "score": 0,
+        "evidence": [
+          {
+            "clause": "loved it",
+            "score": 1,
+            "terms": [
+              {
+                "term": "loved",
+                "polarity": 1
+              }
+            ],
+            "aspects": []
+          },
+          {
+            "clause": "original portion too small, doubled",
+            "score": -1,
+            "terms": [
+              {
+                "term": "change requested",
+                "polarity": -1
+              }
+            ],
+            "aspects": [
+              "portion"
+            ]
+          },
+          {
+            "clause": "laine added sugar-free toasted graham syrup",
+            "score": 0,
+            "terms": [],
+            "aspects": [
+              "substitution"
+            ]
+          }
+        ],
+        "aspects": {
+          "portion": "negative",
+          "substitution": "mentioned"
+        }
+      },
+      "raw_notes": "Loved it; original portion too small, doubled; Laine added sugar-free toasted graham syrup."
+    },
+    {
+      "id": "history-005",
+      "meal": "Sausage-stuffed zucchini boats",
+      "week": null,
+      "rating": 9,
+      "tags": [
+        "sausage",
+        "zucchini"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-006",
+      "meal": "Earlier lunch (recipe unidentified)",
+      "week": null,
+      "rating": 9,
+      "tags": [],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-007",
+      "meal": "Thanksgiving meal",
+      "week": "2026-W48",
+      "rating": 10,
+      "tags": [
+        "surf_and_turf"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-008",
+      "meal": "Salmon",
+      "week": null,
+      "rating": 8,
+      "tags": [
+        "salmon",
+        "seafood"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-009",
+      "meal": "Paprika chicken",
+      "week": null,
+      "rating": 7,
+      "tags": [
+        "chicken",
+        "paprika"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-010",
+      "meal": "Turkey meatballs",
+      "week": null,
+      "rating": 7,
+      "tags": [
+        "turkey"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-011",
+      "meal": "Carnitas",
+      "week": null,
+      "rating": 5,
+      "tags": [
+        "pork"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-012",
+      "meal": "Week 48 work lunch (modified)",
+      "week": "2026-W48",
+      "rating": 10,
+      "tags": [
+        "green_chile",
+        "spicy",
+        "work_lunch"
+      ],
+      "sentiment": {
+        "label": "positive",
+        "score": 1,
+        "evidence": [
+          {
+            "clause": "amazing",
+            "score": 1,
+            "terms": [
+              {
+                "term": "amazing",
+                "polarity": 1
+              }
+            ],
+            "aspects": []
+          },
+          {
+            "clause": "omitted cheese and added an entire small tub of extra-hot bueno green chile to the batch",
+            "score": 0,
+            "terms": [],
+            "aspects": [
+              "flavor",
+              "substitution"
+            ]
+          }
+        ],
+        "aspects": {
+          "flavor": "mentioned",
+          "substitution": "mentioned"
+        }
+      },
+      "raw_notes": "Amazing. Omitted cheese and added an entire small tub of extra-hot Bueno green chile to the batch."
+    },
+    {
+      "id": "history-013",
+      "meal": "BLT wraps",
+      "week": null,
+      "rating": 10,
+      "tags": [
+        "bacon",
+        "wrap"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-014",
+      "meal": "Herb-butter steak",
+      "week": null,
+      "rating": 10,
+      "tags": [
+        "beef",
+        "butter",
+        "herbs"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-015",
+      "meal": "Lemon-Parmesan chicken & roasted broccoli",
+      "week": "2026-W50",
+      "rating": 7,
+      "tags": [
+        "broccoli",
+        "chicken",
+        "citrus",
+        "lemon",
+        "parmesan"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-016",
+      "meal": "Mild turkey fajita bowls & citrus crema",
+      "week": "2026-W50",
+      "rating": 6,
+      "tags": [
+        "citrus",
+        "crema",
+        "fajita",
+        "turkey"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-017",
+      "meal": "Ribeye, beef-cream pan sauce & garlic green beans",
+      "week": "2026-W50",
+      "rating": 10,
+      "tags": [
+        "beef",
+        "cream_sauce",
+        "garlic",
+        "green_beans"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-018",
+      "meal": "Pork medallions, Dijon cream & browned cabbage",
+      "week": "2026-W50",
+      "rating": 10,
+      "tags": [
+        "cabbage",
+        "cream_sauce",
+        "dijon",
+        "pork"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-019",
+      "meal": "Garlic-butter shrimp, Parmesan mash & asparagus",
+      "week": "2026-W50",
+      "rating": 7,
+      "tags": [
+        "asparagus",
+        "butter",
+        "garlic",
+        "parmesan",
+        "seafood",
+        "shrimp"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-020",
+      "meal": "Creamy broccoli-cheddar & ground turkey",
+      "week": "2026-W50",
+      "rating": 10,
+      "tags": [
+        "broccoli",
+        "cheddar",
+        "thick_soup",
+        "turkey"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-021",
+      "meal": "Smoky garlic chicken bowls",
+      "week": "2026-W50",
+      "rating": 9,
+      "tags": [
+        "chicken",
+        "garlic",
+        "smoky",
+        "work_lunch"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "history-022",
+      "meal": "Pork medallions with sage cream and roasted asparagus",
+      "week": "2026-W49",
+      "rating": null,
+      "tags": [
+        "asparagus",
+        "cream_sauce",
+        "pork",
+        "sage"
+      ],
+      "sentiment": {
+        "label": "positive",
+        "score": 1,
+        "evidence": [
+          {
+            "clause": "loved dinner",
+            "score": 1,
+            "terms": [
+              {
+                "term": "loved",
+                "polarity": 1
+              }
+            ],
+            "aspects": []
+          }
+        ],
+        "aspects": {}
+      },
+      "raw_notes": "Loved dinner."
+    },
+    {
+      "id": "history-023",
+      "meal": "Peach-pecan crumble with cold cream",
+      "week": "2026-W49",
+      "rating": null,
+      "tags": [
+        "brown_sugar",
+        "dessert",
+        "peach",
+        "pecan"
+      ],
+      "sentiment": {
+        "label": "positive",
+        "score": 1,
+        "evidence": [
+          {
+            "clause": "loved dessert",
+            "score": 1,
+            "terms": [
+              {
+                "term": "loved",
+                "polarity": 1
+              }
+            ],
+            "aspects": []
+          },
+          {
+            "clause": "added truvia brown sugar substitute to peaches",
+            "score": 0,
+            "terms": [],
+            "aspects": [
+              "substitution"
+            ]
+          }
+        ],
+        "aspects": {
+          "substitution": "mentioned"
+        }
+      },
+      "raw_notes": "Loved dessert. Added Truvia brown sugar substitute to peaches; quantity unknown."
+    },
+    {
+      "id": "history-024",
+      "meal": "Creamy roasted poblano chicken, cheddar and bacon soup",
+      "week": "2026-W47",
+      "rating": null,
+      "tags": [
+        "bacon",
+        "cheddar",
+        "chicken",
+        "green_chile",
+        "poblano",
+        "thick_soup"
+      ],
+      "sentiment": {
+        "label": "positive",
+        "score": 3,
+        "evidence": [
+          {
+            "clause": "liked",
+            "score": 1,
+            "terms": [
+              {
+                "term": "liked",
+                "polarity": 1
+              }
+            ],
+            "aspects": []
+          },
+          {
+            "clause": "prefer thick, rich, hearty, chowder-like soups over brothy soup",
+            "score": 2,
+            "terms": [
+              {
+                "term": "hearty",
+                "polarity": 1
+              },
+              {
+                "term": "like",
+                "polarity": 1
+              }
+            ],
+            "aspects": [
+              "texture"
+            ]
+          }
+        ],
+        "aspects": {
+          "texture": "positive"
+        }
+      },
+      "raw_notes": "Liked; prefer thick, rich, hearty, chowder-like soups over brothy soup."
+    },
+    {
+      "id": "history-025",
+      "meal": "November 16 dinner (recipe unidentified)",
+      "week": "2026-W47",
+      "rating": null,
+      "tags": [],
+      "sentiment": {
+        "label": "positive",
+        "score": 1,
+        "evidence": [
+          {
+            "clause": "perfect",
+            "score": 1,
+            "terms": [
+              {
+                "term": "perfect",
+                "polarity": 1
+              }
+            ],
+            "aspects": []
+          }
+        ],
+        "aspects": {}
+      },
+      "raw_notes": "Perfect."
+    }
+  ],
+  "budget_analysis": [
+    {
+      "id": "receipt-2026-11-08",
+      "date": "2026-11-08",
+      "planned_week": "2026-W46",
+      "checkout_paid": 234.7,
+      "food_before_rewards": null,
+      "store_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null
+    },
+    {
+      "id": "receipt-2026-11-15",
+      "date": "2026-11-15",
+      "planned_week": "2026-W47",
+      "checkout_paid": 269.3,
+      "food_before_rewards": null,
+      "store_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null
+    },
+    {
+      "id": "receipt-2026-11-29",
+      "date": "2026-11-29",
+      "planned_week": "2026-W49",
+      "checkout_paid": 221.6,
+      "food_before_rewards": 219.02,
+      "store_rewards": 25.0,
+      "estimate_low": 135,
+      "estimate_high": 150,
+      "above_estimate_high_usd": 69.02,
+      "above_estimate_high_pct": 46.01,
+      "inside_estimate_range": false
+    },
+    {
+      "id": "receipt-2026-12-06",
+      "date": "2026-12-06",
+      "planned_week": "2026-W50",
+      "checkout_paid": 208.9,
+      "food_before_rewards": null,
+      "store_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null
+    }
+  ],
+  "legacy_unassigned_count": 0,
+  "planning_rules_unchanged": true
+}

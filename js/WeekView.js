@@ -56,7 +56,7 @@ function LegacyWeekView({week,nutritionDB}) {
                   <div style={{fontSize:15,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}>{s.name}</div>
                   <MacroRow macros={s.macros}/>
                   <div style={{fontSize:12,color:T.textMid,lineHeight:1.6}}>{s.desc}</div>
-                  <MealRating mealKey={"jsnack_"+(s.name||"")}/>
+                  <MealRating mealKey={"jsnack_"+(s.name||"")} mealName={s.name}/>
                 </div>
               ))}
             </div>
@@ -77,7 +77,7 @@ function LegacyWeekView({week,nutritionDB}) {
                 <div style={{fontSize:15,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}>{s.name}</div>
                 <MacroRow macros={s.macros}/>
                 <div style={{fontSize:12,color:T.textMid,lineHeight:1.6}}>{s.desc}</div>
-                <MealRating mealKey={"lsnack_"+(s.name||"")}/>
+                <MealRating mealKey={"lsnack_"+(s.name||"")} mealName={s.name}/>
               </div>
             ))}
           </div>
@@ -105,7 +105,7 @@ function LegacyWeekView({week,nutritionDB}) {
               <div key={i} style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:14,padding:"14px 18px",marginBottom:10}}>
                 <div style={{fontSize:15,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}>{s.name}</div>
                 <MacroRow macros={s.macros}/><div style={{fontSize:12,color:T.textMid,lineHeight:1.6}}>{s.desc}</div>
-                <MealRating mealKey={"jsnack_"+(s.name||"")}/>
+                <MealRating mealKey={"jsnack_"+(s.name||"")} mealName={s.name}/>
               </div>
             ))}
           </>)}
@@ -115,7 +115,7 @@ function LegacyWeekView({week,nutritionDB}) {
             <div key={i} style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:14,padding:"14px 18px",marginBottom:10}}>
               <div style={{fontSize:15,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}>{s.name}</div>
               <MacroRow macros={s.macros}/><div style={{fontSize:12,color:T.textMid,lineHeight:1.6}}>{s.desc}</div>
-              <MealRating mealKey={"lsnack_"+(s.name||"")}/>
+              <MealRating mealKey={"lsnack_"+(s.name||"")} mealName={s.name}/>
             </div>
           ))}
         </div>
@@ -124,4 +124,4 @@ function LegacyWeekView({week,nutritionDB}) {
   );
 }
 
-function WeekView(props) {return props.week.laineChoices ? <ShireWeekView {...props}/> : <LegacyWeekView {...props}/>;}
+function WeekView(props) {return <FeedbackWeekContext.Provider value={props.week.id}>{props.week.laineChoices ? <ShireWeekView {...props}/> : <LegacyWeekView {...props}/>}</FeedbackWeekContext.Provider>;}
