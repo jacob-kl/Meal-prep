@@ -662,6 +662,78 @@
       "tags": [],
       "source": "Meal-Flavor-Profile.md (2026-12-04)",
       "updated_at": null
+    },
+    {
+      "id": "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
+      "week": "2026-W50",
+      "meal_key": "dinner_Friday · December 11_Garlic-butter shrimp, Parmesan mash & asparagus",
+      "meal": "Garlic-butter shrimp, Parmesan mash & asparagus",
+      "rater": "Jake",
+      "rating": 7,
+      "notes": "Parmesan mash was overly bland",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-12T23:18:47.410Z"
+    },
+    {
+      "id": "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+      "week": "2026-W50",
+      "meal_key": "dinner_Friday · Dessert_Chocolate-almond cheesecake pots",
+      "meal": "Chocolate-almond cheesecake pots",
+      "rater": "Jake",
+      "rating": 10,
+      "notes": "Loved it, but it was more like mousse",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-12T23:19:08.271Z"
+    },
+    {
+      "id": "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
+      "week": "2026-W50",
+      "meal_key": "dinner_Monday · December 7_Lemon-Parmesan chicken & roasted broccoli",
+      "meal": "Lemon-Parmesan chicken & roasted broccoli",
+      "rater": "Jake",
+      "rating": 7,
+      "notes": "",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-12T23:17:35.443Z"
+    },
+    {
+      "id": "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
+      "week": "2026-W50",
+      "meal_key": "dinner_Thursday · December 10_Pork medallions, Dijon cream & browned cabbage",
+      "meal": "Pork medallions, Dijon cream & browned cabbage",
+      "rater": "Jake",
+      "rating": 10,
+      "notes": "",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-12T23:18:22.047Z"
+    },
+    {
+      "id": "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
+      "week": "2026-W50",
+      "meal_key": "dinner_Tuesday · December 8_Mild turkey fajita bowls & citrus crema",
+      "meal": "Mild turkey fajita bowls & citrus crema",
+      "rater": "Jake",
+      "rating": 6,
+      "notes": "",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-12T23:17:42.050Z"
+    },
+    {
+      "id": "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+      "week": "2026-W50",
+      "meal_key": "dinner_Wednesday · December 9_Ribeye, beef-cream pan sauce & garlic green beans",
+      "meal": "Ribeye, beef-cream pan sauce & garlic green beans",
+      "rater": "Jake",
+      "rating": 9,
+      "notes": "Sauce was overly thin, and Laine used cornstarch to thicken",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-12T23:18:10.280Z"
     }
   ],
   "receipts": [
@@ -788,5 +860,6 @@
       "observation": "Rich cream sauces, bacon, lamb shoulder, browned cabbage, heat/acid/crunch in Asian bowls; Laine prefers mild heat.",
       "source": "meal-prep-memory.pdf"
     }
-  ]
+  ],
+  "legacy_ratings_unassigned": []
 }

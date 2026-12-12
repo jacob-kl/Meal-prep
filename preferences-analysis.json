@@ -2,8 +2,8 @@
   "schema_version": 1,
   "method": "lexicon-v1; descriptive, no causal or calibrated prediction; title tags are associations, not ingredient endorsements",
   "rating_summary": {
-    "n": 21,
-    "mean": 8.43,
+    "n": 27,
+    "mean": 8.37,
     "min": 5,
     "max": 10
   },
@@ -21,17 +21,17 @@
       "max": 10
     },
     "2026-W50": {
-      "n": 7,
-      "mean": 8.43,
+      "n": 13,
+      "mean": 8.31,
       "min": 6,
       "max": 10
     }
   },
   "by_rater": {
     "Jake": {
-      "n": 1,
-      "mean": 10,
-      "min": 10,
+      "n": 7,
+      "mean": 8.43,
+      "min": 6,
       "max": 10
     },
     "unspecified": {
@@ -57,29 +57,29 @@
       "evidence": "single observation"
     },
     "beef": {
-      "n": 2,
-      "mean": 10,
-      "min": 10,
+      "n": 3,
+      "mean": 9.67,
+      "min": 9,
       "max": 10,
       "evidence": "limited sample"
     },
     "broccoli": {
-      "n": 2,
-      "mean": 8.5,
+      "n": 3,
+      "mean": 8,
       "min": 7,
       "max": 10,
       "evidence": "limited sample"
     },
     "butter": {
-      "n": 2,
-      "mean": 8.5,
+      "n": 3,
+      "mean": 8,
       "min": 7,
       "max": 10,
       "evidence": "limited sample"
     },
     "cabbage": {
-      "n": 2,
-      "mean": 9,
+      "n": 3,
+      "mean": 9.33,
       "min": 8,
       "max": 10,
       "evidence": "limited sample"
@@ -92,8 +92,8 @@
       "evidence": "limited sample"
     },
     "chicken": {
-      "n": 3,
-      "mean": 7.67,
+      "n": 4,
+      "mean": 7.5,
       "min": 7,
       "max": 9,
       "evidence": "limited sample"
@@ -106,16 +106,16 @@
       "evidence": "single observation"
     },
     "citrus": {
-      "n": 2,
+      "n": 4,
       "mean": 6.5,
       "min": 6,
       "max": 7,
       "evidence": "limited sample"
     },
     "cream_sauce": {
-      "n": 2,
-      "mean": 10,
-      "min": 10,
+      "n": 4,
+      "mean": 9.75,
+      "min": 9,
       "max": 10,
       "evidence": "limited sample"
     },
@@ -127,15 +127,15 @@
       "evidence": "single observation"
     },
     "dessert": {
-      "n": 1,
+      "n": 2,
       "mean": 10,
       "min": 10,
       "max": 10,
-      "evidence": "single observation"
+      "evidence": "limited sample"
     },
     "dijon": {
-      "n": 2,
-      "mean": 9,
+      "n": 3,
+      "mean": 9.33,
       "min": 8,
       "max": 10,
       "evidence": "limited sample"
@@ -148,11 +148,11 @@
       "evidence": "single observation"
     },
     "garlic": {
-      "n": 3,
-      "mean": 8.67,
+      "n": 5,
+      "mean": 8.4,
       "min": 7,
       "max": 10,
-      "evidence": "limited sample"
+      "evidence": "descriptive sample"
     },
     "green_beans": {
       "n": 1,
@@ -190,7 +190,7 @@
       "evidence": "single observation"
     },
     "parmesan": {
-      "n": 2,
+      "n": 4,
       "mean": 7,
       "min": 7,
       "max": 7,
@@ -204,8 +204,8 @@
       "evidence": "single observation"
     },
     "pork": {
-      "n": 3,
-      "mean": 7.67,
+      "n": 4,
+      "mean": 8.25,
       "min": 5,
       "max": 10,
       "evidence": "limited sample"
@@ -232,8 +232,8 @@
       "evidence": "single observation"
     },
     "seafood": {
-      "n": 2,
-      "mean": 7.5,
+      "n": 3,
+      "mean": 7.33,
       "min": 7,
       "max": 8,
       "evidence": "limited sample"
@@ -288,8 +288,8 @@
       "evidence": "single observation"
     },
     "turkey": {
-      "n": 5,
-      "mean": 7.6,
+      "n": 6,
+      "mean": 7.33,
       "min": 6,
       "max": 10,
       "evidence": "descriptive sample"
@@ -317,9 +317,11 @@
     }
   },
   "note_sentiment_counts": {
-    "missing": 19,
+    "missing": 22,
     "mixed": 1,
-    "positive": 5
+    "positive": 6,
+    "negative": 1,
+    "neutral_or_unrecognized": 1
   },
   "feedback_analysis": [
     {
@@ -906,6 +908,164 @@
         "aspects": {}
       },
       "raw_notes": "Perfect."
+    },
+    {
+      "id": "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
+      "meal": "Garlic-butter shrimp, Parmesan mash & asparagus",
+      "week": "2026-W50",
+      "rating": 7,
+      "tags": [
+        "butter",
+        "garlic",
+        "parmesan",
+        "seafood"
+      ],
+      "sentiment": {
+        "label": "negative",
+        "score": -1,
+        "evidence": [
+          {
+            "clause": "parmesan mash was overly bland",
+            "score": -1,
+            "terms": [
+              {
+                "term": "bland",
+                "polarity": -1
+              }
+            ],
+            "aspects": [
+              "flavor"
+            ]
+          }
+        ],
+        "aspects": {
+          "flavor": "negative"
+        }
+      },
+      "raw_notes": "Parmesan mash was overly bland"
+    },
+    {
+      "id": "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+      "meal": "Chocolate-almond cheesecake pots",
+      "week": "2026-W50",
+      "rating": 10,
+      "tags": [
+        "dessert"
+      ],
+      "sentiment": {
+        "label": "positive",
+        "score": 2,
+        "evidence": [
+          {
+            "clause": "loved it,",
+            "score": 1,
+            "terms": [
+              {
+                "term": "loved",
+                "polarity": 1
+              }
+            ],
+            "aspects": []
+          },
+          {
+            "clause": "it was more like mousse",
+            "score": 1,
+            "terms": [
+              {
+                "term": "like",
+                "polarity": 1
+              }
+            ],
+            "aspects": []
+          }
+        ],
+        "aspects": {}
+      },
+      "raw_notes": "Loved it, but it was more like mousse"
+    },
+    {
+      "id": "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
+      "meal": "Lemon-Parmesan chicken & roasted broccoli",
+      "week": "2026-W50",
+      "rating": 7,
+      "tags": [
+        "broccoli",
+        "chicken",
+        "citrus",
+        "parmesan"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
+      "meal": "Pork medallions, Dijon cream & browned cabbage",
+      "week": "2026-W50",
+      "rating": 10,
+      "tags": [
+        "cabbage",
+        "cream_sauce",
+        "dijon",
+        "pork"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
+      "meal": "Mild turkey fajita bowls & citrus crema",
+      "week": "2026-W50",
+      "rating": 6,
+      "tags": [
+        "citrus",
+        "turkey"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {}
+      },
+      "raw_notes": ""
+    },
+    {
+      "id": "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+      "meal": "Ribeye, beef-cream pan sauce & garlic green beans",
+      "week": "2026-W50",
+      "rating": 9,
+      "tags": [
+        "beef",
+        "cream_sauce",
+        "garlic"
+      ],
+      "sentiment": {
+        "label": "neutral_or_unrecognized",
+        "score": 0,
+        "evidence": [
+          {
+            "clause": "sauce was overly thin, and laine used cornstarch to thicken",
+            "score": 0,
+            "terms": [],
+            "aspects": [
+              "texture"
+            ]
+          }
+        ],
+        "aspects": {
+          "texture": "mentioned"
+        }
+      },
+      "raw_notes": "Sauce was overly thin, and Laine used cornstarch to thicken"
     }
   ],
   "budget_analysis": [
