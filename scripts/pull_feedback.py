@@ -7,7 +7,10 @@ def main():
     parsed=urllib.parse.urlsplit(url)
     if parsed.scheme!='https' or not parsed.netloc or parsed.username or parsed.password or parsed.query or parsed.fragment:
         raise ValueError('FEEDBACK_SYNC_URL must be an HTTPS URL without credentials or query')
-    req=urllib.request.Request(url+'/feedback',headers={'Authorization':'Bearer '+os.environ['FEEDBACK_EXPORT_CODE']})
+    req=urllib.request.Request(url+'/feedback',headers={
+        'Authorization':'Bearer '+os.environ['FEEDBACK_EXPORT_CODE'],
+        'User-Agent':'ShireMealFeedback/1.0 (+https://github.com/jacob-kl/Meal-prep)',
+    })
     with urllib.request.urlopen(req,timeout=30) as response:
         remote=json.load(response)
     if remote.get('person')!='export' or not isinstance(remote.get('feedback'),list): raise ValueError('Unexpected sync response')
