@@ -2855,7 +2855,7 @@
         "score": -1,
         "evidence": [
           {
-            "clause": "sauce was overly thin, and laine used cornstarch to thicken",
+            "clause": "sauce was overly thin, and laine used cornstarch to thicken,",
             "score": -1,
             "terms": [
               {
@@ -2866,6 +2866,25 @@
             "aspects": [
               "texture",
               "substitution",
+              "dietary_compatibility"
+            ]
+          },
+          {
+            "clause": "it didn't fix the consistency, and added carbs we shouldn't have",
+            "score": 0,
+            "terms": [],
+            "aspects": [
+              "texture",
+              "substitution",
+              "dietary_compatibility"
+            ]
+          },
+          {
+            "clause": "prefer a rich, thick sauce that doesn't require starch",
+            "score": 0,
+            "terms": [],
+            "aspects": [
+              "texture",
               "dietary_compatibility"
             ]
           }
@@ -2881,7 +2900,7 @@
             "aspect": "texture",
             "observed_value": "overly_thin",
             "sentiment": "negative",
-            "evidence": "sauce was overly thin, and laine used cornstarch to thicken"
+            "evidence": "sauce was overly thin, and laine used cornstarch to thicken,"
           }
         ],
         "modifications": [
@@ -2890,13 +2909,13 @@
             "action": "add_or_use",
             "status": "attempted",
             "outcome": "unsuccessful",
-            "evidence": "sauce was overly thin, and laine used cornstarch to thicken",
+            "evidence": "sauce was overly thin, and laine used cornstarch to thicken,",
             "outcome_source": "Jake clarification in meal-prep conversation, December 12, 2026",
             "outcome_evidence": "cornstarch did not fix the sauce consistency and does not fit our keto plan"
           }
         ]
       },
-      "raw_notes": "Sauce was overly thin, and Laine used cornstarch to thicken",
+      "raw_notes": "Sauce was overly thin, and Laine used cornstarch to thicken, but it didn't fix the consistency, and added carbs we shouldn't have. Prefer a rich, thick sauce that doesn't require starch",
       "analysis_eligible": true,
       "rating_eligible": true,
       "exclusion_reason": null
