@@ -318,6 +318,7 @@ function DinnerCard({dinner,week}) {
   const [showSteps,setShowSteps]=useState(false);
   const hasGroupedSteps=Boolean(dinner.stepSections?.length);
   const mealKey="dinner_"+(dinner.day||"")+"_"+(dinner.name||"");
+  if(dinner.unplanned)return <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}><div style={{fontSize:10,color:T.textLight}}>{dinner.day}</div><h3>{dinner.name}</h3><p>{dinner.note}</p></div>;
   return (
     <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}>
       <MealHeading photo={dinner.photo}>

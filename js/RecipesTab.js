@@ -29,7 +29,7 @@ function RecipesTab({allWeeks}) {
     const ordered=[...allWeeks].reverse(); // newest first
     const byKey={};
     const add=(cat,o)=>{
-      if(!o||!o.name)return;
+      if(!o||!o.name||o.unplanned)return;
       const obj = cat==="Snack" ? {...o, note:o.note||o.desc} : o;
       const key=cat+"::"+o.name.trim().toLowerCase();
       if(!byKey[key]) byKey[key]={category:cat,name:o.name,obj,weeks:[]};
@@ -44,7 +44,7 @@ function RecipesTab({allWeeks}) {
       extraRecipeEntries(w).forEach(([category, recipe]) => add(category, recipe));
     });
     ordered.forEach(w=>{
-      const note=(cat,o)=>{if(!o||!o.name)return;const k=cat+"::"+o.name.trim().toLowerCase();if(byKey[k]&&!byKey[k].weeks.includes(w.label))byKey[k].weeks.push(w.label);};
+      const note=(cat,o)=>{if(!o||!o.name||o.unplanned)return;const k=cat+"::"+o.name.trim().toLowerCase();if(byKey[k]&&!byKey[k].weeks.includes(w.label))byKey[k].weeks.push(w.label);};
       (w.dinners||[]).forEach(d=>note("Dinner",d));
       note("Lunch",w.jakeLunch); note("Lunch",w.laineLunch); note("Lunch",w.laineLunch2);
       (w.laineBreakfasts||[]).forEach(b=>note("Breakfast",b));

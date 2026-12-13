@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..');const week=JSON.parse(fs.readFileSync(path.join(root,'weeks/2026-W51/week.json'),'utf8'));const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'js/mealChoices.js'),'utf8'),ctx);
+assert.deepEqual(week.jakeLunchDays,[0,1,2]);assert.deepEqual(week.laineChoiceDays,[0,1,2,3]);assert.deepEqual(week.laineSharedDays,[4,5,6]);assert.equal(week.plannedDays[0],'Monday');assert.equal(week.fridayOff,true);assert.equal(week.jakeLunch.batchDays,3);
+let picks={};for(let i=0;i<4;i++){for(const slot of week.laineChoices){const options=ctx.availableWeekChoices(week,picks,i,slot.id);assert.equal(options.length,4-i);picks=ctx.assignWeekPick(week,picks,i,slot.id,options[0].id);}}
+assert.equal(ctx.nutritionForWeekDay(week,'laine',0,picks,false).complete,true);assert.equal(ctx.assignWeekPick(week,{},4,'breakfast','B1')[4],undefined);
+assert.equal(week.dinners[4].unplanned,true);assert.equal(week.dinners[4].ingredients,undefined);assert.match(week.dinners[3].desserts[0].name,/custard/i);assert.equal(week.dinners[3].jake.cal+week.dinners[3].desserts[0].jake.cal<=950,true);
+assert.deepEqual(week.nutritionDays.jake.map(d=>Math.round(d.plannedCalories)),[1802,1796,1804,1800,943,1788,1807]);assert.deepEqual(week.nutritionDays.laine.map(d=>Math.round(d.plannedCalories)),[1422,1481,1456,1571,690,1212,1223]);
+for(const person of ['jake','laine']){assert.equal(ctx.nutritionForWeekDay(week,person,4,{},false).unplannedSupper,true);assert.equal(week.nutritionDays[person][4].meals.length,2);}
+const soups=week.weekendMeals.filter(m=>m.servings);assert.equal(soups.length,2);assert.ok(soups.every(s=>s.servings.batch===2));assert.equal(new Set(soups.map(s=>s.date)).size,2);
+const one=ctx.scaledLunchIngredients(week.jakeLunch,1);assert.match(one.find(i=>i.foodKey==='onion').item,/30 g/);assert.match(one.find(i=>i.foodKey==='cc').item,/25 g/);assert.match(one.find(i=>i.foodKey==='butter').item,/1 tbsp/);assert.match(ctx.scaledLunchSteps(week.jakeLunch,2)[2],/2 containers/);
+assert.equal(week.budget.estimateLow,138);assert.equal(week.budget.estimateHigh,223);assert.equal(week.budget.workingEstimate,181);assert.ok(week.shoppingItems.every(i=>i.uses.length));
+console.log('Week 51: approved daily calories, four-day choice depletion, three lunches, scaling, Thursday dessert, separate soups, party exception and budget verified.');

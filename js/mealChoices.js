@@ -60,6 +60,7 @@ function scaledLunchIngredients(lunch, count) {
   const factor = count / lunch.batchDays;
   return lunch.ingredients.map(i => {
     const quantity = Math.round(i.quantity * factor * 100) / 100;
+    if(i.displayQuantity!=null&&i.displayUnit){const displayQuantity=Math.round(i.displayQuantity*factor*100)/100;return {...i,quantity,displayQuantity,item:`${i.itemName} — ${displayQuantity} ${i.displayUnit}`};}
     return {...i, quantity, item:i.foodKey==='butter'?`${i.itemName} — ${formatButterTablespoons(quantity)}`:`${i.itemName} — ${quantity} ${i.unit}${['chicken','pork','turkey','beef'].includes(i.foodKey)?' raw':''}`};
   });
 }

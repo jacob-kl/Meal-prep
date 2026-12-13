@@ -501,186 +501,6 @@
   },
   "recent_meals_to_avoid_repeating": [
     {
-      "week": "2026-W49",
-      "name": "Pork medallions with mushroom cream & green beans",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Bacon-cheddar turkey mini meatloaves & cauliflower mash",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Coriander-lime chicken thighs, browned cabbage & cilantro cream",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Sausage-cabbage skillet with thyme mustard cream",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Pork medallions with sage cream & roasted asparagus",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Peach-pecan crumble with cold cream",
-      "category": "Dessert"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Coffee-rubbed steak, garlic-butter mushrooms & Parmesan mash",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Thyme-roasted chicken thighs, pan gravy & golden zucchini",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Bacon-cheddar mini egg bites",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Thick ground-turkey, bacon and cauliflower chowder",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Bacon-cheddar eggs & avocado",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Warm ranch-chicken lettuce boats",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Sausage & Swiss scramble",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Roasted zucchini and sausage cream soup",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Almond-flour waffles with Oikos cream",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Creamy ground-turkey and mild green-chile soup",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Bacon-ranch chicken thighs, cheddar and sweet pepper",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Whey shake with almond milk",
-      "category": "jakeSnacks"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Bacon, egg & cheddar",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Sausage & Swiss egg cup",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Vanilla ricotta-pecan bowl",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Vanilla cottage cheese & pecans",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Turkey-cheddar bites + celery",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Swiss, bacon & cucumber",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Savory cottage cheese bowl",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Ground-turkey pecan jar",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Chicken-bacon ranch jar",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Roast-pork Swiss crunch cup",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Turkey-Swiss cucumber cup",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Cottage-cheddar dip & celery",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Turkey-cheddar pecan plate",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Oikos cheesecake bowl",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Cottage cheese and pecans",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Ground-turkey cheddar bites",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Cottage cheese and pecans",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W49",
-      "name": "Ground-turkey cheddar bites",
-      "category": "Snack"
-    },
-    {
       "week": "2026-W50",
       "name": "Lemon-Parmesan chicken & roasted broccoli",
       "category": "Dinner"
@@ -858,6 +678,201 @@
     {
       "week": "2026-W50",
       "name": "Thursday’s little pantry plate",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Bacon & onion skillet chicken with buttery kale",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Ginger-sesame pork lettuce boats with warm cabbage",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Dill-mustard salmon with golden zucchini",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Parsley-garlic chuck tender with roasted radishes",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Baked vanilla custard with toasted pecans",
+      "category": "Dessert"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Coconut curry chicken with seared bok choy",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Roast pork loin, onion jus & crisp-edged cauliflower",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Bacon, spinach & Swiss omelet",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Warm pork & cheddar lettuce wraps",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Pork sausage-style patties & soft scrambled eggs",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Roasted cauliflower & pork chowder",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Almond waffles with butter & raspberry yogurt",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Chicken, kale & white-cheese soup",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Swiss & spinach egg cups",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Pecan cottage bowl",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Ground pork breakfast patties & egg",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Oikos & almond crunch",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cheddar & pork bites",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cottage cheese & crisp bacon with pecans",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Swiss roll-ups with cucumber",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Pecan yogurt cream",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Dill-pickle pork & cheddar crunch jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Sesame turkey & cabbage crunch jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Herbed pork, cucumber & Swiss jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Roasted pepper turkey & cheddar jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cheddar & pecan nibble box",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Creamed cottage & almond crunch",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Turkey & Swiss picnic bites",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Creamy Oikos with pecans",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "French onion chicken bowls with Swiss",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cheddar & pecan snack",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cheddar & pecan snack",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cheddar & pecan snack",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cheddar & pecan snack",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cheddar & pecan snack",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cheddar & pecan snack",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cheddar & pecan snack",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Cheddar & pecan snack",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W51",
+      "name": "Optional whey shake",
       "category": "Snack"
     }
   ],
