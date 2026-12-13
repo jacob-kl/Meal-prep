@@ -48,7 +48,7 @@ def write_atomic(path,obj):
     try: temp.replace(path)
     finally: temp.unlink(missing_ok=True)
 
-def sentiment(text):
+def legacy_sentiment(text):
     """Clause-level lexical heuristic; no model training or claims of calibration."""
     if not text.strip(): return {'label':'missing','score':None,'evidence':[],'aspects':{}}
     evidence=[]; aspect_values=collections.defaultdict(list)
@@ -99,7 +99,7 @@ def merge(db, export):
             archive.append({'meal_key':key,'rating':score,'source':'Legacy browser storage; week and rater unknown'});existing.add((key,score));counts['legacy_archived']+=1
     validate_db(db);return dict(counts)
 
-def analyze(db):
+def legacy_analyze(db):
     validate_db(db); totals=collections.defaultdict(list); by_week=collections.defaultdict(list); notes=[]; scores=[]; raters=collections.defaultdict(list)
     for r in db['feedback']:
         score=r.get('rating'); text=r.get('notes',''); tagset=set(r.get('tags',[])); title=r['meal'].lower()
@@ -109,7 +109,7 @@ def analyze(db):
             scores.append(score);raters[r.get('rater') or 'unspecified'].append(score)
             if r.get('week'): by_week[r['week']].append(score)
             for t in tagset: totals[t].append(score)
-        notes.append({'id':r['id'],'meal':r['meal'],'week':r.get('week'),'rating':score,'tags':sorted(tagset),'sentiment':sentiment(text),'raw_notes':text})
+        notes.append({'id':r['id'],'meal':r['meal'],'week':r.get('week'),'rating':score,'tags':sorted(tagset),'sentiment':legacy_sentiment(text),'raw_notes':text})
     summary=lambda xs:{'n':len(xs),'mean':round(statistics.mean(xs),2),'min':min(xs),'max':max(xs)}
     receipts=[]
     for r in db['receipts']:
@@ -121,6 +121,22 @@ def analyze(db):
         receipts.append(row)
     return {'schema_version':1,'method':'lexicon-v1; descriptive, no causal or calibrated prediction; title tags are associations, not ingredient endorsements','rating_summary':summary(scores) if scores else None,'by_week':{k:summary(v) for k,v in sorted(by_week.items())},'by_rater':{k:summary(v) for k,v in sorted(raters.items())},'tag_stats':{k:{**summary(v),'evidence':'single observation' if len(v)==1 else 'limited sample' if len(v)<5 else 'descriptive sample'} for k,v in sorted(totals.items())},'note_sentiment_counts':dict(collections.Counter(n['sentiment']['label'] for n in notes)),'feedback_analysis':notes,'budget_analysis':receipts,'legacy_unassigned_count':len(db.get('legacy_ratings_unassigned',[])),'planning_rules_unchanged':True}
 
+from analyze_sentiment import sentiment
+from preferences_v2 import analyze_v2
+
+def analyze_all(db):
+    return analyze_v2(db,legacy_analyze(db),ROOT)
+
+def analyze(db):
+    return analyze_all(db)[0]
+
+def write_analysis_outputs(db, output=ROOT/'preferences-analysis.json'):
+    analysis,features,brief=analyze_all(db)
+    write_atomic(output,analysis)
+    write_atomic(Path(output).parent/'recipe-features.json',features)
+    write_atomic(Path(output).parent/'planning-brief.json',brief)
+    return analysis
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--preferences',type=Path,default=ROOT/'preferences.json');p.add_argument('--output',type=Path,default=ROOT/'preferences-analysis.json');p.add_argument('--import-feedback',nargs='+',type=Path,default=[]);p.add_argument('--dry-run',action='store_true');a=p.parse_args()
     try:
@@ -129,7 +145,7 @@ def main():
         result=analyze(db)
         if not a.dry_run:
             if a.import_feedback: write_atomic(a.preferences,db)
-            write_atomic(a.output,result)
+            result=write_analysis_outputs(db,a.output)
         print(json.dumps({'rating_summary':result['rating_summary'],'note_sentiment_counts':result['note_sentiment_counts'],'receipts':len(result['budget_analysis']),'dry_run':a.dry_run},indent=2))
     except (ValueError,TypeError,KeyError,OSError) as e: sys.exit(f'Preferences error: {e}')
 if __name__=='__main__': main()

@@ -1,0 +1,7 @@
+{
+  "positive": ["love", "loved", "like", "liked", "amazing", "perfect", "excellent", "delicious", "fantastic", "great", "good", "winner", "favorite", "enjoyed", "tender", "juicy", "moist", "flavorful", "hearty"],
+  "negative": ["hate", "hated", "dislike", "disliked", "bad", "bland", "dry", "rubbery", "soggy", "bitter", "greasy", "tough", "watery", "overcooked", "underwhelming", "boring", "burnt", "smelly", "terrible", "awful", "mushy", "slimy"],
+  "excessive": "(?:too|overly|excessively) (?:small|big|large|little|much|thin|thick|spicy|sweet|salty|rich|dry|bland|acidic|bitter|greasy)",
+  "expectations": {"cheesecake": ["mousse"], "mousse": ["cheesecake", "custard"], "crumble": ["pudding", "mousse"], "custard": ["mousse"]},
+  "modification_ingredients": ["cornstarch", "flour", "xanthan gum", "garlic", "green chile", "cheese", "butter", "cream", "sweetener", "Truvia brown sugar substitute", "monk fruit"]
+}

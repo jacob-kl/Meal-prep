@@ -6,9 +6,10 @@ on:
   push:
     paths:
       - preferences.json
-      - scripts/analyze_preferences.py
-      - scripts/pull_feedback.py
-      - tests/test_preferences.py
+      - scripts/**
+      - config/**
+      - weeks/**/week.json
+      - tests/test_preferences*.py
       - .github/workflows/preferences.yml
 permissions:
   contents: write
@@ -23,7 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -p test_preferences.py
+      - run: python -m unittest discover -s tests -p 'test_preferences*.py'
       - name: Collect shared feedback or analyze locally
         env:
           FEEDBACK_SYNC_URL: ${{ vars.FEEDBACK_SYNC_URL }}
@@ -39,7 +40,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add preferences.json preferences-analysis.json
+          git add preferences.json preferences-analysis.json recipe-features.json planning-brief.json
           if ! git diff --cached --quiet; then
             git commit -m 'Collect meal feedback and refresh analysis'
             git push
@@ -47,5 +48,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: preferences-analysis
-          path: preferences-analysis.json
+          path: |
+            preferences-analysis.json
+            recipe-features.json
+            planning-brief.json
           retention-days: 14

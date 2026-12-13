@@ -1,0 +1,1069 @@
+{
+  "schema_version": 1,
+  "confirmed_rules": {
+    "household": {
+      "diet": "keto",
+      "net_carbs_target_g": 20,
+      "total_carbs_target_direction": "gradually move toward 20 g total; not yet a hard limit",
+      "variety": "Positive ratings inform flavors, not automatic dish repeats; new dessert weekly",
+      "monday_no_fish": true,
+      "weekly_treat_nights": "one fish and one steak or equivalent, adapt to bargains",
+      "avoid": [
+        "farro",
+        "lentils",
+        "okra",
+        "eggplant",
+        "raw onion",
+        "raw scallion garnish",
+        "jalapeños",
+        "paneer (unavailable)"
+      ],
+      "onion": "cooked only",
+      "shopping": "use pantry/freezer; avoid waste; weights g and lb, counts/packages as appropriate; each line meal-use tags",
+      "butter": "tbsp in recipes, 14 g per tbsp for calculations",
+      "presentation": "Hobbit/Shire theme, plain steps, separate prep instructions",
+      "supplements": "existing daily multivitamins; do not stack supplements without review"
+    },
+    "Jake": {
+      "planned_kcal_range": [
+        1750,
+        1850
+      ],
+      "excludes_optional_shakes_and_discretionary_snacks": true,
+      "thursday_team_lunch_kcal_reserved": 750,
+      "max_single_meal_kcal": 950,
+      "friday_supper_plus_dessert_counts_as_one_meal": true,
+      "breakfast": "coffee, no planned weekday breakfast",
+      "work_lunch_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Friday (unless off)"
+      ],
+      "work_lunch_avoid": [
+        "cauliflower",
+        "spinach",
+        "fish",
+        "quinoa",
+        "pork rinds",
+        "delicate garnishes"
+      ],
+      "work_lunch_prefer": [
+        "boneless skinless chicken thighs",
+        "pork tenderloin",
+        "moist cooked-in sauce",
+        "smoky garlic",
+        "green chile"
+      ],
+      "shakes": "almond milk or similar, not water",
+      "likes": [
+        "mushrooms",
+        "green chile",
+        "savory cream sauces",
+        "bacon"
+      ],
+      "sweetener": "monk fruit; avoid stevia",
+      "historical_protein_target_g": 203,
+      "protein_target_status": "historical, not a new prescription"
+    },
+    "Laine": {
+      "weekday_meals": [
+        "Breakfast",
+        "Second Breakfast",
+        "Luncheon",
+        "Afternoon Tea",
+        "Supper"
+      ],
+      "weekday_dinner_portion": "half previous portion, redistribute calories and protein earlier",
+      "weekday_options": "offer five choices per slot Monday, remove selected options during week",
+      "daytime_mini_meat": "ground chicken, pork or turkey; not shared dinners",
+      "weekends_and_flex_friday_meals": [
+        "Breakfast",
+        "Luncheon",
+        "Supper"
+      ],
+      "weekend_reference_kcal": 1500,
+      "weekend_planned_fraction": 0.8,
+      "weekend_daily_soup": "separate fresh lunch pot for each day, two portions",
+      "avoid": [
+        "raw onion",
+        "mushrooms",
+        "slimy textures",
+        "pancakes",
+        "eggs in prepped lunches",
+        "reheated chicken lunch",
+        "ground beef for now (burnout)"
+      ],
+      "likes": [
+        "4% cottage cheese",
+        "Oikos yogurt",
+        "cauliflower mash",
+        "cabbage",
+        "cold crunchy jars",
+        "almond-flour waffles",
+        "mild spice"
+      ],
+      "weekday_lunch": "cold grab-and-go, vary proteins; avoid canned fish/egg monotony"
+    },
+    "budget": {
+      "weekly_grocery_target_usd": [
+        150,
+        200
+      ],
+      "small_overage_allowed": true,
+      "estimate_basis": "whole packages needed, pantry assumptions explicit, store rewards separate from ordinary discounts; compare like-for-like food checkout"
+    }
+  },
+  "explicit_qualitative_preferences": [
+    {
+      "topic": "reheating",
+      "observation": "Chicken thighs hold up; cooked spinach gets bitter; cauliflower smells at office.",
+      "source": "Explicit user feedback"
+    },
+    {
+      "topic": "portion",
+      "observation": "Chocolate mousse was doubled; Laine struggled to finish dinner and requested smaller dinners with calories redistributed.",
+      "source": "Meal-Flavor-Profile.md and Nov 25 notes"
+    },
+    {
+      "topic": "soups",
+      "observation": "Thick, creamy chowder-like soups preferred; each weekend lunch is its own pot.",
+      "source": "Explicit user feedback"
+    },
+    {
+      "topic": "budget",
+      "observation": "Package-based estimates must be realistic; $25 earned rewards should not be treated as ordinary grocery discounts.",
+      "source": "Nov 29 receipt discussion"
+    },
+    {
+      "topic": "variety",
+      "observation": "Rich cream sauces, bacon, lamb shoulder, browned cabbage, heat/acid/crunch in Asian bowls; Laine prefers mild heat.",
+      "source": "meal-prep-memory.pdf"
+    }
+  ],
+  "planning_policy": {
+    "established_profile_fraction": 0.7,
+    "exploration_fraction": 0.3,
+    "guidance": "Approximately 5 familiar-profile and 2 exploratory dinners per seven; always new recipes unless requested. Respect hard constraints, budget and nutrition; do not exploit only high-rated profiles."
+  },
+  "emerging_preferences": [
+    {
+      "feature": "flavor:nutty",
+      "mean": 10,
+      "shrunk_mean": 8.896,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "flavor:vanilla",
+      "mean": 10,
+      "shrunk_mean": 8.896,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "ingredient:cocoa",
+      "mean": 10,
+      "shrunk_mean": 8.896,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "ingredient:cream_cheese",
+      "mean": 10,
+      "shrunk_mean": 8.896,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-020",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "intended_texture:creamy",
+      "mean": 10,
+      "shrunk_mean": 8.896,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-020",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "sweetener:monk_fruit",
+      "mean": 10,
+      "shrunk_mean": 8.896,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "temperature:chilled",
+      "mean": 10,
+      "shrunk_mean": 8.896,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "ingredient:broth",
+      "mean": 9.2,
+      "shrunk_mean": 8.827,
+      "unique_meals": 5,
+      "record_ids": [
+        "history-002",
+        "history-020",
+        "history-021",
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "technique:blend",
+      "mean": 9.25,
+      "shrunk_mean": 8.808,
+      "unique_meals": 4,
+      "record_ids": [
+        "history-004",
+        "history-020",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "ingredient:heavy_cream",
+      "mean": 9,
+      "shrunk_mean": 8.79,
+      "unique_meals": 8,
+      "record_ids": [
+        "history-004",
+        "history-020",
+        "history-021",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+        "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "technique:chill",
+      "mean": 9.33,
+      "shrunk_mean": 8.784,
+      "unique_meals": 3,
+      "record_ids": [
+        "history-003",
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "intended_texture:coats_spoon",
+      "mean": 9.5,
+      "shrunk_mean": 8.753,
+      "unique_meals": 2,
+      "record_ids": [
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "style:cream_sauce",
+      "mean": 9.5,
+      "shrunk_mean": 8.753,
+      "unique_meals": 2,
+      "record_ids": [
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "intended_texture:tender",
+      "mean": 9,
+      "shrunk_mean": 8.727,
+      "unique_meals": 5,
+      "record_ids": [
+        "history-020",
+        "history-021",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "flavor:chocolate",
+      "mean": 9,
+      "shrunk_mean": 8.659,
+      "unique_meals": 3,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "cut:pork_loin",
+      "mean": 9,
+      "shrunk_mean": 8.61,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-002",
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "ingredient:cabbage",
+      "mean": 9,
+      "shrunk_mean": 8.61,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-003",
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "ingredient:green_beans",
+      "mean": 9,
+      "shrunk_mean": 8.61,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-021",
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "protein:pork",
+      "mean": 9,
+      "shrunk_mean": 8.61,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-002",
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "flavor:dijon",
+      "mean": 8.67,
+      "shrunk_mean": 8.534,
+      "unique_meals": 3,
+      "record_ids": [
+        "history-002",
+        "history-003",
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    }
+  ],
+  "negative_feedback_patterns": [
+    {
+      "record_id": "history-004",
+      "meal": "Dark chocolate mousse with toasted pecan crunch",
+      "observations": [
+        {
+          "target": null,
+          "aspect": "portion",
+          "observed_value": "too_small",
+          "sentiment": "negative",
+          "evidence": "original portion too small, doubled"
+        }
+      ],
+      "aspects": {
+        "portion": "negative",
+        "substitution": "mentioned"
+      },
+      "raw_notes": "Loved it; original portion too small, doubled; Laine added sugar-free toasted graham syrup."
+    },
+    {
+      "record_id": "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
+      "meal": "Garlic-butter shrimp, Parmesan mash & asparagus",
+      "observations": [
+        {
+          "target": null,
+          "aspect": "flavor",
+          "observed_value": "overly_bland",
+          "sentiment": "negative",
+          "evidence": "parmesan mash was overly bland"
+        }
+      ],
+      "aspects": {
+        "flavor": "negative"
+      },
+      "raw_notes": "Parmesan mash was overly bland"
+    },
+    {
+      "record_id": "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+      "meal": "Chocolate-almond cheesecake pots",
+      "observations": [
+        {
+          "target": "cheesecake",
+          "aspect": "texture",
+          "observed_value": "mousse_like",
+          "sentiment": "negative",
+          "evidence": "it was more like mousse"
+        }
+      ],
+      "aspects": {
+        "texture": "negative"
+      },
+      "raw_notes": "Loved it, but it was more like mousse"
+    },
+    {
+      "record_id": "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+      "meal": "Ribeye, beef-cream pan sauce & garlic green beans",
+      "observations": [
+        {
+          "target": "sauce",
+          "aspect": "texture",
+          "observed_value": "overly_thin",
+          "sentiment": "negative",
+          "evidence": "sauce was overly thin, and laine used cornstarch to thicken"
+        }
+      ],
+      "aspects": {
+        "dietary_compatibility": "negative",
+        "substitution": "negative",
+        "texture": "negative"
+      },
+      "raw_notes": "Sauce was overly thin, and Laine used cornstarch to thicken"
+    }
+  ],
+  "modifications": [
+    {
+      "record_id": "history-012",
+      "ingredient": "green chile",
+      "action": "omit",
+      "status": "attempted",
+      "outcome": "unknown",
+      "evidence": "omitted cheese and added an entire small tub of extra-hot bueno green chile to the batch"
+    },
+    {
+      "record_id": "history-012",
+      "ingredient": "cheese",
+      "action": "omit",
+      "status": "attempted",
+      "outcome": "unknown",
+      "evidence": "omitted cheese and added an entire small tub of extra-hot bueno green chile to the batch"
+    },
+    {
+      "record_id": "history-023",
+      "ingredient": "Truvia brown sugar substitute",
+      "action": "add_or_use",
+      "status": "attempted",
+      "outcome": "unknown",
+      "evidence": "added truvia brown sugar substitute to peaches"
+    },
+    {
+      "record_id": "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+      "ingredient": "cornstarch",
+      "action": "add_or_use",
+      "status": "attempted",
+      "outcome": "unsuccessful",
+      "evidence": "sauce was overly thin, and laine used cornstarch to thicken",
+      "outcome_source": "Jake clarification in meal-prep conversation, December 12, 2026",
+      "outcome_evidence": "cornstarch did not fix the sauce consistency and does not fit our keto plan"
+    }
+  ],
+  "individual_preference_differences": {
+    "n": 0,
+    "mean_difference": null,
+    "meals": []
+  },
+  "recent_meals_to_avoid_repeating": [
+    {
+      "week": "2026-W49",
+      "name": "Pork medallions with mushroom cream & green beans",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Bacon-cheddar turkey mini meatloaves & cauliflower mash",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Coriander-lime chicken thighs, browned cabbage & cilantro cream",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Sausage-cabbage skillet with thyme mustard cream",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Pork medallions with sage cream & roasted asparagus",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Peach-pecan crumble with cold cream",
+      "category": "Dessert"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Coffee-rubbed steak, garlic-butter mushrooms & Parmesan mash",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Thyme-roasted chicken thighs, pan gravy & golden zucchini",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Bacon-cheddar mini egg bites",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Thick ground-turkey, bacon and cauliflower chowder",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Bacon-cheddar eggs & avocado",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Warm ranch-chicken lettuce boats",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Sausage & Swiss scramble",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Roasted zucchini and sausage cream soup",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Almond-flour waffles with Oikos cream",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Creamy ground-turkey and mild green-chile soup",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Bacon-ranch chicken thighs, cheddar and sweet pepper",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Whey shake with almond milk",
+      "category": "jakeSnacks"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Bacon, egg & cheddar",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Sausage & Swiss egg cup",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Vanilla ricotta-pecan bowl",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Vanilla cottage cheese & pecans",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Turkey-cheddar bites + celery",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Swiss, bacon & cucumber",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Savory cottage cheese bowl",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Ground-turkey pecan jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Chicken-bacon ranch jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Roast-pork Swiss crunch cup",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Turkey-Swiss cucumber cup",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Cottage-cheddar dip & celery",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Turkey-cheddar pecan plate",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Oikos cheesecake bowl",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Cottage cheese and pecans",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Ground-turkey cheddar bites",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Cottage cheese and pecans",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W49",
+      "name": "Ground-turkey cheddar bites",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Lemon-Parmesan chicken & roasted broccoli",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Mild turkey fajita bowls & citrus crema",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Ribeye, beef-cream pan sauce & garlic green beans",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Pork medallions, Dijon cream & browned cabbage",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Garlic-butter shrimp, Parmesan mash & asparagus",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Chocolate-almond cheesecake pots",
+      "category": "Dessert"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Burger steaks, pan cream & cauliflower mash",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Garlic-rosemary chicken & golden zucchini",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Herbed pork-cheddar scramble",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Creamy broccoli-cheddar & ground turkey",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Almond waffles with yogurt cream",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Roasted pepper, chicken & Parmesan cream soup",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Ground pork, egg & cheddar",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Herbed pork-Swiss egg cup",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Vanilla cottage-cheese pecan bowl",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Cheddar scramble & cucumber",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Ground pork & Swiss egg plate",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Cinnamon-vanilla cottage cheese",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Ground pork, Swiss & cucumber",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Savory cottage-cheddar bowl",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Vanilla yogurt & almond butter",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Cheddar-pecan cottage cup",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Lemon-herb ground chicken jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Turkey-cheddar taco crunch cup",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Ground pork-Swiss Dijon jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Ground chicken-pork crunch jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Turkey-Swiss cucumber cup",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Cheesecake yogurt & pecans",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Cheddar-cottage dip & celery",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Turkey-cheddar pecan bites",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Swiss & almond-butter celery",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Vanilla cottage-cheese cream",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Smoky garlic chicken bowls",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Usual shake example",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Thursday’s little pantry plate",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W50",
+      "name": "Thursday’s little pantry plate",
+      "category": "Snack"
+    }
+  ],
+  "underexplored_flavor_profiles": {
+    "guidance": "Select 2 dinners with new flavor/technique combinations. Low data support is not evidence of dislike.",
+    "single_observation_features": [
+      "cuisine:italian",
+      "cuisine:mexican",
+      "cut:ribeye",
+      "flavor:smoky",
+      "ingredient:almond",
+      "ingredient:asparagus",
+      "ingredient:cottage_cheese",
+      "ingredient:mayonnaise",
+      "ingredient:pecan",
+      "ingredient:zucchini",
+      "intended_texture:crispy",
+      "intended_texture:crunchy",
+      "legacy:bacon",
+      "legacy:beef",
+      "legacy:butter",
+      "legacy:chicken",
+      "legacy:green_chile",
+      "legacy:herbs",
+      "legacy:paprika",
+      "legacy:pork",
+      "legacy:salmon",
+      "legacy:sausage",
+      "legacy:spicy",
+      "legacy:surf_and_turf",
+      "legacy:turkey",
+      "legacy:work_lunch",
+      "legacy:wrap",
+      "legacy:zucchini",
+      "protein:beef",
+      "protein:seafood",
+      "style:cheesecake",
+      "style:fajita",
+      "style:mousse",
+      "style:pan_sauce",
+      "style:thick_soup",
+      "technique:bake",
+      "technique:whip"
+    ]
+  },
+  "budget_findings": [
+    {
+      "id": "receipt-2026-11-08",
+      "date": "2026-11-08",
+      "planned_week": "2026-W46",
+      "checkout_paid": 234.7,
+      "food_before_rewards": null,
+      "store_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null
+    },
+    {
+      "id": "receipt-2026-11-15",
+      "date": "2026-11-15",
+      "planned_week": "2026-W47",
+      "checkout_paid": 269.3,
+      "food_before_rewards": null,
+      "store_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null
+    },
+    {
+      "id": "receipt-2026-11-29",
+      "date": "2026-11-29",
+      "planned_week": "2026-W49",
+      "checkout_paid": 221.6,
+      "food_before_rewards": 219.02,
+      "store_rewards": 25.0,
+      "estimate_low": 135,
+      "estimate_high": 150,
+      "above_estimate_high_usd": 69.02,
+      "above_estimate_high_pct": 46.01,
+      "inside_estimate_range": false
+    },
+    {
+      "id": "receipt-2026-12-06",
+      "date": "2026-12-06",
+      "planned_week": "2026-W50",
+      "checkout_paid": 208.9,
+      "food_before_rewards": null,
+      "store_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null
+    }
+  ],
+  "data_quality_warnings": {
+    "raw_records": 31,
+    "eligible_ratings": 22,
+    "unique_rated_meals": 22,
+    "excluded_overlapping_rating_ids": [
+      "history-015",
+      "history-016",
+      "history-017",
+      "history-018",
+      "history-019"
+    ],
+    "join_status_counts": {
+      "matched_exact": 18,
+      "unmatched": 12,
+      "matched_alias": 1
+    },
+    "unmatched_or_ambiguous_record_ids": [
+      "history-005",
+      "history-006",
+      "history-007",
+      "history-008",
+      "history-009",
+      "history-010",
+      "history-011",
+      "history-012",
+      "history-013",
+      "history-014",
+      "history-024",
+      "history-025"
+    ],
+    "warnings": [
+      "Historical overlap is a conservative analytical exclusion, not deletion.",
+      "Recipe quantities are planned, not consumed or cooked yield.",
+      "Unmatched historical tags are not equivalent to recipe-derived features.",
+      "Associations are not causal and samples are sparse."
+    ]
+  },
+  "explicit_planning_preferences": [
+    {
+      "scope": "household keto recipes",
+      "rule": "Avoid starch-based sauce thickeners such as cornstarch; prefer reduction, cream-to-broth adjustment or a suitable low-carb thickener.",
+      "kind": "explicit preference"
+    },
+    {
+      "scope": "sauce consistency",
+      "rule": "Prefer thick, rich cream sauces that coat the food.",
+      "kind": "explicit preference"
+    },
+    {
+      "scope": "dessert texture fidelity",
+      "rule": "A mousse-like result for a dish presented as cheesecake is a negative texture outcome even when enjoyment is positive.",
+      "kind": "explicit interpretation rule"
+    }
+  ],
+  "supplemental_feedback": [
+    {
+      "week": "2026-W50",
+      "meal": "Ribeye, beef-cream pan sauce & garlic green beans",
+      "rater": "Jake",
+      "notes": "Cornstarch did not fix the sauce consistency and does not fit our keto plan.",
+      "source": "Jake clarification in meal-prep conversation, December 12, 2026",
+      "sentiment": {
+        "label": "negative",
+        "score": -2,
+        "evidence": [
+          {
+            "clause": "cornstarch did not fix the sauce consistency and does not fit our keto plan",
+            "score": -2,
+            "terms": [
+              {
+                "term": "dietary incompatibility",
+                "polarity": -1
+              },
+              {
+                "term": "failed modification",
+                "polarity": -1
+              }
+            ],
+            "aspects": [
+              "texture",
+              "dietary_compatibility",
+              "substitution"
+            ]
+          }
+        ],
+        "aspects": {
+          "dietary_compatibility": "negative",
+          "substitution": "negative",
+          "texture": "negative"
+        },
+        "observations": [
+          {
+            "target": null,
+            "aspect": "dietary_compatibility",
+            "observed_value": "not_keto_compatible",
+            "sentiment": "negative",
+            "evidence": "cornstarch did not fix the sauce consistency and does not fit our keto plan"
+          },
+          {
+            "target": "cornstarch",
+            "aspect": "substitution",
+            "observed_value": "unsuccessful",
+            "sentiment": "negative",
+            "evidence": "cornstarch did not fix the sauce consistency and does not fit our keto plan"
+          }
+        ],
+        "modifications": [
+          {
+            "ingredient": "cornstarch",
+            "action": "add_or_use",
+            "status": "attempted",
+            "outcome": "unsuccessful",
+            "evidence": "cornstarch did not fix the sauce consistency and does not fit our keto plan"
+          }
+        ]
+      }
+    }
+  ]
+}

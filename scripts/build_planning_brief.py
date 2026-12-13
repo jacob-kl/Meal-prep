@@ -1,0 +1,10 @@
+"""Compact, source-linked planning guidance, never writes rules to raw data."""
+def build_brief(db,analysis,features):
+    active=[x for x in analysis['feedback_analysis'] if x['analysis_eligible']]
+    candidates=[]
+    for k,v in analysis['household']['feature_stats'].items():
+        if k.startswith('category:'):continue
+        if v['unique_meals']>=2:
+            candidates.append({'feature':k,'mean':v['mean'],'shrunk_mean':v['shrunk_mean'],'unique_meals':v['unique_meals'],'record_ids':v['record_ids'],'caution':'descriptive association; correlated characteristics, not causal'})
+    candidates.sort(key=lambda x:(-x['shrunk_mean'],x['feature']))
+    return {'schema_version':1,'confirmed_rules':db.get('planning_rules',{}),'explicit_qualitative_preferences':db.get('qualitative_preferences',[]),'planning_policy':{'established_profile_fraction':0.7,'exploration_fraction':0.3,'guidance':'Approximately 5 familiar-profile and 2 exploratory dinners per seven; always new recipes unless requested. Respect hard constraints, budget and nutrition; do not exploit only high-rated profiles.'},'emerging_preferences':candidates[:20],'negative_feedback_patterns':[{'record_id':x['id'],'meal':x['meal'],'observations':x['sentiment']['observations'],'aspects':x['sentiment']['aspects'],'raw_notes':x['raw_notes']} for x in active if x['sentiment']['label'] in ('negative','mixed')],'modifications':[{'record_id':x['id'],**m} for x in active for m in x['sentiment']['modifications']],'individual_preference_differences':analysis['paired_comparisons'],'recent_meals_to_avoid_repeating':[{'week':x['week'],'name':x['name'],'category':x['category']} for x in features['recipes'] if x['week'] in sorted({r['week'] for r in features['recipes']})[-2:]],'underexplored_flavor_profiles':{'guidance':'Select 2 dinners with new flavor/technique combinations. Low data support is not evidence of dislike.','single_observation_features':[k for k,v in analysis['household']['feature_stats'].items() if v['unique_meals']==1 and not k.startswith('category:')]},'budget_findings':analysis['budget_analysis'],'data_quality_warnings':analysis['data_quality']}

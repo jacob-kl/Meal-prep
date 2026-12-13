@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source": "Jake's approval and clarification, December 12, 2026",
+  "explicit_preferences": [
+    {"scope":"household keto recipes","rule":"Avoid starch-based sauce thickeners such as cornstarch; prefer reduction, cream-to-broth adjustment or a suitable low-carb thickener.","kind":"explicit preference"},
+    {"scope":"sauce consistency","rule":"Prefer thick, rich cream sauces that coat the food.","kind":"explicit preference"},
+    {"scope":"dessert texture fidelity","rule":"A mousse-like result for a dish presented as cheesecake is a negative texture outcome even when enjoyment is positive.","kind":"explicit interpretation rule"}
+  ],
+  "supplemental_feedback": [{"week":"2026-W50","meal":"Ribeye, beef-cream pan sauce & garlic green beans","rater":"Jake","notes":"Cornstarch did not fix the sauce consistency and does not fit our keto plan.","source":"Jake clarification in meal-prep conversation, December 12, 2026"}],
+  "exploration_fraction": 0.3,
+  "established_profile_fraction": 0.7
+}

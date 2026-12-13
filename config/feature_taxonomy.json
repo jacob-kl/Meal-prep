@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "families": {
+    "protein": {"beef": "\\b(beef|steak|ribeye)\\b", "pork": "\\b(pork|carnitas|bacon)\\b", "chicken": "\\bchicken\\b", "turkey": "\\bturkey\\b", "seafood": "\\b(salmon|shrimp|fish|cod|tilapia)\\b", "lamb": "\\blamb\\b", "eggs": "\\beggs?\\b"},
+    "cut": {"ribeye": "\\bribeye\\b", "chicken_thigh": "chicken thighs?", "pork_loin": "pork (?:tender)?loin", "pork_shoulder": "pork shoulder", "ground": "\\bground (?:chicken|turkey|pork|beef|lamb)\\b", "shredded": "shredded|pulled pork"},
+    "ingredient": {"garlic": "\\bgarlic\\b", "almond": "\\balmonds?\\b", "pecan": "\\bpecans?\\b", "cocoa": "\\b(cocoa|chocolate)\\b", "cream_cheese": "cream cheese", "cottage_cheese": "cottage cheese", "heavy_cream": "heavy cream", "butter": "\\bbutter\\b(?!\\s*(?:lettuce))", "broth": "\\b(broth|bouillon|stock)\\b", "cheddar": "cheddar", "parmesan": "parmesan", "cabbage": "cabbage|slaw", "green_beans": "green beans", "broccoli": "broccoli", "cauliflower": "cauliflower", "asparagus": "asparagus", "zucchini": "zucchini", "bacon": "\\bbacon\\b", "mushroom": "mushrooms?", "mayonnaise": "mayonnaise|\\bmayo\\b"},
+    "flavor": {"chocolate": "chocolate|cocoa", "nutty": "almond|pecan|walnut|hazelnut", "fruit": "peach|berries|berry|apple", "vanilla": "vanilla", "caramel": "caramel|brown sugar", "coffee": "coffee|espresso", "citrus": "citrus|lemon|lime", "smoky": "smoky|smoked paprika", "green_chile": "green chil[ei]|poblano|hatch", "dijon": "dijon|mustard", "herbal": "rosemary|thyme|sage|oregano|dill", "paprika": "paprika", "cumin": "cumin", "spicy": "extra.hot|spicy|cayenne"},
+    "style": {"cream_sauce": "cream sauce|cream pan sauce|(?:dijon|sage|beef|pan|peppercorn|mustard)[ -]cream", "pan_sauce": "pan sauce|pan gravy|pan cream", "soup": "soup|chowder", "thick_soup": "chowder|creamy.*soup|broccoli.cheddar", "mousse": "mousse", "cheesecake": "cheesecake", "crumble": "crumble", "custard": "custard", "pudding": "pudding", "waffle": "waffle", "fajita": "fajita", "salad": "salad", "wrap": "wrap|lettuce cups"},
+    "technique": {"sear": "\\bsear(?:ed|ing)?\\b", "roast": "\\broast(?:ed|ing)?\\b", "braise": "\\bbrais(?:e|ed|ing)\\b", "grill": "\\bgrill(?:ed|ing)?\\b", "pressure_cook": "pressure cook", "reduce": "\\breduc(?:e|ed|tion|ing)\\b", "blend": "\\bblend(?:ed|ing)?\\b", "whip": "\\bwhip(?:ped|ping)?\\b", "steam": "\\bsteam(?:ed|ing)?\\b", "chill": "\\bchill(?:ed|ing)?\\b", "bake": "\\bbake(?:d|s)?\\b"},
+    "intended_texture": {"creamy": "creamy|creaminess", "crunchy": "crunch|crunchy", "crispy": "crispy|crisp", "tender": "tender", "coats_spoon": "coat(?:s)? (?:the|a) spoon"},
+    "temperature": {"chilled": "serve cold|serve chilled|\\bchilled\\b", "hot": "serve hot|serve warm", "frozen": "serve frozen"},
+    "sweetener": {"monk_fruit": "monk fruit", "allulose": "allulose", "erythritol": "erythritol", "brown_sugar_substitute": "brown sugar substitute"},
+    "cuisine": {"mexican": "mexican|fajita|carnitas", "italian": "italian|rollatini", "mediterranean": "mediterranean|greek", "asian_inspired": "asian|teriyaki|korean", "american": "american|barbecue"}
+  },
+  "aliases": {"pan roasted pork loin thyme jus sautéed spinach":"pan roasted pork loin thyme jus sautéed spinach", "pork medallions with sage cream and roasted asparagus":"pork medallions with sage cream roasted asparagus"}
+}

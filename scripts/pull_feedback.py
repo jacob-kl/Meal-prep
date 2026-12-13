@@ -1,6 +1,6 @@
 """Pull the authenticated shared inbox, merge idempotently, and regenerate analysis."""
 import json, os, urllib.request, urllib.parse
-from analyze_preferences import ROOT, read, validate_db, merge, analyze, write_atomic
+from analyze_preferences import ROOT, read, validate_db, merge, write_analysis_outputs, write_atomic
 
 def main():
     url=os.environ['FEEDBACK_SYNC_URL'].rstrip('/')
@@ -16,5 +16,5 @@ def main():
     if remote.get('person')!='export' or not isinstance(remote.get('feedback'),list): raise ValueError('Unexpected sync response')
     path=ROOT/'preferences.json'; db=validate_db(read(path))
     print('Import:',merge(db,{'schema_version':1,'export_type':'meal_feedback','feedback':remote['feedback']}))
-    result=analyze(db);write_atomic(path,db);write_atomic(ROOT/'preferences-analysis.json',result)
+    write_atomic(path,db);write_analysis_outputs(db)
 if __name__=='__main__':main()
