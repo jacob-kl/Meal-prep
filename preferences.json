@@ -861,5 +861,16 @@
       "source": "meal-prep-memory.pdf"
     }
   ],
-  "legacy_ratings_unassigned": []
+  "legacy_ratings_unassigned": [],
+  "preferred_products": {
+    "bacon": {
+      "product": "Signature SELECT Hickory Smoked Thick Cut Bacon Value Pack",
+      "retailer": "Albertsons",
+      "store_id": "331",
+      "product_id": "188560212",
+      "package_oz": 48,
+      "strength": "preferred",
+      "hard_constraint": false
+    }
+  }
 }

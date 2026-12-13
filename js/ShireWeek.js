@@ -91,6 +91,18 @@ function ShireNutrition({week}) {
     <details className="choice-card"><summary>Daily provisions</summary><ul>{(week.dailySupplements[person]||[]).map(s=><li key={s.name}>{s.name} — {s.desc}</li>)}</ul><p className="muted">Your existing supplement list; food totals above do not include supplements.</p></details>
   </section>;
 }
+function PackagePlan({item}) {
+  const plan = item.pricing?.packagePlan;
+  if (!plan) return item.display;
+  const {product, packages, consumedGrams, consumedValue, remainingGrams, remainingValue} = plan;
+  return <>
+    {packages ? `Buy ${packages} × ${product.package_oz} oz` : 'Use pantry stock'} · {product.name}
+    <small className="shopping-uses">Preferred · <a href={product.url} target="_blank" rel="noreferrer">Product #{product.product_id}</a> · {item.itemName} {item.grams} g</small>
+    <small className="shopping-uses">Estimated use {Math.round(consumedGrams)} g {product.form} (${consumedValue.toFixed(2)}) · Left over {Math.round(remainingGrams)} g (${remainingValue.toFixed(2)})</small>
+    <small className="shopping-uses">{plan.basis}</small>
+  </>;
+}
+
 function ShireShopping({week}) {
   const key='jl_shop_'+week.id;
   const [checked,setChecked]=useState(()=>{try{return JSON.parse(localStorage.getItem(key)||'{}');}catch{return {};}});
@@ -101,9 +113,10 @@ function ShireShopping({week}) {
   const saveAdded=(next)=>{setAdded(next);try{localStorage.setItem(addedKey,JSON.stringify(next));}catch{}};
   const done=week.shoppingItems.filter(i=>checked[i.id]).length;
   return <section><ShireHeading eyebrow="The provisions list" title="Enough for the week.">Recipe quantities in grams and pounds, with whole-package suggestions.</ShireHeading>
-    <ShireNote><strong>Target ${week.budget.targetLow}–${week.budget.targetHigh}.</strong> {week.budget.actualCheckout!=null?<>Recorded checkout: <strong>${week.budget.actualCheckout.toFixed(2)}</strong>. Wednesday uses your purchased ribeye and stocked sauce ingredients.</>:<>Package allowances ${week.budget.packageCart} + ${week.budget.buffer} buffer = <strong>${week.budget.workingEstimate}</strong>. A small overage is acceptable.</>}<details><summary>Budget assumptions</summary><p>{week.budget.basis}</p><p>{week.budget.packageSavings}</p></details></ShireNote>
+    <ShireNote><strong>Target ${week.budget.targetLow}–${week.budget.targetHigh}.</strong> {week.budget.actualCheckout!=null?<>Recorded checkout: <strong>${week.budget.actualCheckout.toFixed(2)}</strong>. Wednesday uses your purchased ribeye and stocked sauce ingredients.</>:<>{week.budget.storePricing?'Original package allowances':'Package allowances'} ${week.budget.packageCart} + ${week.budget.buffer} buffer = <strong>${week.budget.workingEstimate}</strong>. A small overage is acceptable.</>}<details><summary>Budget assumptions</summary><p>{week.budget.basis}</p><p>{week.budget.packageSavings}</p></details></ShireNote>
+    {week.budget.storePricing&&<ShireNote><strong>{week.budget.storePricing.store.retailer} #{week.budget.storePricing.store.store_id} · Conditional checkout ${week.budget.storePricing.estimate.toFixed(2)}</strong><p>Original allowance: ${week.budget.storePricing.baseline.toFixed(2)}. Shopping date: {week.budget.storePricing.shoppingDate}. Range ${week.budget.storePricing.low.toFixed(2)}–${week.budget.storePricing.high.toFixed(2)}.</p><p>{week.budget.storePricing.basis}</p><a href={week.budget.storePricing.adUrl} target="_blank" rel="noreferrer">Weekly ad</a></ShireNote>}
     <div className="choice-status"><span>{done}/{week.shoppingItems.length} provisions checked</span><button className="quiet-button" onClick={()=>save({})}>Clear checks</button></div>
-    {Object.entries(week.shopping).map(([cat,items])=><section key={cat}><h3 className="weekend-heading">{cat}</h3>{items.map(i=><label className={'shopping-row'+(checked[i.id]?' done':'')} key={i.id}><input type="checkbox" checked={!!checked[i.id]} onChange={()=>save({...checked,[i.id]:!checked[i.id]})}/><span>{i.display}{i.uses?.length>0&&<small className="shopping-uses">Used in: {i.uses.join(" · ")}</small>}</span></label>)}</section>)}
+    {Object.entries(week.shopping).map(([cat,items])=><section key={cat}><h3 className="weekend-heading">{cat}</h3>{items.map(i=><label className={'shopping-row'+(checked[i.id]?' done':'')} key={i.id}><input type="checkbox" checked={!!checked[i.id]} onChange={()=>save({...checked,[i.id]:!checked[i.id]})}/><span><PackagePlan item={i}/>{i.pricing&&<small className="shopping-uses">{i.pricing.status==='pantry_check'?'Pantry check':`${i.pricing.status==='store_linked_ad'?'Advertised member price':'Unverified estimate'} · $${i.pricing.scenarioCost.toFixed(2)}`}{i.pricing.selected&&<> · {i.pricing.selected.purchase_description} · {i.pricing.selected.conditions} · through {i.pricing.selected.valid_through}</>}</small>}{i.uses?.length>0&&<small className="shopping-uses">Used in: {i.uses.join(" · ")}</small>}</span></label>)}</section>)}
     <ShireNote><strong>Pantry seasonings:</strong> {week.shoppingSeasonings}</ShireNote>
     <h3>Extra provisions</h3>{added.map(i=><div className="shopping-row" key={i.id}><input aria-label={'Bought '+i.text} type="checkbox" checked={!!i.count} onChange={()=>saveAdded(added.map(x=>x.id===i.id?{...x,count:x.count?0:1}:x))}/><span>{i.text}{i.qty?' — '+i.qty:''}</span><button className="quiet-button" aria-label={'Remove '+i.text} onClick={()=>saveAdded(added.filter(x=>x.id!==i.id))}>Remove</button></div>)}
     <form className="extra-provisions" onSubmit={e=>{e.preventDefault();if(!name.trim())return;saveAdded([...added,{id:Date.now(),text:name.trim(),qty:qty.trim(),count:0}]);setName('');setQty('');}}><input aria-label="Extra provision" placeholder="Add an item" value={name} onChange={e=>setName(e.target.value)}/><input aria-label="Extra provision quantity" placeholder="Quantity" value={qty} onChange={e=>setQty(e.target.value)}/><button className="shire-button" type="submit">Add</button></form>

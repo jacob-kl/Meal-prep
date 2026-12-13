@@ -108,5 +108,9 @@ assert week['budget']['estimateLow']==138 and week['budget']['estimateHigh']==22
 assert {x['id'] for x in week['shoppingItems']}==set(agg)
 assert all(abs(x['recipeQuantity']-agg[x['id']])<1e-8 and x['uses'] for x in week['shoppingItems'])
 assert not any(k in R['JL']['j'] for k in ('cauli','spin','salmon'))
+price_path=ROOT/'grocery-prices.json'
+if price_path.exists():
+    from price_groceries import apply_prices
+    week=apply_prices(week,json.loads(price_path.read_text()))
 path=ROOT/'weeks/2026-W51/week.json';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(week,indent=2,ensure_ascii=False)+'\n')
 print(f'Built {path.relative_to(ROOT)}; 1,024 Laine weekday combinations checked; shopping ${lo}–${hi}.')
