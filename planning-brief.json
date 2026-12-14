@@ -965,6 +965,30 @@
       "store_rewards": null,
       "estimate_low": null,
       "estimate_high": null
+    },
+    {
+      "id": "2026-W51-albertsons-receipt-01",
+      "date": null,
+      "planned_week": "2026-W51",
+      "checkout_paid": 177.05,
+      "food_before_rewards": null,
+      "store_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null,
+      "assumed_purchase_date": "2026-12-13",
+      "purchase_date_status": "conversation date; receipt header not visible",
+      "listed_subtotal_usd": 231.38,
+      "sale_savings_usd": 49.33,
+      "department_savings_usd": 5.0,
+      "total_savings_usd": 54.33,
+      "paid_by_group_usd": {
+        "pantry_restock": 9.98,
+        "potential_meal_plan_purchase": 125.09,
+        "outside_planned_cart": 26.99,
+        "possible_bulk_inventory": 14.99
+      },
+      "like_for_like_comparison_valid": false,
+      "reconciliation_status": "Pending purchased quantities, bulk usage and opening pantry inventory"
     }
   ],
   "data_quality_warnings": {

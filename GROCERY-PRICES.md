@@ -25,3 +25,9 @@ npm run build
 ```
 
 The generator applies the price overlay automatically if the data file exists. The standalone CLI can reprice for a different shopping date: expired ads fall back to original allowances rather than silently using a stale price. The shopping UI displays both the original fallback and the conditional scenario with source links and item-level evidence. Rebuild hosted and offline assets after updating. Future week generators can call `apply_prices` using the same schema. Do not commit or push remote changes on the user's behalf.
+
+## Itemized receipts
+
+Run `python tools/import_receipt.py <receipt.json>` and then `python scripts/analyze_preferences.py`. The receipts arrays in grocery-prices.json and preferences.json mirror the same imported transactions. Count each receipt ID once and each line number once within its receipt. Use one database for statistics. Identical imports are skipped. Conflicting IDs and duplicate line numbers require review.
+
+Week 51 has 25 lines totaling $177.05 after $49.33 sale and $5.00 department savings. The date and store are assumed from context. Purchase groups describe checkout spending. The $14.99 bacon line is possible bulk inventory, with no confirmed package match or measured leftover quantity. The source's conditional per-pound calculation is not a verified price. The butter count is tentative. Keep these observations separate from ad prices and package estimates. Reconcile quantities, pantry stock and bulk usage before comparing forecasts. The source's preliminary estimate comparisons are excluded from analysis.

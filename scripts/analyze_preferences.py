@@ -114,6 +114,14 @@ def legacy_analyze(db):
     receipts=[]
     for r in db['receipts']:
         row={k:r.get(k) for k in ['id','date','planned_week','checkout_paid','food_before_rewards','store_rewards','estimate_low','estimate_high']}
+        if r.get('like_for_like_comparison_valid') is False:
+            for key in ('assumed_purchase_date', 'purchase_date_status', 'listed_subtotal_usd',
+                        'sale_savings_usd', 'department_savings_usd', 'total_savings_usd',
+                        'paid_by_group_usd', 'like_for_like_comparison_valid', 'reconciliation_status'):
+                if key in r:
+                    row[key] = r[key]
+            receipts.append(row)
+            continue
         actual=r.get('food_before_rewards');hi=r.get('estimate_high');lo=r.get('estimate_low')
         if actual is not None and hi is not None:
             row['above_estimate_high_usd']=round(actual-hi,2);row['above_estimate_high_pct']=round((actual/hi-1)*100,2) if hi else None
