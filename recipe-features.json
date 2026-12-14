@@ -43327,6 +43327,18 @@
       "recipe_id": "2026-W50:w50-dinner-2",
       "status": "matched_exact",
       "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
+      "recipe_id": "2026-W50:w50-soup-0",
+      "status": "matched_exact",
+      "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+      "recipe_id": "2026-W50:w50-soup-1",
+      "status": "matched_exact",
+      "candidates": []
     }
   ]
 }

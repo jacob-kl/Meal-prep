@@ -734,6 +734,30 @@
       "tags": [],
       "source": "App feedback",
       "updated_at": "2026-12-12T23:52:30.350Z"
+    },
+    {
+      "id": "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
+      "week": "2026-W50",
+      "meal_key": "dinner_Saturday · Lunch_Creamy broccoli-cheddar & ground turkey",
+      "meal": "Creamy broccoli-cheddar & ground turkey",
+      "rater": "Laine",
+      "rating": 8,
+      "notes": "",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-13T21:35:12.029Z"
+    },
+    {
+      "id": "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+      "week": "2026-W50",
+      "meal_key": "dinner_Sunday · Lunch_Roasted pepper, chicken & Parmesan cream soup",
+      "meal": "Roasted pepper, chicken & Parmesan cream soup",
+      "rater": "Laine",
+      "rating": 10,
+      "notes": "I added paprika until my ancestors told me to stop then I ignored them.",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-13T22:21:49.517Z"
     }
   ],
   "receipts": [
