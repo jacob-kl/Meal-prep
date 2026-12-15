@@ -2,11 +2,11 @@
   "schema_version": 1,
   "method": "recipe-joined culinary rules; household feature means weight unique meals equally; shrinkage lambda=5; descriptive only",
   "rating_summary": {
-    "n": 23,
-    "mean": 8.43,
-    "min": 5,
+    "n": 24,
+    "mean": 8.17,
+    "min": 2,
     "max": 10,
-    "sd": 1.502
+    "sd": 1.971
   },
   "by_week": {
     "2026-W47": {
@@ -29,6 +29,13 @@
       "min": 6,
       "max": 10,
       "sd": 1.509
+    },
+    "2026-W51": {
+      "n": 1,
+      "mean": 2,
+      "min": 2,
+      "max": 2,
+      "sd": null
     }
   },
   "by_rater": {
@@ -40,11 +47,11 @@
       "sd": 1.718
     },
     "Laine": {
-      "n": 2,
-      "mean": 9,
-      "min": 8,
+      "n": 3,
+      "mean": 6.67,
+      "min": 2,
       "max": 10,
-      "sd": 1.414
+      "sd": 4.163
     },
     "unspecified": {
       "n": 14,
@@ -71,20 +78,21 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.882,
+      "shrunk_mean": 8.69,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "category:dinner": {
-      "n": 8,
-      "mean": 7.75,
-      "min": 6,
+      "n": 9,
+      "mean": 7.11,
+      "min": 2,
       "max": 10,
-      "sd": 1.282,
-      "unique_meals": 8,
-      "rating_records": 8,
+      "sd": 2.261,
+      "unique_meals": 9,
+      "rating_records": 9,
       "raters": [
         "Jake",
+        "Laine",
         "unspecified"
       ],
       "record_ids": [
@@ -95,9 +103,10 @@
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
-        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.013,
+      "shrunk_mean": 7.488,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -118,7 +127,7 @@
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
       ],
-      "shrunk_mean": 8.647,
+      "shrunk_mean": 8.479,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -136,7 +145,7 @@
       "record_ids": [
         "history-001"
       ],
-      "shrunk_mean": 8.196,
+      "shrunk_mean": 7.972,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -154,18 +163,18 @@
       "record_ids": [
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
       ],
-      "shrunk_mean": 8.029,
+      "shrunk_mean": 7.806,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "cut:chicken_thigh": {
-      "n": 3,
-      "mean": 8.67,
-      "min": 7,
+      "n": 4,
+      "mean": 7,
+      "min": 2,
       "max": 10,
-      "sd": 1.528,
-      "unique_meals": 3,
-      "rating_records": 3,
+      "sd": 3.559,
+      "unique_meals": 4,
+      "rating_records": 4,
       "raters": [
         "Jake",
         "Laine",
@@ -174,9 +183,10 @@
       "record_ids": [
         "history-021",
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
-        "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+        "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.522,
+      "shrunk_mean": 7.648,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -199,7 +209,7 @@
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
       ],
-      "shrunk_mean": 7.908,
+      "shrunk_mean": 7.759,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -219,7 +229,7 @@
         "history-002",
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.596,
+      "shrunk_mean": 8.405,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -237,7 +247,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.529,
+      "shrunk_mean": 8.306,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -258,7 +268,7 @@
         "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.647,
+      "shrunk_mean": 8.479,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -278,31 +288,33 @@
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
       ],
-      "shrunk_mean": 7.772,
+      "shrunk_mean": 7.604,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "flavor:cumin": {
-      "n": 4,
-      "mean": 7.25,
-      "min": 6,
+      "n": 5,
+      "mean": 6.2,
+      "min": 2,
       "max": 8,
-      "sd": 0.957,
-      "unique_meals": 4,
-      "rating_records": 4,
+      "sd": 2.49,
+      "unique_meals": 5,
+      "rating_records": 5,
       "raters": [
         "Jake",
+        "Laine",
         "unspecified"
       ],
       "record_ids": [
         "history-001",
         "history-002",
         "history-003",
-        "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
+        "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 7.908,
+      "shrunk_mean": 7.183,
       "missing_feature_status": "not extracted or absent; absence not inferred",
-      "evidence": "limited"
+      "evidence": "descriptive"
     },
     "flavor:dijon": {
       "n": 3,
@@ -321,18 +333,18 @@
         "history-003",
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.522,
+      "shrunk_mean": 8.354,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "flavor:herbal": {
-      "n": 8,
-      "mean": 7.88,
-      "min": 6,
+      "n": 9,
+      "mean": 7.22,
+      "min": 2,
       "max": 10,
-      "sd": 1.246,
-      "unique_meals": 8,
-      "rating_records": 8,
+      "sd": 2.279,
+      "unique_meals": 9,
+      "rating_records": 9,
       "raters": [
         "Jake",
         "Laine",
@@ -346,9 +358,10 @@
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
-        "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
+        "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.09,
+      "shrunk_mean": 7.56,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -368,18 +381,18 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.882,
+      "shrunk_mean": 8.69,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "flavor:paprika": {
-      "n": 7,
-      "mean": 8,
-      "min": 6,
+      "n": 8,
+      "mean": 7.25,
+      "min": 2,
       "max": 10,
-      "sd": 1.291,
-      "unique_meals": 7,
-      "rating_records": 7,
+      "sd": 2.435,
+      "unique_meals": 8,
+      "rating_records": 8,
       "raters": [
         "Jake",
         "Laine",
@@ -392,29 +405,31 @@
         "history-021",
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
-        "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
+        "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.181,
+      "shrunk_mean": 7.603,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
     "flavor:smoky": {
-      "n": 2,
-      "mean": 9.5,
-      "min": 9,
+      "n": 3,
+      "mean": 7,
+      "min": 2,
       "max": 10,
-      "sd": 0.707,
-      "unique_meals": 2,
-      "rating_records": 2,
+      "sd": 4.359,
+      "unique_meals": 3,
+      "rating_records": 3,
       "raters": [
         "Laine",
         "unspecified"
       ],
       "record_ids": [
         "history-021",
-        "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+        "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.739,
+      "shrunk_mean": 7.729,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -434,7 +449,7 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.882,
+      "shrunk_mean": 8.69,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -452,7 +467,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -470,7 +485,25 @@
       "record_ids": [
         "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake"
       ],
-      "shrunk_mean": 8.196,
+      "shrunk_mean": 7.972,
+      "missing_feature_status": "not extracted or absent; absence not inferred",
+      "evidence": "limited"
+    },
+    "ingredient:bacon": {
+      "n": 1,
+      "mean": 2,
+      "min": 2,
+      "max": 2,
+      "sd": null,
+      "unique_meals": 1,
+      "rating_records": 1,
+      "raters": [
+        "Laine"
+      ],
+      "record_ids": [
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
+      ],
+      "shrunk_mean": 7.139,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -490,7 +523,7 @@
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
       ],
-      "shrunk_mean": 8.168,
+      "shrunk_mean": 7.976,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -515,18 +548,18 @@
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.743,
+      "shrunk_mean": 8.621,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
     "ingredient:butter": {
-      "n": 10,
-      "mean": 8.4,
-      "min": 6,
+      "n": 11,
+      "mean": 7.82,
+      "min": 2,
       "max": 10,
-      "sd": 1.43,
-      "unique_meals": 10,
-      "rating_records": 10,
+      "sd": 2.359,
+      "unique_meals": 11,
+      "rating_records": 11,
       "raters": [
         "Jake",
         "Laine",
@@ -542,9 +575,10 @@
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
-        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.412,
+      "shrunk_mean": 7.927,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -564,7 +598,7 @@
         "history-003",
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.596,
+      "shrunk_mean": 8.405,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -585,7 +619,7 @@
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
       ],
-      "shrunk_mean": 8.147,
+      "shrunk_mean": 7.979,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -607,7 +641,7 @@
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
       ],
-      "shrunk_mean": 8.022,
+      "shrunk_mean": 7.854,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -627,7 +661,7 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.882,
+      "shrunk_mean": 8.69,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -645,7 +679,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -666,7 +700,7 @@
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
       ],
-      "shrunk_mean": 8.772,
+      "shrunk_mean": 8.604,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -693,7 +727,7 @@
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.321,
+      "shrunk_mean": 8.218,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -713,7 +747,7 @@
         "history-021",
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.596,
+      "shrunk_mean": 8.405,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -741,7 +775,7 @@
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.727,
+      "shrunk_mean": 8.631,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -759,7 +793,7 @@
       "record_ids": [
         "history-003"
       ],
-      "shrunk_mean": 8.362,
+      "shrunk_mean": 8.139,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -782,7 +816,7 @@
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
       ],
-      "shrunk_mean": 8.13,
+      "shrunk_mean": 7.981,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -800,7 +834,7 @@
       "record_ids": [
         "history-004"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -818,7 +852,7 @@
       "record_ids": [
         "history-001"
       ],
-      "shrunk_mean": 8.196,
+      "shrunk_mean": 7.972,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -837,7 +871,7 @@
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.739,
+      "shrunk_mean": 8.548,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -857,25 +891,27 @@
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
       ],
-      "shrunk_mean": 8.596,
+      "shrunk_mean": 8.405,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "intended_texture:crispy": {
-      "n": 1,
-      "mean": 9,
-      "min": 9,
+      "n": 2,
+      "mean": 5.5,
+      "min": 2,
       "max": 9,
-      "sd": null,
-      "unique_meals": 1,
-      "rating_records": 1,
+      "sd": 4.95,
+      "unique_meals": 2,
+      "rating_records": 2,
       "raters": [
-        "Jake"
+        "Jake",
+        "Laine"
       ],
       "record_ids": [
-        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.529,
+      "shrunk_mean": 7.405,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -893,18 +929,18 @@
       "record_ids": [
         "history-004"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "intended_texture:tender": {
-      "n": 6,
-      "mean": 8.83,
-      "min": 7,
+      "n": 7,
+      "mean": 7.86,
+      "min": 2,
       "max": 10,
-      "sd": 1.169,
-      "unique_meals": 6,
-      "rating_records": 6,
+      "sd": 2.795,
+      "unique_meals": 7,
+      "rating_records": 7,
       "raters": [
         "Jake",
         "Laine",
@@ -916,9 +952,10 @@
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
-        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.652,
+      "shrunk_mean": 7.986,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -936,7 +973,7 @@
       "record_ids": [
         "history-013"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -954,7 +991,7 @@
       "record_ids": [
         "history-014"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -972,7 +1009,7 @@
       "record_ids": [
         "history-014"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -990,7 +1027,7 @@
       "record_ids": [
         "history-009"
       ],
-      "shrunk_mean": 8.196,
+      "shrunk_mean": 7.972,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1008,7 +1045,7 @@
       "record_ids": [
         "history-012"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1026,7 +1063,7 @@
       "record_ids": [
         "history-014"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1044,7 +1081,7 @@
       "record_ids": [
         "history-009"
       ],
-      "shrunk_mean": 8.196,
+      "shrunk_mean": 7.972,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1062,7 +1099,7 @@
       "record_ids": [
         "history-011"
       ],
-      "shrunk_mean": 7.862,
+      "shrunk_mean": 7.639,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1080,7 +1117,7 @@
       "record_ids": [
         "history-008"
       ],
-      "shrunk_mean": 8.362,
+      "shrunk_mean": 8.139,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1098,7 +1135,7 @@
       "record_ids": [
         "history-005"
       ],
-      "shrunk_mean": 8.529,
+      "shrunk_mean": 8.306,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1116,7 +1153,7 @@
       "record_ids": [
         "history-012"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1134,7 +1171,7 @@
       "record_ids": [
         "history-007"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1152,7 +1189,7 @@
       "record_ids": [
         "history-010"
       ],
-      "shrunk_mean": 8.196,
+      "shrunk_mean": 7.972,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1170,7 +1207,7 @@
       "record_ids": [
         "history-012"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1188,7 +1225,7 @@
       "record_ids": [
         "history-013"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1206,7 +1243,7 @@
       "record_ids": [
         "history-005"
       ],
-      "shrunk_mean": 8.529,
+      "shrunk_mean": 8.306,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1224,18 +1261,18 @@
       "record_ids": [
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.529,
+      "shrunk_mean": 8.306,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "protein:chicken": {
-      "n": 3,
-      "mean": 8.67,
-      "min": 7,
+      "n": 4,
+      "mean": 7,
+      "min": 2,
       "max": 10,
-      "sd": 1.528,
-      "unique_meals": 3,
-      "rating_records": 3,
+      "sd": 3.559,
+      "unique_meals": 4,
+      "rating_records": 4,
       "raters": [
         "Jake",
         "Laine",
@@ -1244,29 +1281,32 @@
       "record_ids": [
         "history-021",
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
-        "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+        "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.522,
+      "shrunk_mean": 7.648,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "protein:pork": {
-      "n": 2,
-      "mean": 9,
-      "min": 8,
+      "n": 3,
+      "mean": 6.67,
+      "min": 2,
       "max": 10,
-      "sd": 1.414,
-      "unique_meals": 2,
-      "rating_records": 2,
+      "sd": 4.163,
+      "unique_meals": 3,
+      "rating_records": 3,
       "raters": [
         "Jake",
+        "Laine",
         "unspecified"
       ],
       "record_ids": [
         "history-002",
-        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.596,
+      "shrunk_mean": 7.604,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1284,7 +1324,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake"
       ],
-      "shrunk_mean": 8.196,
+      "shrunk_mean": 7.972,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1307,7 +1347,7 @@
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
       ],
-      "shrunk_mean": 7.908,
+      "shrunk_mean": 7.759,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1325,7 +1365,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1344,7 +1384,7 @@
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.739,
+      "shrunk_mean": 8.548,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1362,7 +1402,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
       ],
-      "shrunk_mean": 8.029,
+      "shrunk_mean": 7.806,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1380,7 +1420,7 @@
       "record_ids": [
         "history-004"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1398,7 +1438,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.529,
+      "shrunk_mean": 8.306,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1416,7 +1456,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1434,7 +1474,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
       ],
-      "shrunk_mean": 8.362,
+      "shrunk_mean": 8.139,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1454,7 +1494,7 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.882,
+      "shrunk_mean": 8.69,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1472,18 +1512,18 @@
       "record_ids": [
         "history-001"
       ],
-      "shrunk_mean": 8.196,
+      "shrunk_mean": 7.972,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "technique:blend": {
-      "n": 5,
-      "mean": 9,
-      "min": 7,
+      "n": 6,
+      "mean": 7.83,
+      "min": 2,
       "max": 10,
-      "sd": 1.414,
-      "unique_meals": 5,
-      "rating_records": 5,
+      "sd": 3.125,
+      "unique_meals": 6,
+      "rating_records": 6,
       "raters": [
         "Jake",
         "Laine",
@@ -1494,9 +1534,10 @@
         "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
-        "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+        "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.717,
+      "shrunk_mean": 7.985,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1517,7 +1558,7 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.772,
+      "shrunk_mean": 8.604,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1542,7 +1583,7 @@
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.47,
+      "shrunk_mean": 8.348,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1566,31 +1607,33 @@
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
       ],
-      "shrunk_mean": 8.117,
+      "shrunk_mean": 7.983,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
     "technique:sear": {
-      "n": 4,
-      "mean": 8.5,
-      "min": 7,
+      "n": 5,
+      "mean": 7.2,
+      "min": 2,
       "max": 10,
-      "sd": 1.291,
-      "unique_meals": 4,
-      "rating_records": 4,
+      "sd": 3.114,
+      "unique_meals": 5,
+      "rating_records": 5,
       "raters": [
         "Jake",
+        "Laine",
         "unspecified"
       ],
       "record_ids": [
         "history-002",
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
-        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
       ],
-      "shrunk_mean": 8.464,
+      "shrunk_mean": 7.683,
       "missing_feature_status": "not extracted or absent; absence not inferred",
-      "evidence": "limited"
+      "evidence": "descriptive"
     },
     "technique:steam": {
       "n": 3,
@@ -1609,7 +1652,7 @@
         "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.397,
+      "shrunk_mean": 8.229,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1627,7 +1670,7 @@
       "record_ids": [
         "history-004"
       ],
-      "shrunk_mean": 8.696,
+      "shrunk_mean": 8.472,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1647,7 +1690,7 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.882,
+      "shrunk_mean": 8.69,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     }
@@ -1657,7 +1700,7 @@
     "mixed": 2,
     "positive": 5,
     "negative": 2,
-    "neutral_or_unrecognized": 1
+    "neutral_or_unrecognized": 2
   },
   "feedback_analysis": [
     {
@@ -3073,6 +3116,55 @@
       "analysis_eligible": true,
       "rating_eligible": true,
       "exclusion_reason": null
+    },
+    {
+      "id": "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine",
+      "meal": "Bacon & onion skillet chicken with buttery kale",
+      "week": "2026-W51",
+      "rater": "Laine",
+      "rating": 2,
+      "recipe_id": "2026-W51:w51-d1",
+      "match_status": "matched_exact",
+      "meal_group": "2026-W51:w51-d1",
+      "tags": [
+        "category:dinner",
+        "cut:chicken_thigh",
+        "flavor:cumin",
+        "flavor:herbal",
+        "flavor:paprika",
+        "flavor:smoky",
+        "ingredient:bacon",
+        "ingredient:butter",
+        "intended_texture:crispy",
+        "intended_texture:tender",
+        "protein:chicken",
+        "protein:pork",
+        "technique:blend",
+        "technique:sear"
+      ],
+      "sentiment": {
+        "label": "neutral_or_unrecognized",
+        "score": 0,
+        "evidence": [
+          {
+            "clause": "vague notes spice choices, and missing some kind of sauce",
+            "score": 0,
+            "terms": [],
+            "aspects": [
+              "flavor"
+            ]
+          }
+        ],
+        "aspects": {
+          "flavor": "mentioned"
+        },
+        "observations": [],
+        "modifications": []
+      },
+      "raw_notes": "Vague notes spice choices, and missing some kind of sauce.",
+      "analysis_eligible": true,
+      "rating_eligible": true,
+      "exclusion_reason": null
     }
   ],
   "budget_analysis": [
@@ -3148,25 +3240,25 @@
   "planning_rules_unchanged": true,
   "analysis_version": 2,
   "raw_rating_summary": {
-    "n": 29,
-    "mean": 8.41,
-    "min": 5,
+    "n": 30,
+    "mean": 8.2,
+    "min": 2,
     "max": 10
   },
   "household": {
     "rating_summary": {
-      "n": 23,
-      "mean": 8.43,
-      "min": 5,
+      "n": 24,
+      "mean": 8.17,
+      "min": 2,
       "max": 10,
-      "sd": 1.502
+      "sd": 1.971
     },
     "meal_summary": {
-      "n": 23,
-      "mean": 8.43,
-      "min": 5,
+      "n": 24,
+      "mean": 8.17,
+      "min": 2,
       "max": 10,
-      "sd": 1.502
+      "sd": 1.971
     },
     "feature_stats": {
       "category:dessert": {
@@ -3185,20 +3277,21 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.882,
+        "shrunk_mean": 8.69,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "category:dinner": {
-        "n": 8,
-        "mean": 7.75,
-        "min": 6,
+        "n": 9,
+        "mean": 7.11,
+        "min": 2,
         "max": 10,
-        "sd": 1.282,
-        "unique_meals": 8,
-        "rating_records": 8,
+        "sd": 2.261,
+        "unique_meals": 9,
+        "rating_records": 9,
         "raters": [
           "Jake",
+          "Laine",
           "unspecified"
         ],
         "record_ids": [
@@ -3209,9 +3302,10 @@
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
-          "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+          "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.013,
+        "shrunk_mean": 7.488,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -3232,7 +3326,7 @@
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
           "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
         ],
-        "shrunk_mean": 8.647,
+        "shrunk_mean": 8.479,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3250,7 +3344,7 @@
         "record_ids": [
           "history-001"
         ],
-        "shrunk_mean": 8.196,
+        "shrunk_mean": 7.972,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3268,18 +3362,18 @@
         "record_ids": [
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
         ],
-        "shrunk_mean": 8.029,
+        "shrunk_mean": 7.806,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "cut:chicken_thigh": {
-        "n": 3,
-        "mean": 8.67,
-        "min": 7,
+        "n": 4,
+        "mean": 7,
+        "min": 2,
         "max": 10,
-        "sd": 1.528,
-        "unique_meals": 3,
-        "rating_records": 3,
+        "sd": 3.559,
+        "unique_meals": 4,
+        "rating_records": 4,
         "raters": [
           "Jake",
           "Laine",
@@ -3288,9 +3382,10 @@
         "record_ids": [
           "history-021",
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
-          "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+          "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.522,
+        "shrunk_mean": 7.648,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3313,7 +3408,7 @@
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
         ],
-        "shrunk_mean": 7.908,
+        "shrunk_mean": 7.759,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3333,7 +3428,7 @@
           "history-002",
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.596,
+        "shrunk_mean": 8.405,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3351,7 +3446,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.529,
+        "shrunk_mean": 8.306,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3372,7 +3467,7 @@
           "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.647,
+        "shrunk_mean": 8.479,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3392,31 +3487,33 @@
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
         ],
-        "shrunk_mean": 7.772,
+        "shrunk_mean": 7.604,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "flavor:cumin": {
-        "n": 4,
-        "mean": 7.25,
-        "min": 6,
+        "n": 5,
+        "mean": 6.2,
+        "min": 2,
         "max": 8,
-        "sd": 0.957,
-        "unique_meals": 4,
-        "rating_records": 4,
+        "sd": 2.49,
+        "unique_meals": 5,
+        "rating_records": 5,
         "raters": [
           "Jake",
+          "Laine",
           "unspecified"
         ],
         "record_ids": [
           "history-001",
           "history-002",
           "history-003",
-          "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
+          "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 7.908,
+        "shrunk_mean": 7.183,
         "missing_feature_status": "not extracted or absent; absence not inferred",
-        "evidence": "limited"
+        "evidence": "descriptive"
       },
       "flavor:dijon": {
         "n": 3,
@@ -3435,18 +3532,18 @@
           "history-003",
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.522,
+        "shrunk_mean": 8.354,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "flavor:herbal": {
-        "n": 8,
-        "mean": 7.88,
-        "min": 6,
+        "n": 9,
+        "mean": 7.22,
+        "min": 2,
         "max": 10,
-        "sd": 1.246,
-        "unique_meals": 8,
-        "rating_records": 8,
+        "sd": 2.279,
+        "unique_meals": 9,
+        "rating_records": 9,
         "raters": [
           "Jake",
           "Laine",
@@ -3460,9 +3557,10 @@
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
-          "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
+          "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.09,
+        "shrunk_mean": 7.56,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -3482,18 +3580,18 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.882,
+        "shrunk_mean": 8.69,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "flavor:paprika": {
-        "n": 7,
-        "mean": 8,
-        "min": 6,
+        "n": 8,
+        "mean": 7.25,
+        "min": 2,
         "max": 10,
-        "sd": 1.291,
-        "unique_meals": 7,
-        "rating_records": 7,
+        "sd": 2.435,
+        "unique_meals": 8,
+        "rating_records": 8,
         "raters": [
           "Jake",
           "Laine",
@@ -3506,29 +3604,31 @@
           "history-021",
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
           "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
-          "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
+          "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.181,
+        "shrunk_mean": 7.603,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
       "flavor:smoky": {
-        "n": 2,
-        "mean": 9.5,
-        "min": 9,
+        "n": 3,
+        "mean": 7,
+        "min": 2,
         "max": 10,
-        "sd": 0.707,
-        "unique_meals": 2,
-        "rating_records": 2,
+        "sd": 4.359,
+        "unique_meals": 3,
+        "rating_records": 3,
         "raters": [
           "Laine",
           "unspecified"
         ],
         "record_ids": [
           "history-021",
-          "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+          "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.739,
+        "shrunk_mean": 7.729,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3548,7 +3648,7 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.882,
+        "shrunk_mean": 8.69,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3566,7 +3666,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3584,7 +3684,25 @@
         "record_ids": [
           "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake"
         ],
-        "shrunk_mean": 8.196,
+        "shrunk_mean": 7.972,
+        "missing_feature_status": "not extracted or absent; absence not inferred",
+        "evidence": "limited"
+      },
+      "ingredient:bacon": {
+        "n": 1,
+        "mean": 2,
+        "min": 2,
+        "max": 2,
+        "sd": null,
+        "unique_meals": 1,
+        "rating_records": 1,
+        "raters": [
+          "Laine"
+        ],
+        "record_ids": [
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
+        ],
+        "shrunk_mean": 7.139,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3604,7 +3722,7 @@
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
         ],
-        "shrunk_mean": 8.168,
+        "shrunk_mean": 7.976,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3629,18 +3747,18 @@
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.743,
+        "shrunk_mean": 8.621,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
       "ingredient:butter": {
-        "n": 10,
-        "mean": 8.4,
-        "min": 6,
+        "n": 11,
+        "mean": 7.82,
+        "min": 2,
         "max": 10,
-        "sd": 1.43,
-        "unique_meals": 10,
-        "rating_records": 10,
+        "sd": 2.359,
+        "unique_meals": 11,
+        "rating_records": 11,
         "raters": [
           "Jake",
           "Laine",
@@ -3656,9 +3774,10 @@
           "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
-          "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+          "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.412,
+        "shrunk_mean": 7.927,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -3678,7 +3797,7 @@
           "history-003",
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.596,
+        "shrunk_mean": 8.405,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3699,7 +3818,7 @@
           "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
         ],
-        "shrunk_mean": 8.147,
+        "shrunk_mean": 7.979,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3721,7 +3840,7 @@
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
         ],
-        "shrunk_mean": 8.022,
+        "shrunk_mean": 7.854,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3741,7 +3860,7 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.882,
+        "shrunk_mean": 8.69,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3759,7 +3878,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3780,7 +3899,7 @@
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
           "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
         ],
-        "shrunk_mean": 8.772,
+        "shrunk_mean": 8.604,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3807,7 +3926,7 @@
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.321,
+        "shrunk_mean": 8.218,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -3827,7 +3946,7 @@
           "history-021",
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.596,
+        "shrunk_mean": 8.405,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3855,7 +3974,7 @@
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.727,
+        "shrunk_mean": 8.631,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -3873,7 +3992,7 @@
         "record_ids": [
           "history-003"
         ],
-        "shrunk_mean": 8.362,
+        "shrunk_mean": 8.139,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3896,7 +4015,7 @@
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
           "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
         ],
-        "shrunk_mean": 8.13,
+        "shrunk_mean": 7.981,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3914,7 +4033,7 @@
         "record_ids": [
           "history-004"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3932,7 +4051,7 @@
         "record_ids": [
           "history-001"
         ],
-        "shrunk_mean": 8.196,
+        "shrunk_mean": 7.972,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3951,7 +4070,7 @@
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.739,
+        "shrunk_mean": 8.548,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -3971,25 +4090,27 @@
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
         ],
-        "shrunk_mean": 8.596,
+        "shrunk_mean": 8.405,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "intended_texture:crispy": {
-        "n": 1,
-        "mean": 9,
-        "min": 9,
+        "n": 2,
+        "mean": 5.5,
+        "min": 2,
         "max": 9,
-        "sd": null,
-        "unique_meals": 1,
-        "rating_records": 1,
+        "sd": 4.95,
+        "unique_meals": 2,
+        "rating_records": 2,
         "raters": [
-          "Jake"
+          "Jake",
+          "Laine"
         ],
         "record_ids": [
-          "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+          "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.529,
+        "shrunk_mean": 7.405,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4007,18 +4128,18 @@
         "record_ids": [
           "history-004"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "intended_texture:tender": {
-        "n": 6,
-        "mean": 8.83,
-        "min": 7,
+        "n": 7,
+        "mean": 7.86,
+        "min": 2,
         "max": 10,
-        "sd": 1.169,
-        "unique_meals": 6,
-        "rating_records": 6,
+        "sd": 2.795,
+        "unique_meals": 7,
+        "rating_records": 7,
         "raters": [
           "Jake",
           "Laine",
@@ -4030,9 +4151,10 @@
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
           "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
-          "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+          "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.652,
+        "shrunk_mean": 7.986,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4050,7 +4172,7 @@
         "record_ids": [
           "history-013"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4068,7 +4190,7 @@
         "record_ids": [
           "history-014"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4086,7 +4208,7 @@
         "record_ids": [
           "history-014"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4104,7 +4226,7 @@
         "record_ids": [
           "history-009"
         ],
-        "shrunk_mean": 8.196,
+        "shrunk_mean": 7.972,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4122,7 +4244,7 @@
         "record_ids": [
           "history-012"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4140,7 +4262,7 @@
         "record_ids": [
           "history-014"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4158,7 +4280,7 @@
         "record_ids": [
           "history-009"
         ],
-        "shrunk_mean": 8.196,
+        "shrunk_mean": 7.972,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4176,7 +4298,7 @@
         "record_ids": [
           "history-011"
         ],
-        "shrunk_mean": 7.862,
+        "shrunk_mean": 7.639,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4194,7 +4316,7 @@
         "record_ids": [
           "history-008"
         ],
-        "shrunk_mean": 8.362,
+        "shrunk_mean": 8.139,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4212,7 +4334,7 @@
         "record_ids": [
           "history-005"
         ],
-        "shrunk_mean": 8.529,
+        "shrunk_mean": 8.306,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4230,7 +4352,7 @@
         "record_ids": [
           "history-012"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4248,7 +4370,7 @@
         "record_ids": [
           "history-007"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4266,7 +4388,7 @@
         "record_ids": [
           "history-010"
         ],
-        "shrunk_mean": 8.196,
+        "shrunk_mean": 7.972,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4284,7 +4406,7 @@
         "record_ids": [
           "history-012"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4302,7 +4424,7 @@
         "record_ids": [
           "history-013"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4320,7 +4442,7 @@
         "record_ids": [
           "history-005"
         ],
-        "shrunk_mean": 8.529,
+        "shrunk_mean": 8.306,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4338,18 +4460,18 @@
         "record_ids": [
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.529,
+        "shrunk_mean": 8.306,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "protein:chicken": {
-        "n": 3,
-        "mean": 8.67,
-        "min": 7,
+        "n": 4,
+        "mean": 7,
+        "min": 2,
         "max": 10,
-        "sd": 1.528,
-        "unique_meals": 3,
-        "rating_records": 3,
+        "sd": 3.559,
+        "unique_meals": 4,
+        "rating_records": 4,
         "raters": [
           "Jake",
           "Laine",
@@ -4358,29 +4480,32 @@
         "record_ids": [
           "history-021",
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
-          "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+          "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.522,
+        "shrunk_mean": 7.648,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "protein:pork": {
-        "n": 2,
-        "mean": 9,
-        "min": 8,
+        "n": 3,
+        "mean": 6.67,
+        "min": 2,
         "max": 10,
-        "sd": 1.414,
-        "unique_meals": 2,
-        "rating_records": 2,
+        "sd": 4.163,
+        "unique_meals": 3,
+        "rating_records": 3,
         "raters": [
           "Jake",
+          "Laine",
           "unspecified"
         ],
         "record_ids": [
           "history-002",
-          "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake"
+          "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.596,
+        "shrunk_mean": 7.604,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4398,7 +4523,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake"
         ],
-        "shrunk_mean": 8.196,
+        "shrunk_mean": 7.972,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4421,7 +4546,7 @@
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
         ],
-        "shrunk_mean": 7.908,
+        "shrunk_mean": 7.759,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4439,7 +4564,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4458,7 +4583,7 @@
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.739,
+        "shrunk_mean": 8.548,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4476,7 +4601,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
         ],
-        "shrunk_mean": 8.029,
+        "shrunk_mean": 7.806,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4494,7 +4619,7 @@
         "record_ids": [
           "history-004"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4512,7 +4637,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.529,
+        "shrunk_mean": 8.306,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4530,7 +4655,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4548,7 +4673,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
         ],
-        "shrunk_mean": 8.362,
+        "shrunk_mean": 8.139,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4568,7 +4693,7 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.882,
+        "shrunk_mean": 8.69,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4586,18 +4711,18 @@
         "record_ids": [
           "history-001"
         ],
-        "shrunk_mean": 8.196,
+        "shrunk_mean": 7.972,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "technique:blend": {
-        "n": 5,
-        "mean": 9,
-        "min": 7,
+        "n": 6,
+        "mean": 7.83,
+        "min": 2,
         "max": 10,
-        "sd": 1.414,
-        "unique_meals": 5,
-        "rating_records": 5,
+        "sd": 3.125,
+        "unique_meals": 6,
+        "rating_records": 6,
         "raters": [
           "Jake",
           "Laine",
@@ -4608,9 +4733,10 @@
           "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
-          "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+          "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.717,
+        "shrunk_mean": 7.985,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4631,7 +4757,7 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.772,
+        "shrunk_mean": 8.604,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4656,7 +4782,7 @@
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.47,
+        "shrunk_mean": 8.348,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4680,31 +4806,33 @@
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
           "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
         ],
-        "shrunk_mean": 8.117,
+        "shrunk_mean": 7.983,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
       "technique:sear": {
-        "n": 4,
-        "mean": 8.5,
-        "min": 7,
+        "n": 5,
+        "mean": 7.2,
+        "min": 2,
         "max": 10,
-        "sd": 1.291,
-        "unique_meals": 4,
-        "rating_records": 4,
+        "sd": 3.114,
+        "unique_meals": 5,
+        "rating_records": 5,
         "raters": [
           "Jake",
+          "Laine",
           "unspecified"
         ],
         "record_ids": [
           "history-002",
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
           "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
-          "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
+          "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+          "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
         ],
-        "shrunk_mean": 8.464,
+        "shrunk_mean": 7.683,
         "missing_feature_status": "not extracted or absent; absence not inferred",
-        "evidence": "limited"
+        "evidence": "descriptive"
       },
       "technique:steam": {
         "n": 3,
@@ -4723,7 +4851,7 @@
           "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.397,
+        "shrunk_mean": 8.229,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4741,7 +4869,7 @@
         "record_ids": [
           "history-004"
         ],
-        "shrunk_mean": 8.696,
+        "shrunk_mean": 8.472,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4761,7 +4889,7 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.882,
+        "shrunk_mean": 8.69,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       }
@@ -5796,20 +5924,38 @@
     },
     "Laine": {
       "rating_summary": {
-        "n": 2,
-        "mean": 9,
-        "min": 8,
+        "n": 3,
+        "mean": 6.67,
+        "min": 2,
         "max": 10,
-        "sd": 1.414
+        "sd": 4.163
       },
       "meal_summary": {
-        "n": 2,
-        "mean": 9,
-        "min": 8,
+        "n": 3,
+        "mean": 6.67,
+        "min": 2,
         "max": 10,
-        "sd": 1.414
+        "sd": 4.163
       },
       "feature_stats": {
+        "category:dinner": {
+          "n": 1,
+          "mean": 2,
+          "min": 2,
+          "max": 2,
+          "sd": null,
+          "unique_meals": 1,
+          "rating_records": 1,
+          "raters": [
+            "Laine"
+          ],
+          "record_ids": [
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
+          ],
+          "shrunk_mean": 5.889,
+          "missing_feature_status": "not extracted or absent; absence not inferred",
+          "evidence": "limited"
+        },
         "category:lunch": {
           "n": 2,
           "mean": 9,
@@ -5825,25 +5971,26 @@
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
             "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
           ],
-          "shrunk_mean": 9.0,
+          "shrunk_mean": 7.333,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
         "cut:chicken_thigh": {
-          "n": 1,
-          "mean": 10,
-          "min": 10,
+          "n": 2,
+          "mean": 6,
+          "min": 2,
           "max": 10,
-          "sd": null,
-          "unique_meals": 1,
-          "rating_records": 1,
+          "sd": 5.657,
+          "unique_meals": 2,
+          "rating_records": 2,
           "raters": [
             "Laine"
           ],
           "record_ids": [
-            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
           ],
-          "shrunk_mean": 9.167,
+          "shrunk_mean": 6.476,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -5861,15 +6008,15 @@
           "record_ids": [
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
           ],
-          "shrunk_mean": 8.833,
+          "shrunk_mean": 6.889,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
-        "flavor:herbal": {
+        "flavor:cumin": {
           "n": 1,
-          "mean": 8,
-          "min": 8,
-          "max": 8,
+          "mean": 2,
+          "min": 2,
+          "max": 2,
           "sd": null,
           "unique_meals": 1,
           "rating_records": 1,
@@ -5877,18 +6024,18 @@
             "Laine"
           ],
           "record_ids": [
-            "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
           ],
-          "shrunk_mean": 8.833,
+          "shrunk_mean": 5.889,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
-        "flavor:paprika": {
+        "flavor:herbal": {
           "n": 2,
-          "mean": 9,
-          "min": 8,
-          "max": 10,
-          "sd": 1.414,
+          "mean": 5,
+          "min": 2,
+          "max": 8,
+          "sd": 4.243,
           "unique_meals": 2,
           "rating_records": 2,
           "raters": [
@@ -5896,17 +6043,56 @@
           ],
           "record_ids": [
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
-            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
           ],
-          "shrunk_mean": 9.0,
+          "shrunk_mean": 6.19,
+          "missing_feature_status": "not extracted or absent; absence not inferred",
+          "evidence": "limited"
+        },
+        "flavor:paprika": {
+          "n": 3,
+          "mean": 6.67,
+          "min": 2,
+          "max": 10,
+          "sd": 4.163,
+          "unique_meals": 3,
+          "rating_records": 3,
+          "raters": [
+            "Laine"
+          ],
+          "record_ids": [
+            "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
+            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
+          ],
+          "shrunk_mean": 6.667,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
         "flavor:smoky": {
-          "n": 1,
-          "mean": 10,
-          "min": 10,
+          "n": 2,
+          "mean": 6,
+          "min": 2,
           "max": 10,
+          "sd": 5.657,
+          "unique_meals": 2,
+          "rating_records": 2,
+          "raters": [
+            "Laine"
+          ],
+          "record_ids": [
+            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
+          ],
+          "shrunk_mean": 6.476,
+          "missing_feature_status": "not extracted or absent; absence not inferred",
+          "evidence": "limited"
+        },
+        "ingredient:bacon": {
+          "n": 1,
+          "mean": 2,
+          "min": 2,
+          "max": 2,
           "sd": null,
           "unique_meals": 1,
           "rating_records": 1,
@@ -5914,9 +6100,9 @@
             "Laine"
           ],
           "record_ids": [
-            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
           ],
-          "shrunk_mean": 9.167,
+          "shrunk_mean": 5.889,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -5934,7 +6120,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
           ],
-          "shrunk_mean": 8.833,
+          "shrunk_mean": 6.889,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -5953,26 +6139,27 @@
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
             "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
           ],
-          "shrunk_mean": 9.0,
+          "shrunk_mean": 7.333,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
         "ingredient:butter": {
-          "n": 2,
-          "mean": 9,
-          "min": 8,
+          "n": 3,
+          "mean": 6.67,
+          "min": 2,
           "max": 10,
-          "sd": 1.414,
-          "unique_meals": 2,
-          "rating_records": 2,
+          "sd": 4.163,
+          "unique_meals": 3,
+          "rating_records": 3,
           "raters": [
             "Laine"
           ],
           "record_ids": [
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
-            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
           ],
-          "shrunk_mean": 9.0,
+          "shrunk_mean": 6.667,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -5990,7 +6177,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
           ],
-          "shrunk_mean": 9.167,
+          "shrunk_mean": 7.222,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6008,7 +6195,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
           ],
-          "shrunk_mean": 8.833,
+          "shrunk_mean": 6.889,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6027,7 +6214,7 @@
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
             "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
           ],
-          "shrunk_mean": 9.0,
+          "shrunk_mean": 7.333,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6046,7 +6233,7 @@
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
             "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
           ],
-          "shrunk_mean": 9.0,
+          "shrunk_mean": 7.333,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6065,7 +6252,7 @@
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
             "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
           ],
-          "shrunk_mean": 9.0,
+          "shrunk_mean": 7.333,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6083,7 +6270,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
           ],
-          "shrunk_mean": 9.167,
+          "shrunk_mean": 7.222,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6101,34 +6288,15 @@
           "record_ids": [
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
           ],
-          "shrunk_mean": 8.833,
+          "shrunk_mean": 6.889,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
-        "intended_texture:tender": {
-          "n": 2,
-          "mean": 9,
-          "min": 8,
-          "max": 10,
-          "sd": 1.414,
-          "unique_meals": 2,
-          "rating_records": 2,
-          "raters": [
-            "Laine"
-          ],
-          "record_ids": [
-            "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
-            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
-          ],
-          "shrunk_mean": 9.0,
-          "missing_feature_status": "not extracted or absent; absence not inferred",
-          "evidence": "limited"
-        },
-        "protein:chicken": {
+        "intended_texture:crispy": {
           "n": 1,
-          "mean": 10,
-          "min": 10,
-          "max": 10,
+          "mean": 2,
+          "min": 2,
+          "max": 2,
           "sd": null,
           "unique_meals": 1,
           "rating_records": 1,
@@ -6136,9 +6304,66 @@
             "Laine"
           ],
           "record_ids": [
-            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
           ],
-          "shrunk_mean": 9.167,
+          "shrunk_mean": 5.889,
+          "missing_feature_status": "not extracted or absent; absence not inferred",
+          "evidence": "limited"
+        },
+        "intended_texture:tender": {
+          "n": 3,
+          "mean": 6.67,
+          "min": 2,
+          "max": 10,
+          "sd": 4.163,
+          "unique_meals": 3,
+          "rating_records": 3,
+          "raters": [
+            "Laine"
+          ],
+          "record_ids": [
+            "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
+            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
+          ],
+          "shrunk_mean": 6.667,
+          "missing_feature_status": "not extracted or absent; absence not inferred",
+          "evidence": "limited"
+        },
+        "protein:chicken": {
+          "n": 2,
+          "mean": 6,
+          "min": 2,
+          "max": 10,
+          "sd": 5.657,
+          "unique_meals": 2,
+          "rating_records": 2,
+          "raters": [
+            "Laine"
+          ],
+          "record_ids": [
+            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
+          ],
+          "shrunk_mean": 6.476,
+          "missing_feature_status": "not extracted or absent; absence not inferred",
+          "evidence": "limited"
+        },
+        "protein:pork": {
+          "n": 1,
+          "mean": 2,
+          "min": 2,
+          "max": 2,
+          "sd": null,
+          "unique_meals": 1,
+          "rating_records": 1,
+          "raters": [
+            "Laine"
+          ],
+          "record_ids": [
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
+          ],
+          "shrunk_mean": 5.889,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6156,7 +6381,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
           ],
-          "shrunk_mean": 8.833,
+          "shrunk_mean": 6.889,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6174,7 +6399,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
           ],
-          "shrunk_mean": 9.167,
+          "shrunk_mean": 7.222,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6192,26 +6417,27 @@
           "record_ids": [
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine"
           ],
-          "shrunk_mean": 8.833,
+          "shrunk_mean": 6.889,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
         "technique:blend": {
-          "n": 2,
-          "mean": 9,
-          "min": 8,
+          "n": 3,
+          "mean": 6.67,
+          "min": 2,
           "max": 10,
-          "sd": 1.414,
-          "unique_meals": 2,
-          "rating_records": 2,
+          "sd": 4.163,
+          "unique_meals": 3,
+          "rating_records": 3,
           "raters": [
             "Laine"
           ],
           "record_ids": [
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
-            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
+            "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
           ],
-          "shrunk_mean": 9.0,
+          "shrunk_mean": 6.667,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6230,7 +6456,7 @@
             "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
             "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
           ],
-          "shrunk_mean": 9.0,
+          "shrunk_mean": 7.333,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6248,7 +6474,25 @@
           "record_ids": [
             "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine"
           ],
-          "shrunk_mean": 9.167,
+          "shrunk_mean": 7.222,
+          "missing_feature_status": "not extracted or absent; absence not inferred",
+          "evidence": "limited"
+        },
+        "technique:sear": {
+          "n": 1,
+          "mean": 2,
+          "min": 2,
+          "max": 2,
+          "sd": null,
+          "unique_meals": 1,
+          "rating_records": 1,
+          "raters": [
+            "Laine"
+          ],
+          "record_ids": [
+            "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine"
+          ],
+          "shrunk_mean": 5.889,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         }
@@ -6261,9 +6505,9 @@
     "meals": []
   },
   "data_quality": {
-    "raw_records": 33,
-    "eligible_ratings": 23,
-    "unique_rated_meals": 23,
+    "raw_records": 34,
+    "eligible_ratings": 24,
+    "unique_rated_meals": 24,
     "excluded_overlapping_rating_ids": [
       "history-015",
       "history-016",
@@ -6273,7 +6517,7 @@
       "history-020"
     ],
     "join_status_counts": {
-      "matched_exact": 20,
+      "matched_exact": 21,
       "unmatched": 12,
       "matched_alias": 1
     },

@@ -758,6 +758,18 @@
       "tags": [],
       "source": "App feedback",
       "updated_at": "2026-12-13T22:21:49.517Z"
+    },
+    {
+      "id": "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine",
+      "week": "2026-W51",
+      "meal_key": "dinner_Monday · December 14_Bacon & onion skillet chicken with buttery kale",
+      "meal": "Bacon & onion skillet chicken with buttery kale",
+      "rater": "Laine",
+      "rating": 2,
+      "notes": "Vague notes spice choices, and missing some kind of sauce.",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-15T03:23:39.992Z"
     }
   ],
   "receipts": [

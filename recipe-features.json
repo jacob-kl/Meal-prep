@@ -43339,6 +43339,12 @@
       "recipe_id": "2026-W50:w50-soup-1",
       "status": "matched_exact",
       "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine",
+      "recipe_id": "2026-W51:w51-d1",
+      "status": "matched_exact",
+      "candidates": []
     }
   ]
 }
