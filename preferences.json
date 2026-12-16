@@ -770,6 +770,18 @@
       "tags": [],
       "source": "App feedback",
       "updated_at": "2026-12-15T03:23:39.992Z"
+    },
+    {
+      "id": "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Laine",
+      "week": "2026-W51",
+      "meal_key": "dinner_Tuesday · December 15_Ginger-sesame pork lettuce boats with warm cabbage",
+      "meal": "Ginger-sesame pork lettuce boats with warm cabbage",
+      "rater": "Laine",
+      "rating": 3,
+      "notes": "",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-16T02:07:52.753Z"
     }
   ],
   "receipts": [
