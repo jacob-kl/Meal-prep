@@ -43351,6 +43351,48 @@
       "recipe_id": "2026-W51:w51-d2",
       "status": "matched_exact",
       "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Jake",
+      "recipe_id": "2026-W51:w51-d1",
+      "status": "matched_exact",
+      "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W51:dinner_Saturday%20%C2%B7%20December%2019_Coconut%20curry%20chicken%20with%20seared%20bok%20choy:Jake",
+      "recipe_id": "2026-W51:w51-d6",
+      "status": "matched_exact",
+      "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
+      "recipe_id": "2026-W51:w51-sl",
+      "status": "matched_exact",
+      "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake",
+      "recipe_id": "2026-W51:w51-d4",
+      "status": "matched_exact",
+      "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Jake",
+      "recipe_id": "2026-W51:w51-d2",
+      "status": "matched_exact",
+      "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
+      "recipe_id": "2026-W51:w51-d3",
+      "status": "matched_exact",
+      "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
+      "recipe_id": "2026-W51:w51-jake-lunch",
+      "status": "matched_exact",
+      "candidates": []
     }
   ]
 }

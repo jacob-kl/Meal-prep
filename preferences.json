@@ -782,6 +782,90 @@
       "tags": [],
       "source": "App feedback",
       "updated_at": "2026-12-16T02:07:52.753Z"
+    },
+    {
+      "id": "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Jake",
+      "week": "2026-W51",
+      "meal_key": "dinner_Monday · December 14_Bacon & onion skillet chicken with buttery kale",
+      "meal": "Bacon & onion skillet chicken with buttery kale",
+      "rater": "Jake",
+      "rating": 10,
+      "notes": "Laine made the kale crispy and it was perfect",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-20T04:50:00.392Z"
+    },
+    {
+      "id": "meal:2026-W51:dinner_Saturday%20%C2%B7%20December%2019_Coconut%20curry%20chicken%20with%20seared%20bok%20choy:Jake",
+      "week": "2026-W51",
+      "meal_key": "dinner_Saturday · December 19_Coconut curry chicken with seared bok choy",
+      "meal": "Coconut curry chicken with seared bok choy",
+      "rater": "Jake",
+      "rating": 6,
+      "notes": "It was good, just didn't wow me. It was just a regular dinner. I dont think i like bok choy, so I didn't like that part",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-20T04:53:22.082Z"
+    },
+    {
+      "id": "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
+      "week": "2026-W51",
+      "meal_key": "dinner_Saturday · Lunch_Roasted cauliflower & pork chowder",
+      "meal": "Roasted cauliflower & pork chowder",
+      "rater": "Jake",
+      "rating": 10,
+      "notes": "",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-20T04:53:48.188Z"
+    },
+    {
+      "id": "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake",
+      "week": "2026-W51",
+      "meal_key": "dinner_Thursday · December 17_Parsley-garlic chuck tender with roasted radishes",
+      "meal": "Parsley-garlic chuck tender with roasted radishes",
+      "rater": "Jake",
+      "rating": 7,
+      "notes": "It was good, just didn't really stand out. Loved the buttery parsley for the top though",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-20T04:52:24.686Z"
+    },
+    {
+      "id": "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Jake",
+      "week": "2026-W51",
+      "meal_key": "dinner_Tuesday · December 15_Ginger-sesame pork lettuce boats with warm cabbage",
+      "meal": "Ginger-sesame pork lettuce boats with warm cabbage",
+      "rater": "Jake",
+      "rating": 9,
+      "notes": "",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-20T04:51:09.823Z"
+    },
+    {
+      "id": "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
+      "week": "2026-W51",
+      "meal_key": "dinner_Wednesday · December 16_Dill-mustard salmon with golden zucchini",
+      "meal": "Dill-mustard salmon with golden zucchini",
+      "rater": "Jake",
+      "rating": 8,
+      "notes": "I just don't LOVE salmon, but it was good. I'm more of a cod fan",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-20T04:51:36.324Z"
+    },
+    {
+      "id": "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
+      "week": "2026-W51",
+      "meal_key": "lunch_Jake_French onion chicken bowls with Swiss",
+      "meal": "French onion chicken bowls with Swiss",
+      "rater": "Jake",
+      "rating": 8,
+      "notes": "Something was just eh about it, but i really enjoyed the flavors overall",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-20T04:54:47.479Z"
     }
   ],
   "receipts": [
