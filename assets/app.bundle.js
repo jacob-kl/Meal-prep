@@ -17999,6 +17999,18 @@ function LunchSection({ lunch, label, labelColor, personColor }) {
         React.createElement(MealRating, { mealKey: "lunch_" + label + "_" + (lunch.name || ""), mealName: lunch.name })));
 }
 ;
+function shoppingEstimate(week, checked) {
+    let remaining = 0, restock = 0;
+    for (const item of week.shoppingItems) {
+        if (checked[item.id])
+            continue;
+        remaining += Math.round((item.pricing?.scenarioCost ?? item.allowance ?? 0) * 100);
+        restock += Math.round((item.restockAllowance ?? 0) * 100);
+    }
+    const buffer = remaining ? Math.round((week.budget.buffer ?? 0) * 100) : 0;
+    return { remaining: remaining / 100, withBuffer: (remaining + buffer) / 100, restock: restock / 100 };
+}
+;
 // ── Shopping ──────────────────────────────────────────────────────────
 // Parse a discrete countable quantity (2-8) from a shopping item string.
 function parseItemCount(text) {
@@ -18597,6 +18609,7 @@ function ShireShopping({ week }) {
         localStorage.setItem(addedKey, JSON.stringify(next));
     }
     catch { } };
+    const estimate = shoppingEstimate(week, checked);
     const done = week.shoppingItems.filter(i => checked[i.id]).length;
     return React.createElement("section", null,
         React.createElement(ShireHeading, { eyebrow: "The provisions list", title: "Enough for the week." }, "Recipe quantities in grams and pounds, with whole-package suggestions."),
@@ -18607,25 +18620,20 @@ function ShireShopping({ week }) {
                 "\u2013$",
                 week.budget.targetHigh,
                 "."),
-            " ",
-            week.budget.actualCheckout != null ? React.createElement(React.Fragment, null,
-                "Recorded checkout: ",
-                React.createElement("strong", null,
-                    "$",
-                    week.budget.actualCheckout.toFixed(2)),
-                ". Wednesday uses your purchased ribeye and stocked sauce ingredients.") : React.createElement(React.Fragment, null,
-                week.budget.storePricing ? 'Original package allowances' : 'Package allowances',
-                " $",
-                week.budget.packageCart,
-                " + $",
-                week.budget.buffer,
-                " buffer = ",
-                React.createElement("strong", null,
-                    "$",
-                    week.budget.workingEstimate),
-                ". A small overage is acceptable."),
+            ' ',
+            week.budget.actualCheckout != null && React.createElement(React.Fragment, null,
+                "Recorded checkout $",
+                week.budget.actualCheckout.toFixed(2),
+                ". "),
+            "Checked items, pantry stock and unpriced extras are excluded from the remaining estimate.",
             React.createElement("details", null,
                 React.createElement("summary", null, "Budget assumptions"),
+                React.createElement("p", null,
+                    "Original package allowance $",
+                    week.budget.packageCart.toFixed(2),
+                    " plus $",
+                    week.budget.buffer.toFixed(2),
+                    " buffer."),
                 React.createElement("p", null, week.budget.basis),
                 React.createElement("p", null, week.budget.packageSavings))),
         week.budget.storePricing && React.createElement(ShireNote, null,
@@ -18647,12 +18655,23 @@ function ShireShopping({ week }) {
                 "."),
             React.createElement("p", null, week.budget.storePricing.basis),
             React.createElement("a", { href: week.budget.storePricing.adUrl, target: "_blank", rel: "noreferrer" }, "Weekly ad")),
-        React.createElement("div", { className: "choice-status" },
-            React.createElement("span", null,
-                done,
-                "/",
-                week.shoppingItems.length,
-                " provisions checked"),
+        React.createElement("div", { className: "choice-status shopping-status" },
+            React.createElement("div", { role: "status", "aria-atomic": "true" },
+                React.createElement("strong", null,
+                    "Estimated remaining $",
+                    estimate.remaining.toFixed(2)),
+                estimate.withBuffer > estimate.remaining && React.createElement(React.Fragment, null,
+                    " \u00B7 $",
+                    estimate.withBuffer.toFixed(2),
+                    " with buffer"),
+                React.createElement("div", null,
+                    done,
+                    "/",
+                    week.shoppingItems.length,
+                    " checked",
+                    estimate.restock > 0 && React.createElement(React.Fragment, null,
+                        " \u00B7 Optional pantry restock +$",
+                        estimate.restock.toFixed(2)))),
             React.createElement("button", { className: "quiet-button", onClick: () => save({}) }, "Clear checks")),
         Object.entries(week.shopping).map(([cat, items]) => React.createElement("section", { key: cat },
             React.createElement("h3", { className: "weekend-heading" }, cat),

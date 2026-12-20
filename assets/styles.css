@@ -89,3 +89,7 @@ details[open]>summary {margin-bottom:12px;}
 @media(max-width:400px) {
   .dinner-portions {grid-template-columns:1fr!important;}
 }
+.shopping-status {position:sticky;top:0;z-index:2;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.6;}
+.shopping-status strong {color:var(--forest);font-size:15px;}
+.shopping-status button {flex-shrink:0;}
+.shopping-row {scroll-margin-top:8rem;}
