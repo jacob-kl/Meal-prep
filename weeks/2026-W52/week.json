@@ -3248,18 +3248,29 @@
   ],
   "jakeLunch": {
     "id": "w52-jake-lunch",
-    "name": "Smoky green-chile chicken thigh bowls",
-    "note": "No cauliflower, spinach or cheese topping. Add your preferred extra-hot green chile at the table if you have it.",
-    "description": "No cauliflower, spinach or cheese topping. Add your preferred extra-hot green chile at the table if you have it.",
+    "name": "Hatch chile pork bowls with crispy bacon & roasted cabbage",
+    "note": "Use the pork loin on hand, weighed raw. Pack the bacon separately for crunch and add extra-hot green chile to taste.",
+    "description": "Use the pork loin on hand, weighed raw. Pack the bacon separately for crunch and add extra-hot green chile to taste.",
     "ingredients": [
       {
-        "item": "Boneless skinless chicken thighs — 900 g",
-        "itemName": "Boneless skinless chicken thighs",
-        "nutritionKey": "Chicken thighs (boneless, skinless)",
-        "foodKey": "thigh",
-        "quantity": 900.0,
+        "item": "Whole boneless pork loin — 700 g",
+        "itemName": "Whole boneless pork loin",
+        "nutritionKey": "Pork loin",
+        "foodKey": "loin",
+        "quantity": 700,
+        "unit": "g",
+        "displayQuantity": 700,
+        "displayUnit": "g",
+        "personQuantities": {}
+      },
+      {
+        "item": "Thick-cut bacon (raw) — 45 g",
+        "itemName": "Thick-cut bacon (raw)",
+        "nutritionKey": "Bacon (raw, cooked and drained)",
+        "foodKey": "bacon",
+        "quantity": 45,
         "unit": "g_raw",
-        "displayQuantity": 900.0,
+        "displayQuantity": 45,
         "displayUnit": "g",
         "personQuantities": {}
       },
@@ -3353,24 +3364,27 @@
       }
     ],
     "steps": [
-      "Seasoning: Batch: 2 tsp smoked paprika; 1 tsp cumin; 1 tsp garlic powder; 3/4 tsp salt; 1/2 tsp pepper.",
-      "For 3 containers, toss cabbage and beans with all the oil, half the seasoning and salt. Roast at 425 F for 18-22 min; keep the vegetables dry and browned.",
-      "Pat thighs dry and season with the remaining spices; sear in batches until golden and cooked through (165 F). Remove, rest, then slice.",
-      "Lower heat. Melt butter; cook garlic and chile 60 sec. Stir in cream and cream cheese; simmer uncovered until spoon-coating, 4-6 min. Return chicken and coat. Divide chicken, vegetables and sauce evenly into 3 containers."
+      "Seasoning for 3 portions: 2 tsp smoked paprika; 1 tsp cumin; 1 tsp garlic powder; 0.5 tsp salt; 0.5 tsp pepper.",
+      "Heat the oven to 425°F. Cut cabbage into thick ribbons and trim the beans. Toss both with the olive oil and half the seasoning. Spread on a sheet pan and roast for 18–22 minutes, turning once, until the edges brown.",
+      "Cut the bacon into strips. Start in a cold skillet and cook over medium heat until crisp. Drain on paper towels and pour off the fat.",
+      "Cut the loin into 1-inch chops. Pat dry, rub with the remaining seasoning and sear in the same skillet over medium-high heat. Turn until browned and the center reaches 145°F. Rest at least 3 minutes before slicing across the grain.",
+      "Lower the heat. Melt the butter and stir in minced garlic and drained Hatch chile for 1 minute. Scrape up the browned bits with the cream. Whisk in cream cheese and simmer gently until the sauce coats a spoon. Stir in the pork resting juices.",
+      "Divide the roasted vegetables and sliced pork into 3 portions. Spoon sauce over the pork to keep it moist. Pack the bacon separately and sprinkle it on after reheating."
     ],
     "recipeCategory": "Lunch",
     "netCarbs": true,
     "macros": {
-      "cal": 770.206439,
-      "protein": 65.684969,
-      "carbs": 11.431651,
-      "totalCarbs": 16.890943,
+      "cal": 775.275606,
+      "protein": 56.627469,
+      "carbs": 11.505151,
+      "totalCarbs": 16.964443,
       "fiber": 5.459292,
-      "fat": 50.547414,
+      "fat": 54.752414,
       "netCarbs": true
     },
     "foodQuantities": {
-      "thigh": 300.0,
+      "loin": 233.33333333333334,
+      "bacon": 15.0,
       "cabbage": 100.0,
       "beans": 100.0,
       "chile": 30.0,
@@ -3387,7 +3401,8 @@
       2
     ],
     "batchQuantities": {
-      "thigh": 900.0,
+      "loin": 700,
+      "bacon": 45,
       "cabbage": 300.0,
       "beans": 300.0,
       "chile": 90.0,
@@ -3401,18 +3416,20 @@
       "smokedPaprika": 2,
       "cumin": 1,
       "garlicPowder": 1,
-      "salt": 0.75,
+      "salt": 0.5,
       "pepper": 0.5
     },
     "batchMethodTemplates": [
       "Seasoning for {count} portions: {smokedPaprika} tsp smoked paprika; {cumin} tsp cumin; {garlicPowder} tsp garlic powder; {salt} tsp salt; {pepper} tsp pepper.",
-      "For {count} portions, toss cabbage and beans with all the oil, half the seasoning and salt. Roast at 425 F for 18-22 min; keep the vegetables dry and browned.",
-      "Pat thighs dry and season with the remaining spices; sear in batches until golden and cooked through (165 F). Remove, rest, then slice.",
-      "Lower heat. Melt butter; cook garlic and chile 60 sec. Stir in cream and cream cheese; simmer uncovered until spoon-coating, 4-6 min. Return chicken and coat. Divide chicken, vegetables and sauce evenly into {count} portions."
+      "Heat the oven to 425°F. Cut cabbage into thick ribbons and trim the beans. Toss both with the olive oil and half the seasoning. Spread on a sheet pan and roast for 18–22 minutes, turning once, until the edges brown.",
+      "Cut the bacon into strips. Start in a cold skillet and cook over medium heat until crisp. Drain on paper towels and pour off the fat.",
+      "Cut the loin into 1-inch chops. Pat dry, rub with the remaining seasoning and sear in the same skillet over medium-high heat. Turn until browned and the center reaches 145°F. Rest at least 3 minutes before slicing across the grain.",
+      "Lower the heat. Melt the butter and stir in minced garlic and drained Hatch chile for 1 minute. Scrape up the browned bits with the cream. Whisk in cream cheese and simmer gently until the sauce coats a spoon. Stir in the pork resting juices.",
+      "Divide the roasted vegetables and sliced pork into {count} portions. Spoon sauce over the pork to keep it moist. Pack the bacon separately and sprinkle it on after reheating."
     ],
     "photo": {
-      "src": "assets/recipes/smoky-green-chile-chicken-thigh-bowls.webp",
-      "alt": "Serving suggestion for Smoky green-chile chicken thigh bowls"
+      "src": "assets/recipes/smoked-paprika-pork-loin-crispy-kale-velvet-cream.webp",
+      "alt": "Serving suggestion for Hatch chile pork bowls with crispy bacon & roasted cabbage with sliced pork loin"
     }
   },
   "extras": [
@@ -3563,7 +3580,7 @@
   "jakeSnacksOptional": true,
   "prepPlan": [
     "Sunday: weigh raw proteins for all meals. Refrigerate what will be cooked within 1–2 days; freeze later raw poultry, ground meat and seafood. Freeze Sunday pork if needed and thaw in the refrigerator.",
-    "Cook Jake’s three lunch portions and Laine’s ground-meat options. Chill in shallow containers within two hours, label, and keep at 40°F or colder; use within 3–4 days. Pack jar vegetables and dressings separately. Reheat hot leftovers to 165°F.",
+    "Set aside 700 g raw pork loin from the freezer or fridge for Jake’s three Hatch chile bowls. Keep the crispy bacon separate. Cook the pork bowls and Laine’s ground-meat options. Chill in shallow containers within two hours, label, and keep at 40°F or colder; use within 3–4 days. Pack jar vegetables and dressings separately. Reheat hot leftovers to 165°F.",
     "Thursday: thaw steak ahead if frozen; prepare the shortbread earlier in the day; cook steak and mash fresh.",
     "Weekend: thaw the relevant protein overnight; make the waffles and each fresh soup on its own day.",
     "Christmas Day: nothing is prepped or allocated."
@@ -3576,14 +3593,14 @@
         "meals": [
           {
             "id": "w52-jake-lunch",
-            "name": "Smoky green-chile chicken thigh bowls",
+            "name": "Hatch chile pork bowls with crispy bacon & roasted cabbage",
             "macros": {
-              "cal": 770.206439,
-              "protein": 65.684969,
-              "carbs": 11.431651,
-              "totalCarbs": 16.890943,
+              "cal": 775.275606,
+              "protein": 56.627469,
+              "carbs": 11.505151,
+              "totalCarbs": 16.964443,
               "fiber": 5.459292,
-              "fat": 50.547414,
+              "fat": 54.752414,
               "netCarbs": true
             },
             "kind": "food"
@@ -3618,7 +3635,7 @@
           }
         ],
         "complete": true,
-        "plannedCalories": 1886.4064389999999,
+        "plannedCalories": 1891.475606,
         "calorieAllowance": 0,
         "unplannedSupper": false,
         "unplanned": false,
@@ -3630,14 +3647,14 @@
         "meals": [
           {
             "id": "w52-jake-lunch",
-            "name": "Smoky green-chile chicken thigh bowls",
+            "name": "Hatch chile pork bowls with crispy bacon & roasted cabbage",
             "macros": {
-              "cal": 770.206439,
-              "protein": 65.684969,
-              "carbs": 11.431651,
-              "totalCarbs": 16.890943,
+              "cal": 775.275606,
+              "protein": 56.627469,
+              "carbs": 11.505151,
+              "totalCarbs": 16.964443,
               "fiber": 5.459292,
-              "fat": 50.547414,
+              "fat": 54.752414,
               "netCarbs": true
             },
             "kind": "food"
@@ -3672,7 +3689,7 @@
           }
         ],
         "complete": true,
-        "plannedCalories": 1850.556439,
+        "plannedCalories": 1855.625606,
         "calorieAllowance": 0,
         "unplannedSupper": false,
         "unplanned": false,
@@ -3684,14 +3701,14 @@
         "meals": [
           {
             "id": "w52-jake-lunch",
-            "name": "Smoky green-chile chicken thigh bowls",
+            "name": "Hatch chile pork bowls with crispy bacon & roasted cabbage",
             "macros": {
-              "cal": 770.206439,
-              "protein": 65.684969,
-              "carbs": 11.431651,
-              "totalCarbs": 16.890943,
+              "cal": 775.275606,
+              "protein": 56.627469,
+              "carbs": 11.505151,
+              "totalCarbs": 16.964443,
               "fiber": 5.459292,
-              "fat": 50.547414,
+              "fat": 54.752414,
               "netCarbs": true
             },
             "kind": "food"
@@ -3726,7 +3743,7 @@
           }
         ],
         "complete": true,
-        "plannedCalories": 1872.139772,
+        "plannedCalories": 1877.208939,
         "calorieAllowance": 0,
         "unplannedSupper": false,
         "unplanned": false,
@@ -4361,26 +4378,24 @@
       {
         "id": "thigh",
         "itemName": "Boneless skinless chicken thighs",
-        "display": "Boneless skinless chicken thighs — 1350 g (2.98 lb). 1 x 3.00 lb. Estimated $12.00.",
-        "grams": 1350.0,
-        "lbs": 2.9762405394958473,
-        "recipeQuantity": 1350.0,
+        "display": "Boneless skinless chicken thighs — 450 g (0.99 lb). 1 x 1.00 lb for Saturday. Estimated $4.00.",
+        "grams": 450,
+        "lbs": 0.9920801798319491,
+        "recipeQuantity": 450,
         "unit": "g",
-        "package": "1 x 3.00 lb",
-        "allowance": 12,
+        "package": "1 x 1.00 lb",
+        "allowance": 4,
         "restockAllowance": 0,
         "onHand": false,
         "uses": [
-          "Jake lunch",
           "Sat D"
         ],
         "mealUses": [
-          "Jake lunch",
           "Sat D"
         ],
         "pricing": {
           "status": "estimate",
-          "scenarioCost": 12,
+          "scenarioCost": 4,
           "selected": null,
           "alternatives": []
         }
@@ -4523,20 +4538,22 @@
       {
         "id": "loin",
         "itemName": "Whole boneless pork loin",
-        "display": "Whole boneless pork loin — 845 g (1.86 lb). 1 x 3.00 lb. Estimated $12.00.",
-        "grams": 845.0,
-        "lbs": 1.8629061154622155,
-        "recipeQuantity": 845.0,
+        "display": "Whole boneless pork loin — 1545 g total (3.41 lb). Use 700 g on hand for lunches. Buy 1 x 3.00 lb for 845 g of dinners. Estimated $12.00.",
+        "grams": 1545,
+        "lbs": 3.4061419507563584,
+        "recipeQuantity": 1545,
         "unit": "g",
-        "package": "1 x 3.00 lb",
+        "package": "700 g on hand + 1 x 3.00 lb",
         "allowance": 12,
         "restockAllowance": 0,
         "onHand": false,
         "uses": [
+          "Jake lunch",
           "Mon D",
           "Sun D"
         ],
         "mealUses": [
+          "Jake lunch",
           "Mon D",
           "Sun D"
         ],
@@ -5418,21 +5435,23 @@
       {
         "id": "bacon",
         "itemName": "Thick-cut bacon (raw)",
-        "display": "Thick-cut bacon (raw) — 215 g (0.47 lb). 1 3 lb pack. Check stock; if needed $15.00.",
-        "grams": 215.0,
-        "lbs": 0.4739938636974868,
-        "recipeQuantity": 215.0,
+        "display": "Thick-cut bacon (raw) — 260 g (0.57 lb). 1 3 lb pack. Check stock, if needed $15.00.",
+        "grams": 260,
+        "lbs": 0.5732018816806816,
+        "recipeQuantity": 260,
         "unit": "g",
         "package": "1 3 lb pack",
         "allowance": 0,
         "restockAllowance": 15,
         "onHand": true,
         "uses": [
+          "Jake lunch",
           "Thu B",
           "Sat B",
           "Sun L"
         ],
         "mealUses": [
+          "Jake lunch",
           "Thu B",
           "Sat B",
           "Sun L"
@@ -5771,26 +5790,24 @@
     {
       "id": "thigh",
       "itemName": "Boneless skinless chicken thighs",
-      "display": "Boneless skinless chicken thighs — 1350 g (2.98 lb). 1 x 3.00 lb. Estimated $12.00.",
-      "grams": 1350.0,
-      "lbs": 2.9762405394958473,
-      "recipeQuantity": 1350.0,
+      "display": "Boneless skinless chicken thighs — 450 g (0.99 lb). 1 x 1.00 lb for Saturday. Estimated $4.00.",
+      "grams": 450,
+      "lbs": 0.9920801798319491,
+      "recipeQuantity": 450,
       "unit": "g",
-      "package": "1 x 3.00 lb",
-      "allowance": 12,
+      "package": "1 x 1.00 lb",
+      "allowance": 4,
       "restockAllowance": 0,
       "onHand": false,
       "uses": [
-        "Jake lunch",
         "Sat D"
       ],
       "mealUses": [
-        "Jake lunch",
         "Sat D"
       ],
       "pricing": {
         "status": "estimate",
-        "scenarioCost": 12,
+        "scenarioCost": 4,
         "selected": null,
         "alternatives": []
       }
@@ -5933,20 +5950,22 @@
     {
       "id": "loin",
       "itemName": "Whole boneless pork loin",
-      "display": "Whole boneless pork loin — 845 g (1.86 lb). 1 x 3.00 lb. Estimated $12.00.",
-      "grams": 845.0,
-      "lbs": 1.8629061154622155,
-      "recipeQuantity": 845.0,
+      "display": "Whole boneless pork loin — 1545 g total (3.41 lb). Use 700 g on hand for lunches. Buy 1 x 3.00 lb for 845 g of dinners. Estimated $12.00.",
+      "grams": 1545,
+      "lbs": 3.4061419507563584,
+      "recipeQuantity": 1545,
       "unit": "g",
-      "package": "1 x 3.00 lb",
+      "package": "700 g on hand + 1 x 3.00 lb",
       "allowance": 12,
       "restockAllowance": 0,
       "onHand": false,
       "uses": [
+        "Jake lunch",
         "Mon D",
         "Sun D"
       ],
       "mealUses": [
+        "Jake lunch",
         "Mon D",
         "Sun D"
       ],
@@ -6820,21 +6839,23 @@
     {
       "id": "bacon",
       "itemName": "Thick-cut bacon (raw)",
-      "display": "Thick-cut bacon (raw) — 215 g (0.47 lb). 1 3 lb pack. Check stock; if needed $15.00.",
-      "grams": 215.0,
-      "lbs": 0.4739938636974868,
-      "recipeQuantity": 215.0,
+      "display": "Thick-cut bacon (raw) — 260 g (0.57 lb). 1 3 lb pack. Check stock, if needed $15.00.",
+      "grams": 260,
+      "lbs": 0.5732018816806816,
+      "recipeQuantity": 260,
       "unit": "g",
       "package": "1 3 lb pack",
       "allowance": 0,
       "restockAllowance": 15,
       "onHand": true,
       "uses": [
+        "Jake lunch",
         "Thu B",
         "Sat B",
         "Sun L"
       ],
       "mealUses": [
+        "Jake lunch",
         "Thu B",
         "Sat B",
         "Sun L"
@@ -7172,11 +7193,11 @@
   "budget": {
     "targetLow": 150,
     "targetHigh": 200,
-    "packageCart": 194.5,
+    "packageCart": 186.5,
     "buffer": 20,
-    "workingEstimate": 214.5,
-    "basis": "Receipt-informed estimate using the Week 51 Albertsons checkout ($177.05, including coffee and pantry restock). Current Ridgecrest store #331 item-level shelf prices and availability could not be retrieved. No rewards or coupons assumed.",
+    "workingEstimate": 206.5,
+    "basis": "Receipt-informed estimate using the Week 51 Albertsons checkout ($177.05, including coffee and pantry restock). Current Ridgecrest store #331 item-level shelf prices and availability could not be retrieved. No rewards or coupons assumed. Assumes 700 g pork loin on hand and a pound of chicken thighs at the original estimated $4/lb.",
     "packageSavings": "Check pantry and freezer before shopping. If everything listed as check-stock needs replacing, add $86.00 before buffer and any seasoning replacements.",
-    "fullRestockEstimate": 280.5
+    "fullRestockEstimate": 272.5
   }
 }
