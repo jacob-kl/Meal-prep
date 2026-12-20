@@ -356,6 +356,10 @@ function DinnerCard({dinner,week}) {
 const ICONS = {
   Supper: ()=><span aria-hidden="true" style={{fontSize:17}}>🍽️</span>,
   Prep: ()=><span aria-hidden="true" style={{fontSize:17}}>🌿</span>,
+  "At home": ()=><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2 13 12 5l10 8M5 11v10h14V11M9 21v-5a3 3 0 0 1 6 0v5M16 8V6h3v4.5"/>
+    <path d="M17.5 3.8c2-2-3-1.5-1-3" strokeWidth="1.4"/>
+  </svg>,
   Weekend:    ()=><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/><path d="M8 15h2M14 15h2M8 18h2M14 18h2"/></svg>,
   Dinners:    ()=><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M3 20h18M5 20V10a7 7 0 0114 0v10"/><path d="M12 3v3"/></svg>,
   Jake:       ()=><span aria-hidden="true" style={{fontSize:17,lineHeight:1}}>🍆</span>,
@@ -367,7 +371,7 @@ const ICONS = {
 };
 function TabBar({tabs,active,setActive}) {
   const T = getT(useDark());
-  const iconColors={Dinners:T.accent,Weekend:T.blue,Breakfasts:T.gold,Snacks:T.green};
+  const iconColors={Dinners:T.accent,"At home":T.green,Weekend:T.blue,Breakfasts:T.gold,Snacks:T.green};
   return (
     <div style={{display:"flex",gap:3,flexWrap:"wrap",background:T.tag,border:`1px solid ${T.border}`,borderRadius:14,padding:4,marginBottom:24}}>
       {tabs.map((t,i)=>{const Icon=ICONS[t];const isA=active===i;return(

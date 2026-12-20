@@ -236,7 +236,11 @@
         }
       },
       "date": "2026-12-21",
-      "day": "Monday · December 21"
+      "day": "Monday · December 21",
+      "photo": {
+        "src": "weeks/2026-W52/photos/supper-0.webp",
+        "alt": "Serving suggestion for Smoked-paprika pork loin, crispy kale & velvet cream"
+      }
     },
     {
       "id": "w52-d2",
@@ -390,7 +394,11 @@
         }
       },
       "date": "2026-12-22",
-      "day": "Tuesday · December 22"
+      "day": "Tuesday · December 22",
+      "photo": {
+        "src": "weeks/2026-W52/photos/supper-1.webp",
+        "alt": "Serving suggestion for Oregano turkey kofta, roasted zucchini & lemon-feta crema"
+      }
     },
     {
       "id": "w52-d3",
@@ -576,7 +584,11 @@
         }
       },
       "date": "2026-12-23",
-      "day": "Wednesday · December 23"
+      "day": "Wednesday · December 23",
+      "photo": {
+        "src": "weeks/2026-W52/photos/supper-2.webp",
+        "alt": "Serving suggestion for Golden cod with lemon-caper cream & roasted green beans"
+      }
     },
     {
       "id": "w52-d4",
@@ -916,9 +928,17 @@
             }
           },
           "date": "2026-12-24",
-          "day": "Thursday · Dessert"
+          "day": "Thursday · Dessert",
+          "photo": {
+            "src": "weeks/2026-W52/photos/supper-6.webp",
+            "alt": "Serving suggestion for Vanilla-butter almond shortbread with raspberry whipped cream"
+          }
         }
-      ]
+      ],
+      "photo": {
+        "src": "weeks/2026-W52/photos/supper-3.webp",
+        "alt": "Serving suggestion for Christmas Eve sirloin, parsley pan cream & cheddar cauliflower mash"
+      }
     },
     {
       "id": "w52-unplanned",
@@ -1081,7 +1101,11 @@
         }
       },
       "date": "2026-12-26",
-      "day": "Saturday · December 26"
+      "day": "Saturday · December 26",
+      "photo": {
+        "src": "weeks/2026-W52/photos/supper-4.webp",
+        "alt": "Serving suggestion for Rosemary chicken thighs, browned cabbage & roasted-garlic cream"
+      }
     },
     {
       "id": "w52-d7",
@@ -1251,7 +1275,11 @@
         }
       },
       "date": "2026-12-27",
-      "day": "Sunday · December 27"
+      "day": "Sunday · December 27",
+      "photo": {
+        "src": "weeks/2026-W52/photos/supper-5.webp",
+        "alt": "Serving suggestion for Parmesan-crusted pork medallions, roasted broccoli & pepper cream"
+      }
     }
   ],
   "weekendMeals": [
@@ -1374,7 +1402,11 @@
         }
       },
       "date": "2026-12-24",
-      "day": "Thursday · Breakfast"
+      "day": "Thursday · Breakfast",
+      "photo": {
+        "src": "weeks/2026-W52/photos/home-0.webp",
+        "alt": "Serving suggestion for Cheddar-bacon scramble & golden zucchini"
+      }
     },
     {
       "id": "w52-3-l",
@@ -1549,6 +1581,10 @@
         "batch": 2,
         "jake": 1,
         "laine": 1
+      },
+      "photo": {
+        "src": "weeks/2026-W52/photos/home-1.webp",
+        "alt": "Serving suggestion for Roasted red pepper turkey bisque"
       }
     },
     {
@@ -1750,7 +1786,11 @@
         }
       },
       "date": "2026-12-26",
-      "day": "Saturday · Breakfast"
+      "day": "Saturday · Breakfast",
+      "photo": {
+        "src": "weeks/2026-W52/photos/home-2.webp",
+        "alt": "Serving suggestion for Almond waffles with bacon, raspberry yogurt & pecans"
+      }
     },
     {
       "id": "w52-5-l",
@@ -1908,6 +1948,10 @@
         "batch": 2,
         "jake": 1,
         "laine": 1
+      },
+      "photo": {
+        "src": "weeks/2026-W52/photos/home-3.webp",
+        "alt": "Serving suggestion for Broccoli-cheddar chicken chowder"
       }
     },
     {
@@ -2029,7 +2073,11 @@
         }
       },
       "date": "2026-12-27",
-      "day": "Sunday · Breakfast"
+      "day": "Sunday · Breakfast",
+      "photo": {
+        "src": "weeks/2026-W52/photos/home-4.webp",
+        "alt": "Serving suggestion for Sage turkey breakfast patties, eggs & avocado"
+      }
     },
     {
       "id": "w52-6-l",
@@ -2219,6 +2267,10 @@
         "batch": 2,
         "jake": 1,
         "laine": 1
+      },
+      "photo": {
+        "src": "weeks/2026-W52/photos/home-5.webp",
+        "alt": "Serving suggestion for Creamy cabbage, pork & bacon hearth chowder"
       }
     }
   ],
@@ -2299,6 +2351,10 @@
             "eggs": 1.0,
             "cheddar": 25.0,
             "butter": 0.5
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/home-6.webp",
+            "alt": "Serving suggestion for Sage turkey patty, egg & cheddar"
           }
         },
         {
@@ -2360,6 +2416,10 @@
             "chicken": 120.0,
             "avocado": 80.0,
             "butter": 0.5
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/home-7.webp",
+            "alt": "Serving suggestion for Chicken patty & avocado"
           }
         },
         {
@@ -2421,6 +2481,10 @@
             "cottage": 175.0,
             "pecan": 20.0,
             "berry": 35.0
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/home-8.webp",
+            "alt": "Serving suggestion for Raspberry-pecan cottage cheese crunch"
           }
         }
       ]
@@ -2488,6 +2552,10 @@
             "oikos": 150.0,
             "almond": 20.0,
             "berry": 30.0
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/choices-0.webp",
+            "alt": "Serving suggestion for Raspberry-almond Oikos cup"
           }
         },
         {
@@ -2549,6 +2617,10 @@
             "cottage": 175.0,
             "cucumber": 100.0,
             "cheddar": 25.0
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/choices-1.webp",
+            "alt": "Serving suggestion for Dill cottage cheese & cucumber"
           }
         },
         {
@@ -2610,6 +2682,10 @@
             "pork": 80.0,
             "cheddar": 20.0,
             "cucumber": 65.0
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/choices-2.webp",
+            "alt": "Serving suggestion for Pork breakfast bites & cheese"
           }
         }
       ]
@@ -2726,6 +2802,10 @@
             "yogurt": 50.0,
             "lemon": 0.5,
             "oil": 0.5
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/choices-3.webp",
+            "alt": "Serving suggestion for Greek turkey crunch jar"
           }
         },
         {
@@ -2823,6 +2903,10 @@
             "mayo": 15.0,
             "dijon": 1.0,
             "lemon": 0.5
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/choices-4.webp",
+            "alt": "Serving suggestion for Pork picnic slaw jar"
           }
         },
         {
@@ -2932,6 +3016,10 @@
             "sour": 30.0,
             "lime": 0.5,
             "chile": 20.0
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/choices-5.webp",
+            "alt": "Serving suggestion for Mild turkey taco salad jar"
           }
         }
       ]
@@ -2987,6 +3075,10 @@
           "foodQuantities": {
             "cottage": 150.0,
             "almond": 20.0
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/choices-6.webp",
+            "alt": "Serving suggestion for Cottage cheese & almond plate"
           }
         },
         {
@@ -3048,6 +3140,10 @@
             "turkey": 85.0,
             "cheddar": 25.0,
             "cucumber": 75.0
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/choices-7.webp",
+            "alt": "Serving suggestion for Turkey bites with cheddar & pickles-style cucumber"
           }
         },
         {
@@ -3121,6 +3217,10 @@
             "pecan": 20.0,
             "berry": 30.0,
             "vanilla": 0.25
+          },
+          "photo": {
+            "src": "weeks/2026-W52/photos/choices-8.webp",
+            "alt": "Serving suggestion for Vanilla-pecan yogurt"
           }
         }
       ]
@@ -3309,7 +3409,11 @@
       "For {count} portions, toss cabbage and beans with all the oil, half the seasoning and salt. Roast at 425 F for 18-22 min; keep the vegetables dry and browned.",
       "Pat thighs dry and season with the remaining spices; sear in batches until golden and cooked through (165 F). Remove, rest, then slice.",
       "Lower heat. Melt butter; cook garlic and chile 60 sec. Stir in cream and cream cheese; simmer uncovered until spoon-coating, 4-6 min. Return chicken and coat. Divide chicken, vegetables and sauce evenly into {count} portions."
-    ]
+    ],
+    "photo": {
+      "src": "weeks/2026-W52/photos/supper-7.webp",
+      "alt": "Serving suggestion for Smoky green-chile chicken thigh bowls"
+    }
   },
   "extras": [
     {
@@ -3376,7 +3480,11 @@
         1,
         2
       ],
-      "day": "Monday–Wednesday · daytime plate"
+      "day": "Monday–Wednesday · daytime plate",
+      "photo": {
+        "src": "weeks/2026-W52/photos/supper-8.webp",
+        "alt": "Serving suggestion for Cheddar, pecans & cucumber plate"
+      }
     }
   ],
   "jakePlannedExtras": [
@@ -3444,7 +3552,11 @@
         1,
         2
       ],
-      "day": "Monday–Wednesday · daytime plate"
+      "day": "Monday–Wednesday · daytime plate",
+      "photo": {
+        "src": "weeks/2026-W52/photos/supper-8.webp",
+        "alt": "Serving suggestion for Cheddar, pecans & cucumber plate"
+      }
     }
   ],
   "jakeSnacks": [],

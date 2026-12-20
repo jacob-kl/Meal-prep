@@ -29,8 +29,10 @@ function ShireRecipeDetails({meal}) {
 }
 function ChoiceCard({meal,slot,selected,onChoose}) {
   return <article className={'choice-card'+(selected?' selected':'')} data-choice={meal.id}>
-    <div className="choice-heading"><div><span className="shire-eyebrow">{meal.id}</span><h4>{meal.name}</h4></div>
-      <button className={selected?'shire-button selected':'shire-button'} aria-label={'Choose '+meal.id} aria-pressed={selected} onClick={onChoose}>{selected?'✓ Selected':'Choose'}</button></div>
+    <MealHeading photo={meal.photo}>
+      <div className="choice-heading" style={{flexWrap:"wrap"}}><div><span className="shire-eyebrow">{meal.id}</span><h4>{meal.name}</h4></div>
+        <button className={selected?'shire-button selected':'shire-button'} aria-label={'Choose '+meal.id} aria-pressed={selected} onClick={onChoose}>{selected?'✓ Selected':'Choose'}</button></div>
+    </MealHeading>
     <p className="meal-description">{meal.description||meal.note}</p><MacroRow macros={meal.macros}/><ShireRecipeDetails meal={meal}/>
     <MealRating mealKey={'choice_'+meal.id} mealName={meal.name}/>
   </article>;
@@ -59,7 +61,7 @@ function HobbitMenu({week,onWeekend}) {
 function ShireLunch({lunch}) {
   const [count,setCount] = useState(lunch.batchDays);
   const meal={...lunch,ingredients:scaledLunchIngredients(lunch,count),steps:scaledLunchSteps(lunch,count)};
-  return <article className="choice-card"><h3>{lunch.name}</h3><p className="muted">{lunch.note}</p><MacroRow macros={lunch.macros}/>
+  return <article className="choice-card"><MealHeading photo={lunch.photo}><h3>{lunch.name}</h3></MealHeading><p className="muted">{lunch.note}</p><MacroRow macros={lunch.macros}/>
     <label className="portion-select">Display ingredients for <select aria-label="Lunch portions" value={count} onChange={e=>setCount(Number(e.target.value))}>{[1,2,3,4].map(n=><option key={n} value={n}>{n} portion{n===1?'':'s'}</option>)}</select></label>
     <p className="muted">Nutrition is per container. The shopping list covers the {lunch.batchDays} planned portions.</p><ShireRecipeDetails meal={meal}/><MealRating mealKey={'lunch_Jake_'+lunch.name} mealName={lunch.name}/></article>;
 }

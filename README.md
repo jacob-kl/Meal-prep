@@ -38,3 +38,7 @@ The separate historical check `python3 tests/validate-week49.py` expects a `Mush
 ## Planning and feedback
 
 See [grocery prices](docs/GROCERY-PRICES.md), [shared feedback](docs/PREFERENCES.md), [preference analysis](docs/PREFERENCES-V2.md) and the [flavor profile](docs/Meal-Flavor-Profile.md). Run commands from the repository root. The scheduled workflow updates feedback and reports under `data/`. Run `python3 scripts/analyze_preferences.py` to regenerate reports locally.
+
+## Recipe photos
+
+For each planned dish, save a square WebP thumbnail in the week's `photos/` folder and add a `photo` object to the recipe. Use a path relative to the site root, such as `{"src":"weeks/2026-W52/photos/supper-0.webp","alt":"Serving suggestion for smoked-paprika pork loin"}`. Week 52 uses AI-generated serving suggestions. Follow the written recipes for ingredients and portions. Keep the photos with the week when copying the offline version.

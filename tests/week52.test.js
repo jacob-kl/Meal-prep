@@ -11,6 +11,11 @@ assert.ok(Math.abs(w.shoppingItems.reduce((n,i)=>n+i.allowance,0)-194.50)<1e-8);
 const q=c.scaledLunchIngredients(w.jakeLunch,1);assert.equal(q.find(i=>i.foodKey==='thigh').displayQuantity,300);assert.equal(q.find(i=>i.foodKey==='butter').displayQuantity,.25);assert.match(c.scaledLunchSteps(w.jakeLunch,1)[0],/0.67 tsp smoked paprika/);assert.ok(c.scaledLunchSteps(w.jakeLunch,3).every(x=>!x.includes('{')));
 const active=w.dinners.filter(d=>!d.unplanned);const dessert=w.dinners[3].desserts[0];const all=[...active,...w.weekendMeals,dessert,...w.laineChoices.flatMap(s=>s.options),...w.jakePlannedExtras,w.jakeLunch];const needs={};for(const m of all){for(const i of m.ingredients){assert.ok(!/cinnamon/i.test(i.itemName));needs[i.foodKey]=(needs[i.foodKey]||0)+i.displayQuantity*(m===w.jakePlannedExtras[0]?3:1);}}
 for(const i of w.shoppingItems)assert.ok(Math.abs(needs[i.id]-i.recipeQuantity)<1e-7,i.id);assert.equal(Object.keys(needs).length,w.shoppingItems.length);
+assert.equal(new Set(all.map(m=>m.photo.src)).size,all.length);
+for(const meal of all){
+  assert.ok(meal.photo.alt.includes(meal.name));
+  assert.ok(fs.statSync(path.join(root,meal.photo.src)).size>0);
+}
 const db=JSON.parse(fs.readFileSync(path.join(root,'data/nutrition.json'),'utf8'));for(const m of all)for(const i of m.ingredients)assert.ok(db[i.nutritionKey],i.nutritionKey);
 const offline=fs.readFileSync(path.join(root,'offline.html'),'utf8');let data=JSON.parse(offline.split('window.MEAL_PLAN_DATA=')[1].split(';</script>')[0]);assert.ok(data.weeks.length>=24);assert.deepEqual(data.weeks.find(x=>x.id===w.id),w);assert.ok(data.preferences.feedback.length);
 console.log('Week 52: passed holiday schedule, cinnamon-free recipe ingredients, choice depletion, shopping and portion sums, budget, nutrition, and offline snapshot tests.');

@@ -17856,6 +17856,9 @@ function DinnerCard({ dinner, week }) {
 const ICONS = {
     Supper: () => React.createElement("span", { "aria-hidden": "true", style: { fontSize: 17 } }, "\uD83C\uDF7D\uFE0F"),
     Prep: () => React.createElement("span", { "aria-hidden": "true", style: { fontSize: 17 } }, "\uD83C\uDF3F"),
+    "At home": () => React.createElement("svg", { width: "17", height: "17", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" },
+        React.createElement("path", { d: "M2 13 12 5l10 8M5 11v10h14V11M9 21v-5a3 3 0 0 1 6 0v5M16 8V6h3v4.5" }),
+        React.createElement("path", { d: "M17.5 3.8c2-2-3-1.5-1-3", strokeWidth: "1.4" })),
     Weekend: () => React.createElement("svg", { width: "15", height: "15", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" },
         React.createElement("rect", { x: "3", y: "5", width: "18", height: "16", rx: "2" }),
         React.createElement("path", { d: "M16 3v4M8 3v4M3 11h18" }),
@@ -17882,7 +17885,7 @@ const ICONS = {
 };
 function TabBar({ tabs, active, setActive }) {
     const T = getT(useDark());
-    const iconColors = { Dinners: T.accent, Weekend: T.blue, Breakfasts: T.gold, Snacks: T.green };
+    const iconColors = { Dinners: T.accent, "At home": T.green, Weekend: T.blue, Breakfasts: T.gold, Snacks: T.green };
     return (React.createElement("div", { style: { display: "flex", gap: 3, flexWrap: "wrap", background: T.tag, border: `1px solid ${T.border}`, borderRadius: 14, padding: 4, marginBottom: 24 } }, tabs.map((t, i) => {
         const Icon = ICONS[t];
         const isA = active === i;
@@ -18302,11 +18305,12 @@ function ShireRecipeDetails({ meal }) {
 }
 function ChoiceCard({ meal, slot, selected, onChoose }) {
     return React.createElement("article", { className: 'choice-card' + (selected ? ' selected' : ''), "data-choice": meal.id },
-        React.createElement("div", { className: "choice-heading" },
-            React.createElement("div", null,
-                React.createElement("span", { className: "shire-eyebrow" }, meal.id),
-                React.createElement("h4", null, meal.name)),
-            React.createElement("button", { className: selected ? 'shire-button selected' : 'shire-button', "aria-label": 'Choose ' + meal.id, "aria-pressed": selected, onClick: onChoose }, selected ? '✓ Selected' : 'Choose')),
+        React.createElement(MealHeading, { photo: meal.photo },
+            React.createElement("div", { className: "choice-heading", style: { flexWrap: "wrap" } },
+                React.createElement("div", null,
+                    React.createElement("span", { className: "shire-eyebrow" }, meal.id),
+                    React.createElement("h4", null, meal.name)),
+                React.createElement("button", { className: selected ? 'shire-button selected' : 'shire-button', "aria-label": 'Choose ' + meal.id, "aria-pressed": selected, onClick: onChoose }, selected ? '✓ Selected' : 'Choose'))),
         React.createElement("p", { className: "meal-description" }, meal.description || meal.note),
         React.createElement(MacroRow, { macros: meal.macros }),
         React.createElement(ShireRecipeDetails, { meal: meal }),
@@ -18376,7 +18380,8 @@ function ShireLunch({ lunch }) {
     const [count, setCount] = useState(lunch.batchDays);
     const meal = { ...lunch, ingredients: scaledLunchIngredients(lunch, count), steps: scaledLunchSteps(lunch, count) };
     return React.createElement("article", { className: "choice-card" },
-        React.createElement("h3", null, lunch.name),
+        React.createElement(MealHeading, { photo: lunch.photo },
+            React.createElement("h3", null, lunch.name)),
         React.createElement("p", { className: "muted" }, lunch.note),
         React.createElement(MacroRow, { macros: lunch.macros }),
         React.createElement("label", { className: "portion-select" },
