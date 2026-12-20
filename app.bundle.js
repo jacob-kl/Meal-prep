@@ -17177,8 +17177,9 @@ const WEEK_REGISTRY = [
     { id: "2026-W49", label: "Week of November 30, 2026", optional: true },
     { id: "2026-W50", label: "Week of December 7, 2026" },
     { id: "2026-W51", label: "Week of December 14, 2026" },
+    { id: "2026-W52", label: "Week of December 21, 2026" },
 ];
-const CURRENT_WEEK_ID = "2026-W51";
+const CURRENT_WEEK_ID = "2026-W52";
 const WATER_GLASSES = 8;
 const WATER_OZ_EACH = 16;
 const WATER_TOTAL_OZ = 128;
@@ -17321,7 +17322,7 @@ function choiceOption(week, id) {
 }
 function nutritionForWeekDay(week, person, day, picks, sample = false) {
     const base = week.nutritionDays[person][day];
-    if (person === 'jake' || (week.laineSharedDays || [5, 6]).includes(day) || sample)
+    if (base.unplanned || (week.unplannedDays || []).includes(day) || person === 'jake' || (week.laineSharedDays || [5, 6]).includes(day) || sample)
         return { ...base, total: sumMealMacros(base.meals) };
     const dinner = week.dinners[day];
     const meals = [{ name: dinner.name, macros: dinner.laine }];
@@ -17350,7 +17351,7 @@ function scaledLunchIngredients(lunch, count) {
 }
 function scaledLunchSteps(lunch, count) {
     const f = count / lunch.batchDays;
-    const values = { chicken: lunch.batchQuantities.chicken * f, paprika: Math.round(1.5 * f * 100) / 100, oregano: Math.round(.75 * f * 100) / 100, count };
+    const values = { chicken: lunch.batchQuantities.chicken * f, paprika: Math.round(1.5 * f * 100) / 100, oregano: Math.round(.75 * f * 100) / 100, count, ...Object.fromEntries(Object.entries(lunch.batchStepQuantities || {}).map(([k, v]) => [k, Math.round(v * f * 100) / 100])) };
     return lunch.batchMethodTemplates.map(s => s.replace(/\{(\w+)\}/g, (_, k) => values[k]));
 }
 // Recipe butter is sliced by the tablespoon. Nutrition quantities remain in grams.
@@ -18368,7 +18369,7 @@ function HobbitMenu({ week, onWeekend }) {
             React.createElement("p", { className: "muted" }, "Viewing this example does not select meals for you.")),
         React.createElement("p", { className: "muted" },
             "On weekends, Laine has Breakfast, Luncheon and Supper, with room left for unplanned snacks. ",
-            week.unplannedSupperDays?.length ? "Friday is breakfast and luncheon at home, then the gym party." : "Fridays off follow the same shared-meal pattern."),
+            week.sharedDayNote || (week.unplannedSupperDays?.length ? "Friday is breakfast and luncheon at home, then the gym party." : "Fridays off follow the same shared-meal pattern.")),
         React.createElement("button", { className: "shire-button", onClick: onWeekend }, "See the weekend table"));
 }
 function ShireLunch({ lunch }) {
@@ -18393,7 +18394,7 @@ function ShireLunch({ lunch }) {
 }
 function ShireWeekView({ week }) {
     const [tab, setTab] = useState(0);
-    const tabs = ['Supper', 'Weekend', 'Jake', 'Laine', 'Prep'];
+    const tabs = ['Supper', week.sharedDayNote ? 'At home' : 'Weekend', 'Jake', 'Laine', 'Prep'];
     return React.createElement("div", { className: "shire-week" },
         React.createElement(TabBar, { tabs: tabs, active: tab, setActive: setTab }),
         tab === 0 && React.createElement(React.Fragment, null,
@@ -18405,9 +18406,9 @@ function ShireWeekView({ week }) {
                 React.createElement("summary", null, "Flavor notes for future menus"),
                 React.createElement("p", null, week.feedbackNote))),
         tab === 1 && React.createElement(React.Fragment, null,
-            React.createElement(ShireHeading, { eyebrow: "Shared days at home", title: "The weekend table." },
-                "Each soup is one luncheon for two, for that day only. Saturday and Sunday\u2019s three meals total about 1,200 calories, leaving roughly 300 for snacks against the 1,500-calorie planning reference. ",
-                week.unplannedSupperDays?.length ? "Friday breakfast and lunch are planned; the gym party is not." : ""),
+            React.createElement(ShireHeading, { eyebrow: "Shared days at home", title: week.sharedDayNote ? "At home together." : "The weekend table." },
+                "Each soup is one luncheon for two, for that day only. ",
+                week.sharedDayNote || ("Saturday and Sunday’s three meals total about 1,200 calories, leaving roughly 300 for snacks against the 1,500-calorie planning reference. " + (week.unplannedSupperDays?.length ? "Friday breakfast and lunch are planned; the gym party is not." : ""))),
             (week.laineSharedDays || [5, 6]).map(day => React.createElement("section", { key: day },
                 React.createElement("h3", { className: "weekend-heading" },
                     week.plannedDays[day],
@@ -18421,42 +18422,42 @@ function ShireWeekView({ week }) {
                     week.dinners[day].name,
                     ". See the Supper tab for the recipe."))))),
         tab === 2 && React.createElement(React.Fragment, null,
-            React.createElement(ShireHeading, { eyebrow: "Jake \uD83C\uDF46", title: `${week.jakeLunch.batchDays === 3 ? "Three" : "Four"} lunches for the road.` },
-                week.jakeLunchDays.map(i => week.plannedDays[i]).join(", "),
-                ". Thursday is team lunch; no container is assigned."),
+            React.createElement(ShireHeading, { eyebrow: "Jake \uD83C\uDF46", title: `${week.jakeLunch.batchDays === 3 ? "Three" : "Four"} lunches for the road.` }, week.lunchScheduleNote || `${week.jakeLunchDays.map(i => week.plannedDays[i]).join(", ")}. Thursday is team lunch; no container is assigned.`),
             React.createElement(ShireLunch, { lunch: week.jakeLunch }),
             (week.jakePlannedExtras || []).map(m => React.createElement(MealCard, { key: m.id, meal: m, personLabel: "Jake \uD83C\uDF46" })),
-            React.createElement("h3", { className: "weekend-heading" }, "Optional shake"),
-            week.jakeSnacks.map(m => React.createElement(MealCard, { key: m.id, meal: m, personLabel: "Jake \uD83C\uDF46" })),
-            React.createElement(ShireNote, null,
+            React.createElement(React.Fragment, null, week.jakeSnacks?.length > 0 && React.createElement(React.Fragment, null,
+                React.createElement("h3", { className: "weekend-heading" }, "Optional shake"),
+                week.jakeSnacks.map(m => React.createElement(MealCard, { key: m.id, meal: m, personLabel: "Jake \uD83C\uDF46" })))),
+            React.createElement(ShireNote, null, week.unplannedDays?.length ? week.nutritionNote : React.createElement(React.Fragment, null,
                 "The planned food totals 1,750\u20131,850 calories ",
                 week.unplannedSupperDays?.length ? "on non-party days" : "each day",
                 ". Shakes and discretionary snacks are outside that plan. Thursday includes a 750-calorie team-luncheon allowance. ",
-                week.unplannedSupperDays?.length ? "Friday’s party calories and macros are unknown." : "")),
+                week.unplannedSupperDays?.length ? "Friday’s party calories and macros are unknown." : ""))),
         tab === 3 && React.createElement(HobbitMenu, { week: week, onWeekend: () => setTab(1) }),
         tab === 4 && React.createElement(React.Fragment, null,
-            React.createElement(ShireHeading, { eyebrow: "Before the week begins", title: "A little preparation." }, "Sunday handles the early week; Wednesday refreshes Laine\u2019s later meals. Packing and storage stay in this section."),
+            React.createElement(ShireHeading, { eyebrow: "Before the week begins", title: "A little preparation." }, week.unplannedDays?.length ? "Prepare the three workdays first; make the shared holiday and weekend meals fresh." : "Sunday handles the early week; Wednesday refreshes Laine’s later meals. Packing and storage stay in this section."),
             React.createElement("article", { className: "choice-card" },
                 React.createElement(Steps, { items: week.prepPlan })),
-            React.createElement(ShireNote, null, "All meat amounts are raw. Ground chicken and turkey: 165\u00B0F. Ground pork and beef: 160\u00B0F. Whole pork: 145\u00B0F and 3 minutes\u2019 rest. Salmon: 145\u00B0F. Reheated meals: 165\u00B0F.")));
+            React.createElement(ShireNote, null, "All meat amounts are raw. Ground chicken and turkey: 165\u00B0F. Ground pork and beef: 160\u00B0F. Whole pork: 145\u00B0F and 3 minutes\u2019 rest. Fish: 145\u00B0F. Reheated meals: 165\u00B0F.")));
 }
 function ShireNutrition({ week }) {
     const [person, setPerson] = useState('laine');
     const [sample, setSample] = useState(false);
     const { picks } = useWeekPicks(week);
     const rows = week.plannedDays.map((_, i) => nutritionForWeekDay(week, person, i, picks, sample));
-    const complete = rows.every(r => r.complete);
-    const total = sumMealMacros(rows.map(r => ({ macros: r.total })));
-    const average = Object.fromEntries(Object.entries(total).map(([k, v]) => [k, typeof v === 'number' ? v / 7 : v]));
+    const plannedRows = rows.filter(r => !r.unplanned);
+    const complete = plannedRows.every(r => r.complete);
+    const total = sumMealMacros(plannedRows.map(r => ({ macros: r.total })));
+    const average = Object.fromEntries(Object.entries(total).map(([k, v]) => [k, typeof v === 'number' ? v / Math.max(1, plannedRows.length) : v]));
     return React.createElement("section", null,
         React.createElement(ShireHeading, { eyebrow: "Nourishment", title: "What\u2019s on the table." },
             "Net carbs and approximate food totals from the listed portions. ",
-            week.unplannedSupperDays?.length ? "Friday includes breakfast and lunch only; party food is not estimated. Averages include only listed food and the Thursday allowance." : ""),
+            week.unplannedDays?.length ? "Christmas Day is unplanned and excluded from averages." : week.unplannedSupperDays?.length ? "Friday includes breakfast and lunch only; party food is not estimated. Averages include only listed food and the Thursday allowance." : ""),
         React.createElement("div", { className: "button-row" }, ['jake', 'laine'].map(p => React.createElement("button", { key: p, className: 'shire-button' + (person === p ? ' selected' : ''), onClick: () => setPerson(p) }, p === 'jake' ? 'Jake 🍆' : 'Laine 🍑'))),
         person === 'laine' && React.createElement("div", { className: "button-row" },
             React.createElement("button", { className: 'shire-button' + (!sample ? ' selected' : ''), onClick: () => setSample(false) }, "Selected meals"),
             React.createElement("button", { className: 'shire-button' + (sample ? ' selected' : ''), onClick: () => setSample(true) }, "Sample rotation")),
-        React.createElement(ShireNote, null, person === 'jake' ? 'Planned food: 1,750–1,850 calories on planned days, excluding shakes. Thursday includes a 750-calorie team-lunch allowance; its protein and other macros are unknown, so those values show the known minimum.' : sample ? 'The current sample rotation includes three meals on each weekend day, leaving snack room. Weekday picks can be reordered within their slots.' : complete ? 'All weekday mini-meals are selected. Weekend totals include only Breakfast, Luncheon and Supper.' : 'Some weekday mini-meals are not selected. The table shows only selected meals and the fixed supper; incomplete days are marked.'),
+        React.createElement(ShireNote, null, week.unplannedDays?.length ? week.nutritionNote : person === 'jake' ? 'Planned food: 1,750–1,850 calories on planned days, excluding shakes. Thursday includes a 750-calorie team-lunch allowance; its protein and other macros are unknown, so those values show the known minimum.' : sample ? 'The current sample rotation includes three meals on each weekend day, leaving snack room. Weekday picks can be reordered within their slots.' : complete ? 'All weekday mini-meals are selected. Weekend totals include only Breakfast, Luncheon and Supper.' : 'Some weekday mini-meals are not selected. The table shows only selected meals and the fixed supper; incomplete days are marked.'),
         React.createElement("div", { className: "table-scroll" },
             React.createElement("table", { className: "shire-table" },
                 React.createElement("thead", null,
@@ -18470,18 +18471,18 @@ function ShireNutrition({ week }) {
                         React.createElement("th", null, "Status"))),
                 React.createElement("tbody", null, rows.map((r, i) => React.createElement("tr", { key: i },
                     React.createElement("th", null, r.day),
-                    ['cal', 'protein', 'carbs', 'totalCarbs', 'fat'].map(k => React.createElement("td", { key: k },
+                    ['cal', 'protein', 'carbs', 'totalCarbs', 'fat'].map(k => React.createElement("td", { key: k }, r.unplanned ? '—' : React.createElement(React.Fragment, null,
                         r.total.macrosPartial && k !== 'cal' ? '≥' : '',
-                        Number(r.total[k]).toFixed(k === 'cal' ? 0 : 1))),
-                    React.createElement("td", null, r.unplannedSupper ? 'Party food not included' : r.calorieAllowance ? 'Includes lunch allowance' : r.complete ? (person === 'laine' && week.laineSharedDays.includes(i) ? '3 meals' : 'Planned') : `${r.missingChoices} mini-meals missing`)))),
+                        Number(r.total[k]).toFixed(k === 'cal' ? 0 : 1)))),
+                    React.createElement("td", null, r.unplanned ? 'Unplanned' : r.unplannedSupper ? 'Party food not included' : r.calorieAllowance ? 'Includes lunch allowance' : r.complete ? (person === 'laine' && week.laineSharedDays.includes(i) ? `${r.meals.length} meals` : 'Planned') : `${r.missingChoices} mini-meals missing`)))),
                 React.createElement("tfoot", null,
                     React.createElement("tr", null,
                         React.createElement("th", null, complete && !week.unplannedSupperDays?.length ? 'Daily average' : 'Listed average'),
                         ['cal', 'protein', 'carbs', 'totalCarbs', 'fat'].map(k => React.createElement("td", { key: k },
                             average.macrosPartial && k !== 'cal' ? '≥' : '',
                             average[k].toFixed(k === 'cal' ? 0 : 1))),
-                        React.createElement("td", null, complete ? '7 days' : 'Partial'))))),
-        rows.map(r => React.createElement("details", { className: "choice-card", key: r.day },
+                        React.createElement("td", null, complete ? `${plannedRows.length} days` : 'Partial'))))),
+        plannedRows.map(r => React.createElement("details", { className: "choice-card", key: r.day },
             React.createElement("summary", null,
                 r.day,
                 " \u00B7 Included meals"),
@@ -18952,7 +18953,7 @@ function PantryTab({ allWeeks }) {
         const ordered = [...allWeeks].reverse();
         const byKey = {};
         const add = (cat, o) => {
-            if (!o || !o.name)
+            if (!o || !o.name || o.unplanned)
                 return;
             const k = cat + "::" + o.name.trim().toLowerCase();
             if (!byKey[k])
@@ -19085,7 +19086,7 @@ function HistoryTab({ allWeeks, nutritionDB }) {
             React.createElement("div", null,
                 React.createElement("div", { style: { fontSize: 15, fontFamily: "'Lora',serif", color: T.text, marginBottom: 4 } }, week.label),
                 React.createElement("div", { style: { fontSize: 11, color: T.textLight, fontFamily: "monospace" } },
-                    (week.dinners || []).length,
+                    (week.dinners || []).filter(d => !d.unplanned).length,
                     " dinners")),
             React.createElement("button", { onClick: () => setViewing(week), style: { background: T.accentSoft, border: `1px solid ${T.tagBorder}`, borderRadius: 8, color: T.accent, padding: "7px 14px", fontSize: 12 } }, "View"))))));
 }

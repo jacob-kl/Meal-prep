@@ -45,7 +45,7 @@ function choiceOption(week, id) {
 }
 function nutritionForWeekDay(week, person, day, picks, sample=false) {
   const base = week.nutritionDays[person][day];
-  if (person === 'jake' || (week.laineSharedDays || [5,6]).includes(day) || sample) return {...base,total:sumMealMacros(base.meals)};
+  if (base.unplanned || (week.unplannedDays || []).includes(day) || person === 'jake' || (week.laineSharedDays || [5,6]).includes(day) || sample) return {...base,total:sumMealMacros(base.meals)};
   const dinner = week.dinners[day];
   const meals = [{name:dinner.name,macros:dinner.laine}];
   for (const dessert of dinner.desserts || []) meals.push({name:dessert.name,macros:dessert.laine});
@@ -66,7 +66,7 @@ function scaledLunchIngredients(lunch, count) {
 }
 function scaledLunchSteps(lunch, count) {
   const f = count / lunch.batchDays;
-  const values = {chicken:lunch.batchQuantities.chicken*f,paprika:Math.round(1.5*f*100)/100,oregano:Math.round(.75*f*100)/100,count};
+  const values = {chicken:lunch.batchQuantities.chicken*f,paprika:Math.round(1.5*f*100)/100,oregano:Math.round(.75*f*100)/100,count,...Object.fromEntries(Object.entries(lunch.batchStepQuantities||{}).map(([k,v])=>[k,Math.round(v*f*100)/100]))};
   return lunch.batchMethodTemplates.map(s => s.replace(/\{(\w+)\}/g, (_, k) => values[k]));
 }
 

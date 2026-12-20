@@ -130,7 +130,7 @@ function PantryTab({allWeeks}) {
     const ordered = [...allWeeks].reverse();
     const byKey = {};
     const add = (cat, o) => {
-      if(!o||!o.name) return;
+      if(!o||!o.name||o.unplanned) return;
       const k = cat+"::"+o.name.trim().toLowerCase();
       if(!byKey[k]) byKey[k] = {category:cat, name:o.name, obj:o};
     };

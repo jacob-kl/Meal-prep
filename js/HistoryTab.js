@@ -18,7 +18,7 @@ function HistoryTab({allWeeks,nutritionDB}) {
         <div key={week.id} style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:14,padding:"16px 20px",display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10}}>
           <div>
             <div style={{fontSize:15,fontFamily:"'Lora',serif",color:T.text,marginBottom:4}}>{week.label}</div>
-            <div style={{fontSize:11,color:T.textLight,fontFamily:"monospace"}}>{(week.dinners||[]).length} dinners</div>
+            <div style={{fontSize:11,color:T.textLight,fontFamily:"monospace"}}>{(week.dinners||[]).filter(d=>!d.unplanned).length} dinners</div>
           </div>
           <button onClick={()=>setViewing(week)} style={{background:T.accentSoft,border:`1px solid ${T.tagBorder}`,borderRadius:8,color:T.accent,padding:"7px 14px",fontSize:12}}>View</button>
         </div>
