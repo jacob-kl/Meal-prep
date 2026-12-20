@@ -72,7 +72,7 @@ def normalize(source, prices):
 
 
 def import_receipt(source, root=ROOT):
-    paths = [root / 'grocery-prices.json', root / 'preferences.json']
+    paths = [root / 'data/grocery-prices.json', root / 'data/preferences.json']
     prices, history = [json.loads(path.read_text()) for path in paths]
     validate_db(history)
     record = normalize(source, prices)

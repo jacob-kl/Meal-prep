@@ -1,6 +1,6 @@
 # Shared meal feedback: setup and data workflow
 
-The application still runs entirely on GitHub Pages. A small Cloudflare Worker + D1 database is the shared feedback inbox. The repository remains the canonical historical and analysis store (`preferences.json`, `preferences-analysis.json`). The Worker does not serve meal plans, require a GitHub token, or change the repo itself. Both phones can read the household's synced feedback; a personal code authorizes writing only that person's ratings. This is a two-person shared system, not a public rating service.
+The application still runs entirely on GitHub Pages. A small Cloudflare Worker + D1 database is the shared feedback inbox. The repository remains the canonical historical and analysis store (`data/preferences.json`, `data/preferences-analysis.json`). The Worker does not serve meal plans, require a GitHub token, or change the repo itself. Both phones can read the household's synced feedback; a personal code authorizes writing only that person's ratings. This is a two-person shared system, not a public rating service.
 
 ## 1. Deploy the shared inbox (one-time)
 
@@ -40,7 +40,7 @@ If Wrangler asks to create the Worker first, run `npx wrangler deploy` and then 
 
 ## 2. Publish the updated GitHub Pages frontend
 
-Copy the updated tree over your existing clone (or use the included ZIP as a source snapshot). Remove the obsolete `data/meal-ratings.json` and `install_preferences.py` from the clone if they are still there; the legacy data is preserved inside preferences.json. Do not replace your existing `.git` directory. Review `git diff`, then commit/push the changes including `app.bundle.js`, `offline.html`, and the workflow. The static app is ready to use locally before the Worker is configured. For a source rebuild: `npm install` then `npm run build`. The app uses a new cache-busting version in index.html.
+Copy the updated tree over your existing clone (or use the included ZIP as a source snapshot). Remove the obsolete `data/meal-ratings.json` and `install_preferences.py` from the clone if they are still there; the legacy data is preserved inside data/preferences.json. Do not replace your existing `.git` directory. Review `git diff`, then commit/push the changes including `app.bundle.js`, `offline.html`, and the workflow. The static app is ready to use locally before the Worker is configured. For a source rebuild: `npm install` then `npm run build`. The app uses a new cache-busting version in index.html.
 
 ## 3. Configure each phone
 
@@ -55,7 +55,7 @@ Repository Settings > Secrets and variables > Actions:
 - Variables: `FEEDBACK_SYNC_URL` = the HTTPS Worker URL, without `/feedback`.
 - Secrets: `FEEDBACK_EXPORT_CODE` = the third (read-only) code.
 
-Enable Actions and ensure workflow permissions allow writing contents to the default branch (branch protection may require manual approval or a different workflow). In the Actions tab, run **Analyze and collect meal preferences** once via Run workflow. It fetches both phones' rows, merges into preferences.json, regenerates preferences-analysis.json, commits only changed data on the default branch, and uploads the analysis as an artifact. The schedule attempts a run every six hours; GitHub may delay scheduled workflows. Concurrent repository changes can reject a push; the next run can re-import idempotently. If configuration is missing, the workflow analyzes local data only. A GITHUB_TOKEN-generated commit may not trigger GitHub Pages' branch deployment; the live feedback inbox still updates immediately, but regenerate the standalone snapshot with `npm run build` and push it normally when publishing a new week. For an immediate local refresh before generating a meal plan, set the two environment variables securely in your shell and run `python scripts/pull_feedback.py`. You can also trigger the GitHub workflow then pull the latest commit.
+Enable Actions and ensure workflow permissions allow writing contents to the default branch (branch protection may require manual approval or a different workflow). In the Actions tab, run **Analyze and collect meal preferences** once via Run workflow. It fetches both phones' rows, merges into data/preferences.json, regenerates data/preferences-analysis.json, commits only changed data on the default branch, and uploads the analysis as an artifact. The schedule attempts a run every six hours; GitHub may delay scheduled workflows. Concurrent repository changes can reject a push; the next run can re-import idempotently. If configuration is missing, the workflow analyzes local data only. A GITHUB_TOKEN-generated commit may not trigger GitHub Pages' branch deployment; the live feedback inbox still updates immediately, but regenerate the standalone snapshot with `npm run build` and push it normally when publishing a new week. For an immediate local refresh before generating a meal plan, set the two environment variables securely in your shell and run `python scripts/pull_feedback.py`. You can also trigger the GitHub workflow then pull the latest commit.
 
 ## 5. Analysis and manual import
 

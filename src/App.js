@@ -22,7 +22,7 @@ function App() {
       setLoading(false);
       return;
     }
-    fetch("nutrition.json").then(r=>r.json()).then(setNutritionDB).catch(()=>{});
+    fetch("data/nutrition.json").then(r=>r.json()).then(setNutritionDB).catch(()=>{});
     (async()=>{
       try{
         const results=await Promise.all(WEEK_REGISTRY.map(async({id,label,optional})=>{

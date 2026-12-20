@@ -134,7 +134,7 @@ function LegacyNutritionTab({week,nutritionDB}) {
             : "Estimated from ingredient data averaged across the week. Mediterranean diet is naturally high in potassium, vitamin C, folate, and omega-3s."}
         </div>
         {microKeys.length===0||Object.values(shownMicros).every(v=>v===0)
-          ?<div style={{fontSize:12,color:T.textLight}}>Add <code>nutritionKey</code> fields to ingredients in nutrition.json to see micronutrient estimates.</div>
+          ?<div style={{fontSize:12,color:T.textLight}}>Add <code>nutritionKey</code> fields to ingredients in data/nutrition.json to see micronutrient estimates.</div>
           :<div style={{columns:"2 auto",columnGap:32}}>
             {/* Fiber first */}
             {dri?.fiber&&<MicroBar label="Fiber" value={targets.avgMicros?.fiber??goal[4]??0} dri={dri.fiber.dri} unit="g" isUpper={false} color={MICRO_CLR.fiber}/>}

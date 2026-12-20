@@ -19,8 +19,8 @@ button,input,select {font:inherit;}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {outline:3px solid #b28a43;outline-offset:3px;}
 body.light {--paper:#fffdf7;--ink:#283d2e;--muted:#616b57;--forest:#3d613f;--line:#ded7c3;--soft:#e9efdf;--gold:#b08c4c;}
 body.dark {--paper:#202d22;--ink:#f0eddf;--muted:#c4ccb8;--forest:#c7d3a4;--line:#617056;--soft:#2d3c2c;--gold:#dfc68f;}
-body.light {background-color:#f3efe3;background-image:url('assets/shire-day.svg');}
-body.dark {background-color:#142018;background-image:url('assets/shire-night.svg');}
+body.light {background-color:#f3efe3;background-image:url('shire-day.svg');}
+body.dark {background-color:#142018;background-image:url('shire-night.svg');}
 body.light,body.dark {background-size:1600px 800px;background-position:center bottom;background-repeat:repeat-x;background-attachment:fixed;}
 .shire-app {background:transparent!important;}
 .meal-description {font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:13px;color:var(--muted);line-height:1.7;margin:10px 0 12px;}

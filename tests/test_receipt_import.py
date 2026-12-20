@@ -16,8 +16,9 @@ class ReceiptImport(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.paths = [self.root / name for name in ('grocery-prices.json', 'preferences.json')]
-        prices, history = [json.loads((ROOT / p.name).read_text()) for p in self.paths]
+        (self.root / 'data').mkdir()
+        self.paths = [self.root / name for name in ('data/grocery-prices.json', 'data/preferences.json')]
+        prices, history = [json.loads((ROOT / 'data' / p.name).read_text()) for p in self.paths]
         key = '2026-W51-albertsons-receipt-01'
         self.source = next(r for r in prices['receipts'] if r['id'] == key)
         self.assertEqual([r for r in history['receipts'] if r['id'] == key], [self.source])

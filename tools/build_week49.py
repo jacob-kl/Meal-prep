@@ -6,13 +6,13 @@ from pathlib import Path
 import week49_plan as p
 
 ROOT=Path(__file__).resolve().parents[1]
-db=json.loads((ROOT/'nutrition.json').read_text())
+db=json.loads((ROOT/'data/nutrition.json').read_text())
 for key in ['Peaches','Mushrooms']:
     db[key]={**p.DB[key], 'serving':'per 100 g raw edible portion', 'micros':{},
              'source':'USDA standard reference; micronutrients not supplied in this plan'}
 db['Eggs (large)']['carbs']=.36
 nutrition={**{k:v for k,v in db.items() if k.startswith('_')},**{k:db[k] for k in sorted(db) if not k.startswith('_')}}
-(ROOT/'nutrition.json').write_text(json.dumps(nutrition,ensure_ascii=False,indent=2)+'\n')
+(ROOT/'data/nutrition.json').write_text(json.dumps(nutrition,ensure_ascii=False,indent=2)+'\n')
 N={'thigh':'Boneless, skinless chicken thighs, raw','pork':'Pork loin, raw','turkey':'Ground turkey 93/7, raw','roast_turkey':'Turkey breast, cooked','salmon':'Salmon, raw','egg':'Large eggs','bacon':'Bacon, cooked','milk':'Unsweetened almond milk','whey':'Whey isolate','oikos':'Oikos Triple Zero','cc':'4% cottage cheese','cheddar':'Block cheddar','swiss':'Swiss cheese','cream':'Heavy cream','butter':'Butter','flour':'Almond flour','pecan':'Pecans','pepper':'Bell pepper','romaine':'Romaine','cabbage':'Green cabbage','celery':'Celery','cuke':'Cucumber','cauli':'Cauliflower','beans':'Green beans','zuc':'Zucchini','mayo':'Avocado-oil mayonnaise','dijon':'Dijon mustard','garlic':'Minced garlic','lime':'Lime juice','vinegar':'Rice vinegar','oil':'Olive oil','parm':'Grated Parmesan','sausage':'Mild bulk pork sausage, raw','avocado':'Avocado flesh','sour':'Sour cream','steak':'Steak, raw','ricotta':'Part-skim ricotta','creamcheese':'Cream cheese','broth':'Low-sodium beef broth','ab':'Almond butter','peach':'Unsweetened peach slices','mushroom':'Mushrooms','asparagus':'Asparagus','cilantro':'Fresh cilantro'}
 def amount(k,q):
     return f'{q:g} '+('egg' if q==1 else 'eggs') if k=='egg' else f'{q:g} g'

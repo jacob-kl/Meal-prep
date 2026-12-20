@@ -6,7 +6,7 @@ Last verified December 12, 2026. **The Worker is live. Jake has synced feedback.
 
 Local commit `d6aa7022b98953d6470624c6c5f1a275dc38c3dc` applies the checked patch to `4428ed9` and links a unique supplemental clarification to an otherwise unknown modification outcome. The matching week, meal, rater, ingredient, action and attempt status keep the clarification specific to the source record. No changes to synchronization settings, Worker, frontend or weekly plans.
 
-- All 14 Python preference tests passed locally. Repeated generation produced identical `preferences-analysis.json`, `recipe-features.json` and `planning-brief.json`. The original `preferences.json` was byte-for-byte unchanged.
+- All 14 Python preference tests passed locally. Repeated generation produced identical `data/preferences-analysis.json`, `data/recipe-features.json` and `data/planning-brief.json`. The original `data/preferences.json` was byte-for-byte unchanged.
 - 31 records include 27 ratings. Five overlapping historical ratings remain stored but are excluded from the aggregate. The 22 eligible meals averaged 8.45/10 (SD 1.535). Of 499 indexed recipes, feedback joins produced 18 exact matches and one alias match across 31 records. Twelve historical records remain unmatched. No paired ratings yet.
 - Nine notes yielded five positive, two mixed and two negative results. Cheesecake enjoyment was positive with a negative mousse-like texture mismatch. The ribeye sauce was too thin. The separately attributed clarification identifies cornstarch as unsuccessful and incompatible with the keto plan. The original phone note is intact.
 - GitHub rejected the workflow file push because the CLI lacks workflow scope. SSH was unavailable. The v2 workflow has not yet run remotely. Earlier successful runs below cover the original pipeline only.
@@ -16,12 +16,12 @@ Local commit `d6aa7022b98953d6470624c6c5f1a275dc38c3dc` applies the checked patc
 - Worker `shire-meal-feedback` runs the existing `sync/worker.mjs` at **https://shire-meal-feedback.jacob-kl.workers.dev**. Use this base URL for phones and GitHub Actions. The API handles GET and POST at `/feedback`.
 - The account had no Workers subdomain. Deployment registered `jacob-kl.workers.dev`. No DNS records or unrelated resources changed. No paid resources were provisioned.
 - D1 database `shire-meal-feedback` already existed and was empty. The deployment reused it, bound it as `DB` and applied `sync/schema.sql` remotely. The `feedback` table has `id TEXT PRIMARY KEY`, `updated_at TEXT NOT NULL` and `payload TEXT NOT NULL`.
-- GitHub Pages serves the app. D1 holds shared feedback. The repository remains the historical store in `preferences.json` and `preferences-analysis.json`. The Worker does not update GitHub directly.
+- GitHub Pages serves the app. D1 holds shared feedback. The repository remains the historical store in `data/preferences.json` and `data/preferences-analysis.json`. The Worker does not update GitHub directly.
 
 ## Repository and Git
 
 - Updated the existing local `sync/wrangler.toml` to replace the database ID placeholder with the live D1 ID. It is ignored by `sync/.gitignore`. On a fresh clone, copy `sync/wrangler.example.toml` and look up the existing database ID in Cloudflare before deploying. Do not create a second database.
-- Pushed the importer fix in `scripts/pull_feedback.py` (commit `0c29b42`). GitHub Actions pushed `preferences.json` and `preferences-analysis.json` in [4428ed9](https://github.com/jacob-kl/Meal-prep/commit/4428ed9). Local main was fast-forwarded to that commit. This handoff is local and uncommitted.
+- Pushed the importer fix in `scripts/pull_feedback.py` (commit `0c29b42`). GitHub Actions pushed `data/preferences.json` and `data/preferences-analysis.json` in [4428ed9](https://github.com/jacob-kl/Meal-prep/commit/4428ed9). Local main was fast-forwarded to that commit. This handoff is local and uncommitted.
 - Worker code, schema, workflow, GitHub Pages frontend, weekly plans and existing credentials were unchanged during Actions setup.
 
 ## Access and verification

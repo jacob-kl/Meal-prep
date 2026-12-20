@@ -108,7 +108,7 @@ assert week['budget']['estimateLow']==138 and week['budget']['estimateHigh']==22
 assert {x['id'] for x in week['shoppingItems']}==set(agg)
 assert all(abs(x['recipeQuantity']-agg[x['id']])<1e-8 and x['uses'] for x in week['shoppingItems'])
 assert not any(k in R['JL']['j'] for k in ('cauli','spin','salmon'))
-price_path=ROOT/'grocery-prices.json'
+price_path=ROOT/'data/grocery-prices.json'
 if price_path.exists():
     from price_groceries import apply_prices
     week=apply_prices(week,json.loads(price_path.read_text()))

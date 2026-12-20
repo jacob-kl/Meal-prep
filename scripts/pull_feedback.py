@@ -14,7 +14,7 @@ def main():
     with urllib.request.urlopen(req,timeout=30) as response:
         remote=json.load(response)
     if remote.get('person')!='export' or not isinstance(remote.get('feedback'),list): raise ValueError('Unexpected sync response')
-    path=ROOT/'preferences.json'; db=validate_db(read(path))
+    path=ROOT/'data/preferences.json'; db=validate_db(read(path))
     print('Import:',merge(db,{'schema_version':1,'export_type':'meal_feedback','feedback':remote['feedback']}))
     write_atomic(path,db);write_analysis_outputs(db)
 if __name__=='__main__':main()

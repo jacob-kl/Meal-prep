@@ -3,9 +3,10 @@
   "version": "2026.50.2",
   "private": true,
   "scripts": {
-    "build": "node build.js",
-    "test": "node tests/meal_choices.test.js && node tests/contrast.test.js && node tests/feedback-worker.test.mjs",
-    "start": "python3 serve.py"
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js tests/*.test.cjs tests/*.test.mjs",
+    "start": "python3 scripts/serve.py",
+    "test:python": "python3 -m unittest discover -s tests && python3 tests/audit_week.py"
   },
   "devDependencies": {
     "typescript": "5.9.3"

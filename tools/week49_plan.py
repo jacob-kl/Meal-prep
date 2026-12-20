@@ -3,7 +3,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-DB=json.loads((ROOT/'nutrition.json').read_text())
+DB=json.loads((ROOT/'data/nutrition.json').read_text())
 DB['Peaches']={'cal':39,'protein':.91,'carbs':9.54,'fat':.25,'fiber':1.5,'serving_qty':100,'serving_unit':'g'}
 DB['Mushrooms']={'cal':22,'protein':3.09,'carbs':3.26,'fat':.34,'fiber':1,'serving_qty':100,'serving_unit':'g'}
 # Generic estimates for the draft; the original app database is not modified.

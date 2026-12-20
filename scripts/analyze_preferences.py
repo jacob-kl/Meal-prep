@@ -138,7 +138,7 @@ def analyze_all(db):
 def analyze(db):
     return analyze_all(db)[0]
 
-def write_analysis_outputs(db, output=ROOT/'preferences-analysis.json'):
+def write_analysis_outputs(db, output=ROOT/'data/preferences-analysis.json'):
     analysis,features,brief=analyze_all(db)
     write_atomic(output,analysis)
     write_atomic(Path(output).parent/'recipe-features.json',features)
@@ -146,7 +146,7 @@ def write_analysis_outputs(db, output=ROOT/'preferences-analysis.json'):
     return analysis
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--preferences',type=Path,default=ROOT/'preferences.json');p.add_argument('--output',type=Path,default=ROOT/'preferences-analysis.json');p.add_argument('--import-feedback',nargs='+',type=Path,default=[]);p.add_argument('--dry-run',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--preferences',type=Path,default=ROOT/'data/preferences.json');p.add_argument('--output',type=Path,default=ROOT/'data/preferences-analysis.json');p.add_argument('--import-feedback',nargs='+',type=Path,default=[]);p.add_argument('--dry-run',action='store_true');a=p.parse_args()
     try:
         db=validate_db(read(a.preferences))
         for f in a.import_feedback: print(f'{f.name}: {merge(db,read(f))}')

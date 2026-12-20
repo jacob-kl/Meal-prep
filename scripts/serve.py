@@ -10,7 +10,7 @@ def main():
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--no-open', action='store_true')
     args = parser.parse_args()
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(Path(__file__).resolve().parent))
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(Path(__file__).resolve().parents[1]))
     try:
         server = http.server.ThreadingHTTPServer(('127.0.0.1', args.port), handler)
     except OSError as exc:

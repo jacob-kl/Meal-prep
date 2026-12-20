@@ -2,7 +2,7 @@
 import json,math
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-w=json.loads((root/'weeks/2026-W49/week.json').read_text());db=json.loads((root/'nutrition.json').read_text())
+w=json.loads((root/'weeks/2026-W49/week.json').read_text());db=json.loads((root/'data/nutrition.json').read_text())
 assert w==json.loads((root/'weeks/2026-W49.json').read_text())
 count=0
 def walk(o):

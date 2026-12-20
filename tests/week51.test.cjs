@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..');const week=JSON.parse(fs.readFileSync(path.join(root,'weeks/2026-W51/week.json'),'utf8'));const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'js/mealChoices.js'),'utf8'),ctx);
+const root=path.resolve(__dirname,'..');const week=JSON.parse(fs.readFileSync(path.join(root,'weeks/2026-W51/week.json'),'utf8'));const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'src/mealChoices.js'),'utf8'),ctx);
 assert.deepEqual(week.jakeLunchDays,[0,1,2]);assert.deepEqual(week.laineChoiceDays,[0,1,2,3]);assert.deepEqual(week.laineSharedDays,[4,5,6]);assert.equal(week.plannedDays[0],'Monday');assert.equal(week.fridayOff,true);assert.equal(week.jakeLunch.batchDays,3);
 let picks={};for(let i=0;i<4;i++){for(const slot of week.laineChoices){const options=ctx.availableWeekChoices(week,picks,i,slot.id);assert.equal(options.length,4-i);picks=ctx.assignWeekPick(week,picks,i,slot.id,options[0].id);}}
 assert.equal(ctx.nutritionForWeekDay(week,'laine',0,picks,false).complete,true);assert.equal(ctx.assignWeekPick(week,{},4,'breakfast','B1')[4],undefined);

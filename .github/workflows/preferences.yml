@@ -5,7 +5,7 @@ on:
     - cron: '17 */6 * * *'
   push:
     paths:
-      - preferences.json
+      - data/preferences.json
       - scripts/**
       - config/**
       - weeks/**/week.json
@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add preferences.json preferences-analysis.json recipe-features.json planning-brief.json
+          git add data/preferences.json data/preferences-analysis.json data/recipe-features.json data/planning-brief.json
           if ! git diff --cached --quiet; then
             git commit -m 'Collect meal feedback and refresh analysis'
             git push
@@ -49,7 +49,7 @@ jobs:
         with:
           name: preferences-analysis
           path: |
-            preferences-analysis.json
-            recipe-features.json
-            planning-brief.json
+            data/preferences-analysis.json
+            data/recipe-features.json
+            data/planning-brief.json
           retention-days: 14

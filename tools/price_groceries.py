@@ -48,7 +48,7 @@ def apply_prices(week, db, shopping_date=None, preferences=None):
         return week
     day = date.fromisoformat(shopping_date or entry['shoppingDate'])
     if preferences is None:
-        preferences = json.loads((ROOT/'preferences.json').read_text()).get('preferred_products', {})
+        preferences = json.loads((ROOT/'data/preferences.json').read_text()).get('preferred_products', {})
     out = copy.deepcopy(week)
     indexed = {}
     for o in entry['observations']:
@@ -91,7 +91,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('week');p.add_argument('--shopping-date');a=p.parse_args()
     path=ROOT/'weeks'/a.week/'week.json'
-    week=json.loads(path.read_text());db=json.loads((ROOT/'grocery-prices.json').read_text())
+    week=json.loads(path.read_text());db=json.loads((ROOT/'data/grocery-prices.json').read_text())
     result=apply_prices(week,db,a.shopping_date)
     path.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps(result['budget'].get('storePricing'),indent=2))

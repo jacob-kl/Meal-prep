@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');const vm=require('node:vm');const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const storage=new Map();const ctx={localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}};
-vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'js/meal-choices.js'),'utf8')+'\nglobalThis.rules=MealChoices;',ctx);
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'archive/app/meal-choices.js'),'utf8')+'\nglobalThis.rules=MealChoices;',ctx);
 const r=ctx.rules;const week=JSON.parse(fs.readFileSync(path.join(root,'weeks/2026-W49/week.json')));
 const dates=week.lainePlan.days.map(d=>d.date);
 const b=week.laineMenus.find(m=>m.id==='breakfast').options;

@@ -4,7 +4,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const week=JSON.parse(fs.readFileSync(path.join(root,'weeks/2026-W50/week.json'),'utf8'));
-const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'js/mealChoices.js'),'utf8'),ctx);
+const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'src/mealChoices.js'),'utf8'),ctx);
 let picks={};
 for(let day=0;day<5;day++){
   for(const slot of week.laineChoices){

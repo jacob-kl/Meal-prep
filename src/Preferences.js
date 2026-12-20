@@ -16,7 +16,7 @@ function FeedbackProvider({children}){
   const [acks,setAcks]=useState(()=>fbRead(FB_ACK));
   const [seed,setSeed]=useState(()=>window.MEAL_PLAN_DATA?.preferences?.feedback||[]);
   const [status,setStatus]=useState('');const busy=useRef(false);
-  useEffect(()=>{if(window.MEAL_PLAN_DATA)return;fetch('preferences.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(d=>setSeed(d.feedback||[])).catch(()=>setStatus('Historical feedback unavailable; local feedback still works.'));},[]);
+  useEffect(()=>{if(window.MEAL_PLAN_DATA)return;fetch('data/preferences.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(d=>setSeed(d.feedback||[])).catch(()=>setStatus('Historical feedback unavailable; local feedback still works.'));},[]);
   useEffect(()=>{const handler=e=>{if(e.key===FB_KEY)setLocal(fbRead(FB_KEY));if(e.key===FB_ACK)setAcks(fbRead(FB_ACK));};window.addEventListener('storage',handler);return()=>window.removeEventListener('storage',handler);},[]);
   function configure(c){fbWrite(FB_CONFIG,c);setConfig(c);setStatus('Settings saved.');}
   const sync=useCallback(async()=>{

@@ -17397,7 +17397,7 @@ function FeedbackProvider({ children }) {
     const [status, setStatus] = useState('');
     const busy = useRef(false);
     useEffect(() => { if (window.MEAL_PLAN_DATA)
-        return; fetch('preferences.json', { cache: 'no-cache' }).then(r => { if (!r.ok)
+        return; fetch('data/preferences.json', { cache: 'no-cache' }).then(r => { if (!r.ok)
         throw Error('HTTP ' + r.status); return r.json(); }).then(d => setSeed(d.feedback || [])).catch(() => setStatus('Historical feedback unavailable; local feedback still works.')); }, []);
     useEffect(() => { const handler = e => { if (e.key === FB_KEY)
         setLocal(fbRead(FB_KEY)); if (e.key === FB_ACK)
@@ -18243,7 +18243,7 @@ function LegacyNutritionTab({ week, nutritionDB }) {
                 ? React.createElement("div", { style: { fontSize: 12, color: T.textLight } },
                     "Add ",
                     React.createElement("code", null, "nutritionKey"),
-                    " fields to ingredients in nutrition.json to see micronutrient estimates.")
+                    " fields to ingredients in data/nutrition.json to see micronutrient estimates.")
                 : React.createElement("div", { style: { columns: "2 auto", columnGap: 32 } },
                     dri?.fiber && React.createElement(MicroBar, { label: "Fiber", value: targets.avgMicros?.fiber ?? goal[4] ?? 0, dri: dri.fiber.dri, unit: "g", isUpper: false, color: MICRO_CLR.fiber }),
                     microKeys.filter(k => k !== "fiber").map(k => {
@@ -19137,7 +19137,7 @@ function App() {
             setLoading(false);
             return;
         }
-        fetch("nutrition.json").then(r => r.json()).then(setNutritionDB).catch(() => { });
+        fetch("data/nutrition.json").then(r => r.json()).then(setNutritionDB).catch(() => { });
         (async () => {
             try {
                 const results = await Promise.all(WEEK_REGISTRY.map(async ({ id, label, optional }) => {

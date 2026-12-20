@@ -6,7 +6,7 @@ from price_groceries import apply_prices
 class GroceryPrices(unittest.TestCase):
     def setUp(self):
         self.week=json.loads((ROOT/'weeks/2026-W51/week.json').read_text())
-        self.db=json.loads((ROOT/'grocery-prices.json').read_text())
+        self.db=json.loads((ROOT/'data/grocery-prices.json').read_text())
     def test_member(self):
         b=apply_prices(self.week,self.db,'2026-12-13')['budget']['storePricing']
         self.assertEqual(b['estimate'],173.18);self.assertEqual(b['counts']['store_linked_ad'],9)
@@ -29,7 +29,7 @@ class GroceryPrices(unittest.TestCase):
         return next(i['pricing'] for i in priced['shoppingItems'] if i['id']=='bacon')
 
     def test_preferred_package(self):
-        pref = json.loads((ROOT/'preferences.json').read_text())['preferred_products']['bacon']
+        pref = json.loads((ROOT/'data/preferences.json').read_text())['preferred_products']['bacon']
         self.assertFalse(pref['hard_constraint'])
         self.assertEqual(pref['strength'], 'preferred')
         pricing = self.bacon()
