@@ -238,7 +238,7 @@
       "date": "2026-12-21",
       "day": "Monday · December 21",
       "photo": {
-        "src": "weeks/2026-W52/photos/supper-0.webp",
+        "src": "assets/recipes/smoked-paprika-pork-loin-crispy-kale-velvet-cream.webp",
         "alt": "Serving suggestion for Smoked-paprika pork loin, crispy kale & velvet cream"
       }
     },
@@ -396,7 +396,7 @@
       "date": "2026-12-22",
       "day": "Tuesday · December 22",
       "photo": {
-        "src": "weeks/2026-W52/photos/supper-1.webp",
+        "src": "assets/recipes/oregano-turkey-kofta-roasted-zucchini-lemon-feta-crema.webp",
         "alt": "Serving suggestion for Oregano turkey kofta, roasted zucchini & lemon-feta crema"
       }
     },
@@ -586,7 +586,7 @@
       "date": "2026-12-23",
       "day": "Wednesday · December 23",
       "photo": {
-        "src": "weeks/2026-W52/photos/supper-2.webp",
+        "src": "assets/recipes/golden-cod-with-lemon-caper-cream-roasted-green-beans.webp",
         "alt": "Serving suggestion for Golden cod with lemon-caper cream & roasted green beans"
       }
     },
@@ -930,13 +930,13 @@
           "date": "2026-12-24",
           "day": "Thursday · Dessert",
           "photo": {
-            "src": "weeks/2026-W52/photos/supper-6.webp",
+            "src": "assets/recipes/vanilla-butter-almond-shortbread-with-raspberry-whipped-cream.webp",
             "alt": "Serving suggestion for Vanilla-butter almond shortbread with raspberry whipped cream"
           }
         }
       ],
       "photo": {
-        "src": "weeks/2026-W52/photos/supper-3.webp",
+        "src": "assets/recipes/christmas-eve-sirloin-parsley-pan-cream-cheddar-cauliflower-mash.webp",
         "alt": "Serving suggestion for Christmas Eve sirloin, parsley pan cream & cheddar cauliflower mash"
       }
     },
@@ -1103,7 +1103,7 @@
       "date": "2026-12-26",
       "day": "Saturday · December 26",
       "photo": {
-        "src": "weeks/2026-W52/photos/supper-4.webp",
+        "src": "assets/recipes/rosemary-chicken-thighs-browned-cabbage-roasted-garlic-cream.webp",
         "alt": "Serving suggestion for Rosemary chicken thighs, browned cabbage & roasted-garlic cream"
       }
     },
@@ -1277,7 +1277,7 @@
       "date": "2026-12-27",
       "day": "Sunday · December 27",
       "photo": {
-        "src": "weeks/2026-W52/photos/supper-5.webp",
+        "src": "assets/recipes/parmesan-crusted-pork-medallions-roasted-broccoli-pepper-cream.webp",
         "alt": "Serving suggestion for Parmesan-crusted pork medallions, roasted broccoli & pepper cream"
       }
     }
@@ -1404,7 +1404,7 @@
       "date": "2026-12-24",
       "day": "Thursday · Breakfast",
       "photo": {
-        "src": "weeks/2026-W52/photos/home-0.webp",
+        "src": "assets/recipes/cheddar-bacon-scramble-golden-zucchini.webp",
         "alt": "Serving suggestion for Cheddar-bacon scramble & golden zucchini"
       }
     },
@@ -1583,7 +1583,7 @@
         "laine": 1
       },
       "photo": {
-        "src": "weeks/2026-W52/photos/home-1.webp",
+        "src": "assets/recipes/roasted-red-pepper-turkey-bisque.webp",
         "alt": "Serving suggestion for Roasted red pepper turkey bisque"
       }
     },
@@ -1788,7 +1788,7 @@
       "date": "2026-12-26",
       "day": "Saturday · Breakfast",
       "photo": {
-        "src": "weeks/2026-W52/photos/home-2.webp",
+        "src": "assets/recipes/almond-waffles-with-bacon-raspberry-yogurt-pecans.webp",
         "alt": "Serving suggestion for Almond waffles with bacon, raspberry yogurt & pecans"
       }
     },
@@ -1950,7 +1950,7 @@
         "laine": 1
       },
       "photo": {
-        "src": "weeks/2026-W52/photos/home-3.webp",
+        "src": "assets/recipes/broccoli-cheddar-chicken-chowder.webp",
         "alt": "Serving suggestion for Broccoli-cheddar chicken chowder"
       }
     },
@@ -2075,7 +2075,7 @@
       "date": "2026-12-27",
       "day": "Sunday · Breakfast",
       "photo": {
-        "src": "weeks/2026-W52/photos/home-4.webp",
+        "src": "assets/recipes/sage-turkey-breakfast-patties-eggs-avocado.webp",
         "alt": "Serving suggestion for Sage turkey breakfast patties, eggs & avocado"
       }
     },
@@ -2269,7 +2269,7 @@
         "laine": 1
       },
       "photo": {
-        "src": "weeks/2026-W52/photos/home-5.webp",
+        "src": "assets/recipes/creamy-cabbage-pork-bacon-hearth-chowder.webp",
         "alt": "Serving suggestion for Creamy cabbage, pork & bacon hearth chowder"
       }
     }
@@ -2353,7 +2353,7 @@
             "butter": 0.5
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/home-6.webp",
+            "src": "assets/recipes/sage-turkey-patty-egg-cheddar.webp",
             "alt": "Serving suggestion for Sage turkey patty, egg & cheddar"
           }
         },
@@ -2418,7 +2418,7 @@
             "butter": 0.5
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/home-7.webp",
+            "src": "assets/recipes/chicken-patty-avocado.webp",
             "alt": "Serving suggestion for Chicken patty & avocado"
           }
         },
@@ -2483,7 +2483,7 @@
             "berry": 35.0
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/home-8.webp",
+            "src": "assets/recipes/raspberry-pecan-cottage-cheese-crunch.webp",
             "alt": "Serving suggestion for Raspberry-pecan cottage cheese crunch"
           }
         }
@@ -2554,7 +2554,7 @@
             "berry": 30.0
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/choices-0.webp",
+            "src": "assets/recipes/raspberry-almond-oikos-cup.webp",
             "alt": "Serving suggestion for Raspberry-almond Oikos cup"
           }
         },
@@ -2619,7 +2619,7 @@
             "cheddar": 25.0
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/choices-1.webp",
+            "src": "assets/recipes/dill-cottage-cheese-cucumber.webp",
             "alt": "Serving suggestion for Dill cottage cheese & cucumber"
           }
         },
@@ -2684,7 +2684,7 @@
             "cucumber": 65.0
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/choices-2.webp",
+            "src": "assets/recipes/pork-breakfast-bites-cheese.webp",
             "alt": "Serving suggestion for Pork breakfast bites & cheese"
           }
         }
@@ -2804,7 +2804,7 @@
             "oil": 0.5
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/choices-3.webp",
+            "src": "assets/recipes/greek-turkey-crunch-jar.webp",
             "alt": "Serving suggestion for Greek turkey crunch jar"
           }
         },
@@ -2905,7 +2905,7 @@
             "lemon": 0.5
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/choices-4.webp",
+            "src": "assets/recipes/pork-picnic-slaw-jar.webp",
             "alt": "Serving suggestion for Pork picnic slaw jar"
           }
         },
@@ -3018,7 +3018,7 @@
             "chile": 20.0
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/choices-5.webp",
+            "src": "assets/recipes/mild-turkey-taco-salad-jar.webp",
             "alt": "Serving suggestion for Mild turkey taco salad jar"
           }
         }
@@ -3077,7 +3077,7 @@
             "almond": 20.0
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/choices-6.webp",
+            "src": "assets/recipes/cottage-cheese-almond-plate.webp",
             "alt": "Serving suggestion for Cottage cheese & almond plate"
           }
         },
@@ -3142,7 +3142,7 @@
             "cucumber": 75.0
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/choices-7.webp",
+            "src": "assets/recipes/turkey-bites-with-cheddar-pickles-style-cucumber.webp",
             "alt": "Serving suggestion for Turkey bites with cheddar & pickles-style cucumber"
           }
         },
@@ -3219,7 +3219,7 @@
             "vanilla": 0.25
           },
           "photo": {
-            "src": "weeks/2026-W52/photos/choices-8.webp",
+            "src": "assets/recipes/vanilla-pecan-yogurt.webp",
             "alt": "Serving suggestion for Vanilla-pecan yogurt"
           }
         }
@@ -3411,7 +3411,7 @@
       "Lower heat. Melt butter; cook garlic and chile 60 sec. Stir in cream and cream cheese; simmer uncovered until spoon-coating, 4-6 min. Return chicken and coat. Divide chicken, vegetables and sauce evenly into {count} portions."
     ],
     "photo": {
-      "src": "weeks/2026-W52/photos/supper-7.webp",
+      "src": "assets/recipes/smoky-green-chile-chicken-thigh-bowls.webp",
       "alt": "Serving suggestion for Smoky green-chile chicken thigh bowls"
     }
   },
@@ -3482,7 +3482,7 @@
       ],
       "day": "Monday–Wednesday · daytime plate",
       "photo": {
-        "src": "weeks/2026-W52/photos/supper-8.webp",
+        "src": "assets/recipes/cheddar-pecans-cucumber-plate.webp",
         "alt": "Serving suggestion for Cheddar, pecans & cucumber plate"
       }
     }
@@ -3554,7 +3554,7 @@
       ],
       "day": "Monday–Wednesday · daytime plate",
       "photo": {
-        "src": "weeks/2026-W52/photos/supper-8.webp",
+        "src": "assets/recipes/cheddar-pecans-cucumber-plate.webp",
         "alt": "Serving suggestion for Cheddar, pecans & cucumber plate"
       }
     }

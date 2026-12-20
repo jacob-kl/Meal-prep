@@ -41,4 +41,6 @@ See [grocery prices](docs/GROCERY-PRICES.md), [shared feedback](docs/PREFERENCES
 
 ## Recipe photos
 
-For each planned dish, save a square WebP thumbnail in the week's `photos/` folder and add a `photo` object to the recipe. Use a path relative to the site root, such as `{"src":"weeks/2026-W52/photos/supper-0.webp","alt":"Serving suggestion for smoked-paprika pork loin"}`. Week 52 uses AI-generated serving suggestions. Follow the written recipes for ingredients and portions. Keep the photos with the week when copying the offline version.
+Check [the shared library](assets/recipes/) before creating a thumbnail. Repeated dish names inherit an existing photo automatically, including Laine’s choices. For a renamed dish with the same appearance, add an alias in [recipePhotos.js](src/recipePhotos.js) or reference the existing file directly. An explicit photo takes priority.
+
+Save new square WebP thumbnails once in `assets/recipes/` under descriptive names. Set the recipe's `photo` field to an object such as `{"src":"assets/recipes/vanilla-pecan-yogurt.webp","alt":"Serving suggestion for vanilla-pecan yogurt"}`. Keep assets and historical weeks with the offline page. The AI-generated photos illustrate serving ideas. Follow the written recipes for ingredients and portions.

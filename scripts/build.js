@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '..');
-const files = ['theme','mealChoices','Preferences','components','tabs/ShoppingTab','tabs/NutritionTab','ShireWeek','WeekView','tabs/RecipesTab','tabs/PantryTab','tabs/HistoryTab','App'];
+const files = ['theme','recipePhotos','mealChoices','Preferences','components','tabs/ShoppingTab','tabs/NutritionTab','ShireWeek','WeekView','tabs/RecipesTab','tabs/PantryTab','tabs/HistoryTab','App'];
 const source = files.map(name=>fs.readFileSync(path.join(root,'src',name+'.js'),'utf8')).join('\n;\n');
 const transformed = ts.transpileModule(source,{fileName:'meal-app.jsx',compilerOptions:{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.None},reportDiagnostics:true});
 const errors = (transformed.diagnostics||[]).filter(d=>d.category===ts.DiagnosticCategory.Error);
