@@ -46238,6 +46238,12 @@
       "recipe_id": "2026-W51:w51-jake-lunch",
       "status": "matched_exact",
       "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine",
+      "recipe_id": "2026-W51:w51-sl",
+      "status": "matched_exact",
+      "candidates": []
     }
   ]
 }

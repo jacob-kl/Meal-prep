@@ -866,6 +866,18 @@
       "tags": [],
       "source": "App feedback",
       "updated_at": "2026-12-20T04:54:47.479Z"
+    },
+    {
+      "id": "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine",
+      "week": "2026-W51",
+      "meal_key": "dinner_Saturday · Lunch_Roasted cauliflower & pork chowder",
+      "meal": "Roasted cauliflower & pork chowder",
+      "rater": "Laine",
+      "rating": 7,
+      "notes": "",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-20T18:25:22.833Z"
     }
   ],
   "receipts": [
