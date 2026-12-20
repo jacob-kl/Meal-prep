@@ -45753,15 +45753,15 @@
     {
       "id": "2026-W52:w52-jake-lunch",
       "week": "2026-W52",
-      "name": "Smoky green-chile chicken thigh bowls",
+      "name": "Hatch chile pork bowls with crispy bacon & roasted cabbage",
       "source_path": "weeks/2026-W52/week.json#jakeLunch",
       "category": "Lunch",
       "features": {
         "protein": [
-          "chicken"
+          "pork"
         ],
         "cut": [
-          "chicken_thigh"
+          "pork_loin"
         ],
         "ingredient": [
           "garlic",
@@ -45769,7 +45769,8 @@
           "heavy_cream",
           "butter",
           "cabbage",
-          "green_beans"
+          "green_beans",
+          "bacon"
         ],
         "flavor": [
           "smoky",
@@ -45782,15 +45783,20 @@
           "sear",
           "roast"
         ],
+        "intended_texture": [
+          "crunchy",
+          "crispy",
+          "coats_spoon"
+        ],
         "category": [
           "lunch"
         ]
       },
       "feature_sources": {
-        "protein:chicken": [
+        "protein:pork": [
           "ingredients"
         ],
-        "cut:chicken_thigh": [
+        "cut:pork_loin": [
           "ingredients"
         ],
         "ingredient:garlic": [
@@ -45811,12 +45817,16 @@
         "ingredient:green_beans": [
           "ingredients"
         ],
+        "ingredient:bacon": [
+          "ingredients"
+        ],
         "flavor:smoky": [
-          "title",
           "steps"
         ],
         "flavor:green_chile": [
+          "title",
           "ingredients",
+          "steps",
           "description"
         ],
         "flavor:paprika": [
@@ -45833,10 +45843,21 @@
         ],
         "technique:roast": [
           "steps"
+        ],
+        "intended_texture:crunchy": [
+          "description"
+        ],
+        "intended_texture:crispy": [
+          "title",
+          "steps"
+        ],
+        "intended_texture:coats_spoon": [
+          "steps"
         ]
       },
       "ingredient_keys": [
-        "Chicken thighs (boneless, skinless)",
+        "Pork loin",
+        "Bacon (raw, cooked and drained)",
         "Green cabbage",
         "Green beans",
         "Hatch diced green chiles",
@@ -45849,7 +45870,8 @@
       "planned_quantities": {
         "jake": {
           "ingredient_grams": {
-            "Chicken thighs (boneless, skinless)": 300.0,
+            "Pork loin": 233.33333333333334,
+            "Bacon (raw, cooked and drained)": 15.0,
             "Green cabbage": 100.0,
             "Green beans": 100.0,
             "Heavy cream": 45.0,
@@ -45867,19 +45889,19 @@
           "butter_g": 3.5,
           "cheese_g": null,
           "garlic_g": null,
-          "raw_meat_g": 300.0,
+          "raw_meat_g": 233.33333333333334,
           "garlic_g_per_100g_meat": null,
-          "vegetable_to_meat_ratio": 0.6667,
-          "known_ingredient_mass_g": 548.5,
+          "vegetable_to_meat_ratio": 0.8571,
+          "known_ingredient_mass_g": 496.833,
           "total_portion_weight_g": null,
           "sauce_to_meat_ratio": null,
           "cream_plus_broth_to_meat_ratio": null,
           "cost_per_serving_usd": null,
-          "calories": 770.206439,
-          "protein_g": 65.684969,
-          "net_carbs_g": 11.431651,
-          "protein_g_per_100kcal": 8.5282,
-          "net_carbs_g_per_100kcal": 1.4842
+          "calories": 775.275606,
+          "protein_g": 56.627469,
+          "net_carbs_g": 11.505151,
+          "protein_g_per_100kcal": 7.3042,
+          "net_carbs_g_per_100kcal": 1.484
         }
       },
       "reported_time": null,
