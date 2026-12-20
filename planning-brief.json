@@ -559,186 +559,6 @@
   },
   "recent_meals_to_avoid_repeating": [
     {
-      "week": "2026-W50",
-      "name": "Lemon-Parmesan chicken & roasted broccoli",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Mild turkey fajita bowls & citrus crema",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Ribeye, beef-cream pan sauce & garlic green beans",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Pork medallions, Dijon cream & browned cabbage",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Garlic-butter shrimp, Parmesan mash & asparagus",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Chocolate-almond cheesecake pots",
-      "category": "Dessert"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Burger steaks, pan cream & cauliflower mash",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Garlic-rosemary chicken & golden zucchini",
-      "category": "Dinner"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Herbed pork-cheddar scramble",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Creamy broccoli-cheddar & ground turkey",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Almond waffles with yogurt cream",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Roasted pepper, chicken & Parmesan cream soup",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Ground pork, egg & cheddar",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Herbed pork-Swiss egg cup",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Vanilla cottage-cheese pecan bowl",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Cheddar scramble & cucumber",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Ground pork & Swiss egg plate",
-      "category": "Breakfast"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Cinnamon-vanilla cottage cheese",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Ground pork, Swiss & cucumber",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Savory cottage-cheddar bowl",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Vanilla yogurt & almond butter",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Cheddar-pecan cottage cup",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Lemon-herb ground chicken jar",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Turkey-cheddar taco crunch cup",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Ground pork-Swiss Dijon jar",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Ground chicken-pork crunch jar",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Turkey-Swiss cucumber cup",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Cheesecake yogurt & pecans",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Cheddar-cottage dip & celery",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Turkey-cheddar pecan bites",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Swiss & almond-butter celery",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Vanilla cottage-cheese cream",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Smoky garlic chicken bowls",
-      "category": "Lunch"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Usual shake example",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Thursday’s little pantry plate",
-      "category": "Snack"
-    },
-    {
-      "week": "2026-W50",
-      "name": "Thursday’s little pantry plate",
-      "category": "Snack"
-    },
-    {
       "week": "2026-W51",
       "name": "Bacon & onion skillet chicken with buttery kale",
       "category": "Dinner"
@@ -931,6 +751,146 @@
     {
       "week": "2026-W51",
       "name": "Optional whey shake",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Smoked-paprika pork loin, crispy kale & velvet cream",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Oregano turkey kofta, roasted zucchini & lemon-feta crema",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Golden cod with lemon-caper cream & roasted green beans",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Christmas Eve sirloin, parsley pan cream & cheddar cauliflower mash",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Vanilla-butter almond shortbread with raspberry whipped cream",
+      "category": "Dessert"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Rosemary chicken thighs, browned cabbage & roasted-garlic cream",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Parmesan-crusted pork medallions, roasted broccoli & pepper cream",
+      "category": "Dinner"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Cheddar-bacon scramble & golden zucchini",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Roasted red pepper turkey bisque",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Almond waffles with bacon, raspberry yogurt & pecans",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Broccoli-cheddar chicken chowder",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Sage turkey breakfast patties, eggs & avocado",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Creamy cabbage, pork & bacon hearth chowder",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Sage turkey patty, egg & cheddar",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Chicken patty & avocado",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Raspberry-pecan cottage cheese crunch",
+      "category": "Breakfast"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Raspberry-almond Oikos cup",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Dill cottage cheese & cucumber",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Pork breakfast bites & cheese",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Greek turkey crunch jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Pork picnic slaw jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Mild turkey taco salad jar",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Cottage cheese & almond plate",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Turkey bites with cheddar & pickles-style cucumber",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Vanilla-pecan yogurt",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Smoky green-chile chicken thigh bowls",
+      "category": "Lunch"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Cheddar, pecans & cucumber plate",
+      "category": "Snack"
+    },
+    {
+      "week": "2026-W52",
+      "name": "Cheddar, pecans & cucumber plate",
       "category": "Snack"
     }
   ],
