@@ -59,6 +59,8 @@ The separate historical check `python3 tests/validate-week49.py` expects a `Mush
 
 ## Planning and feedback
 
+For repeatable menu generation, use the repository-local `$weekly-meal-planning` skill in Codex. See [weekly planning agent](docs/WEEKLY-PLANNER.md) for the PDF-first draft, review and exact-install workflow.
+
 See [grocery prices](docs/GROCERY-PRICES.md), [shared feedback](docs/PREFERENCES.md), [preference analysis](docs/PREFERENCES-V2.md) and the [flavor profile](docs/Meal-Flavor-Profile.md). Run commands from the repository root. The scheduled workflow updates feedback and reports under `data/`. Run `python3 scripts/analyze_preferences.py` to regenerate reports locally.
 
 ## Recipe photos
