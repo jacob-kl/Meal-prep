@@ -17770,7 +17770,7 @@ function GroupedSteps({ sections }) {
         React.createElement("div", { style: { paddingTop: 10 } },
             React.createElement(Steps, { items: steps }))))));
 }
-function IngList({ ingredients }) {
+function IngList({ ingredients, combined = false }) {
     const T = getT(useDark());
     const { subs } = useSubs();
     const resolved = (ingredients || []).map(ing => {
@@ -17782,7 +17782,7 @@ function IngList({ ingredients }) {
     return (React.createElement("ul", { style: { listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 6 } }, resolved.map((ing, i) => (React.createElement("li", { key: i, style: { fontSize: 13, color: T.textMid, display: "flex", alignItems: "flex-start" } },
         React.createElement("span", { style: { color: T.gold, marginRight: 8, fontSize: 10, marginTop: 3, flexShrink: 0 } }, "\u25C6"),
         React.createElement("span", null,
-            recipeIngredientText(ing),
+            combined ? ing.item : recipeIngredientText(ing),
             ing.subKey && ing.substitutions && React.createElement(SubDropdown, { ing: ing })))))));
 }
 function RecipeTiming({ recipe }) {
@@ -17874,6 +17874,15 @@ function MealCard({ meal, personLabel, personColor, forceOpen }) {
         React.createElement(MealRating, { mealKey: mealKey, mealName: meal.name })));
 }
 // ── Dinner Card ───────────────────────────────────────────────────────
+function ServingSection({ serving }) {
+    const T = getT(useDark());
+    const { instructions, jakePercent } = serving;
+    return (React.createElement("section", { style: { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${T.divider}`, color: T.textMid, fontSize: 14, lineHeight: 1.6 } },
+        React.createElement(SectionLabel, null, "Serving"),
+        React.createElement("strong", null, jakePercent == null ? "Approximate portions" :
+            `Approximate share of the finished batch · Jake ${jakePercent}% · Laine ${100 - jakePercent}%`),
+        React.createElement("div", null, instructions)));
+}
 function DinnerCard({ dinner, week }) {
     const dark = useDark();
     const T = getT(dark);
@@ -17911,11 +17920,12 @@ function DinnerCard({ dinner, week }) {
                 showSteps ? "▲" : "▼",
                 " Steps")),
         showIng && React.createElement("div", { style: { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${T.divider}` } },
-            React.createElement(SectionLabel, null, "Ingredients"),
-            React.createElement(IngList, { ingredients: dinner.ingredients })),
+            React.createElement(SectionLabel, null, dinner.serving ? "Ingredients for two" : "Ingredients"),
+            React.createElement(IngList, { ingredients: dinner.ingredients, combined: Boolean(dinner.serving) })),
         showSteps && React.createElement("div", { style: { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${T.divider}` } },
             React.createElement(SectionLabel, null, "Method"),
             hasGroupedSteps ? React.createElement(GroupedSteps, { sections: dinner.stepSections }) : React.createElement(Steps, { items: dinner.steps })),
+        dinner.serving && React.createElement(ServingSection, { serving: dinner.serving }),
         React.createElement(MealRating, { mealKey: mealKey, mealName: dinner.name })));
 }
 // ── Tab Bar ───────────────────────────────────────────────────────────
@@ -18436,7 +18446,7 @@ function HobbitMenu({ week, onWeekend }) {
             " ",
             week.dinners[day].name,
             (week.dinners[day].desserts || []).map(d => ' + ' + d.name).join(''),
-            ". Laine\u2019s smaller quantities are on the Supper tab."),
+            ". See the Supper tab for serving portions."),
         React.createElement("button", { className: "shire-button", onClick: () => setSample(!sample), "aria-expanded": sample }, "View sample rotation"),
         sample && React.createElement("div", { className: "table-scroll" },
             React.createElement("table", { className: "shire-table" },

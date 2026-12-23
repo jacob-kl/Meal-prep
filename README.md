@@ -33,6 +33,15 @@ When generating a weekly menu, include `timing` on every recipe, including desse
 
 Estimate whole minutes for the listed yield. Working time counts hands-on tasks. Total time includes that work plus preheating, cooking, resting, cooling and chilling, counting overlapping steps once. Assume thawed ingredients. Include an `advancePrep` note whenever significant lead time is needed, including overnight thawing, and say when to start. Omit the note for ordinary preparation. Test coverage and check that total minutes are at least working minutes.
 
+### Standing rule for shared meals and desserts
+
+Write one recipe for two. Set each ingredient’s `item` to its combined kitchen measure using `displayQuantity` and `displayUnit`. Keep canonical quantities, individual nutrition allocations and shopping totals in their existing fields. Write one set of `steps` for the batch and finish with `serving.instructions`. The card labels the portions as approximate. Leave individual meals and scalable batch lunches unchanged.
+
+- For separate components, specify practical cuts or counts in the method and tell the cook how to plate each component, including sides and sauce. For example, cut 420 g of loin into three 140 g chops and serve Jake two and Laine one.
+- For a soup, stew, casserole or other mixed dish, choose one planned fraction for the entire finished batch. Store Jake’s percentage in `serving.jakePercent`. The card displays both shares. Explain how to stir and weigh the food without the pot or cut equal pieces. Apply the same split to toppings.
+- For new mixed dishes, use `recipe.update(mixed_batch(batch_macros, 60, "Stir and divide by finished weight."))` from [tools/shared_batch.py](tools/shared_batch.py), replacing 60 with the planned percentage. Supply the unrounded totals for the full batch. Use those same fractions for ingredient allocations and carry the returned individual macros into daily nutrition. Check both shares sum to the full batch before rounding. Week 52 preserves its original nutrition and estimates the serving percentages from each person’s planned calorie share.
+
+### Build checklist
 
 1. Add `weeks/YYYY-Www/week.json` and update the registry and active week in [src/theme.js](src/theme.js).
 2. Add a week test under `tests/` using the `.test.js` suffix. If adding an app module, register it in load order in [scripts/build.js](scripts/build.js).

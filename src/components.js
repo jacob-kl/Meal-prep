@@ -231,7 +231,7 @@ function GroupedSteps({sections}) {
     ))}
   </div>;
 }
-function IngList({ingredients}) {
+function IngList({ingredients, combined=false}) {
   const T = getT(useDark());
   const { subs } = useSubs();
   const resolved = (ingredients||[]).map(ing=>{
@@ -244,7 +244,7 @@ function IngList({ingredients}) {
       {resolved.map((ing,i)=>(
         <li key={i} style={{fontSize:13,color:T.textMid,display:"flex",alignItems:"flex-start"}}>
           <span style={{color:T.gold,marginRight:8,fontSize:10,marginTop:3,flexShrink:0}}>◆</span>
-          <span>{recipeIngredientText(ing)}{ing.subKey&&ing.substitutions&&<SubDropdown ing={ing}/>}</span>
+          <span>{combined ? ing.item : recipeIngredientText(ing)}{ing.subKey&&ing.substitutions&&<SubDropdown ing={ing}/>}</span>
         </li>
       ))}
     </ul>
@@ -337,6 +337,19 @@ function MealCard({meal,personLabel,personColor,forceOpen}) {
 }
  
 // ── Dinner Card ───────────────────────────────────────────────────────
+function ServingSection({serving}) {
+  const T = getT(useDark());
+  const {instructions, jakePercent} = serving;
+  return (
+    <section style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`,color:T.textMid,fontSize:14,lineHeight:1.6}}>
+      <SectionLabel>Serving</SectionLabel>
+      <strong>{jakePercent == null ? "Approximate portions" :
+        `Approximate share of the finished batch · Jake ${jakePercent}% · Laine ${100-jakePercent}%`}</strong>
+      <div>{instructions}</div>
+    </section>
+  );
+}
+
 function DinnerCard({dinner,week}) {
   const dark = useDark();
   const T = getT(dark);
@@ -370,10 +383,11 @@ function DinnerCard({dinner,week}) {
         {dinner.ingredients&&<button onClick={()=>setShowIng(!showIng)} style={{background:showIng?T.goldSoft:T.tag,border:`1px solid ${T.tagBorder}`,borderRadius:20,padding:"4px 12px",fontSize:11,color:T.textMid}}>{showIng?"▲":"▼"} Ingredients</button>}
         {(hasGroupedSteps||Boolean(dinner.steps?.length))&&<button onClick={()=>setShowSteps(!showSteps)} aria-expanded={showSteps} style={{background:showSteps?T.accentSoft:T.tag,border:`1px solid ${T.tagBorder}`,borderRadius:20,padding:"4px 12px",fontSize:11,color:T.textMid}}>{showSteps?"▲":"▼"} Steps</button>}
       </div>
-      {showIng&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Ingredients</SectionLabel><IngList ingredients={dinner.ingredients}/></div>}
+      {showIng&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>{dinner.serving ? "Ingredients for two" : "Ingredients"}</SectionLabel><IngList ingredients={dinner.ingredients} combined={Boolean(dinner.serving)}/></div>}
       {showSteps&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Method</SectionLabel>
         {hasGroupedSteps?<GroupedSteps sections={dinner.stepSections}/>:<Steps items={dinner.steps}/>}
       </div>}
+      {dinner.serving && <ServingSection serving={dinner.serving}/>}
       <MealRating mealKey={mealKey} mealName={dinner.name}/>
     </div>
   );

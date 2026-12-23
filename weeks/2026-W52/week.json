@@ -91,7 +91,7 @@
       "description": "Jake loved crispy kale; Laine gets a clearly defined pan sauce and mild seasoning.",
       "ingredients": [
         {
-          "item": "Whole boneless pork loin — Jake 280 g, Laine 140 g",
+          "item": "Whole boneless pork loin — 420 g",
           "itemName": "Whole boneless pork loin",
           "nutritionKey": "Pork loin",
           "foodKey": "loin",
@@ -105,7 +105,7 @@
           }
         },
         {
-          "item": "Kale — Jake 120 g, Laine 70 g",
+          "item": "Kale — 190 g",
           "itemName": "Kale",
           "nutritionKey": "Kale",
           "foodKey": "kale",
@@ -119,7 +119,7 @@
           }
         },
         {
-          "item": "Heavy cream — Jake 55 g, Laine 35 g",
+          "item": "Heavy cream — 90 g",
           "itemName": "Heavy cream",
           "nutritionKey": "Heavy cream",
           "foodKey": "cream",
@@ -133,7 +133,7 @@
           }
         },
         {
-          "item": "Butter — Jake 3/4 tbsp, Laine 1/2 tbsp",
+          "item": "Butter — 1 1/4 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -147,7 +147,7 @@
           }
         },
         {
-          "item": "Olive oil — Jake 3/4 tbsp, Laine 1/2 tbsp",
+          "item": "Olive oil — 1 1/4 tbsp",
           "itemName": "Olive oil",
           "nutritionKey": "Olive oil",
           "foodKey": "oil",
@@ -161,7 +161,7 @@
           }
         },
         {
-          "item": "Garlic — Jake 2 cloves, Laine 1 clove",
+          "item": "Garlic — 3 cloves",
           "itemName": "Garlic",
           "nutritionKey": "Garlic",
           "foodKey": "garlic",
@@ -175,7 +175,7 @@
           }
         },
         {
-          "item": "Dijon mustard — Jake 1 tsp, Laine 1/2 tsp",
+          "item": "Dijon mustard — 1 1/2 tsp",
           "itemName": "Dijon mustard",
           "nutritionKey": "Dijon mustard",
           "foodKey": "dijon",
@@ -192,8 +192,8 @@
       "steps": [
         "Seasoning: For both: 2 tsp smoked paprika, 1/2 tsp dried thyme, 1/2 tsp salt, 1/4 tsp pepper.",
         "Remove tough kale stems; wash and dry thoroughly. Toss with oil and a pinch of salt. Roast at 350 F for 12-18 min, flipping once; remove when crisp, before browning too far.",
-        "Cut pork into medallions. Season both sides with the measured paprika rub; sear in butter 3-5 min per side depending on thickness. Cook to 145 F and rest 3 min.",
-        "Lower heat; saute minced garlic 30 sec, add cream and Dijon plus any resting juices. Reduce 3-5 min until sauce coats the spoon. Spoon over pork, serve kale separately so it stays crispy."
+        "Cut the 420 g pork loin into three equal 140 g chops. Season both sides with the measured paprika rub; sear in butter 3-5 min per side depending on thickness. Cook to 145 F and rest 3 min.",
+        "Lower heat; saute minced garlic 30 sec, add cream and Dijon plus any resting juices. Reduce 3-5 min until sauce coats the spoon."
       ],
       "recipeCategory": "Dinner",
       "netCarbs": true,
@@ -244,6 +244,9 @@
       "timing": {
         "workingMinutes": 25,
         "totalMinutes": 35
+      },
+      "serving": {
+        "instructions": "Give Jake two chops and Laine one. Divide the crispy kale and Dijon cream about 60% for Jake and 40% for Laine. Spoon the sauce over the pork to keep the kale crisp."
       }
     },
     {
@@ -253,7 +256,7 @@
       "description": "A mild, tangy alternative to last week's ginger-sesame pork.",
       "ingredients": [
         {
-          "item": "Ground turkey (93/7) — Jake 280 g, Laine 130 g",
+          "item": "Ground turkey (93/7) — 410 g",
           "itemName": "Ground turkey (93/7)",
           "nutritionKey": "Ground turkey 93/7",
           "foodKey": "turkey",
@@ -267,7 +270,7 @@
           }
         },
         {
-          "item": "Zucchini — Jake 180 g, Laine 100 g",
+          "item": "Zucchini — 280 g",
           "itemName": "Zucchini",
           "nutritionKey": "Zucchini",
           "foodKey": "zucchini",
@@ -281,7 +284,7 @@
           }
         },
         {
-          "item": "Feta cheese (reduced fat) — Jake 50 g, Laine 25 g",
+          "item": "Feta cheese (reduced fat) — 75 g",
           "itemName": "Feta cheese (reduced fat)",
           "nutritionKey": "Feta cheese (reduced fat)",
           "foodKey": "feta",
@@ -295,7 +298,7 @@
           }
         },
         {
-          "item": "Greek yogurt (plain 5%) — Jake 90 g, Laine 60 g",
+          "item": "Greek yogurt (plain 5%) — 150 g",
           "itemName": "Greek yogurt (plain 5%)",
           "nutritionKey": "Greek yogurt (plain 5%)",
           "foodKey": "yogurt",
@@ -309,7 +312,7 @@
           }
         },
         {
-          "item": "Lemon juice (fresh) — Jake 1 tbsp, Laine 1/2 tbsp",
+          "item": "Lemon juice (fresh) — 1 1/2 tbsp",
           "itemName": "Lemon juice (fresh)",
           "nutritionKey": "Lemon juice",
           "foodKey": "lemon",
@@ -323,7 +326,7 @@
           }
         },
         {
-          "item": "Olive oil — Jake 1 tbsp, Laine 1/2 tbsp",
+          "item": "Olive oil — 1 1/2 tbsp",
           "itemName": "Olive oil",
           "nutritionKey": "Olive oil",
           "foodKey": "oil",
@@ -337,7 +340,7 @@
           }
         },
         {
-          "item": "Garlic — Jake 1 clove, Laine 1 clove",
+          "item": "Garlic — 2 cloves",
           "itemName": "Garlic",
           "nutritionKey": "Garlic",
           "foodKey": "garlic",
@@ -353,9 +356,9 @@
       ],
       "steps": [
         "Seasoning: For both: 1.5 tsp oregano, 1 tsp cumin, 1/2 tsp smoked paprika, 1/2 tsp salt, 1/4 tsp pepper.",
-        "Mix turkey with half the garlic and kofta seasoning. Form 6-8 small oval patties, separated by portion; sear in half the oil until browned, 165 F inside.",
+        "Mix turkey with half the garlic and kofta seasoning. Form 6 equal oval patties; sear in half the oil until browned, 165 F inside.",
         "Slice zucchini into thick half-moons, blot dry and toss with remaining oil and a pinch of salt. Roast 425 F for 15-20 min, without overcrowding.",
-        "Mash feta into yogurt with remaining garlic and lemon. Add a pinch of oregano, taste for salt. Serve sauce in a ramekin with the kofta and zucchini."
+        "Mash feta into yogurt with remaining garlic and lemon. Add a pinch of oregano, taste for salt."
       ],
       "recipeCategory": "Dinner",
       "netCarbs": true,
@@ -406,6 +409,9 @@
       "timing": {
         "workingMinutes": 25,
         "totalMinutes": 40
+      },
+      "serving": {
+        "instructions": "Give Jake four kofta and Laine two. Plate about two-thirds of the zucchini and three-fifths of the crema for Jake. Give Laine the rest, with the crema on the side."
       }
     },
     {
@@ -415,7 +421,7 @@
       "description": "Cod is preferred to salmon. Creamy lemon-caper sauce, not a repeat of last week's dill-mustard.",
       "ingredients": [
         {
-          "item": "Frozen cod fillets — Jake 300 g, Laine 150 g",
+          "item": "Frozen cod fillets — 450 g",
           "itemName": "Frozen cod fillets",
           "nutritionKey": "Frozen cod",
           "foodKey": "cod",
@@ -429,7 +435,7 @@
           }
         },
         {
-          "item": "Green beans — Jake 180 g, Laine 100 g",
+          "item": "Green beans — 280 g",
           "itemName": "Green beans",
           "nutritionKey": "Green beans",
           "foodKey": "beans",
@@ -443,7 +449,7 @@
           }
         },
         {
-          "item": "Heavy cream — Jake 60 g, Laine 35 g",
+          "item": "Heavy cream — 95 g",
           "itemName": "Heavy cream",
           "nutritionKey": "Heavy cream",
           "foodKey": "cream",
@@ -457,7 +463,7 @@
           }
         },
         {
-          "item": "Butter — Jake 1 tbsp, Laine 1/2 tbsp",
+          "item": "Butter — 1 1/2 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -471,7 +477,7 @@
           }
         },
         {
-          "item": "Olive oil — Jake 3/4 tbsp, Laine 1/2 tbsp",
+          "item": "Olive oil — 1 1/4 tbsp",
           "itemName": "Olive oil",
           "nutritionKey": "Olive oil",
           "foodKey": "oil",
@@ -485,7 +491,7 @@
           }
         },
         {
-          "item": "Capers — Jake 2 tsp, Laine 1 tsp",
+          "item": "Capers — 3 tsp",
           "itemName": "Capers",
           "nutritionKey": "Capers",
           "foodKey": "caper",
@@ -499,7 +505,7 @@
           }
         },
         {
-          "item": "Lemon juice (fresh) — Jake 1 tbsp, Laine 1/2 tbsp",
+          "item": "Lemon juice (fresh) — 1 1/2 tbsp",
           "itemName": "Lemon juice (fresh)",
           "nutritionKey": "Lemon juice",
           "foodKey": "lemon",
@@ -513,7 +519,7 @@
           }
         },
         {
-          "item": "Garlic — Jake 1 clove, Laine 1 clove",
+          "item": "Garlic — 2 cloves",
           "itemName": "Garlic",
           "nutritionKey": "Garlic",
           "foodKey": "garlic",
@@ -527,7 +533,7 @@
           }
         },
         {
-          "item": "Parmesan cheese (grated) — Jake 20 g, Laine 10 g",
+          "item": "Parmesan cheese (grated) — 30 g",
           "itemName": "Parmesan cheese (grated)",
           "nutritionKey": "Parmesan cheese (grated)",
           "foodKey": "parm",
@@ -543,9 +549,9 @@
       ],
       "steps": [
         "Seasoning: For both: 1/2 tsp garlic powder, 1/2 tsp salt (adjust because capers are salty), 1/4 tsp pepper.",
-        "Roast dry beans in olive oil at 425 F, 18-22 min. Defrost cod in the refrigerator; pat it completely dry. Season with salt, pepper and garlic powder.",
+        "Roast dry beans in olive oil at 425 F, 18-22 min. Defrost cod in the refrigerator; pat it completely dry and cut the 450 g into three 150 g pieces. Season with salt, pepper and garlic powder.",
         "Sear cod in butter in a nonstick skillet 3-5 min per side until it flakes and reaches 145 F; remove carefully.",
-        "Add garlic, lemon and drained capers; stir 30 sec. Add cream and Parmesan; simmer until thickened, 3-4 min. Serve over fish and beans."
+        "Add garlic, lemon and drained capers; stir 30 sec. Add cream and Parmesan; simmer until thickened, 3-4 min."
       ],
       "recipeCategory": "Dinner",
       "netCarbs": true,
@@ -601,6 +607,9 @@
         "workingMinutes": 20,
         "totalMinutes": 35,
         "advancePrep": "Thaw frozen cod in the fridge overnight before starting."
+      },
+      "serving": {
+        "instructions": "Plate two pieces of cod for Jake and one for Laine. Give Jake about two-thirds of the green beans and lemon-caper cream and Laine the remaining third."
       }
     },
     {
@@ -610,7 +619,7 @@
       "description": "A festive steak dinner with the buttery parsley flavor you liked. Dessert follows separately.",
       "ingredients": [
         {
-          "item": "Top sirloin steak — Jake 260 g, Laine 135 g",
+          "item": "Top sirloin steak — 395 g",
           "itemName": "Top sirloin steak",
           "nutritionKey": "Flank/sirloin steak",
           "foodKey": "steak",
@@ -624,7 +633,7 @@
           }
         },
         {
-          "item": "Cauliflower florets — Jake 180 g, Laine 120 g",
+          "item": "Cauliflower florets — 300 g",
           "itemName": "Cauliflower florets",
           "nutritionKey": "Cauliflower",
           "foodKey": "cauli",
@@ -638,7 +647,7 @@
           }
         },
         {
-          "item": "Broccoli florets — Jake 100 g, Laine 75 g",
+          "item": "Broccoli florets — 175 g",
           "itemName": "Broccoli florets",
           "nutritionKey": "Broccoli florets",
           "foodKey": "broccoli",
@@ -652,7 +661,7 @@
           }
         },
         {
-          "item": "Cheddar cheese — Jake 30 g, Laine 20 g",
+          "item": "Cheddar cheese — 50 g",
           "itemName": "Cheddar cheese",
           "nutritionKey": "Cheddar cheese",
           "foodKey": "cheddar",
@@ -666,7 +675,7 @@
           }
         },
         {
-          "item": "Heavy cream — Jake 35 g, Laine 20 g",
+          "item": "Heavy cream — 55 g",
           "itemName": "Heavy cream",
           "nutritionKey": "Heavy cream",
           "foodKey": "cream",
@@ -680,7 +689,7 @@
           }
         },
         {
-          "item": "Butter — Jake 3/4 tbsp, Laine 1/2 tbsp",
+          "item": "Butter — 1 1/4 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -694,7 +703,7 @@
           }
         },
         {
-          "item": "Olive oil — Jake 1/2 tbsp, Laine 1/4 tbsp",
+          "item": "Olive oil — 3/4 tbsp",
           "itemName": "Olive oil",
           "nutritionKey": "Olive oil",
           "foodKey": "oil",
@@ -708,7 +717,7 @@
           }
         },
         {
-          "item": "Fresh parsley — Jake 8 g, Laine 4 g",
+          "item": "Fresh parsley — 12 g",
           "itemName": "Fresh parsley",
           "nutritionKey": "Fresh herbs (parsley/dill/cilantro)",
           "foodKey": "herbs",
@@ -722,7 +731,7 @@
           }
         },
         {
-          "item": "Garlic — Jake 1 clove, Laine 1 clove",
+          "item": "Garlic — 2 cloves",
           "itemName": "Garlic",
           "nutritionKey": "Garlic",
           "foodKey": "garlic",
@@ -736,7 +745,7 @@
           }
         },
         {
-          "item": "Beef bouillon cube — Jake 1/4 cube, Laine 1/8 cube",
+          "item": "Beef bouillon cube — 3/8 cube",
           "itemName": "Beef bouillon cube",
           "nutritionKey": "Beef bouillon cube",
           "foodKey": "bouillon",
@@ -812,7 +821,7 @@
           "description": "Christmas Eve dessert, not a Friday booking. No cinnamon in the shortbread or cream. Adjust sweetener to its label.",
           "ingredients": [
             {
-              "item": "Almond flour — Jake 22 g, Laine 18 g",
+              "item": "Almond flour — 40 g",
               "itemName": "Almond flour",
               "nutritionKey": "Almond flour",
               "foodKey": "flour",
@@ -826,7 +835,7 @@
               }
             },
             {
-              "item": "Butter — Jake 3/4 tbsp, Laine 1/2 tbsp",
+              "item": "Butter — 1 1/4 tbsp",
               "itemName": "Butter",
               "nutritionKey": "Butter",
               "foodKey": "butter",
@@ -840,7 +849,7 @@
               }
             },
             {
-              "item": "Monk fruit sweetener (sugar-equivalent) — Jake 3/4 tbsp, Laine 1/2 tbsp",
+              "item": "Monk fruit sweetener (sugar-equivalent) — 1 1/4 tbsp",
               "itemName": "Monk fruit sweetener (sugar-equivalent)",
               "nutritionKey": "Monk fruit sweetener (zero-net-carb blend)",
               "foodKey": "sweet",
@@ -854,7 +863,7 @@
               }
             },
             {
-              "item": "Vanilla extract — Jake 1/2 tsp, Laine 1/4 tsp",
+              "item": "Vanilla extract — 3/4 tsp",
               "itemName": "Vanilla extract",
               "nutritionKey": "Vanilla extract",
               "foodKey": "vanilla",
@@ -868,7 +877,7 @@
               }
             },
             {
-              "item": "Heavy cream — Jake 30 g, Laine 25 g",
+              "item": "Heavy cream — 55 g",
               "itemName": "Heavy cream",
               "nutritionKey": "Heavy cream",
               "foodKey": "cream",
@@ -882,7 +891,7 @@
               }
             },
             {
-              "item": "Raspberries (frozen or fresh) — Jake 35 g, Laine 30 g",
+              "item": "Raspberries (frozen or fresh) — 65 g",
               "itemName": "Raspberries (frozen or fresh)",
               "nutritionKey": "Raspberries",
               "foodKey": "berry",
@@ -899,8 +908,8 @@
           "steps": [
             "Seasoning: Total: pinch salt. No cinnamon.",
             "Heat oven to 325 F. Mix almond flour, softened butter, monk fruit, vanilla and pinch salt until dough clumps.",
-            "Press into 4 small disks on parchment (two per person); bake 12-16 min until edges are lightly golden. Cool completely so they firm up.",
-            "Whip the cold cream to soft peaks. Mash half the raspberries and fold them gently into the cream; serve with the shortbread and remaining berries."
+            "Shape four disks of even thickness on parchment, two slightly larger than the others (use about 55% of the dough for the larger pair); bake 12-16 min until edges are lightly golden. Cool completely so they firm up.",
+            "Whip the cold cream to soft peaks. Mash half the raspberries and fold them gently into the cream. Reserve the other berries for topping."
           ],
           "recipeCategory": "Dessert",
           "netCarbs": true,
@@ -950,6 +959,9 @@
             "workingMinutes": 20,
             "totalMinutes": 65,
             "advancePrep": "Bake earlier in the day so the shortbread cools completely and firms up."
+          },
+          "serving": {
+            "instructions": "Give Jake the two larger cookies and Laine the two smaller ones. Spoon about 55% of the raspberry cream and berries onto Jake’s plate and 45% onto Laine’s."
           }
         }
       ],
@@ -961,6 +973,9 @@
         "workingMinutes": 30,
         "totalMinutes": 45,
         "advancePrep": "If frozen, thaw the meat overnight in the fridge before starting."
+      },
+      "serving": {
+        "instructions": "Slice the rested sirloin across the grain. Give Jake about two-thirds of the steak and parsley sauce and Laine one-third. Split the mash and broccoli roughly 60% for Jake and 40% for Laine."
       }
     },
     {
@@ -979,7 +994,7 @@
       "description": "No mushrooms in the shared sauce.",
       "ingredients": [
         {
-          "item": "Boneless skinless chicken thighs — Jake 300 g, Laine 150 g",
+          "item": "Boneless skinless chicken thighs — 450 g",
           "itemName": "Boneless skinless chicken thighs",
           "nutritionKey": "Chicken thighs (boneless, skinless)",
           "foodKey": "thigh",
@@ -993,7 +1008,7 @@
           }
         },
         {
-          "item": "Green cabbage — Jake 180 g, Laine 100 g",
+          "item": "Green cabbage — 280 g",
           "itemName": "Green cabbage",
           "nutritionKey": "Green cabbage",
           "foodKey": "cabbage",
@@ -1007,7 +1022,7 @@
           }
         },
         {
-          "item": "Heavy cream — Jake 55 g, Laine 35 g",
+          "item": "Heavy cream — 90 g",
           "itemName": "Heavy cream",
           "nutritionKey": "Heavy cream",
           "foodKey": "cream",
@@ -1021,7 +1036,7 @@
           }
         },
         {
-          "item": "Olive oil — Jake 3/4 tbsp, Laine 1/2 tbsp",
+          "item": "Olive oil — 1 1/4 tbsp",
           "itemName": "Olive oil",
           "nutritionKey": "Olive oil",
           "foodKey": "oil",
@@ -1035,7 +1050,7 @@
           }
         },
         {
-          "item": "Butter — Jake 3/4 tbsp, Laine 1/2 tbsp",
+          "item": "Butter — 1 1/4 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -1049,7 +1064,7 @@
           }
         },
         {
-          "item": "Garlic — Jake 3 cloves, Laine 2 cloves",
+          "item": "Garlic — 5 cloves",
           "itemName": "Garlic",
           "nutritionKey": "Garlic",
           "foodKey": "garlic",
@@ -1063,7 +1078,7 @@
           }
         },
         {
-          "item": "Parmesan cheese (grated) — Jake 15 g, Laine 10 g",
+          "item": "Parmesan cheese (grated) — 25 g",
           "itemName": "Parmesan cheese (grated)",
           "nutritionKey": "Parmesan cheese (grated)",
           "foodKey": "parm",
@@ -1081,7 +1096,7 @@
         "Seasoning: For both: 1 tsp crushed rosemary, 1 tsp smoked paprika, 3/4 tsp salt, 1/4 tsp pepper.",
         "Season thighs. Halve cabbage wedges; coat in half the oil and roast at 425 F for 22-28 min until edges are deeply browned.",
         "Sear chicken in remaining oil in an oven-safe skillet, 3 min per side. Add garlic cloves and roast until chicken reaches 165 F; transfer chicken to a plate.",
-        "Mash roasted garlic in skillet, melt butter, add cream and Parmesan. Reduce uncovered to a thick sauce. Plate over thighs with cabbage."
+        "Mash roasted garlic in skillet, melt butter, add cream and Parmesan. Reduce uncovered to a thick sauce."
       ],
       "recipeCategory": "Dinner",
       "netCarbs": true,
@@ -1133,6 +1148,9 @@
         "workingMinutes": 25,
         "totalMinutes": 50,
         "advancePrep": "If frozen, thaw the meat overnight in the fridge before starting."
+      },
+      "serving": {
+        "instructions": "Slice the thighs. Serve Jake about two-thirds of the chicken and cabbage and Laine the remaining third. Spoon about 60% of the garlic cream over Jake’s chicken and 40% over Laine’s."
       }
     },
     {
@@ -1142,7 +1160,7 @@
       "description": "Uses another portion of the whole pork loin instead of buying a second cut.",
       "ingredients": [
         {
-          "item": "Whole boneless pork loin — Jake 280 g, Laine 145 g",
+          "item": "Whole boneless pork loin — 425 g",
           "itemName": "Whole boneless pork loin",
           "nutritionKey": "Pork loin",
           "foodKey": "loin",
@@ -1156,7 +1174,7 @@
           }
         },
         {
-          "item": "Broccoli florets — Jake 170 g, Laine 90 g",
+          "item": "Broccoli florets — 260 g",
           "itemName": "Broccoli florets",
           "nutritionKey": "Broccoli florets",
           "foodKey": "broccoli",
@@ -1170,7 +1188,7 @@
           }
         },
         {
-          "item": "Parmesan cheese (grated) — Jake 25 g, Laine 15 g",
+          "item": "Parmesan cheese (grated) — 40 g",
           "itemName": "Parmesan cheese (grated)",
           "nutritionKey": "Parmesan cheese (grated)",
           "foodKey": "parm",
@@ -1184,7 +1202,7 @@
           }
         },
         {
-          "item": "Red bell pepper — Jake 75 g, Laine 45 g",
+          "item": "Red bell pepper — 120 g",
           "itemName": "Red bell pepper",
           "nutritionKey": "Bell pepper",
           "foodKey": "pepper",
@@ -1198,7 +1216,7 @@
           }
         },
         {
-          "item": "Heavy cream — Jake 45 g, Laine 30 g",
+          "item": "Heavy cream — 75 g",
           "itemName": "Heavy cream",
           "nutritionKey": "Heavy cream",
           "foodKey": "cream",
@@ -1212,7 +1230,7 @@
           }
         },
         {
-          "item": "Olive oil — Jake 3/4 tbsp, Laine 1/2 tbsp",
+          "item": "Olive oil — 1 1/4 tbsp",
           "itemName": "Olive oil",
           "nutritionKey": "Olive oil",
           "foodKey": "oil",
@@ -1226,7 +1244,7 @@
           }
         },
         {
-          "item": "Butter — Jake 1/2 tbsp, Laine 1/4 tbsp",
+          "item": "Butter — 3/4 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -1240,7 +1258,7 @@
           }
         },
         {
-          "item": "Garlic — Jake 1 clove, Laine 1 clove",
+          "item": "Garlic — 2 cloves",
           "itemName": "Garlic",
           "nutritionKey": "Garlic",
           "foodKey": "garlic",
@@ -1257,8 +1275,8 @@
       "steps": [
         "Seasoning: For both: 1 tsp Italian seasoning, 1/2 tsp salt, 1/4 tsp black pepper.",
         "Roast pepper strips and broccoli in oil at 425 F for 20 min. Reserve roasted pepper for sauce.",
-        "Season pork medallions and press Parmesan onto each side. Brown in butter over medium heat 3-5 min per side; reach 145 F, rest 3 min.",
-        "Blend or finely mince roasted peppers with garlic and cream, then simmer 4-6 min until thick. Serve over or alongside pork and crisp broccoli."
+        "Cut the 425 g loin into six equal medallions. Season them and press Parmesan onto each side. Brown in butter over medium heat 3-5 min per side; reach 145 F, rest 3 min.",
+        "Blend or finely mince roasted peppers with garlic and cream, then simmer 4-6 min until thick."
       ],
       "recipeCategory": "Dinner",
       "netCarbs": true,
@@ -1312,6 +1330,9 @@
         "workingMinutes": 30,
         "totalMinutes": 45,
         "advancePrep": "If frozen, thaw the meat overnight in the fridge before starting."
+      },
+      "serving": {
+        "instructions": "Give Jake four medallions and Laine two. Split the broccoli about two-thirds for Jake and one-third for Laine. Divide the pepper cream about 60% for Jake and 40% for Laine."
       }
     }
   ],
@@ -1323,7 +1344,7 @@
       "description": "",
       "ingredients": [
         {
-          "item": "Large eggs — Jake 3 eggs, Laine 2 eggs",
+          "item": "Large eggs — 5 eggs",
           "itemName": "Large eggs",
           "nutritionKey": "Eggs (large)",
           "foodKey": "eggs",
@@ -1337,7 +1358,7 @@
           }
         },
         {
-          "item": "Thick-cut bacon (raw) — Jake 55 g, Laine 35 g",
+          "item": "Thick-cut bacon (raw) — 90 g",
           "itemName": "Thick-cut bacon (raw)",
           "nutritionKey": "Bacon (raw, cooked and drained)",
           "foodKey": "bacon",
@@ -1351,7 +1372,7 @@
           }
         },
         {
-          "item": "Cheddar cheese — Jake 25 g, Laine 20 g",
+          "item": "Cheddar cheese — 45 g",
           "itemName": "Cheddar cheese",
           "nutritionKey": "Cheddar cheese",
           "foodKey": "cheddar",
@@ -1365,7 +1386,7 @@
           }
         },
         {
-          "item": "Zucchini — Jake 100 g, Laine 75 g",
+          "item": "Zucchini — 175 g",
           "itemName": "Zucchini",
           "nutritionKey": "Zucchini",
           "foodKey": "zucchini",
@@ -1379,7 +1400,7 @@
           }
         },
         {
-          "item": "Butter — Jake 3/4 tbsp, Laine 1/2 tbsp",
+          "item": "Butter — 1 1/4 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -1396,7 +1417,7 @@
       "steps": [
         "Seasoning: For both: pinch each salt and black pepper.",
         "Cook bacon until crisp; drain and set aside. Brown zucchini in half the butter until the surface is dry and golden.",
-        "Beat eggs separately for each portion, melt remaining butter and scramble gently until set. Fold in cheddar and serve with bacon and zucchini."
+        "Beat all five eggs together, melt remaining butter and scramble gently until set. Fold in cheddar."
       ],
       "recipeCategory": "Breakfast",
       "netCarbs": true,
@@ -1443,6 +1464,9 @@
       "timing": {
         "workingMinutes": 18,
         "totalMinutes": 25
+      },
+      "serving": {
+        "instructions": "Give Jake about three-fifths of the cheddar scramble, bacon and zucchini. Serve Laine the remaining two-fifths."
       }
     },
     {
@@ -1452,7 +1476,7 @@
       "description": "One fresh pot for two.",
       "ingredients": [
         {
-          "item": "Ground turkey (93/7) — Jake 165 g, Laine 95 g",
+          "item": "Ground turkey (93/7) — 260 g",
           "itemName": "Ground turkey (93/7)",
           "nutritionKey": "Ground turkey 93/7",
           "foodKey": "turkey",
@@ -1466,7 +1490,7 @@
           }
         },
         {
-          "item": "Red bell pepper — Jake 110 g, Laine 75 g",
+          "item": "Red bell pepper — 185 g",
           "itemName": "Red bell pepper",
           "nutritionKey": "Bell pepper",
           "foodKey": "pepper",
@@ -1480,7 +1504,7 @@
           }
         },
         {
-          "item": "Celery — Jake 50 g, Laine 30 g",
+          "item": "Celery — 80 g",
           "itemName": "Celery",
           "nutritionKey": "Celery",
           "foodKey": "celery",
@@ -1494,7 +1518,7 @@
           }
         },
         {
-          "item": "Chicken broth — Jake 180 g, Laine 130 g",
+          "item": "Chicken broth — 310 g",
           "itemName": "Chicken broth",
           "nutritionKey": "Chicken broth",
           "foodKey": "broth",
@@ -1508,7 +1532,7 @@
           }
         },
         {
-          "item": "Heavy cream — Jake 45 g, Laine 30 g",
+          "item": "Heavy cream — 75 g",
           "itemName": "Heavy cream",
           "nutritionKey": "Heavy cream",
           "foodKey": "cream",
@@ -1522,7 +1546,7 @@
           }
         },
         {
-          "item": "Cream cheese — Jake 15 g, Laine 15 g",
+          "item": "Cream cheese — 30 g",
           "itemName": "Cream cheese",
           "nutritionKey": "Cream cheese",
           "foodKey": "creamcheese",
@@ -1536,7 +1560,7 @@
           }
         },
         {
-          "item": "Butter — Jake 1/2 tbsp, Laine 1/2 tbsp",
+          "item": "Butter — 1 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -1550,7 +1574,7 @@
           }
         },
         {
-          "item": "Garlic — Jake 1 clove, Laine 1 clove",
+          "item": "Garlic — 2 cloves",
           "itemName": "Garlic",
           "nutritionKey": "Garlic",
           "foodKey": "garlic",
@@ -1567,8 +1591,8 @@
       "steps": [
         "Seasoning: For both: 1 tsp smoked paprika, 1/2 tsp dried oregano, 1/4 tsp salt, 1/4 tsp pepper.",
         "Roast pepper at 425 F for 20 min, then chop. Brown turkey in butter to 165 F. Add celery and garlic, saute 3 min.",
-        "Add roasted pepper and broth; simmer 10 min. Blend about half the vegetables and broth (remove turkey first if desired); stir in cream cheese and cream.",
-        "Reduce uncovered until thick and velvety. Divide into two bowls with the indicated turkey portions."
+        "Add roasted pepper and broth; simmer 10 min. Blend about half the vegetables and broth (lift out the turkey first and return it after blending); stir in cream cheese and cream.",
+        "Reduce uncovered until thick and velvety."
       ],
       "recipeCategory": "Lunch",
       "netCarbs": true,
@@ -1627,6 +1651,10 @@
         "workingMinutes": 25,
         "totalMinutes": 55,
         "advancePrep": "If frozen, thaw the meat overnight in the fridge before starting."
+      },
+      "serving": {
+        "jakePercent": 59,
+        "instructions": "Stir the turkey through the bisque so each ladle has meat and vegetables. Divide by finished weight."
       }
     },
     {
@@ -1636,7 +1664,7 @@
       "description": "",
       "ingredients": [
         {
-          "item": "Almond flour — Jake 35 g, Laine 25 g",
+          "item": "Almond flour — 60 g",
           "itemName": "Almond flour",
           "nutritionKey": "Almond flour",
           "foodKey": "flour",
@@ -1650,7 +1678,7 @@
           }
         },
         {
-          "item": "Large eggs — Jake 1 egg, Laine 1 egg",
+          "item": "Large eggs — 2 eggs",
           "itemName": "Large eggs",
           "nutritionKey": "Eggs (large)",
           "foodKey": "eggs",
@@ -1664,7 +1692,7 @@
           }
         },
         {
-          "item": "Almond milk (unsweetened) — Jake 50 g, Laine 35 g",
+          "item": "Almond milk (unsweetened) — 85 g",
           "itemName": "Almond milk (unsweetened)",
           "nutritionKey": "Almond milk (unsweetened)",
           "foodKey": "milk",
@@ -1678,7 +1706,7 @@
           }
         },
         {
-          "item": "Butter — Jake 1/2 tbsp, Laine 1/2 tbsp",
+          "item": "Butter — 1 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -1692,7 +1720,7 @@
           }
         },
         {
-          "item": "Thick-cut bacon (raw) — Jake 45 g, Laine 30 g",
+          "item": "Thick-cut bacon (raw) — 75 g",
           "itemName": "Thick-cut bacon (raw)",
           "nutritionKey": "Bacon (raw, cooked and drained)",
           "foodKey": "bacon",
@@ -1706,7 +1734,7 @@
           }
         },
         {
-          "item": "Greek yogurt (plain 5%) — Jake 100 g, Laine 70 g",
+          "item": "Greek yogurt (plain 5%) — 170 g",
           "itemName": "Greek yogurt (plain 5%)",
           "nutritionKey": "Greek yogurt (plain 5%)",
           "foodKey": "yogurt",
@@ -1720,7 +1748,7 @@
           }
         },
         {
-          "item": "Raspberries (frozen or fresh) — Jake 35 g, Laine 30 g",
+          "item": "Raspberries (frozen or fresh) — 65 g",
           "itemName": "Raspberries (frozen or fresh)",
           "nutritionKey": "Raspberries",
           "foodKey": "berry",
@@ -1734,7 +1762,7 @@
           }
         },
         {
-          "item": "Pecans — Jake 10 g, Laine 8 g",
+          "item": "Pecans — 18 g",
           "itemName": "Pecans",
           "nutritionKey": "Pecans",
           "foodKey": "pecan",
@@ -1748,7 +1776,7 @@
           }
         },
         {
-          "item": "Vanilla extract — Jake 1/2 tsp, Laine 1/4 tsp",
+          "item": "Vanilla extract — 3/4 tsp",
           "itemName": "Vanilla extract",
           "nutritionKey": "Vanilla extract",
           "foodKey": "vanilla",
@@ -1762,7 +1790,7 @@
           }
         },
         {
-          "item": "Monk fruit sweetener (sugar-equivalent) — Jake 1 tbsp, Laine 1/2 tbsp",
+          "item": "Monk fruit sweetener (sugar-equivalent) — 1 1/2 tbsp",
           "itemName": "Monk fruit sweetener (sugar-equivalent)",
           "nutritionKey": "Monk fruit sweetener (zero-net-carb blend)",
           "foodKey": "sweet",
@@ -1779,7 +1807,7 @@
       "steps": [
         "Seasoning: Total: 3/4 tsp baking powder; pinch salt. No cinnamon.",
         "Cook bacon crisp and drain. Whisk almond flour, eggs, almond milk, melted butter, vanilla, sweetener and baking powder into batter. Let rest 3 min.",
-        "Cook portions in a hot greased waffle iron until golden and firm. Serve with yogurt, raspberries and toasted pecans."
+        "Cook the batter in batches in a hot greased waffle iron until golden and firm. Toast the pecans."
       ],
       "recipeCategory": "Breakfast",
       "netCarbs": true,
@@ -1836,6 +1864,9 @@
       "timing": {
         "workingMinutes": 25,
         "totalMinutes": 35
+      },
+      "serving": {
+        "instructions": "Cut the waffles into strips. Serve Jake about 55% of the waffles, berries and pecans and Laine 45%. Divide the bacon and yogurt about 60% for Jake and 40% for Laine."
       }
     },
     {
@@ -1845,7 +1876,7 @@
       "description": "One fresh pot for two.",
       "ingredients": [
         {
-          "item": "Ground chicken — Jake 175 g, Laine 100 g",
+          "item": "Ground chicken — 275 g",
           "itemName": "Ground chicken",
           "nutritionKey": "Plain ground chicken (raw)",
           "foodKey": "chicken",
@@ -1859,7 +1890,7 @@
           }
         },
         {
-          "item": "Broccoli florets — Jake 130 g, Laine 90 g",
+          "item": "Broccoli florets — 220 g",
           "itemName": "Broccoli florets",
           "nutritionKey": "Broccoli florets",
           "foodKey": "broccoli",
@@ -1873,7 +1904,7 @@
           }
         },
         {
-          "item": "Chicken broth — Jake 180 g, Laine 130 g",
+          "item": "Chicken broth — 310 g",
           "itemName": "Chicken broth",
           "nutritionKey": "Chicken broth",
           "foodKey": "broth",
@@ -1887,7 +1918,7 @@
           }
         },
         {
-          "item": "Heavy cream — Jake 45 g, Laine 30 g",
+          "item": "Heavy cream — 75 g",
           "itemName": "Heavy cream",
           "nutritionKey": "Heavy cream",
           "foodKey": "cream",
@@ -1901,7 +1932,7 @@
           }
         },
         {
-          "item": "Cheddar cheese — Jake 30 g, Laine 25 g",
+          "item": "Cheddar cheese — 55 g",
           "itemName": "Cheddar cheese",
           "nutritionKey": "Cheddar cheese",
           "foodKey": "cheddar",
@@ -1915,7 +1946,7 @@
           }
         },
         {
-          "item": "Butter — Jake 3/4 tbsp, Laine 1/2 tbsp",
+          "item": "Butter — 1 1/4 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -1929,7 +1960,7 @@
           }
         },
         {
-          "item": "Garlic — Jake 1 clove, Laine 1 clove",
+          "item": "Garlic — 2 cloves",
           "itemName": "Garlic",
           "nutritionKey": "Garlic",
           "foodKey": "garlic",
@@ -1946,7 +1977,7 @@
       "steps": [
         "Seasoning: For both: 1/2 tsp smoked paprika, 1/4 tsp dried thyme, black pepper and salt to taste.",
         "Brown ground chicken in butter to 165 F. Add garlic 30 sec, then broccoli and broth. Simmer until broccoli is tender, 10-12 min.",
-        "Mash or blend some broccoli in the pot for body. Stir in cream and grated cheddar off the boil. Return to low heat until thick; avoid boiling the cheese. Divide in two."
+        "Mash or blend some broccoli in the pot for body. Stir in cream and grated cheddar off the boil. Return to low heat until thick; avoid boiling the cheese."
       ],
       "recipeCategory": "Lunch",
       "netCarbs": true,
@@ -2003,6 +2034,10 @@
         "workingMinutes": 20,
         "totalMinutes": 35,
         "advancePrep": "If frozen, thaw the meat overnight in the fridge before starting."
+      },
+      "serving": {
+        "jakePercent": 60,
+        "instructions": "Stir from the bottom to distribute the chicken and broccoli. Weigh the finished chowder without the pot and divide between bowls."
       }
     },
     {
@@ -2012,7 +2047,7 @@
       "description": "",
       "ingredients": [
         {
-          "item": "Ground turkey (93/7) — Jake 110 g, Laine 85 g",
+          "item": "Ground turkey (93/7) — 195 g",
           "itemName": "Ground turkey (93/7)",
           "nutritionKey": "Ground turkey 93/7",
           "foodKey": "turkey",
@@ -2026,7 +2061,7 @@
           }
         },
         {
-          "item": "Large eggs — Jake 2 eggs, Laine 2 eggs",
+          "item": "Large eggs — 4 eggs",
           "itemName": "Large eggs",
           "nutritionKey": "Eggs (large)",
           "foodKey": "eggs",
@@ -2040,7 +2075,7 @@
           }
         },
         {
-          "item": "Avocado (edible flesh) — Jake 75 g, Laine 60 g",
+          "item": "Avocado (edible flesh) — 135 g",
           "itemName": "Avocado (edible flesh)",
           "nutritionKey": "Avocado",
           "foodKey": "avocado",
@@ -2054,7 +2089,7 @@
           }
         },
         {
-          "item": "Cheddar cheese — Jake 25 g, Laine 20 g",
+          "item": "Cheddar cheese — 45 g",
           "itemName": "Cheddar cheese",
           "nutritionKey": "Cheddar cheese",
           "foodKey": "cheddar",
@@ -2068,7 +2103,7 @@
           }
         },
         {
-          "item": "Butter — Jake 1/2 tbsp, Laine 1/2 tbsp",
+          "item": "Butter — 1 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -2084,8 +2119,8 @@
       ],
       "steps": [
         "Seasoning: For both: 1 tsp sage, 1/2 tsp garlic powder, 1/4 tsp salt and 1/4 tsp pepper.",
-        "Mix turkey with seasonings; form small patties and brown in half the butter until 165 F. Fry eggs in remaining butter.",
-        "Slice avocado just before serving; plate with cheddar and patties."
+        "Mix turkey with seasonings; form two patties of about 55 g each and two of about 42 g each. Brown in half the butter until 165 F. Fry eggs in remaining butter.",
+        "Slice avocado just before serving."
       ],
       "recipeCategory": "Breakfast",
       "netCarbs": true,
@@ -2133,6 +2168,9 @@
         "workingMinutes": 20,
         "totalMinutes": 25,
         "advancePrep": "If frozen, thaw the meat overnight in the fridge before starting."
+      },
+      "serving": {
+        "instructions": "Give each person two eggs. Give Jake the two larger patties and Laine the two smaller ones. Divide the avocado and cheddar about 55% for Jake and 45% for Laine."
       }
     },
     {
@@ -2142,7 +2180,7 @@
       "description": "Inspired by the 10/10 pork chowder, but a different vegetable base. One pot for two.",
       "ingredients": [
         {
-          "item": "Ground pork — Jake 140 g, Laine 90 g",
+          "item": "Ground pork — 230 g",
           "itemName": "Ground pork",
           "nutritionKey": "Plain ground pork (raw)",
           "foodKey": "pork",
@@ -2156,7 +2194,7 @@
           }
         },
         {
-          "item": "Thick-cut bacon (raw) — Jake 30 g, Laine 20 g",
+          "item": "Thick-cut bacon (raw) — 50 g",
           "itemName": "Thick-cut bacon (raw)",
           "nutritionKey": "Bacon (raw, cooked and drained)",
           "foodKey": "bacon",
@@ -2170,7 +2208,7 @@
           }
         },
         {
-          "item": "Green cabbage — Jake 140 g, Laine 90 g",
+          "item": "Green cabbage — 230 g",
           "itemName": "Green cabbage",
           "nutritionKey": "Green cabbage",
           "foodKey": "cabbage",
@@ -2184,7 +2222,7 @@
           }
         },
         {
-          "item": "Celery — Jake 50 g, Laine 35 g",
+          "item": "Celery — 85 g",
           "itemName": "Celery",
           "nutritionKey": "Celery",
           "foodKey": "celery",
@@ -2198,7 +2236,7 @@
           }
         },
         {
-          "item": "Chicken broth — Jake 180 g, Laine 130 g",
+          "item": "Chicken broth — 310 g",
           "itemName": "Chicken broth",
           "nutritionKey": "Chicken broth",
           "foodKey": "broth",
@@ -2212,7 +2250,7 @@
           }
         },
         {
-          "item": "Heavy cream — Jake 40 g, Laine 30 g",
+          "item": "Heavy cream — 70 g",
           "itemName": "Heavy cream",
           "nutritionKey": "Heavy cream",
           "foodKey": "cream",
@@ -2226,7 +2264,7 @@
           }
         },
         {
-          "item": "Cream cheese — Jake 15 g, Laine 10 g",
+          "item": "Cream cheese — 25 g",
           "itemName": "Cream cheese",
           "nutritionKey": "Cream cheese",
           "foodKey": "creamcheese",
@@ -2240,7 +2278,7 @@
           }
         },
         {
-          "item": "Butter — Jake 1/2 tbsp, Laine 1/4 tbsp",
+          "item": "Butter — 3/4 tbsp",
           "itemName": "Butter",
           "nutritionKey": "Butter",
           "foodKey": "butter",
@@ -2254,7 +2292,7 @@
           }
         },
         {
-          "item": "Garlic — Jake 1 clove, Laine 1 clove",
+          "item": "Garlic — 2 cloves",
           "itemName": "Garlic",
           "nutritionKey": "Garlic",
           "foodKey": "garlic",
@@ -2271,7 +2309,7 @@
       "steps": [
         "Seasoning: For both: 1 tsp thyme, 1/2 tsp smoked paprika, 1/4 tsp pepper, adjust salt after bacon.",
         "Cook bacon crisp; drain and reserve. Brown ground pork in butter to 160 F. Add cabbage, celery and garlic; cook 5 min until edges brown.",
-        "Add broth and thyme; simmer uncovered 12-15 min. Stir in cheese and cream; reduce to thick chowder consistency. Ladle into two bowls; add crisp bacon on top."
+        "Add broth and thyme; simmer uncovered 12-15 min. Stir in cheese and cream; reduce to thick chowder consistency."
       ],
       "recipeCategory": "Lunch",
       "netCarbs": true,
@@ -2332,6 +2370,10 @@
         "workingMinutes": 25,
         "totalMinutes": 40,
         "advancePrep": "If frozen, thaw the meat overnight in the fridge before starting."
+      },
+      "serving": {
+        "jakePercent": 60,
+        "instructions": "Stir the pork and cabbage through the chowder. Divide by finished weight and use the same split for the crisp bacon topping."
       }
     }
   ],
