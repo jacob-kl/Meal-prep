@@ -44103,9 +44103,6 @@
           "roast",
           "blend"
         ],
-        "intended_texture": [
-          "crispy"
-        ],
         "category": [
           "dinner"
         ]
@@ -44136,9 +44133,6 @@
           "steps"
         ],
         "technique:blend": [
-          "steps"
-        ],
-        "intended_texture:crispy": [
           "steps"
         ]
       },
@@ -44559,8 +44553,7 @@
         ],
         "flavor:fruit": [
           "title",
-          "ingredients",
-          "steps"
+          "ingredients"
         ],
         "flavor:vanilla": [
           "ingredients",
