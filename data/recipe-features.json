@@ -46237,6 +46237,12 @@
       "recipe_id": "2026-W51:w51-sl",
       "status": "matched_exact",
       "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
+      "recipe_id": "2026-W52:w52-d1",
+      "status": "matched_exact",
+      "candidates": []
     }
   ]
 }

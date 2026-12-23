@@ -878,6 +878,18 @@
       "tags": [],
       "source": "App feedback",
       "updated_at": "2026-12-20T18:25:22.833Z"
+    },
+    {
+      "id": "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
+      "week": "2026-W52",
+      "meal_key": "dinner_Monday · December 21_Smoked-paprika pork loin, crispy kale & velvet cream",
+      "meal": "Smoked-paprika pork loin, crispy kale & velvet cream",
+      "rater": "Jake",
+      "rating": 9,
+      "notes": "It wasn't perfect, but it was close. Could be because we were rushing and Laine fried the kale",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-23T01:35:45.442Z"
     }
   ],
   "receipts": [
