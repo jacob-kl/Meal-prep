@@ -17797,20 +17797,35 @@ function RecipeTiming({ recipe }) {
         const remainder = minutes % 60;
         return Math.floor(minutes / 60) + " hr" + (remainder ? " " + remainder + " min" : "");
     };
-    return (React.createElement("div", { style: { margin: "8px 0 12px", fontSize: 14, color: T.text, lineHeight: 1.5 } },
-        React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: "2px 18px" } },
-            React.createElement("span", null,
-                "Working ",
-                React.createElement("strong", null, duration(workingMinutes))),
-            React.createElement("span", null,
-                "Total ",
-                React.createElement("strong", null, duration(totalMinutes))),
-            recipe.batchDays && React.createElement("span", null,
+    const iconStyle = { width: 18, height: 18, flexShrink: 0, color: T.gold };
+    const timeItemStyle = { display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" };
+    const hasAdvancePrep = typeof advancePrep === "string" && advancePrep.trim().length > 0;
+    return (React.createElement("div", { className: "recipe-timing", style: {
+            margin: "8px 0 12px", padding: "9px 11px", fontSize: 14, color: T.text,
+            lineHeight: 1.5, background: T.goldSoft, borderRadius: 6,
+            borderLeft: hasAdvancePrep ? "3px solid " + T.gold : "3px solid transparent"
+        } },
+        React.createElement("div", { className: "recipe-timing-durations", style: { display: "flex", alignItems: "center", flexWrap: "wrap", gap: "6px 18px" } },
+            React.createElement("span", { style: timeItemStyle },
+                React.createElement("svg", { "data-timing-icon": "chef-hat", "aria-hidden": "true", focusable: "false", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round", style: iconStyle },
+                    React.createElement("path", { d: "M6 14.5a4.5 4.5 0 0 1 .5-9A5.5 5.5 0 0 1 12 2a5.5 5.5 0 0 1 5.5 3.5 4.5 4.5 0 0 1 .5 9V21H6z" }),
+                    React.createElement("path", { d: "M6 17h12M9 11v3m6-3v3" })),
+                React.createElement("span", null,
+                    "Working ",
+                    React.createElement("strong", null, duration(workingMinutes)))),
+            React.createElement("span", { style: timeItemStyle },
+                React.createElement("svg", { "data-timing-icon": "clock", "aria-hidden": "true", focusable: "false", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round", style: iconStyle },
+                    React.createElement("circle", { cx: "12", cy: "12", r: "9" }),
+                    React.createElement("path", { d: "M12 7v5l3 2" })),
+                React.createElement("span", null,
+                    "Total ",
+                    React.createElement("strong", null, duration(totalMinutes)))),
+            recipe.batchDays && React.createElement("span", { style: { color: T.textMid } },
                 "For ",
                 recipe.batchDays,
                 " portions")),
-        advancePrep && React.createElement("div", { style: { marginTop: 6, padding: "6px 10px", borderLeft: "3px solid " + T.gold, background: T.goldSoft } },
-            React.createElement("strong", null, "Plan ahead"),
+        hasAdvancePrep && React.createElement("div", { className: "recipe-timing-advance", style: { marginTop: 7, paddingTop: 7, borderTop: "1px solid " + T.divider, overflowWrap: "anywhere" } },
+            React.createElement("strong", { style: { color: T.gold } }, "Plan ahead"),
             " \u00B7 ",
             advancePrep)));
 }

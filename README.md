@@ -33,6 +33,8 @@ When generating a weekly menu, include `timing` on every recipe, including desse
 
 Estimate whole minutes for the listed yield. Working time counts hands-on tasks. Total time includes that work plus preheating, cooking, resting, cooling and chilling, counting overlapping steps once. Assume thawed ingredients. Include an `advancePrep` note whenever significant lead time is needed, including overnight thawing, and say when to start. Omit the note for ordinary preparation. Test coverage and check that total minutes are at least working minutes.
 
+The shared website `RecipeTiming` component displays working time with a chef-hat icon and total time with a clock icon in a single warm tan (theme-aware in dark mode) panel. When provided, the plan-ahead note appears inside that same panel below a divider with a gold accent. Preserve this layout; do not add separate timing boxes or encode the icons in week JSON.
+
 ### Standing rule for shared meals and desserts
 
 Write one recipe for two. Set each ingredient’s `item` to its combined kitchen measure using `displayQuantity` and `displayUnit`. Keep canonical quantities, individual nutrition allocations and shopping totals in their existing fields. Write one set of `steps` for the batch and finish with `serving.instructions`. The card labels the portions as approximate. Leave individual meals and scalable batch lunches unchanged.

@@ -5,7 +5,7 @@ function lum(hex){const c=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).m
 function ratio(a,b){const values=[lum(a),lum(b)].sort((x,y)=>y-x);return(values[0]+.05)/(values[1]+.05);}
 for(const dark of [false,true]){
  const t=context.getT(dark);
- for(const [fg,bg] of [['text','card'],['textMid','card'],['textLight','card'],['textMid','tag'],['textLight','tag'],['blue','blueSoft'],['accent','accentSoft'],['green','greenSoft'],['gold','goldSoft']]){
+ for(const [fg,bg] of [['text','card'],['textMid','card'],['textLight','card'],['textMid','tag'],['textLight','tag'],['blue','blueSoft'],['accent','accentSoft'],['green','greenSoft'],['gold','goldSoft'],['text','goldSoft'],['textMid','goldSoft']]){
   const value=ratio(t[fg],t[bg]);assert.ok(value>=4.5,`${dark?'dark':'light'} ${fg}/${bg}: ${value}`);
  }
 }

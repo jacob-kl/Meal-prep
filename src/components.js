@@ -262,15 +262,34 @@ function RecipeTiming({recipe}) {
     const remainder = minutes % 60;
     return Math.floor(minutes / 60) + " hr" + (remainder ? " " + remainder + " min" : "");
   };
+  const iconStyle={width:18,height:18,flexShrink:0,color:T.gold};
+  const timeItemStyle={display:"inline-flex",alignItems:"center",gap:6,whiteSpace:"nowrap"};
+  const hasAdvancePrep=typeof advancePrep==="string" && advancePrep.trim().length>0;
   return (
-    <div style={{margin:"8px 0 12px",fontSize:14,color:T.text,lineHeight:1.5}}>
-      <div style={{display:"flex",flexWrap:"wrap",gap:"2px 18px"}}>
-        <span>Working <strong>{duration(workingMinutes)}</strong></span>
-        <span>Total <strong>{duration(totalMinutes)}</strong></span>
-        {recipe.batchDays && <span>For {recipe.batchDays} portions</span>}
+    <div className="recipe-timing" style={{
+      margin:"8px 0 12px",padding:"9px 11px",fontSize:14,color:T.text,
+      lineHeight:1.5,background:T.goldSoft,borderRadius:6,
+      borderLeft:hasAdvancePrep?"3px solid "+T.gold:"3px solid transparent"
+    }}>
+      <div className="recipe-timing-durations" style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:"6px 18px"}}>
+        <span style={timeItemStyle}>
+          <svg data-timing-icon="chef-hat" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
+            <path d="M6 14.5a4.5 4.5 0 0 1 .5-9A5.5 5.5 0 0 1 12 2a5.5 5.5 0 0 1 5.5 3.5 4.5 4.5 0 0 1 .5 9V21H6z"/>
+            <path d="M6 17h12M9 11v3m6-3v3"/>
+          </svg>
+          <span>Working <strong>{duration(workingMinutes)}</strong></span>
+        </span>
+        <span style={timeItemStyle}>
+          <svg data-timing-icon="clock" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span>Total <strong>{duration(totalMinutes)}</strong></span>
+        </span>
+        {recipe.batchDays && <span style={{color:T.textMid}}>For {recipe.batchDays} portions</span>}
       </div>
-      {advancePrep && <div style={{marginTop:6,padding:"6px 10px",borderLeft:"3px solid "+T.gold,background:T.goldSoft}}>
-        <strong>Plan ahead</strong> · {advancePrep}
+      {hasAdvancePrep && <div className="recipe-timing-advance" style={{marginTop:7,paddingTop:7,borderTop:"1px solid "+T.divider,overflowWrap:"anywhere"}}>
+        <strong style={{color:T.gold}}>Plan ahead</strong> · {advancePrep}
       </div>}
     </div>
   );
