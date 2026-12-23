@@ -17785,6 +17785,35 @@ function IngList({ ingredients }) {
             recipeIngredientText(ing),
             ing.subKey && ing.substitutions && React.createElement(SubDropdown, { ing: ing })))))));
 }
+function RecipeTiming({ recipe }) {
+    const T = getT(useDark());
+    const { workingMinutes, totalMinutes, advancePrep } = recipe.timing || {};
+    if (!Number.isInteger(workingMinutes) || !Number.isInteger(totalMinutes) ||
+        workingMinutes < 0 || totalMinutes < workingMinutes)
+        return null;
+    const duration = minutes => {
+        if (minutes < 60)
+            return minutes + " min";
+        const remainder = minutes % 60;
+        return Math.floor(minutes / 60) + " hr" + (remainder ? " " + remainder + " min" : "");
+    };
+    return (React.createElement("div", { style: { margin: "8px 0 12px", fontSize: 14, color: T.text, lineHeight: 1.5 } },
+        React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: "2px 18px" } },
+            React.createElement("span", null,
+                "Working ",
+                React.createElement("strong", null, duration(workingMinutes))),
+            React.createElement("span", null,
+                "Total ",
+                React.createElement("strong", null, duration(totalMinutes))),
+            recipe.batchDays && React.createElement("span", null,
+                "For ",
+                recipe.batchDays,
+                " portions")),
+        advancePrep && React.createElement("div", { style: { marginTop: 6, padding: "6px 10px", borderLeft: "3px solid " + T.gold, background: T.goldSoft } },
+            React.createElement("strong", null, "Plan ahead"),
+            " \u00B7 ",
+            advancePrep)));
+}
 function MealHeading({ photo, children }) {
     if (!photo)
         return React.createElement(React.Fragment, null, children);
@@ -17825,6 +17854,7 @@ function MealCard({ meal, personLabel, personColor, forceOpen }) {
                 meal.day || meal.days,
                 personLabel ? ` · ${personLabel}` : ""),
             React.createElement("div", { style: { fontSize: 16, fontWeight: 500, color: T.text, fontFamily: "'Lora',serif", marginBottom: 4 } }, meal.name)),
+        React.createElement(RecipeTiming, { recipe: meal }),
         meal.macros && React.createElement(MacroRow, { macros: meal.macros }),
         meal.macrosNote && React.createElement("div", { style: { fontSize: 11, color: T.textLight, marginBottom: 6, fontFamily: "'DM Mono',monospace" } }, meal.macrosNote),
         meal.note && React.createElement("div", { style: { fontSize: 12, color: T.textLight, lineHeight: 1.65, marginBottom: 10, fontStyle: "italic" } }, meal.note),
@@ -17860,6 +17890,7 @@ function DinnerCard({ dinner, week }) {
         React.createElement(MealHeading, { photo: dinner.photo },
             React.createElement("div", { style: { fontSize: 10, color: T.textLight, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 } }, dinner.day),
             React.createElement("div", { style: { fontSize: 16, fontWeight: 500, color: T.text, fontFamily: "'Lora',serif", marginBottom: 6 } }, dinner.name)),
+        React.createElement(RecipeTiming, { recipe: dinner }),
         dinner.tzatzikiRef && React.createElement("div", { style: { fontSize: 11, background: T.greenSoft, border: `1px solid ${T.green}22`, borderRadius: 8, padding: "6px 10px", marginBottom: 8, color: T.green, fontFamily: "'DM Mono',monospace" } },
             "\uD83E\uDD63 ",
             (dinner.sauceLabel || "Tzatziki"),
@@ -17964,6 +17995,7 @@ function LunchSection({ lunch, label, labelColor, personColor }) {
                 label,
                 " \u00B7 Batch Prep"),
             React.createElement("div", { style: { fontSize: 16, fontWeight: 500, color: T.text, fontFamily: "'Lora',serif", marginBottom: 4 } }, lunch.name)),
+        React.createElement(RecipeTiming, { recipe: lunch }),
         lunch.note && React.createElement("div", { style: { fontSize: 12, color: T.textLight, lineHeight: 1.65, marginBottom: 8, fontStyle: "italic" } }, lunch.note),
         React.createElement(MacroRow, { macros: lunch.macros }),
         React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } },
@@ -18358,6 +18390,7 @@ function ChoiceCard({ meal, slot, selected, onChoose }) {
                     React.createElement("span", { className: "shire-eyebrow" }, meal.id),
                     React.createElement("h4", null, meal.name)),
                 React.createElement("button", { className: selected ? 'shire-button selected' : 'shire-button', "aria-label": 'Choose ' + meal.id, "aria-pressed": selected, onClick: onChoose }, selected ? '✓ Selected' : 'Choose'))),
+        React.createElement(RecipeTiming, { recipe: meal }),
         React.createElement("p", { className: "meal-description" }, meal.description || meal.note),
         React.createElement(MacroRow, { macros: meal.macros }),
         React.createElement(ShireRecipeDetails, { meal: meal }),
@@ -18429,6 +18462,7 @@ function ShireLunch({ lunch }) {
     return React.createElement("article", { className: "choice-card" },
         React.createElement(MealHeading, { photo: lunch.photo },
             React.createElement("h3", null, lunch.name)),
+        React.createElement(RecipeTiming, { recipe: lunch }),
         React.createElement("p", { className: "muted" }, lunch.note),
         React.createElement(MacroRow, { macros: lunch.macros }),
         React.createElement("label", { className: "portion-select" },

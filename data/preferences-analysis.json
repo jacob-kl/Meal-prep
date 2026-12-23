@@ -3773,6 +3773,28 @@
       },
       "like_for_like_comparison_valid": false,
       "reconciliation_status": "Pending purchased quantities, bulk usage and opening pantry inventory"
+    },
+    {
+      "id": "2026-W52-albertsons-receipt-01",
+      "date": null,
+      "planned_week": "2026-W52",
+      "checkout_paid": 169.68,
+      "food_before_rewards": null,
+      "store_rewards": null,
+      "estimate_low": null,
+      "estimate_high": null,
+      "assumed_purchase_date": "2026-12-20",
+      "purchase_date_status": "Confirmed on receipt (2026-12-20); assumed_purchase_date retained for importer compatibility",
+      "listed_subtotal_usd": 185.19,
+      "sale_savings_usd": 15.51,
+      "department_savings_usd": 0,
+      "total_savings_usd": 15.51,
+      "paid_by_group_usd": {
+        "potential_meal_plan_purchase": 160.69,
+        "pantry_restock": 8.99
+      },
+      "like_for_like_comparison_valid": false,
+      "reconciliation_status": "Pending purchased quantities, bulk usage and opening pantry inventory"
     }
   ],
   "legacy_unassigned_count": 0,

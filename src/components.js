@@ -251,6 +251,31 @@ function IngList({ingredients}) {
   );
 }
  
+function RecipeTiming({recipe}) {
+  const T = getT(useDark());
+  const {workingMinutes, totalMinutes, advancePrep} = recipe.timing || {};
+  if (!Number.isInteger(workingMinutes) || !Number.isInteger(totalMinutes) ||
+      workingMinutes < 0 || totalMinutes < workingMinutes) return null;
+
+  const duration = minutes => {
+    if (minutes < 60) return minutes + " min";
+    const remainder = minutes % 60;
+    return Math.floor(minutes / 60) + " hr" + (remainder ? " " + remainder + " min" : "");
+  };
+  return (
+    <div style={{margin:"8px 0 12px",fontSize:14,color:T.text,lineHeight:1.5}}>
+      <div style={{display:"flex",flexWrap:"wrap",gap:"2px 18px"}}>
+        <span>Working <strong>{duration(workingMinutes)}</strong></span>
+        <span>Total <strong>{duration(totalMinutes)}</strong></span>
+        {recipe.batchDays && <span>For {recipe.batchDays} portions</span>}
+      </div>
+      {advancePrep && <div style={{marginTop:6,padding:"6px 10px",borderLeft:"3px solid "+T.gold,background:T.goldSoft}}>
+        <strong>Plan ahead</strong> · {advancePrep}
+      </div>}
+    </div>
+  );
+}
+
 function MealHeading({photo,children}) {
   if (!photo) return <>{children}</>;
   const tile=photo.tile;
@@ -296,6 +321,7 @@ function MealCard({meal,personLabel,personColor,forceOpen}) {
         {(meal.day||meal.days)&&<div style={{fontSize:10,color:accentColor,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{meal.day||meal.days}{personLabel?` · ${personLabel}`:""}</div>}
         <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}>{meal.name}</div>
       </MealHeading>
+      <RecipeTiming recipe={meal}/>
       {meal.macros&&<MacroRow macros={meal.macros}/>}
       {meal.macrosNote&&<div style={{fontSize:11,color:T.textLight,marginBottom:6,fontFamily:"'DM Mono',monospace"}}>{meal.macrosNote}</div>}
       {meal.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:10,fontStyle:"italic"}}>{meal.note}</div>}
@@ -325,6 +351,7 @@ function DinnerCard({dinner,week}) {
         <div style={{fontSize:10,color:T.textLight,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{dinner.day}</div>
         <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:6}}>{dinner.name}</div>
       </MealHeading>
+      <RecipeTiming recipe={dinner}/>
       {dinner.tzatzikiRef&&<div style={{fontSize:11,background:T.greenSoft,border:`1px solid ${T.green}22`,borderRadius:8,padding:"6px 10px",marginBottom:8,color:T.green,fontFamily:"'DM Mono',monospace"}}>🥣 {(dinner.sauceLabel||"Tzatziki")} night — see recipe card in the Recipes tab</div>}
       {dinner.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:10,fontStyle:"italic"}}>{dinner.note}</div>}
       <div className="dinner-portions" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12}}>
@@ -407,6 +434,7 @@ function LunchSection({lunch,label,labelColor,personColor}) {
         <div style={{fontSize:10,color:labelColor,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{label} · Batch Prep</div>
         <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}>{lunch.name}</div>
       </MealHeading>
+      <RecipeTiming recipe={lunch}/>
       {lunch.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:8,fontStyle:"italic"}}>{lunch.note}</div>}
       <MacroRow macros={lunch.macros}/>
       <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>

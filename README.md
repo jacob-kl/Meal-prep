@@ -21,6 +21,19 @@ Open [offline.html](offline.html) directly, or run `npm start` from the reposito
 
 ## Update a week
 
+When generating a weekly menu, include `timing` on every recipe, including desserts, full batches, shared meals, choice options and snacks. Keep copies consistent. Skip unplanned slots. Older weeks can omit timing.
+
+```json
+"timing": {
+  "workingMinutes": 20,
+  "totalMinutes": 195,
+  "advancePrep": "Bake early and chill at least 2 hours."
+}
+```
+
+Estimate whole minutes for the listed yield. Working time counts hands-on tasks. Total time includes that work plus preheating, cooking, resting, cooling and chilling, counting overlapping steps once. Assume thawed ingredients. Include an `advancePrep` note whenever significant lead time is needed, including overnight thawing, and say when to start. Omit the note for ordinary preparation. Test coverage and check that total minutes are at least working minutes.
+
+
 1. Add `weeks/YYYY-Www/week.json` and update the registry and active week in [src/theme.js](src/theme.js).
 2. Add a week test under `tests/` using the `.test.js` suffix. If adding an app module, register it in load order in [scripts/build.js](scripts/build.js).
 3. Refresh the cache versions in [index.html](index.html) when the bundle or stylesheet changes.

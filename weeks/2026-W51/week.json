@@ -834,7 +834,12 @@
               "sweet": 0.5
             }
           },
-          "netCarbs": true
+          "netCarbs": true,
+          "timing": {
+            "workingMinutes": 20,
+            "totalMinutes": 195,
+            "advancePrep": "Bake the night before or early in the day. Chill at least 2 hours before topping with pecans."
+          }
         }
       ]
     },

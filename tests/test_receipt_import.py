@@ -61,3 +61,15 @@ class ReceiptImport(unittest.TestCase):
         self.assertFalse(row['like_for_like_comparison_valid'])
         self.assertNotIn('above_estimate_high_pct', row)
         self.assertNotIn('inside_estimate_range', row)
+
+
+class Week52Receipt(unittest.TestCase):
+    def test_canonical_copies(self):
+        copies = []
+        for name in ('grocery-prices', 'preferences'):
+            receipts = json.loads((ROOT / 'data' / f'{name}.json').read_text())['receipts']
+            matches = [r for r in receipts if r['id'] == '2026-W52-albertsons-receipt-01']
+            self.assertEqual(len(matches), 1, name)
+            self.assertEqual(matches[0]['checkout_paid'], 169.68)
+            copies.append(matches[0])
+        self.assertEqual(*copies)
