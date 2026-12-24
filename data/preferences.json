@@ -890,6 +890,42 @@
       "tags": [],
       "source": "App feedback",
       "updated_at": "2026-12-23T01:35:45.442Z"
+    },
+    {
+      "id": "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
+      "week": "2026-W52",
+      "meal_key": "dinner_Tuesday · December 22_Oregano turkey kofta, roasted zucchini & lemon-feta crema",
+      "meal": "Oregano turkey kofta, roasted zucchini & lemon-feta crema",
+      "rater": "Jake",
+      "rating": 2,
+      "notes": "I hated the kofta. It was awful. The zucchini and sauce was okay though",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-24T00:45:07.475Z"
+    },
+    {
+      "id": "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
+      "week": "2026-W52",
+      "meal_key": "dinner_Wednesday · December 23_Golden cod with lemon-caper cream & roasted green beans",
+      "meal": "Golden cod with lemon-caper cream & roasted green beans",
+      "rater": "Jake",
+      "rating": 10,
+      "notes": "Absolutely perfect. Loved the cod, the capers. Lemony flavor, crispy green beans. Perfect all around",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-24T03:32:19.282Z"
+    },
+    {
+      "id": "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
+      "week": "2026-W52",
+      "meal_key": "lunch_Jake_Hatch chile pork bowls with crispy bacon & roasted cabbage",
+      "meal": "Hatch chile pork bowls with crispy bacon & roasted cabbage",
+      "rater": "Jake",
+      "rating": 9,
+      "notes": "Absolutely love it. Found some frozen Bueno green chile instead, and reheated with a few tablespoons of heavy cream",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-24T00:46:50.250Z"
     }
   ],
   "receipts": [
