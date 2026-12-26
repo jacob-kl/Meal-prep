@@ -926,6 +926,18 @@
       "tags": [],
       "source": "App feedback",
       "updated_at": "2026-12-24T00:46:50.250Z"
+    },
+    {
+      "id": "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake",
+      "week": "2026-W52",
+      "meal_key": "dinner_Thursday · December 24_Christmas Eve sirloin, parsley pan cream & cheddar cauliflower mash",
+      "meal": "Christmas Eve sirloin, parsley pan cream & cheddar cauliflower mash",
+      "rater": "Jake",
+      "rating": 8,
+      "notes": "",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-26T18:45:33.800Z"
     }
   ],
   "receipts": [

@@ -46261,6 +46261,12 @@
       "recipe_id": "2026-W52:w52-jake-lunch",
       "status": "matched_exact",
       "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake",
+      "recipe_id": "2026-W52:w52-d4",
+      "status": "matched_exact",
+      "candidates": []
     }
   ]
 }
