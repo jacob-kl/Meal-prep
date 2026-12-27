@@ -8,6 +8,7 @@ const files = ['theme','recipePhotos','mealChoices','Preferences','servings','Se
 const footerArt = 'data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/shire-walk.webp'),'base64');
 const source = 'const TABLE_GUIDE=globalThis.MEAL_PLAN_DATA?.guide||'+JSON.stringify(require('./market-data.cjs')())+';\n'+
   'const fetch=(...args)=>globalThis.ShireMobile?globalThis.ShireMobile.request(...args):globalThis.fetch(...args);\n'+
+  'const BOOK_RECIPES=globalThis.MEAL_PLAN_DATA?.recipeBook||'+JSON.stringify(require('./recipe-book.cjs'))+';\n'+
   'const SHIRE_FOOTER_ART='+JSON.stringify(footerArt)+';\n'+
   files.map(name=>fs.readFileSync(path.join(root,'src',name+'.js'),'utf8')).join('\n;\n');
 const transformed = ts.transpileModule(source,{fileName:'meal-app.jsx',compilerOptions:{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.None},reportDiagnostics:true});

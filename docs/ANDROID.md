@@ -29,11 +29,11 @@ The command creates a menu pack and a small revision file under the ignored `syn
 
 The phone and website use the same application source under `src/`. The mobile boot code supplies the active week, offline photos, nutrition, grocery guide and a platform-specific transport. The existing browser and offline builds remain available. A future iOS client can reuse the planner and menu format with a separate native host.
 
-The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.1 has code 1. Increase the code for each subsequent release.
+The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.2 has code 2. Increase the code for each subsequent release.
 
 ```sh
 npm install --no-package-lock
-VERSION_CODE=2 npm run android
+VERSION_CODE=3 npm run android
 npm test
 npm run test:python
 npm install --prefix mobile/qa --no-package-lock --ignore-scripts

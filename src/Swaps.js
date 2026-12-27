@@ -11,6 +11,8 @@ const alternateFoods={
   loin:['Pork loin','Pork loin, raw',453.59,'1 lb',4.50],
   salmon:['Atlantic salmon (raw)','Atlantic salmon, raw',453.59,'1 lb fillet',12],
   ribeye:['Ribeye steak (raw, lean and fat)','Boneless ribeye, raw',453.59,'1 lb steak',17],
+  // Week 46 pack estimate. Nutrition already allows for the bone in the raw weight.
+  lamb:['Lamb shoulder chops (raw, bone-in)','Bone-in lamb shoulder chops',680.39,'1.5 lb pack',14],
   chicken:['Chicken thighs (boneless, skinless)','Boneless skinless thighs',453.59,'1 lb',4.75],
   groundchicken:['Plain ground chicken (raw)','Plain ground chicken',453.59,'1 lb tray',7],
   turkey:['Ground turkey 93/7','Ground turkey, 93% lean',453.59,'1 lb tray',8],
@@ -73,16 +75,26 @@ function swapChoices(meal) {
     const lemon=type==='lemon', original=lemon?(has('salmon')?'salmon':'cod'):'steak';
     const origSide=has('broccoli')?'broccoli':'beans';
     const otherSide=origSide==='beans'?'broccoli':'beans';
-    for(const meat of (lemon?[original,...(original==='cod'?['salmon']:[]),'ribeye']:[original,'ribeye'])){
+    for(const meat of (lemon?[original,...(original==='cod'?['salmon']:[]),'ribeye']:[original,'ribeye','lamb'])){
       for(const veg of [origSide,otherSide]){
         const changes=[];
         if(meat!==original)changes.push([original,meat]);
         if(veg!==origSide)changes.push([origSide,veg]);
-        const title={cod:'Cod',salmon:'Salmon',steak:'Sirloin',ribeye:'Ribeye'}[meat];
+        const title={cod:'Cod',salmon:'Salmon',steak:'Sirloin',ribeye:'Ribeye',lamb:'Bone-in lamb shoulder chops'}[meat];
         const steak=meat==='steak'||meat==='ribeye',side=veg==='broccoli'?'broccoli':'green beans';
         const label=[meat!==original?title:'',veg!==origSide?side:''].filter(Boolean).join(' + ');
         const vegetable='Heat oven to 425°F. Dry the '+side+' and '+(veg==='broccoli'?'cut into small florets. ':'trim the ends. ')+
           'Toss with oil on {sheets}. Roast '+(veg==='broccoli'?'18–22':'16–20')+' minutes, turning halfway.';
+        if(meat==='lamb'){
+          const plating='Carve the meat off the bones and slice across the grain. '+split('lamb','the '+side+' and Dijon pan jus');
+          add(changes,label,title+' with Dijon pan jus & roasted '+side,[
+            vegetable+' Dissolve {bouillon} cube in {water} ml hot water.',
+            'Pat {lamb} g raw bone-in lamb shoulder chops dry. Pepper both sides and brown in a hot skillet without crowding. Lower the heat and baste with half the butter.',
+            'Cook to 145°F in the thickest part, checking away from the bone. Rest at least 3 minutes.',
+            'Pour off excess fat, keeping the browned bits. Soften the garlic for 30 seconds. Add bouillon, scrape the pan and reduce by half. Stir in Dijon and cream. Simmer until the sauce coats a spoon, then whisk in the remaining butter off heat.'],
+            plating,plating,24,42);
+          continue;
+        }
         let steps;
         if(lemon&&steak)steps=[vegetable,
           'Mix almond flour and Parmesan with half the melted butter. Spread thinly on parchment and bake 5–8 minutes until golden. Break into crumbs over the roasted '+side+'.',

@@ -114,7 +114,10 @@ test('checked cod remains available for carryover after eating out and never ret
 test('package search finds the non-additive savings frontier and honors guest changes and checked purchases',()=>{
   const current=home();
   const result=ctx.searchBaskets(current,200);
-  assert.equal(result.count,1536);assert.equal(result.best,207.16);assert.equal(result.cut,false);
+  // Six Dijon combinations now include lamb with either of the two sides.
+  const combinations=all(current.current).reduce((n,m)=>n*(1+(m.swap?.options.length||0)),1);
+  assert.equal(combinations,2304);
+  assert.equal(result.count,combinations);assert.equal(result.best,207.16);assert.equal(result.cut,false);
   assert.equal(result.chosen.length,7);
   assert.equal(result.alternatives.find(x=>x.options.length===3).total,211.66);
   for(const cap of [200,210,215,225,235]){

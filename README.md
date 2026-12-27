@@ -67,6 +67,10 @@ For repeatable menu generation, use the repository-local `$weekly-meal-planning`
 
 See [grocery prices](docs/GROCERY-PRICES.md), [shared feedback](docs/PREFERENCES.md), [preference analysis](docs/PREFERENCES-V2.md) and the [flavor profile](docs/Meal-Flavor-Profile.md). Run commands from the repository root. The scheduled workflow updates feedback and reports under `data/`. Run `python3 scripts/analyze_preferences.py` to regenerate reports locally.
 
+## Saved snacks
+
+Use [data/recipe-book.json](data/recipe-book.json) for unscheduled, no-cook snacks. Enter full-batch gram weights, matching nutrition keys and the number of equal portions. The build calculates portion weight and macros from the package labels in [data/nutrition.json](data/nutrition.json). These cards are searchable in Recipe Book and can be starred. They add nothing to the shopping list or daily nutrition until explicitly planned. The phone menu pack includes the saved recipes.
+
 ## Recipe photos
 
 Check [the shared library](assets/recipes/) before creating a thumbnail. Repeated dish names inherit an existing photo automatically, including Laine’s choices. For a renamed dish with the same appearance, add an alias in [recipePhotos.js](src/recipePhotos.js) or reference the existing file directly. An explicit photo takes priority.

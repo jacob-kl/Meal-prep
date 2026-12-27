@@ -30,7 +30,7 @@ test('phone release carries the approved active week, nutrition and local photos
   assert.equal(menu.weeks.at(-1).id,current);
   assert.deepEqual(menu.weeks.at(-1),JSON.parse(read('weeks/'+current+'/week.json')));
   assert.deepEqual(menu.nutrition,JSON.parse(read('data/nutrition.json')));
-  assert.deepEqual(Object.keys(menu).sort(),['active','guide','nutrition','photos','schema','weeks']);
+  assert.deepEqual(Object.keys(menu).sort(),['active','guide','nutrition','photos','recipeBook','schema','weeks']);
   assert.equal(createHash('sha256').update(JSON.stringify(menu)).digest('hex'),revision);
   assert.ok(Object.values(menu.photos).length>0);
   for(const url of Object.values(menu.photos))assert.match(url,/^data:image\/webp;base64,UklGR/);

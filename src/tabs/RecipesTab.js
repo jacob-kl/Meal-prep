@@ -1,13 +1,14 @@
 // ── Recipes ───────────────────────────────────────────────────────────
-const THEME_ORDER = ["Chicken","Turkey","Beef","Pork","Fish","Shrimp","Eggs","Paneer","Beans","Pasta","Vegetarian"];
-const THEME_COLOR = (T)=>({Chicken:T.gold,Turkey:T.gold,Beef:T.accent,Pork:T.accent,Fish:T.blue,Shrimp:T.blue,Eggs:T.gold,Paneer:T.green,Beans:T.green,Pasta:T.gold,Vegetarian:T.green});
+const THEME_ORDER = ["Chicken","Turkey","Beef","Lamb","Pork","Fish","Shrimp","Eggs","Paneer","Beans","Pasta","Vegetarian"];
+const THEME_COLOR = (T)=>({Chicken:T.gold,Turkey:T.gold,Beef:T.accent,Lamb:T.gold,Pork:T.accent,Fish:T.blue,Shrimp:T.blue,Eggs:T.gold,Paneer:T.green,Beans:T.green,Pasta:T.gold,Vegetarian:T.green});
 function detectThemes(r){
   const hay=(r.name+" "+(r.obj.ingredients||[]).map(i=>(i.item||"")+" "+(i.nutritionKey||"")).join(" ")).toLowerCase();
-  const meatRe=/chicken|beef|steak|flank|sirloin|pork|tenderloin|turkey|cod|salmon|tuna|sardine|\bfish\b|shrimp|prawn/;
+  const meatRe=/chicken|beef|lamb|steak|flank|sirloin|pork|tenderloin|turkey|cod|salmon|tuna|sardine|\bfish\b|shrimp|prawn/;
   const t=[];
   if(/chicken/.test(hay))t.push("Chicken");
   if(/turkey/.test(hay))t.push("Turkey");
   if(/beef|steak|flank|sirloin/.test(hay))t.push("Beef");
+  if(/\blamb\b/.test(hay))t.push("Lamb");
   if(/pork|tenderloin/.test(hay))t.push("Pork");
   if(/cod|salmon|tuna|sardine|\bfish\b/.test(hay))t.push("Fish");
   if(/shrimp|prawn/.test(hay))t.push("Shrimp");
@@ -64,7 +65,11 @@ function RecipesTab({allWeeks}) {
       note("Sauce",w.tzatziki);
       extraRecipeEntries(w).forEach(([category, recipe]) => note(category, recipe));
     });
+    // A saved snack can be cooked without being assigned to a week. If it
+    // later appears in a menu, retain the dated version and its history.
+    for(const recipe of BOOK_RECIPES)add(recipe.recipeCategory,recipe);
     return Object.values(byKey).map(r=>{
+      if(!r.weeks.length)return {...r,themes:detectThemes(r)};
       const gap=Math.round((today-times.get(r.weeks[0]))/604800000);
       return {...r,lastId:weeksByLabel.get(r.weeks[0]),weeksAgo:Number.isFinite(gap)?gap:ordered.findIndex(w=>w.label===r.weeks[0]),themes:detectThemes(r)};
     });
@@ -147,7 +152,7 @@ function RecipesTab({allWeeks}) {
             {r.themes.filter(t=>t!=="Vegetarian"||r.themes.length===1).slice(0,3).map(th=>(
               <span key={th} style={{fontSize:9,letterSpacing:"0.06em",textTransform:"uppercase",fontFamily:"'DM Mono',monospace",color:(tc[th]||T.textLight),opacity:0.85}}>{th}</span>
             ))}
-            <span style={{fontSize:10,color:T.textLight,fontFamily:"'DM Mono',monospace",marginLeft:"auto"}}>{r.weeks.length>1?`${r.weeks.length} weeks`:r.weeks[0]}</span>
+            <span style={{fontSize:10,color:T.textLight,fontFamily:"'DM Mono',monospace",marginLeft:"auto"}}>{r.weeks.length>1?`${r.weeks.length} weeks`:r.weeks[0]||"Saved recipe"}</span>
           </div>
           {filter&&<p className="taste-reason">{r.reasons.join(' · ')}</p>}
           {filter&&r.variant&&<p className="muted">{r.variant}</p>}

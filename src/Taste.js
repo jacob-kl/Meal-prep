@@ -94,7 +94,7 @@ function tasteFeatures(r){
   const ingredients=(r.obj.ingredients||[]).map(i=>i.itemName||i.item||'').filter(t=>!/(broth|stock|bouillon)/i.test(t));
   const text=fbNorm([r.name,...ingredients].join(' '));
   const tags=['lemon','caper','dijon','ginger','sesame','chile','chipotle','mushroom','cabbage','parmesan',
-    'roasted','skillet','chowder','soup','grilled','shrimp','salmon','cod','pork','chicken','turkey','steak','beef'];
+    'roasted','skillet','chowder','soup','grilled','shrimp','salmon','cod','pork','chicken','turkey','steak','beef','lamb'];
   return tags.filter(t=>new RegExp('\\b'+t+'s?\\b').test(text));
 }
 function rankDishes(recipes,rows,ratings,person){

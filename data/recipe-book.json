@@ -1,0 +1,29 @@
+[
+  {
+    "id": "oikos-cheesecake-yogurt",
+    "name": "Cheesecake Greek yogurt cups",
+    "recipeCategory": "Snack",
+    "yieldCount": 5,
+    "timing": {"workingMinutes": 3, "totalMinutes": 13},
+    "ingredients": [
+      {
+        "foodKey": "oikosproplain",
+        "nutritionKey": "Oikos Pro plain yogurt (25 g protein per 170 g)",
+        "item": "Oikos Pro plain Greek yogurt — 1 full 32 oz tub (907 g)",
+        "quantity": 907, "unit": "g"
+      },
+      {
+        "foodKey": "cheesecakepudding",
+        "nutritionKey": "Jell-O Zero Sugar Cheesecake instant pudding mix (dry)",
+        "item": "Jell-O Zero Sugar Cheesecake instant pudding mix — 1 dry packet (28 g)",
+        "quantity": 28, "unit": "g"
+      }
+    ],
+    "note": "The sugar-free pudding mix adds 4 g of carbs per portion. Use the dry mix straight from the packet and skip the milk.",
+    "steps": [
+      "Empty the whole tub into a mixing bowl. Stir the yogurt until smooth.",
+      "Sprinkle in the dry cheesecake pudding mix a little at a time, whisking as you go. Scrape the sides and bottom to work out any lumps.",
+      "Divide into five equal cups and refrigerate for 10 minutes to thicken. Keep chilled."
+    ]
+  }
+]

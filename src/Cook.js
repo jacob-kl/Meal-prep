@@ -12,7 +12,7 @@ function recipeTimers(step){
 }
 const kitchenAliases={loin:'loin|pork|medallions',beans:'green beans|beans',cauli:'cauliflower',cc:'cream cheese',
   choc:'chocolate|ganache',parm:'parmesan',flour:'almond flour|flour',pepper:'peppers?',radish:'radishes|radish',
-  sweet:'sweetener|monk fruit',steak:'steak|sirloin',zuc:'zucchini|boats',oil:'oil',egg:'eggs?|yolks?|whites?',
+  sweet:'sweetener|monk fruit',steak:'steak|sirloin',lamb:'lamb|chops?',zuc:'zucchini|boats',oil:'oil',egg:'eggs?|yolks?|whites?',
   pecan:'pecans?|nuts',chicken:'chicken|thighs',cod:'cod|fish',salmon:'salmon|fish',groundchicken:'chicken',poblano:'poblanos?'};
 function ingredientsAtStep(meal,text){
   return meal.ingredients.filter(i=>{

@@ -30,7 +30,7 @@ function makeMenu() {
   if (weeks.at(-1)?.id !== active || new Set(weeks.map(w=>w.id)).size !== weeks.length)
     throw Error('Active week missing or duplicated');
   // Feedback and receipt images stay with the household service, outside the APK.
-  const menu = {schema:1,active,weeks,photos,nutrition:JSON.parse(read('data/nutrition.json')),guide:require('./market-data.cjs')()};
+  const menu = {schema:1,active,weeks,photos,recipeBook:require('./recipe-book.cjs'),nutrition:JSON.parse(read('data/nutrition.json')),guide:require('./market-data.cjs')()};
   const revision = crypto.createHash('sha256').update(JSON.stringify(menu)).digest('hex');
   return {revision,menu};
 }

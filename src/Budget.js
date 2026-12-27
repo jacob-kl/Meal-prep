@@ -84,7 +84,7 @@ function searchBaskets(home,target){
 function budgetImpact(week){
   const meals=calendarMeals(week).filter(m=>!m.unplanned);
   const proteins=new Set(meals.flatMap(m=>m.ingredients.filter(i=>
-    ['chicken','groundchicken','loin','turkey','cod','shrimp','salmon','ribeye','steak','sausage'].includes(i.foodKey)).map(i=>i.foodKey)));
+    ['chicken','groundchicken','loin','turkey','cod','shrimp','salmon','ribeye','steak','lamb','sausage'].includes(i.foodKey)).map(i=>i.foodKey)));
   let spare=0;
   for(const i of week.shoppingItems){
     const s=i.packSpec;

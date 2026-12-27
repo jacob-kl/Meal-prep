@@ -113,3 +113,43 @@ test('switch salmon to ribeye, update target and restore default without drift',
   const ideas=ctx.cheaperSwaps({current:first,raw,portions:{},rows:{},db});
   assert.ok(ideas.length>0&&ideas.every(i=>i.saving>0));
 });
+
+test('Dijon sirloin can be swapped for raw bone-in lamb shoulder and restored',{skip:!raw},()=>{
+  const base=menu(),steak=base.dinners.find(m=>m.date==='2026-12-31');
+  const row=ctx.cardChoice(steak,'lamb'), choice={[row.id]:row};
+  assert.ok(steak.swap.options.some(o=>o.id==='lamb-broccoli'));
+  const week=menu(choice),lamb=plate(week,steak.id);
+  assert.equal(lamb.swap.selected,'lamb');
+  assert.match(lamb.name,/Bone-in lamb shoulder chops.*Dijon.*green beans/);
+  assert.match(lamb.steps.join(' '),/418 g raw bone-in.*145°F.*away from the bone.*Rest at least 3 minutes/);
+  assert.doesNotMatch(lamb.steps.join(' ')+lamb.serving.instructions,/steak|sirloin|ribeye|weigh/i);
+  assert.match(lamb.serving.instructions,/off the bones.*3 equal pieces of lamb.*Laine 2/);
+  assert.ok(!week.shoppingItems.some(i=>i.id==='steak'));
+  assert.equal(week.shoppingItems.find(i=>i.id==='lamb').recipeQuantity,418);
+  near(lamb.jake.cal,steak.jake.cal,1);
+  near(lamb.jake.protein-steak.jake.protein,-25.344);
+  near(ctx.dayProtein(week,lamb).protein-ctx.dayProtein(base,steak).protein,-25.344);
+  const party=menu(choice,{[steak.guestPlan.key]:{count:2}});
+  near(party.shoppingItems.find(i=>i.id==='lamb').recipeQuantity,418*2.2);
+  assert.match(plate(party,lamb.id).serving.instructions,/both guests.*off the bones/);
+  const restore=ctx.cardChoice(lamb,'');
+  assert.equal(JSON.stringify(menu({[restore.id]:restore})),JSON.stringify(base));
+});
+
+test('five cheesecake yogurt snacks use the entire tub and packet, without a grocery or menu entry',()=>{
+  const snack=require('../scripts/recipe-book.cjs').find(r=>r.id==='oikos-cheesecake-yogurt');
+  assert.equal(snack.recipeCategory,'Snack');
+  assert.equal(snack.yieldCount,5);
+  assert.equal(snack.portionGrams,187);
+  near(snack.macros.cal,(907/170*160+4*25)/5);
+  near(snack.macros.protein,907/170*25/5);
+  near(snack.macros.fat,907/170*3.5/5);
+  near(snack.macros.carbs,(907/170*6+4*5)/5);
+  near(snack.macros.totalCarbs,snack.macros.carbs);
+  assert.ok(snack.macros.netCarbs);
+  assert.ok(snack.steps.length&&snack.timing.totalMinutes>=snack.timing.workingMinutes);
+  assert.ok(!JSON.stringify(raw).includes(snack.id));
+  for(const ing of snack.ingredients)assert.ok(!menu().shoppingItems.some(i=>i.id===ing.foodKey));
+  assert.ok(read('assets/app.bundle.js').includes(snack.name));
+  assert.ok(read('offline.html').includes(snack.name));
+});

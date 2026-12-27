@@ -3961,5 +3961,38 @@
     "fiber": 0,
     "source": "USDA SR Legacy reference 23202 / FoodData Central 173393: boneless rib eye, lip-on, lean and fat, choice, raw. Representative estimate; package label and actual trimming take priority.",
     "source_url": "https://fdc.nal.usda.gov/food-details/173393/nutrients"
+  },
+  "Oikos Pro plain yogurt (25 g protein per 170 g)": {
+    "serving_qty": 170,
+    "serving_unit": "g",
+    "serving": "170 g (3/4 cup) from a 907 g tub",
+    "cal": 160,
+    "protein": 25,
+    "carbs": 6,
+    "fiber": 0,
+    "fat": 3.5,
+    "sugars": 4,
+    "micros": {
+      "sodium": 60,
+      "calcium": 270,
+      "potassium": 260,
+      "vitamin_b12": 1.5
+    },
+    "source": "Oikos Pro plain 32 oz container label supplied by Jake."
+  },
+  "Jell-O Zero Sugar Cheesecake instant pudding mix (dry)": {
+    "serving_qty": 7,
+    "serving_unit": "g",
+    "serving": "7 g dry (1/4 of a 28 g packet)",
+    "cal": 25,
+    "protein": 0,
+    "carbs": 5,
+    "fiber": 0,
+    "fat": 0,
+    "sugars": 0,
+    "micros": {
+      "sodium": 290
+    },
+    "source": "Jell-O Zero Sugar Cheesecake box supplied by Jake, as packaged without milk."
   }
 }
