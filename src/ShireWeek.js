@@ -39,7 +39,7 @@ function ChoiceCard({meal,slot,selected,onChoose}) {
     {meal.guestPlan&&<TableTools meal={meal}/>}<MealRating mealKey={'choice_'+meal.id} mealName={meal.name}/>
   </article>;
 }
-function HobbitMenu({week,onWeekend}) {
+function HobbitMenu({week,onWeekend,weeklyTab}) {
   const [day,setDay] = useState((week.laineChoiceDays||[0,1,2,3,4])[0]);
   const [sample,setSample] = useState(false);
   const {picks,save,temporary} = useWeekPicks(week);
@@ -54,7 +54,7 @@ function HobbitMenu({week,onWeekend}) {
       return <section key={slot.id} aria-label={slot.label+' options'} className="choice-slot"><div className="slot-heading"><h3>{slot.label}</h3><span>{options.length} choices</span></div><p className="muted">{slot.description}</p>
         {options.map(o=><ChoiceCard key={o.id} meal={o} slot={slot} selected={picks[day]?.[slot.id]===o.id} onChoose={()=>save(assignWeekPick(week,picks,day,slot.id,o.id))}/>)}</section>;
     })}</div>
-    <div className="shire-note"><strong>Supper:</strong> {week.dinners[day].name}{(week.dinners[day].desserts||[]).map(d=>' + '+d.name).join('')}. See the Supper tab for serving portions.</div>
+    <div className="shire-note"><strong>Supper:</strong> {week.dinners[day].name}{(week.dinners[day].desserts||[]).map(d=>' + '+d.name).join('')}. See {weeklyTab} for serving portions.</div>
     <button className="shire-button" onClick={()=>setSample(!sample)} aria-expanded={sample}>View sample rotation</button>
     {sample&&<div className="table-scroll"><table className="shire-table"><thead><tr><th>Day</th>{week.laineChoices.map(s=><th key={s.id}>{s.label}</th>)}</tr></thead><tbody>{week.samplePicks.map((row,i)=><tr key={i}><th>{week.plannedDays[week.laineChoiceDays?.[i]??i]}</th>{week.laineChoices.map(s=><td key={s.id}>{row[s.id]} · {choiceOption(week,row[s.id]).name}</td>)}</tr>)}</tbody></table><p className="muted">Viewing this example does not select meals for you.</p></div>}
     <p className="muted">On weekends, Laine has Breakfast, Luncheon and Supper, with room left for unplanned snacks. {week.sharedDayNote || (week.unplannedSupperDays?.length?"Friday is breakfast and luncheon at home, then the gym party.":"Fridays off follow the same shared-meal pattern.")}</p><button className="shire-button" onClick={onWeekend}>See the weekend table</button>
@@ -73,22 +73,93 @@ function ShireLunch({lunch}) {
     <label className="portion-select">Display ingredients for <select aria-label="Lunch portions" value={count} onChange={e=>setCount(Number(e.target.value))}>{[1,2,3,4].map(n=><option key={n} value={n}>{n} portion{n===1?'':'s'}</option>)}</select></label>
     <p className="muted">Nutrition is per container. The shopping list covers the {lunch.batchDays} planned portions.</p></>}<ShireRecipeDetails meal={meal}/>{lunch.guestPlan&&<TableTools meal={lunch} packed/>}<MealRating mealKey={'lunch_Jake_'+lunch.name} mealName={lunch.name}/></article>;
 }
+// A dinner follows its calendar date, even after a swap. The device's date
+// can differ from UTC or from the menu being shopped for next week.
+function supperDate(now=new Date()){
+  const two=n=>String(n).padStart(2,'0');
+  return now.getFullYear()+'-'+two(now.getMonth()+1)+'-'+two(now.getDate());
+}
+function useSupperDate(){
+  const [today,setToday]=useState(()=>supperDate());
+  useEffect(()=>{
+    let timer;
+    function refresh(){
+      clearTimeout(timer);
+      const now=new Date();
+      setToday(supperDate(now));
+      const midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+      timer=setTimeout(refresh,midnight-now+50);
+    }
+    refresh();
+    window.addEventListener('focus',refresh);
+    document.addEventListener('visibilitychange',refresh);
+    return ()=>{
+      clearTimeout(timer);
+      window.removeEventListener('focus',refresh);
+      document.removeEventListener('visibilitychange',refresh);
+    };
+  },[]);
+  return today;
+}
+function supperForDate(week,home,today){
+  const matches=w=>w.dayDates?.includes(today)||w.dinners?.some(d=>d.date===today);
+  const source=matches(week)?week:home.sourceWeeks?.find(matches);
+  if(!source)return null;
+  // When a new menu arrives early, retain any household changes to tonight's
+  // recipe. Never apply the upcoming menu's shopping or swap controls to it.
+  const menu=source===week||!source.guestServingVersion?source:
+    projectMenu(source,home.portions,home.rows,home.db);
+  const dinner=menu.dinners.find((d,i)=>(d.date||menu.dayDates?.[i])===today);
+  return dinner?{menu,dinner}:null;
+}
+function SupperCards({week,dinner,readOnlyPlan=false}){
+  return <>{[dinner,...(dinner.desserts||[])].map(meal=>
+    <DinnerCard key={meal.id} dinner={meal} week={week} readOnlyPlan={readOnlyPlan}/>
+  )}</>;
+}
+function TonightsSupper({week,onWeek}){
+  const home=useContext(HouseholdContext);
+  const today=useSupperDate();
+  const current=supperForDate(week,home,today);
+  const label=date=>new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  if(!current)return <ShireNote>
+    <p>No supper is listed for {label(today)}.</p>
+    <button className="quiet-button" onClick={onWeek}>View the full supper menu</button>
+  </ShireNote>;
+  const {menu,dinner}=current;
+  const otherWeek=menu.id!==week.id;
+  return <FeedbackWeekContext.Provider value={menu.id}>
+    {otherWeek&&<ShireNote>Tonight’s dinner is on the previous menu. <button className="quiet-button" onClick={onWeek}>
+      View the week starting {label(week.dayDates[0])}</button></ShireNote>}
+    <SupperCards key={today} week={menu} dinner={dinner} readOnlyPlan={otherWeek}/>
+  </FeedbackWeekContext.Provider>;
+}
 function ShireWeekView({week}) {
   const [tab,setTab] = useState(0);
-  const tabs=['Supper',week.sharedDayNote?'At home':'Weekend','Jake','Laine','Prep'];
-  return <div className="shire-week"><TabBar tabs={tabs} active={tab} setActive={setTab}/>
-    {tab===0&&week.guestServingVersion&&<NextJourney week={week}/>}
-    {tab===0&&<><ShireHeading eyebrow={week.dateRange} title="At the Shire table.">{week.subtitle}</ShireHeading>{week.dinners.map(d=><React.Fragment key={d.id}><DinnerCard dinner={d} week={week}/>{(d.desserts||[]).map(m=><DinnerCard key={m.id} dinner={m} week={week}/>)}</React.Fragment>)}<details className="choice-card"><summary>Flavor notes for future menus</summary><p>{week.feedbackNote}</p></details></>}
-    {tab===1&&<><ShireHeading eyebrow="Shared days at home" title={week.sharedDayNote?"At home together.":"The weekend table."}>{!week.guestServingVersion&&"Each soup is one luncheon for two, for that day only. "}{week.sharedDayNote || ("Saturday and Sunday’s three meals total about 1,200 calories, leaving roughly 300 for snacks against the 1,500-calorie planning reference. "+(week.unplannedSupperDays?.length?"Friday breakfast and lunch are planned; the gym party is not.":""))}</ShireHeading>{(week.laineSharedDays||[5,6]).map(day=><section key={day}><h3 className="weekend-heading">{week.plannedDays[day]} · {new Date(week.dayDates[day]+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})}</h3>{week.weekendMeals.filter(m=>m.date?m.date===week.dayDates[day]:m.day.startsWith(week.plannedDays[day])).map(m=><DinnerCard key={m.id} dinner={m} week={week}/>)}{(week.weekendMiniMeals||[]).map(m=><MealCard key={day+m.id} meal={{...m,day:week.plannedDays[day]+' · '+(m.id.includes('second')?'Second Breakfast':'Afternoon Tea')}} personLabel="Laine 🍑"/>)}<ShireNote>{week.dinners[day].unplanned?"Gym party; no planned supper.":<>Supper is {week.dinners[day].name}. See the Supper tab for the recipe.</>}</ShireNote></section>)}</>}
-    {tab===2&&<><ShireHeading eyebrow="Jake 🍆" title={week.guestServingVersion?"Lunches for the road.":`${week.jakeLunch.batchDays===3?"Three":"Four"} lunches for the road.`}>{week.lunchScheduleNote || `${week.jakeLunchDays.map(i=>week.plannedDays[i]).join(", ")}. Thursday is team lunch; no container is assigned.`}</ShireHeading>{week.jakeLunch?<ShireLunch lunch={week.jakeLunch}/>:week.calendar&&<TableTools packed/>}{(week.jakePlannedExtras||[]).map(m=><MealCard key={m.id} meal={m} personLabel="Jake 🍆"/>)}<>{week.jakeSnacks?.length>0&&<><h3 className="weekend-heading">Optional shake</h3>{week.jakeSnacks.map(m=><MealCard key={m.id} meal={m} personLabel="Jake 🍆"/>)}</>}</><ShireNote>{week.guestServingVersion||week.unplannedDays?.length?week.nutritionNote:<>The planned food totals 1,750–1,850 calories {week.unplannedSupperDays?.length?"on non-party days":"each day"}. Shakes and discretionary snacks are outside that plan. Thursday includes a 750-calorie team-luncheon allowance. {week.unplannedSupperDays?.length?"Friday’s party calories and macros are unknown.":""}</>}</ShireNote></>}
-    {tab===3&&(week.laineLeftoverDays?.length && !week.laineChoices.length
+  const active=week.id===CURRENT_WEEK_ID;
+  const homeTab=week.sharedDayNote?'At home':'Weekend';
+  const weeklyTab=active?'The Journey Ahead':'Supper';
+  const tabs=[...(active?['Supper']:[]),weeklyTab,homeTab,'Jake','Laine','Prep'];
+  const view=tabs[tab];
+  const openHome=()=>setTab(tabs.indexOf(homeTab));
+  return <div className="shire-week"><TabBar tabs={tabs} active={tab} setActive={setTab} weekly={active}/>
+    {active&&view==='Supper'&&<TonightsSupper week={week} onWeek={()=>setTab(tabs.indexOf(weeklyTab))}/>}
+    {view===weeklyTab&&<>
+      <ShireHeading eyebrow={week.dateRange} title={active?'This week’s suppers.':'At the Shire table.'}>{week.subtitle}</ShireHeading>
+      {active&&week.guestServingVersion&&<NextJourney week={week}/>}
+      {week.dinners.map(d=><SupperCards key={d.id} dinner={d} week={week} readOnlyPlan={!active}/>)}
+      <details className="choice-card"><summary>Flavor notes for future menus</summary><p>{week.feedbackNote}</p></details>
+    </>}
+    {view===homeTab&&<><ShireHeading eyebrow="Shared days at home" title={week.sharedDayNote?"At home together.":"The weekend table."}>{!week.guestServingVersion&&"Each soup is one luncheon for two, for that day only. "}{week.sharedDayNote || ("Saturday and Sunday’s three meals total about 1,200 calories, leaving roughly 300 for snacks against the 1,500-calorie planning reference. "+(week.unplannedSupperDays?.length?"Friday breakfast and lunch are planned; the gym party is not.":""))}</ShireHeading>{(week.laineSharedDays||[5,6]).map(day=><section key={day}><h3 className="weekend-heading">{week.plannedDays[day]} · {new Date(week.dayDates[day]+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})}</h3>{week.weekendMeals.filter(m=>m.date?m.date===week.dayDates[day]:m.day.startsWith(week.plannedDays[day])).map(m=><DinnerCard key={m.id} dinner={m} week={week}/>)}{(week.weekendMiniMeals||[]).map(m=><MealCard key={day+m.id} meal={{...m,day:week.plannedDays[day]+' · '+(m.id.includes('second')?'Second Breakfast':'Afternoon Tea')}} personLabel="Laine 🍑"/>)}<ShireNote>{week.dinners[day].unplanned?<>Supper · {week.dinners[day].name}</>:<>Supper is {week.dinners[day].name}. See {weeklyTab} for the recipe.</>}</ShireNote></section>)}</>}
+    {view==='Jake'&&<><ShireHeading eyebrow="Jake 🍆" title={week.guestServingVersion?"Lunches for the road.":`${week.jakeLunch.batchDays===3?"Three":"Four"} lunches for the road.`}>{week.lunchScheduleNote || `${week.jakeLunchDays.map(i=>week.plannedDays[i]).join(", ")}. Thursday is team lunch; no container is assigned.`}</ShireHeading>{week.jakeLunch?<ShireLunch lunch={week.jakeLunch}/>:week.calendar&&<TableTools packed/>}{(week.jakePlannedExtras||[]).map(m=><MealCard key={m.id} meal={m} personLabel="Jake 🍆"/>)}<>{week.jakeSnacks?.length>0&&<><h3 className="weekend-heading">Optional shake</h3>{week.jakeSnacks.map(m=><MealCard key={m.id} meal={m} personLabel="Jake 🍆"/>)}</>}</><ShireNote>{week.guestServingVersion||week.unplannedDays?.length?week.nutritionNote:<>The planned food totals 1,750–1,850 calories {week.unplannedSupperDays?.length?"on non-party days":"each day"}. Shakes and discretionary snacks are outside that plan. Thursday includes a 750-calorie team-luncheon allowance. {week.unplannedSupperDays?.length?"Friday’s party calories and macros are unknown.":""}</>}</ShireNote></>}
+    {view==='Laine'&&(week.laineLeftoverDays?.length && !week.laineChoices.length
       ? <section>
           <ShireHeading eyebrow="Laine 🍑" title="Leftovers for the workdays">{week.laineDaytimeNote}</ShireHeading>
-          <ShireNote>Shared breakfasts and fresh soup lunches resume on {week.plannedDays[week.laineSharedDays[0]]}. All suppers are on the Supper tab.</ShireNote>
-          <button className="shire-button" onClick={()=>setTab(1)}>See meals at home</button>
+          <ShireNote>Shared breakfasts and fresh soup lunches resume on {week.plannedDays[week.laineSharedDays[0]]}. Find the full supper menu in {weeklyTab}.</ShireNote>
+          <button className="shire-button" onClick={openHome}>See meals at home</button>
         </section>
-      : <HobbitMenu week={week} onWeekend={()=>setTab(1)}/>)}
-    {tab===4&&<><ShireHeading eyebrow="Before the week begins" title="A little preparation.">{week.guestServingVersion?(week.jakeLunch?"Prepare the work lunches first. Make each soup on its own day.":"Make each soup on its own day."):week.unplannedDays?.length?"Prepare the three workdays first; make the shared holiday and weekend meals fresh.":"Sunday handles the early week; Wednesday refreshes Laine’s later meals. Packing and storage stay in this section."}</ShireHeading><article className="choice-card"><Steps items={week.prepPlan}/></article><ShireNote>All meat amounts are raw. Ground chicken and turkey: 165°F. Ground pork and beef: 160°F. Whole pork: 145°F and 3 minutes’ rest. Fish: 145°F. Reheated meals: 165°F.</ShireNote></>}
+      : <HobbitMenu week={week} weeklyTab={weeklyTab} onWeekend={openHome}/>)}
+    {view==='Prep'&&<><ShireHeading eyebrow="Before the week begins" title="A little preparation.">{week.guestServingVersion?(week.jakeLunch?"Prepare the work lunches first. Make each soup on its own day.":"Make each soup on its own day."):week.unplannedDays?.length?"Prepare the three workdays first; make the shared holiday and weekend meals fresh.":"Sunday handles the early week; Wednesday refreshes Laine’s later meals. Packing and storage stay in this section."}</ShireHeading><article className="choice-card"><Steps items={week.prepPlan}/></article><ShireNote>All meat amounts are raw. Ground chicken and turkey: 165°F. Ground pork and beef: 160°F. Whole pork: 145°F and 3 minutes’ rest. Fish: 145°F. Reheated meals: 165°F.</ShireNote></>}
   </div>;
 }
 function ShireNutrition({week}) {

@@ -40,9 +40,15 @@ Jake’s daily target defaults to 203 g. Choose Jake in Meal feedback, then edit
 
 For future menus assign a compatible swapStyle to a recipe only after checking ingredients, original method, equipment, timing, serving instructions and supporting pack estimates. The current methods are pepper, lemon, ginger, dijon, caper, poblano, thyme and grits. See src/Swaps.js for the exact recipes. The lemon method supports cod, salmon and ribeye with Parmesan almond topping and either broccoli or green beans. The thyme method supports both ground turkey and ground chicken. A new combination needs a specific tested cooking method, a matched nutrition key, and a pack estimate. Use the same IDs in daily meal records and recipe cards. Preserve the week’s budget for the original choices. Reuse a template only with the ingredients it calls for. When copying a dish into a future week update any dated prep references and test those changes.
 
+## Supper and The Journey Ahead
+
+**Supper** follows the device’s local date and shows that evening’s meal and any dessert. It updates at midnight and when the page returns to the foreground. If the new menu is published early, tonight’s dinner still comes from the matching dated menu. Its ratings belong to that week. The active shopping week stays unchanged.
+
+**The Journey Ahead** shows all seven suppers in the active menu from Monday through Sunday, including dessert and any changes of plan. Past Journeys keeps a full week under Supper.
+
 ## The Next Journey
 
-Open **The Shire → Supper → The Next Journey**. Use arrows or a future date to select a Monday–Sunday week. Known calendar exceptions appear separately. Each cook can read both sets of saved requests, but only edits their own. A draft remains on the device until **Save week**. If the same author edits a saved form from another device, the open draft offers a conflict choice.
+Open **The Shire → The Journey Ahead → The Next Journey**. Use arrows or a future date to select a Monday–Sunday week. Known calendar exceptions appear separately. Each cook can read both sets of saved requests, but only edits their own. A draft remains on the device until **Save week**. If the same author edits a saved form from another device, the open draft offers a conflict choice.
 
 Working Friday, other days off, Thursday team lunch, visitor count with first and last meal, ingredients to use or avoid, dishes, occasions, budget changes and notes are all optional. Enter a visit spanning Sunday as one request for each week. Future planning requests do not change the current schedule or shopping list. The planner reads requests for the target week from the private review export. Reconcile conflicting requests before finalizing a draft. Keep personal notes out of the public feedback feed.
 

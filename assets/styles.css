@@ -12,6 +12,15 @@ button { font-family:'Barlow',sans-serif; cursor:pointer; }
 @keyframes fillRise { from{height:0} to{height:var(--fh)} }
 .main-tabs { scrollbar-width:none; -ms-overflow-style:none; }
 .main-tabs::-webkit-scrollbar { display:none; }
+.supper-tabs {grid-template-columns:repeat(6,minmax(0,1fr))}
+.supper-tabs button {text-wrap:balance;line-height:1.25;overflow-wrap:anywhere}
+.supper-tabs button>span {height:20px;align-items:center}
+@media(max-width:790px){
+  .supper-tabs {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:340px){
+  .supper-tabs {grid-template-columns:1fr 1.25fr 1fr}
+}
 
 /* The Shire table: parchment, forest green and warm brass. */
 body {font-family:system-ui,-apple-system,'Segoe UI',sans-serif;}

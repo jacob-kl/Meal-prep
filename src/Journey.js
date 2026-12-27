@@ -94,7 +94,7 @@ function NextJourney({week}){
   const long=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
   const note=typeof TABLE_GUIDE==='undefined'?null:TABLE_GUIDE.exceptions[target.id]?.notes;
   return <details className="choice-card next-journey">
-    <summary>The Next Journey</summary>
+    <summary>The Next Journey <span className="muted">· Plan a future week</span></summary>
     <div className="journey-body">
       <div className="field-row"><button className="shire-button" disabled={target.first<=first} aria-label="Previous week" onClick={()=>choose(shiftDay(target.first,-7))}>‹</button>
         <strong>{long(target.first)} – {long(target.last)}</strong>

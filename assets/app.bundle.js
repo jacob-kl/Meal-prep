@@ -18444,7 +18444,9 @@ function NextJourney({ week }) {
     const long = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
     const note = typeof TABLE_GUIDE === 'undefined' ? null : TABLE_GUIDE.exceptions[target.id]?.notes;
     return React.createElement("details", { className: "choice-card next-journey" },
-        React.createElement("summary", null, "The Next Journey"),
+        React.createElement("summary", null,
+            "The Next Journey ",
+            React.createElement("span", { className: "muted" }, "\u00B7 Plan a future week")),
         React.createElement("div", { className: "journey-body" },
             React.createElement("div", { className: "field-row" },
                 React.createElement("button", { className: "shire-button", disabled: target.first <= first, "aria-label": "Previous week", onClick: () => choose(shiftDay(target.first, -7)) }, "\u2039"),
@@ -20563,7 +20565,7 @@ function ServingSection({ serving }) {
             `Approximate share of the finished batch · Jake ${legacyShare(jakePercent)} · Laine ${legacyShare(100 - jakePercent)}`)),
         React.createElement("div", null, instructions)));
 }
-function DinnerCard({ dinner, week }) {
+function DinnerCard({ dinner, week, readOnlyPlan = false }) {
     const dark = useDark();
     const T = getT(dark);
     const [showIng, setShowIng] = useState(false);
@@ -20575,7 +20577,7 @@ function DinnerCard({ dinner, week }) {
             React.createElement("div", { style: { fontSize: 10, color: T.textLight } }, dinner.day),
             React.createElement("h3", null, dinner.name),
             React.createElement("p", null, dinner.note),
-            dinner.slotId && React.createElement(React.Fragment, null,
+            !readOnlyPlan && dinner.slotId && React.createElement(React.Fragment, null,
                 React.createElement("p", { className: "muted" },
                     "In place of ",
                     dinner.heldName),
@@ -20590,8 +20592,8 @@ function DinnerCard({ dinner, week }) {
             "Moved from ",
             dinner.movedFrom),
         React.createElement(RecipeTiming, { recipe: dinner }),
-        dinner.guestPlan && React.createElement(ServingControl, { meal: dinner }),
-        dinner.swap && React.createElement(SwapPanel, { meal: dinner }),
+        !readOnlyPlan && dinner.guestPlan && React.createElement(ServingControl, { meal: dinner }),
+        !readOnlyPlan && dinner.swap && React.createElement(SwapPanel, { meal: dinner }),
         dinner.tzatzikiRef && React.createElement("div", { style: { fontSize: 11, background: T.greenSoft, border: `1px solid ${T.green}22`, borderRadius: 8, padding: "6px 10px", marginBottom: 8, color: T.green, fontFamily: "'DM Mono',monospace" } },
             "\uD83E\uDD63 ",
             (dinner.sauceLabel || "Tzatziki"),
@@ -20611,7 +20613,7 @@ function DinnerCard({ dinner, week }) {
             (hasGroupedSteps || Boolean(dinner.steps?.length)) && React.createElement("button", { onClick: () => setShowSteps(!showSteps), "aria-expanded": showSteps, style: { background: showSteps ? T.accentSoft : T.tag, border: `1px solid ${T.tagBorder}`, borderRadius: 20, padding: "4px 12px", fontSize: 11, color: T.textMid } },
                 showSteps ? "▲" : "▼",
                 " Steps")),
-        dinner.guestPlan && React.createElement(TableTools, { meal: dinner, calendar: true }),
+        !readOnlyPlan && dinner.guestPlan && React.createElement(TableTools, { meal: dinner, calendar: true }),
         showIng && React.createElement("div", { style: { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${T.divider}` } },
             React.createElement(SectionLabel, null, dinner.yieldCount ? "Ingredients for " + dinner.yieldCount : dinner.serving ? "Ingredients for two" : "Ingredients"),
             React.createElement(IngList, { ingredients: dinner.ingredients, combined: Boolean(dinner.serving) })),
@@ -20624,6 +20626,13 @@ function DinnerCard({ dinner, week }) {
 // ── Tab Bar ───────────────────────────────────────────────────────────
 const ICONS = {
     Supper: () => React.createElement("span", { "aria-hidden": "true", style: { fontSize: 17 } }, "\uD83C\uDF7D\uFE0F"),
+    "The Journey Ahead": () => React.createElement("svg", { width: "20", height: "18", viewBox: "0 0 26 23", "aria-hidden": "true", fill: "none", strokeLinecap: "round", strokeLinejoin: "round" },
+        React.createElement("path", { d: "M2 5 9 2l8 3 7-3v16l-7 3-8-3-7 3Z", fill: "#f7e9be", stroke: "#806238", strokeWidth: "1.4" }),
+        React.createElement("path", { d: "M9 2v16l8 3V5Z", fill: "#dfc998" }),
+        React.createElement("path", { d: "M9 2v16m8-13v16", stroke: "#927545", strokeWidth: ".85" }),
+        React.createElement("path", { d: "M5 16c0-8 5-8 8-4s5 2 7-2", stroke: "#356040", strokeWidth: "1.8", strokeDasharray: "1.9 2.6" }),
+        React.createElement("circle", { cx: "5", cy: "16", r: "1.6", fill: "#356040" }),
+        React.createElement("path", { d: "m19 6 3 3m0-3-3 3", stroke: "#a7402a", strokeWidth: "1.85" })),
     Prep: () => React.createElement("span", { "aria-hidden": "true", style: { fontSize: 17 } }, "\uD83C\uDF3F"),
     "At home": () => React.createElement("svg", { width: "17", height: "17", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" },
         React.createElement("path", { d: "M2 13 12 5l10 8M5 11v10h14V11M9 21v-5a3 3 0 0 1 6 0v5M16 8V6h3v4.5" }),
@@ -20652,13 +20661,13 @@ const ICONS = {
         React.createElement("circle", { cx: "12", cy: "12", r: "6" }),
         React.createElement("circle", { cx: "12", cy: "12", r: "2" })),
 };
-function TabBar({ tabs, active, setActive }) {
+function TabBar({ tabs, active, setActive, weekly = false }) {
     const T = getT(useDark());
     const iconColors = { Dinners: T.accent, "At home": T.green, Weekend: T.blue, Breakfasts: T.gold, Snacks: T.green };
-    return (React.createElement("div", { style: { display: "flex", gap: 3, flexWrap: "wrap", background: T.tag, border: `1px solid ${T.border}`, borderRadius: 14, padding: 4, marginBottom: 24 } }, tabs.map((t, i) => {
+    return (React.createElement("div", { className: weekly ? 'supper-tabs' : undefined, style: { display: weekly ? "grid" : "flex", gap: 3, flexWrap: "wrap", background: T.tag, border: `1px solid ${T.border}`, borderRadius: 14, padding: 4, marginBottom: 24 } }, tabs.map((t, i) => {
         const Icon = ICONS[t];
         const isA = active === i;
-        return (React.createElement("button", { key: t, onClick: () => setActive(i), style: { flex: 1, minWidth: 72, padding: "8px 6px", background: isA ? T.card : "none", border: `1px solid ${isA ? T.border : "transparent"}`, borderRadius: 10, color: isA ? T.text : T.textLight, fontSize: 10, letterSpacing: "0.04em", textTransform: "uppercase", fontFamily: "'DM Mono',monospace", transition: "all 0.15s", display: "flex", flexDirection: "column", alignItems: "center", gap: 4 } },
+        return (React.createElement("button", { key: t, "aria-pressed": isA, onClick: () => setActive(i), style: { flex: 1, minWidth: weekly ? 0 : 72, padding: "8px 6px", background: isA ? T.card : "none", border: `1px solid ${isA ? T.border : "transparent"}`, borderRadius: 10, color: isA ? T.text : T.textLight, fontSize: 10, letterSpacing: "0.04em", textTransform: "uppercase", fontFamily: "'DM Mono',monospace", transition: "all 0.15s", display: "flex", flexDirection: "column", alignItems: "center", gap: 4 } },
             Icon && React.createElement("span", { style: { display: "flex", color: iconColors[t] } },
                 React.createElement(Icon, null)),
             t));
@@ -21138,7 +21147,7 @@ function ChoiceCard({ meal, slot, selected, onChoose }) {
         meal.guestPlan && React.createElement(TableTools, { meal: meal }),
         React.createElement(MealRating, { mealKey: 'choice_' + meal.id, mealName: meal.name }));
 }
-function HobbitMenu({ week, onWeekend }) {
+function HobbitMenu({ week, onWeekend, weeklyTab }) {
     const [day, setDay] = useState((week.laineChoiceDays || [0, 1, 2, 3, 4])[0]);
     const [sample, setSample] = useState(false);
     const { picks, save, temporary } = useWeekPicks(week);
@@ -21178,7 +21187,9 @@ function HobbitMenu({ week, onWeekend }) {
             " ",
             week.dinners[day].name,
             (week.dinners[day].desserts || []).map(d => ' + ' + d.name).join(''),
-            ". See the Supper tab for serving portions."),
+            ". See ",
+            weeklyTab,
+            " for serving portions."),
         React.createElement("button", { className: "shire-button", onClick: () => setSample(!sample), "aria-expanded": sample }, "View sample rotation"),
         sample && React.createElement("div", { className: "table-scroll" },
             React.createElement("table", { className: "shire-table" },
@@ -21238,21 +21249,90 @@ function ShireLunch({ lunch }) {
         lunch.guestPlan && React.createElement(TableTools, { meal: lunch, packed: true }),
         React.createElement(MealRating, { mealKey: 'lunch_Jake_' + lunch.name, mealName: lunch.name }));
 }
+// A dinner follows its calendar date, even after a swap. The device's date
+// can differ from UTC or from the menu being shopped for next week.
+function supperDate(now = new Date()) {
+    const two = n => String(n).padStart(2, '0');
+    return now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate());
+}
+function useSupperDate() {
+    const [today, setToday] = useState(() => supperDate());
+    useEffect(() => {
+        let timer;
+        function refresh() {
+            clearTimeout(timer);
+            const now = new Date();
+            setToday(supperDate(now));
+            const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+            timer = setTimeout(refresh, midnight - now + 50);
+        }
+        refresh();
+        window.addEventListener('focus', refresh);
+        document.addEventListener('visibilitychange', refresh);
+        return () => {
+            clearTimeout(timer);
+            window.removeEventListener('focus', refresh);
+            document.removeEventListener('visibilitychange', refresh);
+        };
+    }, []);
+    return today;
+}
+function supperForDate(week, home, today) {
+    const matches = w => w.dayDates?.includes(today) || w.dinners?.some(d => d.date === today);
+    const source = matches(week) ? week : home.sourceWeeks?.find(matches);
+    if (!source)
+        return null;
+    // When a new menu arrives early, retain any household changes to tonight's
+    // recipe. Never apply the upcoming menu's shopping or swap controls to it.
+    const menu = source === week || !source.guestServingVersion ? source :
+        projectMenu(source, home.portions, home.rows, home.db);
+    const dinner = menu.dinners.find((d, i) => (d.date || menu.dayDates?.[i]) === today);
+    return dinner ? { menu, dinner } : null;
+}
+function SupperCards({ week, dinner, readOnlyPlan = false }) {
+    return React.createElement(React.Fragment, null, [dinner, ...(dinner.desserts || [])].map(meal => React.createElement(DinnerCard, { key: meal.id, dinner: meal, week: week, readOnlyPlan: readOnlyPlan })));
+}
+function TonightsSupper({ week, onWeek }) {
+    const home = useContext(HouseholdContext);
+    const today = useSupperDate();
+    const current = supperForDate(week, home, today);
+    const label = date => new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    if (!current)
+        return React.createElement(ShireNote, null,
+            React.createElement("p", null,
+                "No supper is listed for ",
+                label(today),
+                "."),
+            React.createElement("button", { className: "quiet-button", onClick: onWeek }, "View the full supper menu"));
+    const { menu, dinner } = current;
+    const otherWeek = menu.id !== week.id;
+    return React.createElement(FeedbackWeekContext.Provider, { value: menu.id },
+        otherWeek && React.createElement(ShireNote, null,
+            "Tonight\u2019s dinner is on the previous menu. ",
+            React.createElement("button", { className: "quiet-button", onClick: onWeek },
+                "View the week starting ",
+                label(week.dayDates[0]))),
+        React.createElement(SupperCards, { key: today, week: menu, dinner: dinner, readOnlyPlan: otherWeek }));
+}
 function ShireWeekView({ week }) {
     const [tab, setTab] = useState(0);
-    const tabs = ['Supper', week.sharedDayNote ? 'At home' : 'Weekend', 'Jake', 'Laine', 'Prep'];
+    const active = week.id === CURRENT_WEEK_ID;
+    const homeTab = week.sharedDayNote ? 'At home' : 'Weekend';
+    const weeklyTab = active ? 'The Journey Ahead' : 'Supper';
+    const tabs = [...(active ? ['Supper'] : []), weeklyTab, homeTab, 'Jake', 'Laine', 'Prep'];
+    const view = tabs[tab];
+    const openHome = () => setTab(tabs.indexOf(homeTab));
     return React.createElement("div", { className: "shire-week" },
-        React.createElement(TabBar, { tabs: tabs, active: tab, setActive: setTab }),
-        tab === 0 && week.guestServingVersion && React.createElement(NextJourney, { week: week }),
-        tab === 0 && React.createElement(React.Fragment, null,
-            React.createElement(ShireHeading, { eyebrow: week.dateRange, title: "At the Shire table." }, week.subtitle),
-            week.dinners.map(d => React.createElement(React.Fragment, { key: d.id },
-                React.createElement(DinnerCard, { dinner: d, week: week }),
-                (d.desserts || []).map(m => React.createElement(DinnerCard, { key: m.id, dinner: m, week: week })))),
+        React.createElement(TabBar, { tabs: tabs, active: tab, setActive: setTab, weekly: active }),
+        active && view === 'Supper' && React.createElement(TonightsSupper, { week: week, onWeek: () => setTab(tabs.indexOf(weeklyTab)) }),
+        view === weeklyTab && React.createElement(React.Fragment, null,
+            React.createElement(ShireHeading, { eyebrow: week.dateRange, title: active ? 'This week’s suppers.' : 'At the Shire table.' }, week.subtitle),
+            active && week.guestServingVersion && React.createElement(NextJourney, { week: week }),
+            week.dinners.map(d => React.createElement(SupperCards, { key: d.id, dinner: d, week: week, readOnlyPlan: !active })),
             React.createElement("details", { className: "choice-card" },
                 React.createElement("summary", null, "Flavor notes for future menus"),
                 React.createElement("p", null, week.feedbackNote))),
-        tab === 1 && React.createElement(React.Fragment, null,
+        view === homeTab && React.createElement(React.Fragment, null,
             React.createElement(ShireHeading, { eyebrow: "Shared days at home", title: week.sharedDayNote ? "At home together." : "The weekend table." },
                 !week.guestServingVersion && "Each soup is one luncheon for two, for that day only. ",
                 week.sharedDayNote || ("Saturday and Sunday’s three meals total about 1,200 calories, leaving roughly 300 for snacks against the 1,500-calorie planning reference. " + (week.unplannedSupperDays?.length ? "Friday breakfast and lunch are planned; the gym party is not." : ""))),
@@ -21263,11 +21343,15 @@ function ShireWeekView({ week }) {
                     new Date(week.dayDates[day] + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })),
                 week.weekendMeals.filter(m => m.date ? m.date === week.dayDates[day] : m.day.startsWith(week.plannedDays[day])).map(m => React.createElement(DinnerCard, { key: m.id, dinner: m, week: week })),
                 (week.weekendMiniMeals || []).map(m => React.createElement(MealCard, { key: day + m.id, meal: { ...m, day: week.plannedDays[day] + ' · ' + (m.id.includes('second') ? 'Second Breakfast' : 'Afternoon Tea') }, personLabel: "Laine \uD83C\uDF51" })),
-                React.createElement(ShireNote, null, week.dinners[day].unplanned ? "Gym party; no planned supper." : React.createElement(React.Fragment, null,
+                React.createElement(ShireNote, null, week.dinners[day].unplanned ? React.createElement(React.Fragment, null,
+                    "Supper \u00B7 ",
+                    week.dinners[day].name) : React.createElement(React.Fragment, null,
                     "Supper is ",
                     week.dinners[day].name,
-                    ". See the Supper tab for the recipe."))))),
-        tab === 2 && React.createElement(React.Fragment, null,
+                    ". See ",
+                    weeklyTab,
+                    " for the recipe."))))),
+        view === 'Jake' && React.createElement(React.Fragment, null,
             React.createElement(ShireHeading, { eyebrow: "Jake \uD83C\uDF46", title: week.guestServingVersion ? "Lunches for the road." : `${week.jakeLunch.batchDays === 3 ? "Three" : "Four"} lunches for the road.` }, week.lunchScheduleNote || `${week.jakeLunchDays.map(i => week.plannedDays[i]).join(", ")}. Thursday is team lunch; no container is assigned.`),
             week.jakeLunch ? React.createElement(ShireLunch, { lunch: week.jakeLunch }) : week.calendar && React.createElement(TableTools, { packed: true }),
             (week.jakePlannedExtras || []).map(m => React.createElement(MealCard, { key: m.id, meal: m, personLabel: "Jake \uD83C\uDF46" })),
@@ -21279,16 +21363,18 @@ function ShireWeekView({ week }) {
                 week.unplannedSupperDays?.length ? "on non-party days" : "each day",
                 ". Shakes and discretionary snacks are outside that plan. Thursday includes a 750-calorie team-luncheon allowance. ",
                 week.unplannedSupperDays?.length ? "Friday’s party calories and macros are unknown." : ""))),
-        tab === 3 && (week.laineLeftoverDays?.length && !week.laineChoices.length
+        view === 'Laine' && (week.laineLeftoverDays?.length && !week.laineChoices.length
             ? React.createElement("section", null,
                 React.createElement(ShireHeading, { eyebrow: "Laine \uD83C\uDF51", title: "Leftovers for the workdays" }, week.laineDaytimeNote),
                 React.createElement(ShireNote, null,
                     "Shared breakfasts and fresh soup lunches resume on ",
                     week.plannedDays[week.laineSharedDays[0]],
-                    ". All suppers are on the Supper tab."),
-                React.createElement("button", { className: "shire-button", onClick: () => setTab(1) }, "See meals at home"))
-            : React.createElement(HobbitMenu, { week: week, onWeekend: () => setTab(1) })),
-        tab === 4 && React.createElement(React.Fragment, null,
+                    ". Find the full supper menu in ",
+                    weeklyTab,
+                    "."),
+                React.createElement("button", { className: "shire-button", onClick: openHome }, "See meals at home"))
+            : React.createElement(HobbitMenu, { week: week, weeklyTab: weeklyTab, onWeekend: openHome })),
+        view === 'Prep' && React.createElement(React.Fragment, null,
             React.createElement(ShireHeading, { eyebrow: "Before the week begins", title: "A little preparation." }, week.guestServingVersion ? (week.jakeLunch ? "Prepare the work lunches first. Make each soup on its own day." : "Make each soup on its own day.") : week.unplannedDays?.length ? "Prepare the three workdays first; make the shared holiday and weekend meals fresh." : "Sunday handles the early week; Wednesday refreshes Laine’s later meals. Packing and storage stay in this section."),
             React.createElement("article", { className: "choice-card" },
                 React.createElement(Steps, { items: week.prepPlan })),

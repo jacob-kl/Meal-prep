@@ -379,14 +379,14 @@ function ServingSection({serving}) {
   );
 }
 
-function DinnerCard({dinner,week}) {
+function DinnerCard({dinner,week,readOnlyPlan=false}) {
   const dark = useDark();
   const T = getT(dark);
   const [showIng,setShowIng]=useState(false);
   const [showSteps,setShowSteps]=useState(false);
   const hasGroupedSteps=Boolean(dinner.stepSections?.length);
   const mealKey="dinner_"+(dinner.day||"")+"_"+(dinner.name||"");
-  if(dinner.unplanned)return <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}><div style={{fontSize:10,color:T.textLight}}>{dinner.day}</div><h3>{dinner.name}</h3><p>{dinner.note}</p>{dinner.slotId&&<><p className="muted">In place of {dinner.heldName}</p><TableTools meal={dinner} calendar/></>}</div>;
+  if(dinner.unplanned)return <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}><div style={{fontSize:10,color:T.textLight}}>{dinner.day}</div><h3>{dinner.name}</h3><p>{dinner.note}</p>{!readOnlyPlan&&dinner.slotId&&<><p className="muted">In place of {dinner.heldName}</p><TableTools meal={dinner} calendar/></>}</div>;
   return (
     <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}>
       <MealHeading photo={dinner.photo}>
@@ -395,8 +395,8 @@ function DinnerCard({dinner,week}) {
       </MealHeading>
       {dinner.movedFrom&&<p className="muted">Moved from {dinner.movedFrom}</p>}
       <RecipeTiming recipe={dinner}/>
-      {dinner.guestPlan&&<ServingControl meal={dinner}/>}
-      {dinner.swap&&<SwapPanel meal={dinner}/>}
+      {!readOnlyPlan&&dinner.guestPlan&&<ServingControl meal={dinner}/>}
+      {!readOnlyPlan&&dinner.swap&&<SwapPanel meal={dinner}/>}
       {dinner.tzatzikiRef&&<div style={{fontSize:11,background:T.greenSoft,border:`1px solid ${T.green}22`,borderRadius:8,padding:"6px 10px",marginBottom:8,color:T.green,fontFamily:"'DM Mono',monospace"}}>🥣 {(dinner.sauceLabel||"Tzatziki")} night — see recipe card in the Recipes tab</div>}
       {dinner.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:10,fontStyle:"italic"}}>{dinner.note}</div>}
       <div className="dinner-portions" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12}}>
@@ -415,7 +415,7 @@ function DinnerCard({dinner,week}) {
         {dinner.ingredients&&<button onClick={()=>setShowIng(!showIng)} style={{background:showIng?T.goldSoft:T.tag,border:`1px solid ${T.tagBorder}`,borderRadius:20,padding:"4px 12px",fontSize:11,color:T.textMid}}>{showIng?"▲":"▼"} Ingredients</button>}
         {(hasGroupedSteps||Boolean(dinner.steps?.length))&&<button onClick={()=>setShowSteps(!showSteps)} aria-expanded={showSteps} style={{background:showSteps?T.accentSoft:T.tag,border:`1px solid ${T.tagBorder}`,borderRadius:20,padding:"4px 12px",fontSize:11,color:T.textMid}}>{showSteps?"▲":"▼"} Steps</button>}
       </div>
-      {dinner.guestPlan&&<TableTools meal={dinner} calendar/>}
+      {!readOnlyPlan&&dinner.guestPlan&&<TableTools meal={dinner} calendar/>}
       {showIng&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>{dinner.yieldCount ? "Ingredients for "+dinner.yieldCount : dinner.serving ? "Ingredients for two" : "Ingredients"}</SectionLabel><IngList ingredients={dinner.ingredients} combined={Boolean(dinner.serving)}/></div>}
       {showSteps&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Method</SectionLabel>
         {hasGroupedSteps?<GroupedSteps sections={dinner.stepSections}/>:<Steps items={dinner.steps}/>}
@@ -429,6 +429,14 @@ function DinnerCard({dinner,week}) {
 // ── Tab Bar ───────────────────────────────────────────────────────────
 const ICONS = {
   Supper: ()=><span aria-hidden="true" style={{fontSize:17}}>🍽️</span>,
+  "The Journey Ahead": ()=><svg width="20" height="18" viewBox="0 0 26 23" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 5 9 2l8 3 7-3v16l-7 3-8-3-7 3Z" fill="#f7e9be" stroke="#806238" strokeWidth="1.4"/>
+    <path d="M9 2v16l8 3V5Z" fill="#dfc998"/>
+    <path d="M9 2v16m8-13v16" stroke="#927545" strokeWidth=".85"/>
+    <path d="M5 16c0-8 5-8 8-4s5 2 7-2" stroke="#356040" strokeWidth="1.8" strokeDasharray="1.9 2.6"/>
+    <circle cx="5" cy="16" r="1.6" fill="#356040"/>
+    <path d="m19 6 3 3m0-3-3 3" stroke="#a7402a" strokeWidth="1.85"/>
+  </svg>,
   Prep: ()=><span aria-hidden="true" style={{fontSize:17}}>🌿</span>,
   "At home": ()=><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M2 13 12 5l10 8M5 11v10h14V11M9 21v-5a3 3 0 0 1 6 0v5M16 8V6h3v4.5"/>
@@ -443,13 +451,13 @@ const ICONS = {
   Shopping:   ()=><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>,
   Nutrition:  ()=><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>,
 };
-function TabBar({tabs,active,setActive}) {
+function TabBar({tabs,active,setActive,weekly=false}) {
   const T = getT(useDark());
   const iconColors={Dinners:T.accent,"At home":T.green,Weekend:T.blue,Breakfasts:T.gold,Snacks:T.green};
   return (
-    <div style={{display:"flex",gap:3,flexWrap:"wrap",background:T.tag,border:`1px solid ${T.border}`,borderRadius:14,padding:4,marginBottom:24}}>
+    <div className={weekly?'supper-tabs':undefined} style={{display:weekly?"grid":"flex",gap:3,flexWrap:"wrap",background:T.tag,border:`1px solid ${T.border}`,borderRadius:14,padding:4,marginBottom:24}}>
       {tabs.map((t,i)=>{const Icon=ICONS[t];const isA=active===i;return(
-        <button key={t} onClick={()=>setActive(i)} style={{flex:1,minWidth:72,padding:"8px 6px",background:isA?T.card:"none",border:`1px solid ${isA?T.border:"transparent"}`,borderRadius:10,color:isA?T.text:T.textLight,fontSize:10,letterSpacing:"0.04em",textTransform:"uppercase",fontFamily:"'DM Mono',monospace",transition:"all 0.15s",display:"flex",flexDirection:"column",alignItems:"center",gap:4}}>
+        <button key={t} aria-pressed={isA} onClick={()=>setActive(i)} style={{flex:1,minWidth:weekly?0:72,padding:"8px 6px",background:isA?T.card:"none",border:`1px solid ${isA?T.border:"transparent"}`,borderRadius:10,color:isA?T.text:T.textLight,fontSize:10,letterSpacing:"0.04em",textTransform:"uppercase",fontFamily:"'DM Mono',monospace",transition:"all 0.15s",display:"flex",flexDirection:"column",alignItems:"center",gap:4}}>
           {Icon&&<span style={{display:"flex",color:iconColors[t]}}><Icon/></span>}{t}
         </button>
       );})}
