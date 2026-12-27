@@ -26,8 +26,9 @@ const WEEK_REGISTRY = [
   { id:"2026-W50", label:"Week of December 7, 2026" },
   { id:"2026-W51", label:"Week of December 14, 2026" },
   { id:"2026-W52", label:"Week of December 21, 2026" },
+  { id:"2026-W53", label:"Dec 28, 2026 – Jan 3, 2027" },
 ];
-const CURRENT_WEEK_ID = "2026-W52";
+const CURRENT_WEEK_ID = "2026-W53";
 const WATER_GLASSES   = 8;
 const WATER_OZ_EACH   = 16;
 const WATER_TOTAL_OZ  = 128;

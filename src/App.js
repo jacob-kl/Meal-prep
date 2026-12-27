@@ -2,10 +2,15 @@ function App() {
   const [dark,setDark]=useState(()=>{try{const s=localStorage.getItem(DARK_KEY);if(s!=null)return s==="true";}catch{}return window.matchMedia("(prefers-color-scheme: dark)").matches;});
   const T = getT(dark);
   const [mainTab,setMainTab]=useState(0);
-  const [allWeeks,setAllWeeks]=useState([]);
+  const [sourceWeeks,setAllWeeks]=useState([]);
+  const feedback=useContext(FeedbackContext);
+  const portions=useSharedServings(feedback.config);
+  const household=useHousehold(feedback.config,mainTab===1);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState(null);
   const [nutritionDB,setNutritionDB]=useState({});
+  const allWeeks=useMemo(()=>sourceWeeks.map(w=>w.id===CURRENT_WEEK_ID?
+    projectMenu(w,portions.rows,household.rows,nutritionDB):w),[sourceWeeks,portions.rows,household.rows,nutritionDB]);
   const [subs,setSubs]=useState(()=>{try{return JSON.parse(localStorage.getItem("jl_subs")||"{}");}catch{return {};}});
   const setSub=useCallback((k,v)=>setSubs(p=>{const n={...p};if(v==null)delete n[k];else n[k]=v;localStorage.setItem("jl_subs",JSON.stringify(n));return n;}),[]);
   const [openKey,setOpenKey]=useState(null);
@@ -48,7 +53,8 @@ function App() {
     <DropCtx.Provider value={{openKey,setOpenKey}}>
     <SubsCtx.Provider value={{subs,setSub}}>
     <NutCtx.Provider value={nutritionDB}>
-    <FeedbackProvider>
+    <ServingContext.Provider value={portions}>
+    <HouseholdContext.Provider value={{...household,raw:sourceWeeks.find(w=>w.id===CURRENT_WEEK_ID),current:currentWeek,portions:portions.rows,db:nutritionDB}}>
       <div className="shire-app" style={{minHeight:"100vh",background:"transparent",color:T.text,padding:"40px 20px 80px",transition:"background 0.3s,color 0.3s"}}>
         <div style={{maxWidth:860,margin:"0 auto"}}>
  
@@ -60,7 +66,7 @@ function App() {
                 <h1 style={{fontFamily:"'Lora',serif",fontSize:"clamp(2rem,6vw,3.2rem)",fontWeight:400,lineHeight:1.1,color:T.text}}>
                   Jake <span style={{color:T.gold}}>&amp;</span> <span style={{color:T.accent,fontStyle:"italic"}}>Laine.</span>
                 </h1>
-                {currentWeek&&<div style={{fontSize:11,color:T.textLight,fontFamily:"'DM Mono',monospace",textTransform:"uppercase",letterSpacing:"0.1em",marginTop:10}}>{currentWeek.label}</div>}
+                {currentWeek&&<div style={{fontSize:11,color:T.textLight,fontFamily:"'DM Mono',monospace",textTransform:"uppercase",letterSpacing:"0.1em",marginTop:10}}>{currentWeek.guestServingVersion ? 'Week of '+new Date(currentWeek.dayDates[0]+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : currentWeek.label}</div>}
               </div>
               <DarkToggle dark={dark} setDark={setDark}/>
             </div>
@@ -68,6 +74,7 @@ function App() {
  
           <WaterTracker/>
           <FeedbackSettings/>
+          {currentWeek?.guestServingVersion&&<VisitingGuests key={currentWeek.id} week={currentWeek}/>}
  
           {/* Nav */}
           <div className="main-tabs" style={{display:"flex",gap:3,background:T.tag,border:`1px solid ${T.border}`,borderRadius:14,padding:4,marginBottom:28,overflowX:"auto"}}>
@@ -90,11 +97,12 @@ function App() {
           </div>
         </div>
       </div>
-    </FeedbackProvider>
+    </HouseholdContext.Provider>
+    </ServingContext.Provider>
     </NutCtx.Provider>
     </SubsCtx.Provider>
     </DropCtx.Provider>
     </DarkCtx.Provider>
   );
 }
-ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+ReactDOM.createRoot(document.getElementById("root")).render(<FeedbackProvider><App/></FeedbackProvider>);

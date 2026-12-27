@@ -11,6 +11,11 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from . import servings
+else:
+    import servings
+
 ROOT = Path(__file__).resolve().parents[1]
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 ARTIFACTS = ("week.json", "menu.pdf", "shopping.pdf")
@@ -79,6 +84,10 @@ def audit(w, db, week_id):
         check(all(type(x) is int and 0 <= x < 7 for x in values)
               and len(set(values)) == len(values), f"Invalid {key}")
         indexes[key] = set(values)
+    leftover_days = set(w.get("laineLeftoverDays", []))
+    check(all(type(i) is int and 0 <= i < 7 for i in leftover_days)
+          and not leftover_days.intersection(indexes["laineChoiceDays"] | indexes["laineSharedDays"] | indexes["unplannedDays"]),
+          "Invalid or overlapping leftover days")
     blank = indexes["unplannedDays"]
     shared = indexes["laineSharedDays"]
     choice = indexes["laineChoiceDays"]
@@ -89,6 +98,9 @@ def audit(w, db, week_id):
     check(len(w["dinners"]) == 7, "Expected seven chronological supper slots")
     for i, dinner in enumerate(w["dinners"][:7]):
         check(dinner.get("date") == dates[i], "Supper date mismatch")
+        if w.get("guestServingVersion"):
+            for dessert in dinner.get("desserts",[]):
+                check(dessert.get("recipeCategory")=="Dessert", f"{DAYS[i]}: mark the dessert for equal portions")
         if i in blank | indexes["unplannedSupperDays"]:
             check(dinner.get("unplanned") and not dinner.get("ingredients") and not dinner.get("desserts"),
                   f"{DAYS[i]} must remain blank")
@@ -113,7 +125,13 @@ def audit(w, db, week_id):
 
     needs = defaultdict(float)
     by_id = {}
+    keys = set()
     for r, mult, _ in recipe_entries(w):
+        if w.get("guestServingVersion"):
+            servings.audit_plan(r,check)
+            key = r["guestPlan"]["key"]
+            check(key not in keys and re.fullmatch(r"\d{4}-W\d{2}/[a-zA-Z0-9_-]{1,100}", key), "Duplicate or invalid serving key")
+            keys.add(key)
         name = r["name"]
         check(r["id"] not in by_id, f"{name}: duplicate recipe id")
         by_id[r["id"]] = r
@@ -140,7 +158,7 @@ def audit(w, db, week_id):
             check(positive(canonical) and positive(display), f"{name}: invalid amount for {key}")
             if not positive(canonical) or not positive(display):
                 continue
-            needs[key] += display * mult
+            needs[key] += display * mult * servings.factor(r)
             batch[key] += display
             n = db.get(i["nutritionKey"])
             if not n or n.get("serving_unit") != i["unit"] or not positive(n.get("serving_qty")):
@@ -185,6 +203,9 @@ def audit(w, db, week_id):
         if key in indexed:
             item = indexed[key]
             check(close(need, item["recipeQuantity"], 1e-5), f"Shopping quantity mismatch: {key}")
+            if w.get("guestServingVersion"):
+                expected=servings.cart_row(key,item["itemName"],item["unit"],need,item["packSpec"],item["uses"])
+                check(item["package"]==expected["package"] and item["allowance"]==expected["allowance"],f"Package mismatch: {key}")
             if item.get("grams") is not None:
                 check(positive(item["grams"]) and close(item["grams"] / 453.59237, item["lbs"], .01),
                       f"Grams/lbs mismatch: {key}")
@@ -197,6 +218,11 @@ def audit(w, db, week_id):
             check(row["date"] == dates[idx], f"{p}: nutrition date mismatch")
             if idx in blank:
                 check(not row["meals"], f"{p}: nutrition present on blank day")
+            if p=="laine" and idx in leftover_days:
+                supper=w["dinners"][idx]
+                expected=[r["id"] for r in [supper]+supper.get("desserts",[]) if not r.get("unplanned")]
+                check(row.get("leftoversExcluded") and row.get("complete") is False and
+                      [m["id"] for m in row["meals"]]==expected, "Leftover days count only planned supper")
             listed = sum(m["macros"]["cal"] for m in row["meals"] if m.get("kind") == "food")
             actual = row.get("plannedCalories")
             if actual is not None:
@@ -216,7 +242,9 @@ def context(week_id, root=ROOT):
     stamp = max((r.get("updated_at") or "" for r in p["feedback"]), default="")
     receipts = p.get("receipts", [])
     last = max((str(r.get("purchase_date") or r.get("date") or "") for r in receipts), default="")
+    exceptions = root / "config/week-exceptions.json"
     return {"week": week_id, "dates": week_dates(week_id), "feedbackRecords": len(p["feedback"]),
+            "schedule": read(exceptions).get(week_id, {}) if exceptions.exists() else {},
             "latestRecordedFeedback": stamp or None, "latestRecordedReceiptDate": last or None,
             "notice": "Local evidence only; this command does not sync or verify current prices.",
             "inputs": ["data/planning-brief.json", "data/preferences.json", "data/nutrition.json",
@@ -317,6 +345,12 @@ def shopping_text(w):
 
 
 def documents(w):
+    if w.get("guestServingVersion"):
+        if __package__:
+            from .table_review import documents as guest_documents
+        else:
+            from table_review import documents as guest_documents
+        return guest_documents(w)
     title = w["label"]
     menu = PREAMBLE + heading(title) + para(w.get("subtitle", ""))
     menu += heading("At a glance")

@@ -8,3 +8,7 @@ ALLOWED_ORIGINS = "https://jacob-kl.github.io,null,http://localhost:8000,http://
 binding = "DB"
 database_name = "shire-meal-feedback"
 database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Daily expiry. Use a separate HOUSEHOLD_REVIEW_CODE secret for local planning.
+[triggers]
+crons = ["13 9 * * *"]

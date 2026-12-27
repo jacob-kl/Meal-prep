@@ -20,6 +20,8 @@ function detectThemes(r){
 }
 function RecipesTab({allWeeks}) {
   const T = getT(useDark());
+  const home=useContext(HouseholdContext);
+  const [favorites,setFavorites]=useState("");
   const [query,setQuery]=useState("");
   const [mealType,setMealType]=useState("All");
   const [themes,setThemes]=useState([]); // selected theme pills (OR-match)
@@ -64,6 +66,7 @@ function RecipesTab({allWeeks}) {
 
   const q=query.trim().toLowerCase();
   const filtered = typeSubset.filter(r=>{
+    if(favorites&&!home.rows[favoriteId(favorites,r.name)]?.starred)return false;
     if(activeThemes.length && !activeThemes.some(t=>r.themes.includes(t))) return false;
     if(!q) return true;
     if(r.name.toLowerCase().includes(q)) return true;
@@ -87,6 +90,12 @@ function RecipesTab({allWeeks}) {
         {query&&<button onClick={()=>setQuery("")} style={{position:"absolute",right:10,top:"50%",transform:"translateY(-50%)",background:T.tag,border:`1px solid ${T.tagBorder}`,borderRadius:14,width:22,height:22,color:T.textMid,fontSize:12,lineHeight:1}}>×</button>}
       </div>
 
+      <div className="button-row favorite-filters" role="group" aria-label="Filter favorites">
+        {['Jake','Laine'].map(p=><button type="button" key={p} aria-pressed={favorites===p}
+          onClick={()=>setFavorites(favorites===p?'':p)}
+          className={'shire-button'+(favorites===p?' selected':'')}>★ {p}’s favorites</button>)}
+        {home.status&&<small role="status">{home.status}</small>}
+      </div>
       {/* Meal-type pills */}
       <div style={{fontSize:9,letterSpacing:"0.1em",textTransform:"uppercase",color:T.textLight,fontFamily:"'DM Mono',monospace",marginBottom:8}}>Meal</div>
       <div style={{display:"flex",gap:7,flexWrap:"wrap",marginBottom:18}}>

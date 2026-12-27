@@ -45,7 +45,7 @@ function choiceOption(week, id) {
 }
 function nutritionForWeekDay(week, person, day, picks, sample=false) {
   const base = week.nutritionDays[person][day];
-  if (base.unplanned || (week.unplannedDays || []).includes(day) || person === 'jake' || (week.laineSharedDays || [5,6]).includes(day) || sample) return {...base,total:sumMealMacros(base.meals)};
+  if (base.leftoversExcluded || base.unplanned || (week.unplannedDays || []).includes(day) || person === 'jake' || (week.laineSharedDays || [5,6]).includes(day) || sample) return {...base,total:sumMealMacros(base.meals)};
   const dinner = week.dinners[day];
   const meals = [{name:dinner.name,macros:dinner.laine}];
   for (const dessert of dinner.desserts || []) meals.push({name:dessert.name,macros:dessert.laine});

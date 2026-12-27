@@ -36,11 +36,12 @@ test('open dinner cards show timing, one method and serving guidance, with legac
       return typeof tag === 'function' ? tag({...props,children}) : children.flat(Infinity).join('');
     }}};
   vm.createContext(context);
-  for (const file of ['mealChoices','components']) {
+  for (const file of ['mealChoices','servings','components']) {
     const source = fs.readFileSync(require.resolve('../src/'+file+'.js'), 'utf8');
     vm.runInContext(ts.transpile(source, {jsx:ts.JsxEmit.React, target:ts.ScriptTarget.ES2020}, file+'.jsx'), context);
   }
   context.MealRating = () => '';
+  context.Favorite = () => '';
   const card = dinner => context.DinnerCard({dinner,week});
   const pork = card(week.dinners[0]);
   assert.match(pork, /Working.*Total.*Ingredients for two.*420 g.*Method.*three equal 140 g chops.*Serving.*Approximate.*Jake two chops and Laine one/);

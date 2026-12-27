@@ -338,9 +338,10 @@ function MealCard({meal,personLabel,personColor,forceOpen}) {
     <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}>
       <MealHeading photo={meal.photo}>
         {(meal.day||meal.days)&&<div style={{fontSize:10,color:accentColor,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{meal.day||meal.days}{personLabel?` · ${personLabel}`:""}</div>}
-        <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}>{meal.name}</div>
+        <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}><Favorite name={meal.name}/>{meal.name}</div>
       </MealHeading>
       <RecipeTiming recipe={meal}/>
+      {meal.guestPlan&&<ServingControl meal={meal}/>}
       {meal.macros&&<MacroRow macros={meal.macros}/>}
       {meal.macrosNote&&<div style={{fontSize:11,color:T.textLight,marginBottom:6,fontFamily:"'DM Mono',monospace"}}>{meal.macrosNote}</div>}
       {meal.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:10,fontStyle:"italic"}}>{meal.note}</div>}
@@ -356,14 +357,23 @@ function MealCard({meal,personLabel,personColor,forceOpen}) {
 }
  
 // ── Dinner Card ───────────────────────────────────────────────────────
+function legacyShare(percent) {
+  if(!Number.isInteger(percent)) {
+    for(let d=2;d<=8;d++){
+      const n=Math.round(percent*d/100);
+      if(n>0 && n<d && Math.abs(percent-100*n/d)<0.051)return n+'/'+d;
+    }
+  }
+  return servingNumber(percent)+'%';
+}
 function ServingSection({serving}) {
   const T = getT(useDark());
   const {instructions, jakePercent} = serving;
   return (
     <section style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`,color:T.textMid,fontSize:14,lineHeight:1.6}}>
       <SectionLabel>Serving</SectionLabel>
-      <strong>{jakePercent == null ? "Approximate portions" :
-        `Approximate share of the finished batch · Jake ${jakePercent}% · Laine ${100-jakePercent}%`}</strong>
+      <strong aria-live="polite">{serving.comparison || (serving.shares ? "Approximate shares · "+serving.shares : jakePercent == null ? "Approximate portions" :
+        `Approximate share of the finished batch · Jake ${legacyShare(jakePercent)} · Laine ${legacyShare(100-jakePercent)}`)}</strong>
       <div>{instructions}</div>
     </section>
   );
@@ -381,9 +391,11 @@ function DinnerCard({dinner,week}) {
     <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}>
       <MealHeading photo={dinner.photo}>
         <div style={{fontSize:10,color:T.textLight,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{dinner.day}</div>
-        <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:6}}>{dinner.name}</div>
+        <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:6}}><Favorite name={dinner.name}/>{dinner.name}</div>
       </MealHeading>
       <RecipeTiming recipe={dinner}/>
+      {dinner.guestPlan&&<ServingControl meal={dinner}/>}
+      {dinner.swap&&<SwapPanel meal={dinner}/>}
       {dinner.tzatzikiRef&&<div style={{fontSize:11,background:T.greenSoft,border:`1px solid ${T.green}22`,borderRadius:8,padding:"6px 10px",marginBottom:8,color:T.green,fontFamily:"'DM Mono',monospace"}}>🥣 {(dinner.sauceLabel||"Tzatziki")} night — see recipe card in the Recipes tab</div>}
       {dinner.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:10,fontStyle:"italic"}}>{dinner.note}</div>}
       <div className="dinner-portions" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12}}>
@@ -402,7 +414,7 @@ function DinnerCard({dinner,week}) {
         {dinner.ingredients&&<button onClick={()=>setShowIng(!showIng)} style={{background:showIng?T.goldSoft:T.tag,border:`1px solid ${T.tagBorder}`,borderRadius:20,padding:"4px 12px",fontSize:11,color:T.textMid}}>{showIng?"▲":"▼"} Ingredients</button>}
         {(hasGroupedSteps||Boolean(dinner.steps?.length))&&<button onClick={()=>setShowSteps(!showSteps)} aria-expanded={showSteps} style={{background:showSteps?T.accentSoft:T.tag,border:`1px solid ${T.tagBorder}`,borderRadius:20,padding:"4px 12px",fontSize:11,color:T.textMid}}>{showSteps?"▲":"▼"} Steps</button>}
       </div>
-      {showIng&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>{dinner.serving ? "Ingredients for two" : "Ingredients"}</SectionLabel><IngList ingredients={dinner.ingredients} combined={Boolean(dinner.serving)}/></div>}
+      {showIng&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>{dinner.yieldCount ? "Ingredients for "+dinner.yieldCount : dinner.serving ? "Ingredients for two" : "Ingredients"}</SectionLabel><IngList ingredients={dinner.ingredients} combined={Boolean(dinner.serving)}/></div>}
       {showSteps&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Method</SectionLabel>
         {hasGroupedSteps?<GroupedSteps sections={dinner.stepSections}/>:<Steps items={dinner.steps}/>}
       </div>}
@@ -465,7 +477,7 @@ function LunchSection({lunch,label,labelColor,personColor}) {
     <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}>
       <MealHeading photo={lunch.photo}>
         <div style={{fontSize:10,color:labelColor,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{label} · Batch Prep</div>
-        <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}>{lunch.name}</div>
+        <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}><Favorite name={lunch.name}/>{lunch.name}</div>
       </MealHeading>
       <RecipeTiming recipe={lunch}/>
       {lunch.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:8,fontStyle:"italic"}}>{lunch.note}</div>}

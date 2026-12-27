@@ -70,3 +70,9 @@ See [grocery prices](docs/GROCERY-PRICES.md), [shared feedback](docs/PREFERENCES
 Check [the shared library](assets/recipes/) before creating a thumbnail. Repeated dish names inherit an existing photo automatically, including Laine’s choices. For a renamed dish with the same appearance, add an alias in [recipePhotos.js](src/recipePhotos.js) or reference the existing file directly. An explicit photo takes priority.
 
 Save new square WebP thumbnails once in `assets/recipes/` under descriptive names. Set the recipe's `photo` field to an object such as `{"src":"assets/recipes/vanilla-pecan-yogurt.webp","alt":"Serving suggestion for vanilla-pecan yogurt"}`. Keep assets and historical weeks with the offline page. The AI-generated photos illustrate serving ideas. Follow the written recipes for ingredients and portions.
+
+### Extra servings
+
+[Guest servings](docs/GUEST-SERVINGS.md) describes the collapsible weekly guest scheduler, per-recipe controls, additive database change, synchronization, testing and future menu format. Check the dated schedule shown by the weekly planner before preparing a draft. Guest previews use the existing LaTeX setup plus TikZ, tabularx, colortbl and hyperref. The sync tests use Node 22.13+ with node:sqlite.
+
+[Provisions and the private inbox](docs/PROVISIONS.md) covers synchronized shopping and undo, historical price comparisons, recipe substitutions, future planning, pantry carryover, personal stars and private photo review. The receipt service needs a separate read-only planning secret and expiry trigger.

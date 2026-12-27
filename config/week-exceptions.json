@@ -1,0 +1,42 @@
+{
+  "2026-W53": {
+    "daysOff": [
+      "2026-12-31",
+      "2027-01-01"
+    ],
+    "notes": "Soup both lunches. Add two adults from Friday supper including dessert through Sunday. Match each guest portion to Jake’s. Shop only through Sunday. Laine uses existing leftovers for all four daytime slots Monday through Wednesday. Exclude extra snacks from the cart.",
+    "laineDaytimeLeftovers": [
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30"
+    ]
+  },
+  "2027-W01": {
+    "daysOff": [
+      "2027-01-04",
+      "2027-01-05"
+    ],
+    "extraAdults": {
+      "2027-01-04": {
+        "Breakfast": 2,
+        "Lunch": 2,
+        "Dinner": 2
+      },
+      "2027-01-05": {
+        "Breakfast": 2,
+        "Lunch": 2,
+        "Dinner": 2
+      }
+    },
+    "notes": "Monday and Tuesday at home, three shared keto meals for four both days. Each guest gets the same portion as Jake at every meal. Show total and net carbs. No office containers or mini-meals those two days. Revert to the usual household after Tuesday dinner. Only this week's cart covers these meals. Serve grilled cabbage steaks for four at Monday dinner, or Tuesday dinner if that pairs better. Include them only once.",
+    "requestedSides": [
+      {
+        "name": "Grilled cabbage steaks",
+        "preferredDate": "2027-01-04",
+        "alternateDate": "2027-01-05",
+        "meal": "Dinner",
+        "servings": 4
+      }
+    ]
+  }
+}
