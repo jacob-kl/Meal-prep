@@ -51,6 +51,19 @@ function householdRecord(r,person){
     return {...row,person,grams:r.grams};
   }
   if(id.split('/')[0]!==kind||!validWeek(week)||tail.length)fail();
+  if(kind==='schedule'){
+    if(id!=='schedule/'+week||!Array.isArray(r.entries)||r.entries.length>42)fail();
+    const slots=new Set(),meals=new Set();
+    const entries=r.entries.map(({slot,recipe,mode,note})=>{
+      if(![slot,recipe].every(v=>typeof v==='string'&&/^[-\w]{1,100}$/.test(v))||
+        !['cook','leftovers','out','skip'].includes(mode)||!label(note,180)||
+        slots.has(slot)||meals.has(recipe))fail();
+      slots.add(slot);meals.add(recipe);
+      return {slot,recipe,mode,note};
+    });
+    if(entries.some(e=>!slots.has(e.recipe)))fail();
+    return {...row,entries};
+  }
   if(kind==='clear'){
     const validMask=m=>m&&typeof m==='object'&&!Array.isArray(m)&&Object.keys(m).length<=400&&
       Object.entries(m).every(([k,v])=>(k.startsWith('buy/'+week+'/')||k.startsWith('extra/'+week+'/'))&&
@@ -69,6 +82,14 @@ function householdRecord(r,person){
     return {...row,paid:r.paid,rewards:r.rewards,storeSavings:r.storeSavings,cart:r.cart,guestCost:r.guestCost};
   }
   if(!key||!/^[-\w]{1,100}$/.test(key))fail();
+  if(kind==='cooked'){
+    const {recipe,day,source,option,result,notes,repeat,reheat,minutes,guests,portions}=r;
+    if(!integer(guests,12)||!integer(portions,64)||portions<=guests||r.person!==person||!label(recipe,90)||!recipe||key!==person+'_'+recipe||
+      !label(day,100)||!label(source,300)||!label(option,100)||!label(notes,800)||
+      !['','made','changed','missed'].includes(result)||![repeat,reheat].every(v=>['','yes','no'].includes(v))||
+      (minutes!==null&&(!integer(minutes,1440)||minutes<1)))fail();
+    return {...row,person,recipe,day,source,option,result,notes,repeat,reheat,minutes,guests,portions};
+  }
   if(kind==='plan'){
     if(key!==person||r.person!==person)fail();
     const {friday,team,off,guests,start,end}=r.form;

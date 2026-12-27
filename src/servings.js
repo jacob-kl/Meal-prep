@@ -30,7 +30,7 @@ function scaleForTable(recipe, guests, singleContainer=false) {
     }
     return {...i, quantity:i.quantity*scale, displayQuantity:q, item:i.itemName+' — '+amount};
   });
-  const fill = text=>text.replace(/\{(\w+)\}/g, (_,key)=>values[key]);
+  const fill = text=>text.replace(/\{(\w+)\}/g, (_,key)=>values[key]).replace('Divide into 1 equal portions.', 'Fill one container.');
   const steps = p.method.map(fill).map(s=>singleContainer?s.replace('Divide into 1 equal portions.', 'Fill one container.'):s);
   if (size>4) steps.unshift('Use extra pans or cook in waves so the food fits in one layer. Allow extra time. Keep the same temperature and check each batch separately.');
   const serving={instructions:fill(p.divide)};
@@ -38,12 +38,16 @@ function scaleForTable(recipe, guests, singleContainer=false) {
     const cue=p.plating;
     if(p.parts.every(part=>part===p.parts[0])){
       serving.comparison=size+' equal portions';
+      serving.instructions=serving.instructions.replace('to the same weight','evenly');
     } else if(guests){
       const company=guests===1?'the guest':guests===2?'both guests':'the '+guests+' guests';
       serving.comparison=cue.comparison;
       serving.instructions='Jake and '+company+' get equal portions. '+(cue.example||serving.instructions);
     } else {
       serving.shares=cue.pair;
+      if(/^Weigh .* separately\./.test(serving.instructions))
+        serving.instructions=serving.instructions.replace(/^Weigh /,'Divide ');
+      else if(cue.example)serving.instructions=cue.example;
     }
   } else if(guests && !steps.includes(serving.instructions) && !recipe.batchDays) steps.push(serving.instructions);
   return {...recipe,ingredients,steps,serving,guests,yieldCount:size,
@@ -167,7 +171,7 @@ function withCarryover(item,weekId,inventory) {
 }
 function servedWeek(week, rows, inventory={}) {
   if(!week?.guestServingVersion) return week;
-  const totals=new Map(), baseTotals=new Map(), byId=new Map(), visit=weekVisit(week,rows);
+  const totals=new Map(), baseTotals=new Map(), byId=new Map(), visit=week.calendarVisit||weekVisit(week,rows);
   function serve(recipe, repeats=1) {
     if(!recipe?.guestPlan) return recipe;
     for(const i of recipe.ingredients)baseTotals.set(i.foodKey,(baseTotals.get(i.foodKey)||0)+i.displayQuantity*repeats);
@@ -188,12 +192,14 @@ function servedWeek(week, rows, inventory={}) {
     const format=week.prepRecipes?.[i];
     if(!format) return line;
     const meal=byId.get(format.recipe);
+    if(!meal)return '';
     const values=Object.fromEntries(meal.ingredients.map(a=>[a.foodKey,servingNumber(a.displayQuantity)]));
     values.count=meal.yieldCount;
-    return format.text.replace(/\{(\w+)\}/g,(_,k)=>values[k]);
+    return format.text.replace(/\{(\w+)\}/g,(_,k)=>values[k]).replace('1 containers promptly','1 container promptly');
   });
+  if(week.id==='2026-W53')for(let i=0;i<prepPlan.length;i++)prepPlan[i]=prepPlan[i].replace('Weigh each empty soup pot before filling it. Subtract the pot weight from the full weight before splitting the finished soup. ','');
   const shopping=Object.fromEntries(Object.entries(week.shopping).map(([group,items])=>[
-    group,items.map(i=>servingCartItem(withCarryover(i,week.id,inventory),Number(totals.get(i.id).toFixed(8))))]));
+    group,items.map(i=>servingCartItem(withCarryover(i,week.id,inventory),Number((totals.get(i.id)||0).toFixed(8))))]));
   const shoppingItems=Object.values(shopping).flat();
   const packageCart=shoppingItems.reduce((sum,i)=>sum+Math.round(i.allowance*100),0)/100;
   const baseForTwo=shoppingItems.reduce((sum,i)=>sum+Math.round(servingCartItem(i,baseTotals.get(i.id)).allowance*100),0)/100;

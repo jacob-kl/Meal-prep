@@ -54,7 +54,7 @@ function App() {
     <SubsCtx.Provider value={{subs,setSub}}>
     <NutCtx.Provider value={nutritionDB}>
     <ServingContext.Provider value={portions}>
-    <HouseholdContext.Provider value={{...household,raw:sourceWeeks.find(w=>w.id===CURRENT_WEEK_ID),current:currentWeek,portions:portions.rows,db:nutritionDB}}>
+    <HouseholdContext.Provider value={{...household,sourceWeeks,raw:sourceWeeks.find(w=>w.id===CURRENT_WEEK_ID),current:currentWeek,portions:portions.rows,db:nutritionDB}}>
       <div className="shire-app" style={{minHeight:"100vh",background:"transparent",color:T.text,padding:"40px 20px 80px",transition:"background 0.3s,color 0.3s"}}>
         <div style={{maxWidth:860,margin:"0 auto"}}>
  

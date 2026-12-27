@@ -220,3 +220,65 @@ body.dark .visit-fields {color-scheme:dark;}
 .journey-form .journey-visit {display:grid;grid-template-columns:minmax(112px,1fr) auto;gap:12px;align-items:center;margin:0}
 .journey-visit .visit-ticks {display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .journey-visit .visit-ticks label {display:flex;gap:6px;align-items:center;cursor:pointer}
+
+/* Quiet card actions. The weekly header and primary navigation stay unchanged. */
+.table-tools {margin:12px 0 6px}
+.table-actions {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.table-actions button {min-height:36px}
+.cook-open,.tool-link {font-size:13px;font-weight:550;color:var(--forest);background:none;border:0}
+.cook-open {color:var(--paper);background:var(--forest);border-radius:22px;padding:6px 20px}
+.tool-link:hover,.tool-link[aria-expanded=true] {text-decoration:underline;text-underline-offset:5px}
+.table-form,.table-outlook,.taste-reason {line-height:1.5;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.table-form {display:grid;gap:12px;background:var(--paper);border-radius:13px;border:1px solid var(--line);margin-top:10px;padding:15px;min-width:0}
+.table-form>* {min-width:0}
+.table-form strong,.table-outlook b,.table-outlook strong,.table-outlook h3 {color:var(--forest);font-weight:600}
+.table-form input:not([type=checkbox]),.table-form select,.table-form textarea {font:inherit;font-size:16px;width:100%;min-width:0;max-width:100%;padding:8px;border-radius:9px;background:var(--paper);border:1px solid var(--line);color:var(--ink);display:block;margin-top:5px}
+.table-form textarea {resize:vertical}
+.table-form input[type=checkbox],.cook-check input {accent-color:var(--forest);width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+.table-form small,.table-outlook small,.cook-footer small {display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+.table-grid {display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr))}
+.table-outlook {background:var(--soft);padding:12px 16px;border-radius:10px;border-left:3px solid var(--gold);margin:6px 0}
+.table-outlook p+p {margin-top:6px}
+.table-actions button:disabled {opacity:.55;cursor:default}
+.budget-panel summary span {color:var(--muted);font-size:13px;font-weight:400}
+.budget-panel form.table-actions {align-items:flex-end}
+.budget-panel input[type=number] {max-width:155px}
+.budget-panel .table-grid b {display:block;color:var(--forest);font-variant-numeric:tabular-nums}
+.budget-panel .table-outlook h3 {font:500 24px/1.45 Lora,Georgia,serif}
+.budget-option {display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.budget-option b {color:var(--forest);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.budget-option input {margin-top:3px}
+.budget-option:has(input:not(:checked)) span {opacity:.65}
+.budget-day,.budget-option+.budget-option {border-top:1px solid var(--line);padding-top:10px}
+.taste-box,.budget-panel {margin:15px 0}
+.taste-reason {font-size:13px;margin:5px 0 8px;color:var(--forest)}
+dialog.cooking-room {position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border:none;padding:0;margin:0}
+.cooking-room::backdrop {background:var(--paper)}
+.cook-main {width:min(100%,720px);margin:auto;display:flex;flex-direction:column;gap:17px;min-height:100%;padding:clamp(18px,4vw,40px);padding-bottom:0;line-height:1.6}
+.cook-top,.cook-clock {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.cook-top button {min-height:40px}
+.cook-main h2 {font:400 clamp(24px,4vw,35px)/1.25 Lora,Georgia,serif;color:var(--ink)}
+.cook-main h3 {font-weight:550;font-size:17px;color:var(--forest)}
+.cook-progress {display:flex;gap:6px}
+.cook-progress span {height:5px;border-radius:8px;flex:1;background:var(--line)}
+.cook-progress .filled {background:var(--gold)}
+.cook-check {display:flex;align-items:flex-start;gap:13px;font-size:18px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.cook-check input {margin-top:4px;width:22px;height:22px}
+.cook-check :checked+span {text-decoration:line-through;color:var(--muted)}
+.cook-instruction {font:400 clamp(22px,4vw,31px)/1.5 Lora,Georgia,serif}
+.cook-clock {padding:12px 15px;border-radius:10px;background:var(--soft)}
+.cook-clock b {font-size:24px;font-variant-numeric:tabular-nums}
+.cook-clock.finished {border:3px solid var(--gold)}
+.cook-footer {position:sticky;z-index:1;bottom:0;background:var(--paper);margin-top:auto;border-top:1px solid var(--line);padding:14px 0 max(14px,env(safe-area-inset-bottom))}
+.cook-footer small {margin-top:10px}
+.cook-main .shire-button {min-height:48px;font-size:16px}
+.cook-footer .selected {flex:1}
+@media(max-width:540px) {
+  .table-form {padding:11px;gap:10px}
+  .table-actions {gap:6px 10px}
+  .table-actions button {min-height:42px}
+  .table-form .shire-button {padding:8px 11px}
+  .table-form .table-grid {grid-template-columns:1fr}
+  .cook-main {gap:12px}
+  .cook-footer small {font-size:12px}
+}

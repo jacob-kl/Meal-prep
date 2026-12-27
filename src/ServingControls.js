@@ -159,7 +159,8 @@ function VisitForm({visit,svc}){
   const edit=(field,value)=>setDraft(visitSelection(visit.days,draft,field,value));
   const valid=validVisitRange(range);
   const selected=valid?visit.slots.filter(s=>s.slot>=start&&s.slot<=end):[];
-  const desserts=selected.reduce((n,s)=>n+s.plans.length-1,0);
+  const planned=selected.filter(s=>!visit.paused?.has(s.plans[0].key));
+  const desserts=selected.flatMap(s=>s.plans.slice(1)).filter(p=>!visit.paused?.has(p.key)).length;
   const exceptions=visit.overrides.length;
   const changed=count!==visit.range.count||start!==visit.range.start||end!==visit.range.end;
   const ready=valid&&(count?changed||(!keep&&exceptions>0):visit.active.length>0||changed);
@@ -200,7 +201,7 @@ function VisitForm({visit,svc}){
     <p className="muted" aria-live="polite">{noMeals!==undefined?
       'No shared meals on '+visit.days[noMeals].label+'. Choose another day.':
       !valid?'Select one meal for each day.':count?
-      <>{selected.length} shared {selected.length===1?'meal':'meals'}{desserts?' and '+desserts+(desserts===1?' dessert':' desserts'):''}. Adjust any meal on its card.</>:
+      <>{planned.length} shared {planned.length===1?'meal':'meals'}{desserts?' and '+desserts+(desserts===1?' dessert':' desserts'):''}. {visit.paused?.size?'Off-menu meals stay excluded. ':''}Adjust any meal on its card.</>:
       'Clear this week’s shared guest counts, including individual changes.'}</p>
     {exceptions>0&&range.count>0&&<label className="visit-keep">
       <input type="checkbox" checked={keep} onChange={e=>setKeep(e.target.checked)}/>

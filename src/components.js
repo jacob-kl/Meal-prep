@@ -351,7 +351,7 @@ function MealCard({meal,personLabel,personColor,forceOpen}) {
       </div>
       {showIng&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Ingredients</SectionLabel><IngList ingredients={meal.ingredients}/></div>}
       {showSteps&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Method</SectionLabel><Steps items={meal.steps}/></div>}
-      <MealRating mealKey={mealKey} mealName={meal.name}/>
+      {meal.guestPlan&&<TableTools meal={meal}/>}<MealRating mealKey={mealKey} mealName={meal.name}/>
     </div>
   );
 }
@@ -386,13 +386,14 @@ function DinnerCard({dinner,week}) {
   const [showSteps,setShowSteps]=useState(false);
   const hasGroupedSteps=Boolean(dinner.stepSections?.length);
   const mealKey="dinner_"+(dinner.day||"")+"_"+(dinner.name||"");
-  if(dinner.unplanned)return <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}><div style={{fontSize:10,color:T.textLight}}>{dinner.day}</div><h3>{dinner.name}</h3><p>{dinner.note}</p></div>;
+  if(dinner.unplanned)return <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}><div style={{fontSize:10,color:T.textLight}}>{dinner.day}</div><h3>{dinner.name}</h3><p>{dinner.note}</p>{dinner.slotId&&<><p className="muted">In place of {dinner.heldName}</p><TableTools meal={dinner} calendar/></>}</div>;
   return (
     <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}>
       <MealHeading photo={dinner.photo}>
         <div style={{fontSize:10,color:T.textLight,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{dinner.day}</div>
         <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:6}}><Favorite name={dinner.name}/>{dinner.name}</div>
       </MealHeading>
+      {dinner.movedFrom&&<p className="muted">Moved from {dinner.movedFrom}</p>}
       <RecipeTiming recipe={dinner}/>
       {dinner.guestPlan&&<ServingControl meal={dinner}/>}
       {dinner.swap&&<SwapPanel meal={dinner}/>}
@@ -414,6 +415,7 @@ function DinnerCard({dinner,week}) {
         {dinner.ingredients&&<button onClick={()=>setShowIng(!showIng)} style={{background:showIng?T.goldSoft:T.tag,border:`1px solid ${T.tagBorder}`,borderRadius:20,padding:"4px 12px",fontSize:11,color:T.textMid}}>{showIng?"▲":"▼"} Ingredients</button>}
         {(hasGroupedSteps||Boolean(dinner.steps?.length))&&<button onClick={()=>setShowSteps(!showSteps)} aria-expanded={showSteps} style={{background:showSteps?T.accentSoft:T.tag,border:`1px solid ${T.tagBorder}`,borderRadius:20,padding:"4px 12px",fontSize:11,color:T.textMid}}>{showSteps?"▲":"▼"} Steps</button>}
       </div>
+      {dinner.guestPlan&&<TableTools meal={dinner} calendar/>}
       {showIng&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>{dinner.yieldCount ? "Ingredients for "+dinner.yieldCount : dinner.serving ? "Ingredients for two" : "Ingredients"}</SectionLabel><IngList ingredients={dinner.ingredients} combined={Boolean(dinner.serving)}/></div>}
       {showSteps&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Method</SectionLabel>
         {hasGroupedSteps?<GroupedSteps sections={dinner.stepSections}/>:<Steps items={dinner.steps}/>}

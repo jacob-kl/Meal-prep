@@ -14,6 +14,10 @@ class PrivateInbox(unittest.TestCase):
                     {"kind": "plan", "id": "plan/2027-W01/Jake", "person": "Jake",
                      "form": {"off": [0, 1], "guests": 2, "start": 0, "end": 5, "request": "Cabbage steaks"}},
                     {"kind": "plan", "id": "plan/2027-W02/Laine", "person": "Laine", "form": {"off": []}},
+                    {"kind": "cooked", "id": "cooked/2026-W53/Jake_recipe", "result": "changed",
+                     "notes": "Extra chile", "repeat": "yes", "name": "Pork"},
+                    {"kind": "cooked", "id": "cooked/2026-W53/Laine_recipe", "result": ""},
+                    {"kind": "schedule", "id": "schedule/2026-W53", "entries": [{"mode": "out"}]},
                     {"kind": "protein", "id": "protein/Jake", "grams": 198},
                     {"kind": "checkout", "id": "checkout/2026-W53", "paid": 201},
                     {"kind": "price", "id": "price/2026-W53/cc", "paid": 4.5, "regular": 6, "reward": 1},
@@ -39,6 +43,8 @@ class PrivateInbox(unittest.TestCase):
             self.assertEqual(data["plans"]["Jake"]["other_days_off"], ["2027-01-04", "2027-01-05"])
             self.assertNotIn("Laine", data["plans"])
             self.assertEqual(data["jake_protein_g"], 198)
+            self.assertEqual([n["notes"] for n in data["cooking_notes"]], ["Extra chile"])
+            self.assertEqual(data["calendar"], [{"mode": "out"}])
             self.assertEqual(data["prices"][0]["reward"], 1)
             self.assertEqual(data["checkouts"][0]["paid"], 201)
             self.assertNotIn("private test item", str(data))

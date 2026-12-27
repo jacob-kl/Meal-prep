@@ -17362,9 +17362,10 @@ function nutritionForWeekDay(week, person, day, picks, sample = false) {
     if (base.leftoversExcluded || base.unplanned || (week.unplannedDays || []).includes(day) || person === 'jake' || (week.laineSharedDays || [5, 6]).includes(day) || sample)
         return { ...base, total: sumMealMacros(base.meals) };
     const dinner = week.dinners[day];
-    const meals = [{ name: dinner.name, macros: dinner.laine }];
+    const meals = dinner.unplanned ? [] : [{ name: dinner.name, macros: dinner.laine }];
     for (const dessert of dinner.desserts || [])
-        meals.push({ name: dessert.name, macros: dessert.laine });
+        if (!dessert.unplanned)
+            meals.push({ name: dessert.name, macros: dessert.laine });
     let count = 0;
     for (const slot of week.laineChoices) {
         const option = choiceOption(week, picks?.[day]?.[slot.id]);
@@ -17373,7 +17374,7 @@ function nutritionForWeekDay(week, person, day, picks, sample = false) {
             count++;
         }
     }
-    return { ...base, meals, total: sumMealMacros(meals), complete: count === 4, missingChoices: 4 - count };
+    return { ...base, meals, total: sumMealMacros(meals), complete: count === 4 && !base.omitted?.length, missingChoices: 4 - count };
 }
 function scaledLunchIngredients(lunch, count) {
     const factor = count / lunch.batchDays;
@@ -17580,7 +17581,7 @@ function scaleForTable(recipe, guests, singleContainer = false) {
         }
         return { ...i, quantity: i.quantity * scale, displayQuantity: q, item: i.itemName + ' — ' + amount };
     });
-    const fill = text => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+    const fill = text => text.replace(/\{(\w+)\}/g, (_, key) => values[key]).replace('Divide into 1 equal portions.', 'Fill one container.');
     const steps = p.method.map(fill).map(s => singleContainer ? s.replace('Divide into 1 equal portions.', 'Fill one container.') : s);
     if (size > 4)
         steps.unshift('Use extra pans or cook in waves so the food fits in one layer. Allow extra time. Keep the same temperature and check each batch separately.');
@@ -17589,6 +17590,7 @@ function scaleForTable(recipe, guests, singleContainer = false) {
         const cue = p.plating;
         if (p.parts.every(part => part === p.parts[0])) {
             serving.comparison = size + ' equal portions';
+            serving.instructions = serving.instructions.replace('to the same weight', 'evenly');
         }
         else if (guests) {
             const company = guests === 1 ? 'the guest' : guests === 2 ? 'both guests' : 'the ' + guests + ' guests';
@@ -17597,6 +17599,10 @@ function scaleForTable(recipe, guests, singleContainer = false) {
         }
         else {
             serving.shares = cue.pair;
+            if (/^Weigh .* separately\./.test(serving.instructions))
+                serving.instructions = serving.instructions.replace(/^Weigh /, 'Divide ');
+            else if (cue.example)
+                serving.instructions = cue.example;
         }
     }
     else if (guests && !steps.includes(serving.instructions) && !recipe.batchDays)
@@ -17740,7 +17746,7 @@ function withCarryover(item, weekId, inventory) {
 function servedWeek(week, rows, inventory = {}) {
     if (!week?.guestServingVersion)
         return week;
-    const totals = new Map(), baseTotals = new Map(), byId = new Map(), visit = weekVisit(week, rows);
+    const totals = new Map(), baseTotals = new Map(), byId = new Map(), visit = week.calendarVisit || weekVisit(week, rows);
     function serve(recipe, repeats = 1) {
         if (!recipe?.guestPlan)
             return recipe;
@@ -17768,12 +17774,17 @@ function servedWeek(week, rows, inventory = {}) {
         if (!format)
             return line;
         const meal = byId.get(format.recipe);
+        if (!meal)
+            return '';
         const values = Object.fromEntries(meal.ingredients.map(a => [a.foodKey, servingNumber(a.displayQuantity)]));
         values.count = meal.yieldCount;
-        return format.text.replace(/\{(\w+)\}/g, (_, k) => values[k]);
+        return format.text.replace(/\{(\w+)\}/g, (_, k) => values[k]).replace('1 containers promptly', '1 container promptly');
     });
+    if (week.id === '2026-W53')
+        for (let i = 0; i < prepPlan.length; i++)
+            prepPlan[i] = prepPlan[i].replace('Weigh each empty soup pot before filling it. Subtract the pot weight from the full weight before splitting the finished soup. ', '');
     const shopping = Object.fromEntries(Object.entries(week.shopping).map(([group, items]) => [
-        group, items.map(i => servingCartItem(withCarryover(i, week.id, inventory), Number(totals.get(i.id).toFixed(8))))
+        group, items.map(i => servingCartItem(withCarryover(i, week.id, inventory), Number((totals.get(i.id) || 0).toFixed(8))))
     ]));
     const shoppingItems = Object.values(shopping).flat();
     const packageCart = shoppingItems.reduce((sum, i) => sum + Math.round(i.allowance * 100), 0) / 100;
@@ -17976,7 +17987,8 @@ function VisitForm({ visit, svc }) {
     const edit = (field, value) => setDraft(visitSelection(visit.days, draft, field, value));
     const valid = validVisitRange(range);
     const selected = valid ? visit.slots.filter(s => s.slot >= start && s.slot <= end) : [];
-    const desserts = selected.reduce((n, s) => n + s.plans.length - 1, 0);
+    const planned = selected.filter(s => !visit.paused?.has(s.plans[0].key));
+    const desserts = selected.flatMap(s => s.plans.slice(1)).filter(p => !visit.paused?.has(p.key)).length;
     const exceptions = visit.overrides.length;
     const changed = count !== visit.range.count || start !== visit.range.start || end !== visit.range.end;
     const ready = valid && (count ? changed || (!keep && exceptions > 0) : visit.active.length > 0 || changed);
@@ -18011,11 +18023,13 @@ function VisitForm({ visit, svc }) {
             'No shared meals on ' + visit.days[noMeals].label + '. Choose another day.' :
             !valid ? 'Select one meal for each day.' : count ?
                 React.createElement(React.Fragment, null,
-                    selected.length,
+                    planned.length,
                     " shared ",
-                    selected.length === 1 ? 'meal' : 'meals',
+                    planned.length === 1 ? 'meal' : 'meals',
                     desserts ? ' and ' + desserts + (desserts === 1 ? ' dessert' : ' desserts') : '',
-                    ". Adjust any meal on its card.") :
+                    ". ",
+                    visit.paused?.size ? 'Off-menu meals stay excluded. ' : '',
+                    "Adjust any meal on its card.") :
                 'Clear this week’s shared guest counts, including individual changes.'),
         exceptions > 0 && range.count > 0 && React.createElement("label", { className: "visit-keep" },
             React.createElement("input", { type: "checkbox", checked: keep, onChange: e => setKeep(e.target.checked) }),
@@ -18078,7 +18092,7 @@ function useHousehold(config, shopping = false) {
     function merge(list, remote = true) {
         let next = store.current;
         for (const row of list) {
-            if (!row || !/^(favorite|stock|buy|clear|extra|plan|swap|protein|price|checkout)\//.test(row.id) || !fbTime(row))
+            if (!row || !/^(favorite|stock|buy|clear|extra|plan|schedule|cooked|swap|protein|price|checkout)\//.test(row.id) || !fbTime(row))
                 continue;
             const old = next[row.id];
             if (fbTime(row) > fbTime(old) || (fbTime(row) === fbTime(old) && old.pending && (remote || !row.pending))) {
@@ -18166,12 +18180,17 @@ function useHousehold(config, shopping = false) {
         persist(next);
         sync();
     }
-    function save(row) {
-        const stamp = Math.max(Date.now(), fbTime(store.current[row.id]) + 1);
-        persist({ ...store.current, [row.id]: { ...row, updated_at: new Date(stamp).toISOString(), pending: !isReview } });
+    function saveMany(changes) {
+        const next = { ...store.current };
+        for (const row of changes) {
+            const stamp = Math.max(Date.now(), fbTime(next[row.id]) + 1);
+            next[row.id] = { ...row, updated_at: new Date(stamp).toISOString(), pending: !isReview };
+        }
+        persist(next);
         sync();
     }
-    return { rows, save, migrate, person, sync, connected, lastSync, status: volatile ? 'Device storage unavailable. Keep this tab open.' : status || (isReview ? '' : !connected ? 'On this device only' : '') };
+    function save(row) { saveMany([row]); }
+    return { rows, save, saveMany, migrate, person, sync, connected, lastSync, status: volatile ? 'Device storage unavailable. Keep this tab open.' : status || (isReview ? '' : !connected ? 'On this device only' : '') };
 }
 function Favorite({ name }) {
     const home = useContext(HouseholdContext);
@@ -18218,9 +18237,10 @@ function Carryover({ week }) {
     const home = useContext(HouseholdContext);
     if (!week?.guestServingVersion)
         return null;
-    const { checks } = shoppingSnapshot(week, home.rows);
+    const items = [...week.shoppingItems, ...releasedPurchases(home.raw || week, week, home.rows)];
+    const { checks } = shoppingSnapshot({ ...week, shoppingItems: items }, home.rows);
     const target = nextShoppingWeek(week.dayDates[0]);
-    const entries = week.shoppingItems.map(item => {
+    const entries = items.map(item => {
         const state = provisionState(item, checks[item.id]);
         const saved = home.rows['stock/' + target + '/' + item.id];
         const estimate = state.done ? Math.floor((state.covered - item.recipeQuantity + 1e-7) * 100) / 100 : 0;
@@ -18722,7 +18742,7 @@ const alternateFoods = {
     broccoli: ['Broccoli florets', 'Broccoli florets', 340, '12 oz bag', 3.5],
     beans: ['Green beans', 'Green beans', 340, '12 oz bag', 3.5]
 };
-const swapId = meal => 'swap/' + meal.guestPlan.key;
+const swapId = meal => 'swap/' + (meal.swapKey || meal.guestPlan.key);
 const proteinTarget = rows => rows['protein/Jake']?.grams || 203;
 const findPlate = (week, id) => [...week.dinners, ...week.weekendMeals].find(m => m.id === id);
 const signedQty = (number, unit) => ((Math.abs(number) < .05) ? '0' : (number > 0 ? '+' : '−') + Number(Math.abs(number).toFixed(1))) + ' ' + unit;
@@ -18904,7 +18924,8 @@ function applyVariations(raw, rows, db) {
 function projectMenu(raw, portions, rows, db) {
     if (!raw?.guestServingVersion)
         return raw;
-    const alt = applyVariations(raw, rows, db);
+    const base = applyVariations(raw, rows, db);
+    const alt = rows['schedule/' + raw.id]?.entries?.length ? applyCalendar(base, rows['schedule/' + raw.id], portions) : base;
     const shopping = Object.fromEntries(Object.entries(alt.shopping).map(([cat, items]) => [cat, items.map(i => priceForPlan(i, alt.id, rows))]));
     const result = servedWeek({ ...alt, shopping }, portions, rows);
     // A partial reserve (such as this week's 400 g of pork) can turn into a
@@ -19033,6 +19054,909 @@ function SwapPanel({ meal, suggestion = null }) {
             React.createElement(ProteinSetting, null),
             React.createElement("small", null, "Matches calories first using raw weights. Pack prices are estimates. Changes apply to this meal for both cooks.")),
         selected && draft === selected && React.createElement(SwapNote, { meal: meal, week: current, home: home }));
+}
+;
+// Calendar slots own guests and dates. Recipe IDs own substitutions and notes.
+// Keep a swap in one household row so no phone can observe half an exchange.
+const calendarModes = { cook: 'Cook as planned', leftovers: 'Using leftovers', out: 'Eating out', skip: 'Skip this meal' };
+const calendarId = w => 'schedule/' + w.id;
+const calendarMeals = w => [...w.dinners, ...w.weekendMeals, ...w.dinners.flatMap(m => m.desserts || [])];
+const calendarLabel = m => new Date(m.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + m.recipeCategory.toLowerCase();
+const workKey = d => 'packed-' + d;
+function calendarEntries(w, record) {
+    const slots = calendarMeals(w).filter(m => m.guestPlan?.parts);
+    const defs = new Map(slots.map(m => [m.id, m.recipeCategory]));
+    for (const d of w.jakeLunchDays)
+        defs.set(workKey(d), 'Packed ' + d);
+    const original = Array.from(defs.keys(), slot => ({ slot, recipe: slot, mode: 'cook', note: '' }));
+    if (!Array.isArray(record?.entries))
+        return original;
+    const map = new Map(record.entries.map(e => [e.slot, e]));
+    const result = original.map(e => map.get(e.slot) || e);
+    if (map.size !== record.entries.length || new Set(result.map(e => e.recipe)).size !== defs.size ||
+        record.entries.some(e => !defs.has(e.slot) || defs.get(e.slot) !== defs.get(e.recipe) ||
+            !Object.hasOwn(calendarModes, e.mode) || typeof e.note !== 'string' || e.note.length > 180))
+        return original;
+    return result;
+}
+function editCalendar(w, rows, slot, action, target = '', note = '') {
+    const id = calendarId(w), entries = calendarEntries(w, rows[id]).map(e => ({ ...e }));
+    const a = entries.find(e => e.slot === slot);
+    if (action === 'move') {
+        const b = entries.find(e => e.slot === target);
+        // Move into an off night by trading places with the off-night marker.
+        const family = id => calendarMeals(w).find(m => m.id === id)?.recipeCategory;
+        if (!a || !b || a === b || !family(a.slot) || family(a.slot) !== family(b.slot))
+            throw Error('Choose a matching meal.');
+        for (const field of ['recipe', 'mode', 'note'])
+            [a[field], b[field]] = [b[field], a[field]];
+    }
+    else if (action !== 'reset') {
+        a.mode = action;
+        a.note = action === 'leftovers' ? note.trim().slice(0, 180) : '';
+    }
+    return { id, kind: 'schedule', name: 'Meal calendar', entries: action === 'reset' ? [] :
+            entries.filter(e => e.recipe !== e.slot || e.mode !== 'cook') };
+}
+function applyCalendar(w, record, portions) {
+    const entries = calendarEntries(w, record);
+    if (!entries.some(e => e.recipe !== e.slot || e.mode !== 'cook'))
+        return w;
+    const state = new Map(entries.map(e => [e.slot, e]));
+    const original = calendarMeals(w), source = new Map(original.map(m => [m.id, m]));
+    const scheduled = new Map();
+    function place(slot) {
+        const e = state.get(slot.id);
+        if (!e)
+            return slot;
+        const r = source.get(e.recipe);
+        const where = { slotId: slot.id, date: slot.date, day: slot.day, recipeCategory: slot.recipeCategory, mode: e.mode,
+            movedFrom: slot.id === r.id ? '' : calendarLabel(r), heldName: r.name };
+        const meal = e.mode !== 'cook' ? { ...where, id: r.id, name: calendarModes[e.mode], note: e.note, unplanned: true } :
+            { ...r, ...where, note: where.movedFrom ? '' : r.note, desserts: [], swapKey: r.guestPlan.key, guestPlan: { ...r.guestPlan,
+                    key: slot.guestPlan.key, defaultCount: slot.guestPlan.defaultCount } };
+        scheduled.set(slot.id, meal);
+        return meal;
+    }
+    const dinners = w.dinners.map(m => ({ ...place(m), desserts: (m.desserts || []).map(place) }));
+    const weekendMeals = w.weekendMeals.map(place);
+    const jakeLunchDays = w.jakeLunchDays.filter(d => state.get(workKey(d)).mode === 'cook');
+    const removed = w.jakeLunchDays.length - jakeLunchDays.length;
+    let jakeLunch = w.jakeLunch;
+    if (removed && jakeLunch) {
+        const n = jakeLunchDays.length;
+        if (!n)
+            jakeLunch = null;
+        else {
+            const factor = n / w.jakeLunchDays.length;
+            jakeLunch = { ...jakeLunch, batchDays: n, note: 'Pack for ' + jakeLunchDays.map(d => w.plannedDays[d]).join(', ') + '.',
+                guestPlan: { ...jakeLunch.guestPlan, baseCount: n, perGuest: 1 / n },
+                ingredients: jakeLunch.ingredients.map(i => ({ ...i, quantity: i.quantity * factor, displayQuantity: i.displayQuantity * factor })) };
+        }
+    }
+    const nutritionDays = {};
+    for (const p of ['jake', 'laine'])
+        nutritionDays[p] = w.nutritionDays[p].map((day, d) => {
+            const omitted = [];
+            const meals = day.meals.flatMap(m => {
+                if (p === 'jake' && m.id === w.jakeLunch?.id && !jakeLunchDays.includes(d)) {
+                    omitted.push('Lunch · ' + calendarModes[state.get(workKey(d)).mode]);
+                    return [];
+                }
+                const r = scheduled.get(m.id);
+                if (!r)
+                    return [m];
+                if (r.unplanned) {
+                    omitted.push(r.recipeCategory + ' · ' + r.name);
+                    return [];
+                }
+                return [{ ...m, id: r.id, name: r.name, macros: r[p] }];
+            });
+            return { ...day, meals, omitted, complete: day.complete && !omitted.length, plannedCalories: sumMealMacros(meals).cal };
+        });
+    // Rebuild uses from the actual recipes, preserving personal snacks and batch tags.
+    const oldTags = new Set(original.map(calendarLabel));
+    const uses = new Map();
+    for (const r of scheduled.values())
+        for (const i of r.ingredients || []) {
+            if (!uses.has(i.foodKey))
+                uses.set(i.foodKey, new Set());
+            uses.get(i.foodKey).add(calendarLabel(r));
+        }
+    const shopping = {};
+    for (const [cat, items] of Object.entries(w.shopping)) {
+        const list = items.map(i => {
+            const tags = [...i.uses.filter(t => !oldTags.has(t) && (jakeLunch || t !== 'Jake lunches')), ...(uses.get(i.id) || [])];
+            return { ...i, uses: tags, mealUses: tags };
+        }).filter(i => i.uses.length);
+        if (list.length)
+            shopping[cat] = list;
+    }
+    const prepPlan = [], prepRecipes = {};
+    // Week 53's combined notes mention particular days. Replace dated shared prep
+    // with the selected recipes' own timing, leaving work prep and storage intact.
+    w.prepPlan.forEach((line, i) => {
+        const rule = w.prepRecipes?.[i];
+        if (rule?.recipe === w.jakeLunch?.id && !jakeLunch)
+            return;
+        if (!rule && /^(Monday night|Friday morning|Weekend) •/.test(line) && w.id === '2026-W53')
+            return;
+        if (rule)
+            prepRecipes[prepPlan.length] = rule;
+        prepPlan.push(line);
+    });
+    if (w.id === '2026-W53')
+        prepPlan.push('Throughout the week • Split bacon by recipe and freeze later portions. Keep opened broth chilled. Make each soup fresh.');
+    for (const date of w.dayDates)
+        for (const r of scheduled.values())
+            if (r.date === date && r.timing?.advancePrep) {
+                prepPlan.push(r.day + ' • ' + r.timing.advancePrep);
+            }
+    const visit = weekVisit(w, portions);
+    if (visit) {
+        const live = new Set([...scheduled.values()].map(m => m.guestPlan?.key));
+        visit.paused = new Set([...visit.slots.flatMap(s => s.plans)].filter(p => !live.has(p.key)).map(p => p.key));
+        visit.active = visit.active.map(s => ({ ...s, plans: s.plans.filter(p => live.has(p.key)) })).filter(s => s.plans.some(p => visit.perMeal[p.key].count));
+    }
+    return { ...w, dinners, weekendMeals, jakeLunch, jakeLunchDays, prepPlan, prepRecipes, nutritionDays,
+        calendar: entries, calendarVisit: visit, shopping, shoppingItems: Object.values(shopping).flat(),
+        subtitle: 'The week reflects your changes. Guest counts stay with the day.',
+        lunchScheduleNote: removed ? (jakeLunch ? 'Packed lunches · ' + jakeLunchDays.map(d => w.plannedDays[d]).join(', ') : 'No packed lunches this week.') : w.lunchScheduleNote,
+        nutritionNote: 'Totals cover listed food only. Days with meals off the menu are excluded from full-day averages. Shakes and unlisted leftovers are separate.' };
+}
+// Keep purchases available to the existing carryover form even when a change
+// eliminates the ingredient from every recipe. Never estimate unconfirmed stock.
+function releasedPurchases(raw, week, rows) {
+    const known = new Map(raw.shoppingItems.map(i => [i.id, i]));
+    for (const [id, [, itemName, packQty, packName, price]] of Object.entries(alternateFoods)) {
+        if (!known.has(id))
+            known.set(id, { id, itemName, unit: 'g', packSpec: { packQty, packName, price, pantry: false, stock: 0, gramsPerUnit: 1 } });
+    }
+    const present = new Set(week.shoppingItems.map(i => i.id));
+    return [...known.values()].filter(i => !present.has(i.id) && rows['buy/' + week.id + '/' + i.id]?.mark)
+        .map(i => ({ ...i, recipeQuantity: 0, uses: [] }));
+}
+;
+function CalendarEditor({ meal, packed, close }) {
+    const home = useContext(HouseholdContext);
+    const { current, raw, rows } = home;
+    const [day, setDay] = useState(raw.jakeLunchDays[0]);
+    const slot = packed ? workKey(day) : meal.slotId || meal.id;
+    const entry = calendarEntries(raw, rows[calendarId(raw)]).find(e => e.slot === slot);
+    const [action, choose] = useState('');
+    const [target, move] = useState('');
+    const [note, write] = useState('');
+    const [dessert, also] = useState(false);
+    if (!entry)
+        return null;
+    const options = packed ? [] : calendarMeals(current).filter(m => m.recipeCategory === meal.recipeCategory &&
+        (m.slotId || m.id) !== slot && (m.slotId || m.guestPlan?.parts));
+    const changed = action && (action !== 'move' || target);
+    let change = changed ? editCalendar(raw, rows, slot, action, target, note) : null;
+    const sweet = meal?.desserts?.[0];
+    const pair = sweet && ['out', 'skip', 'leftovers'].includes(action) && !sweet.unplanned;
+    if (pair && dessert)
+        change = editCalendar(raw, { ...rows, [change.id]: change }, sweet.slotId || sweet.id, action);
+    const trial = change ? projectMenu(raw, home.portions, { ...rows, [change.id]: change }, home.db) : null;
+    const affected = trial ? calendarMeals(trial).filter(m => [slot, target].includes(m.slotId || m.id)) : [];
+    const cost = w => provisionSummary(w, shoppingSnapshot(w, rows).checks).estimate.remaining;
+    const diff = trial ? roundMoney(cost(trial) - cost(current)) : 0;
+    return React.createElement("div", { className: "table-form" },
+        React.createElement("strong", null, "Change of plans"),
+        packed && React.createElement("label", null,
+            "Work lunch",
+            React.createElement("select", { value: day, onChange: e => { setDay(+e.target.value); choose(''); write(''); } }, raw.jakeLunchDays.map(d => React.createElement("option", { key: d, value: d }, raw.plannedDays[d])))),
+        React.createElement("p", null, entry.mode === 'cook' ? (packed ? raw.jakeLunch.name : meal.name) : calendarModes[entry.mode] + (entry.note ? ' · ' + entry.note : '')),
+        React.createElement("div", { className: "table-actions" }, [...(options.length ? [['move', 'Move or swap']] : []), ...Object.entries(calendarModes)].map(([k, v]) => k === entry.mode && k !== 'leftovers' ? null : React.createElement("button", { type: "button", key: k, "aria-pressed": k === action, className: 'shire-button' + (k === action ? ' selected' : ''), onClick: () => { choose(k); write(entry.note); also(false); } }, k === 'cook' ? 'Restore recipe' : v))),
+        action === 'move' && React.createElement("label", null,
+            "Trade places with",
+            React.createElement("select", { value: target, onChange: e => move(e.target.value) },
+                React.createElement("option", { value: "" }, "Choose a day\u2026"),
+                options.map(m => React.createElement("option", { value: m.slotId || m.id, key: m.id },
+                    m.day.split(' ·')[0],
+                    " \u00B7 ",
+                    m.name)))),
+        action === 'leftovers' && React.createElement("label", null,
+            "What\u2019s on hand? ",
+            React.createElement("small", null, "Optional"),
+            React.createElement("input", { maxLength: 180, placeholder: "Extra pork loin", value: note, onChange: e => write(e.target.value) })),
+        pair && React.createElement("label", null,
+            React.createElement("input", { type: "checkbox", checked: dessert, onChange: e => also(e.target.checked) }),
+            " Include dessert in this change"),
+        action === 'move' && React.createElement("small", null, "Guests and desserts stay on their dates. Ingredient swaps travel with the recipe."),
+        !packed && entry.recipe !== slot && React.createElement("small", null,
+            "Originally scheduled for ",
+            calendarLabel(calendarMeals(raw).find(m => m.id === entry.recipe)),
+            "."),
+        trial && React.createElement("div", { className: "table-outlook", role: "status" },
+            affected.map(m => React.createElement("p", { key: m.id },
+                React.createElement("b", null, m.day.split(' ·')[0]),
+                " \u00B7 ",
+                m.name,
+                m.yieldCount ? ' · ' + m.yieldCount + ' plates' : '')),
+            packed && React.createElement("p", null,
+                trial.jakeLunch?.batchDays || 0,
+                " packed portions"),
+            action === 'move' && affected.map(m => React.createElement("small", { key: m.date },
+                m.day.split(' ·')[0],
+                " \u00B7 ",
+                ['jake', 'laine'].map(p => {
+                    const total = dayProtein(trial, m, p);
+                    return (p === 'jake' ? 'Jake ' : 'Laine ') + Math.round(total.cal) + ' kcal' + (total.complete ? '' : ' listed');
+                }).join(' · '))),
+            React.createElement("p", null,
+                "Groceries left to buy \u00B7 ",
+                React.createElement("b", null, cash(cost(trial))),
+                " ",
+                diff ? '(' + (diff < 0 ? '−' : '+') + cash(Math.abs(diff)) + ')' : '(unchanged)'),
+            action !== 'move' && action !== 'cook' && action !== 'reset' && React.createElement("small", null, "Off-menu food stays out of nutrition totals. Check Pantry for any purchased ingredients left over."),
+            action === 'reset' && React.createElement("p", null, "This restores all dates and meals. Guest counts, substitutions and notes stay saved.")),
+        React.createElement("div", { className: "table-actions" },
+            trial && React.createElement("button", { type: "button", className: "shire-button selected", onClick: () => { home.save(change); close(); } }, action === 'reset' ? 'Confirm reset' : 'Apply change'),
+            React.createElement("button", { type: "button", className: "quiet-button", onClick: close }, "Cancel"),
+            current.calendar && action !== 'reset' && React.createElement("button", { type: "button", className: "quiet-button", onClick: () => choose('reset') }, "Reset weekly schedule\u2026")));
+}
+function TableTools({ meal, packed = false, calendar = false }) {
+    const home = useContext(HouseholdContext), week = useContext(FeedbackWeekContext);
+    const [panel, set] = useState('');
+    if (!home.current?.guestServingVersion || week !== home.current.id)
+        return null;
+    const toggle = name => set(panel === name ? '' : name);
+    const close = () => set('');
+    const id = meal?.slotId || meal?.id;
+    const key = home.rows[calendarId(home.current)]?.updated_at || '';
+    const log = meal && home.rows[cookingKey(week, meal, home.person)];
+    return React.createElement("div", { className: "table-tools" },
+        React.createElement("div", { className: "table-actions" },
+            meal?.steps?.length > 0 && !meal.unplanned && React.createElement(CookButton, { meal: meal, week: week }),
+            (packed || calendar) && React.createElement("button", { type: "button", className: "tool-link", "aria-expanded": panel === 'plans', onClick: () => toggle('plans') }, "Change of plans"),
+            meal && !meal.unplanned && React.createElement("button", { type: "button", className: "tool-link", "aria-expanded": panel === 'log', onClick: () => toggle('log') },
+                log?.result ? '✓ ' : '',
+                "What we made")),
+        panel === 'plans' && React.createElement(CalendarEditor, { key: key + id, meal: meal, packed: packed, close: close }),
+        panel === 'log' && React.createElement(KitchenLog, { key: week + id + home.person, meal: meal, home: home, close: close }));
+}
+;
+// Only durations in the selected recipe become timers. Time ranges prompt at
+// their lower bound. A running timer is an absolute deadline, not a tick count.
+function recipeTimers(step) {
+    const found = [];
+    const time = /(\d+(?:\.\d+)?)(?:\s*(?:–|-|to)\s*(\d+))?\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/gi;
+    for (const m of step.matchAll(time)) {
+        const unit = m[3][0].toLowerCase();
+        const seconds = Number(m[1]) * (unit === 'h' ? 3600 : unit === 'm' ? 60 : 1);
+        if (seconds > 0)
+            found.push({ seconds, label: m[2] ? 'Check at ' + m[1] + ' ' + m[3] : m[0] });
+    }
+    return found;
+}
+const kitchenAliases = { loin: 'loin|pork|medallions', beans: 'green beans|beans', cauli: 'cauliflower', cc: 'cream cheese',
+    choc: 'chocolate|ganache', parm: 'parmesan', flour: 'almond flour|flour', pepper: 'peppers?', radish: 'radishes|radish',
+    sweet: 'sweetener|monk fruit', steak: 'steak|sirloin', zuc: 'zucchini|boats', oil: 'oil', egg: 'eggs?|yolks?|whites?',
+    pecan: 'pecans?|nuts', chicken: 'chicken|thighs', cod: 'cod|fish', salmon: 'salmon|fish', groundchicken: 'chicken', poblano: 'poblanos?' };
+function ingredientsAtStep(meal, text) {
+    return meal.ingredients.filter(i => {
+        const words = kitchenAliases[i.foodKey] || i.foodKey;
+        return words && /^[a-z |?]+$/i.test(words) && new RegExp('\\b(?:' + words + ')\\b', 'i').test(text);
+    });
+}
+function clockText(seconds) {
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+}
+function useKitchenScreen() {
+    const [lit, set] = useState(false);
+    useEffect(() => {
+        let live = true, lock;
+        async function hold() {
+            if (!live || document.hidden || !navigator.wakeLock || lock && !lock.released)
+                return;
+            try {
+                const handle = await navigator.wakeLock.request('screen');
+                if (!live) {
+                    handle.release();
+                    return;
+                }
+                lock = handle;
+                set(true);
+                handle.addEventListener('release', () => { if (live && handle === lock)
+                    set(false); });
+            }
+            catch {
+                if (live)
+                    set(false);
+            }
+        }
+        hold();
+        document.addEventListener('visibilitychange', hold);
+        return () => { live = false; document.removeEventListener('visibilitychange', hold); lock?.release().catch(() => { }); };
+    }, []);
+    return lit;
+}
+function CookButton({ meal, week }) {
+    const key = 'jl_cook_' + week + '_' + meal.id;
+    const version = [meal.name, meal.yieldCount, ...meal.steps].join('|');
+    return React.createElement(CookSession, { key: key + version, meal: meal, storageKey: key, version: version });
+}
+function CookSession({ meal, storageKey, version }) {
+    const [open, show] = useState(false);
+    const [saved, save] = useState(() => {
+        const old = fbRead(storageKey);
+        return old.version === version && old.checked && old.timers && Number.isInteger(old.page) && old.page >= 0 && old.page <= meal.steps.length + 1 ? old : null;
+    });
+    const [volatile, warn] = useState(false);
+    function store(data) {
+        save(data);
+        try {
+            fbWrite(storageKey, data);
+        }
+        catch {
+            warn(true);
+        }
+    }
+    return React.createElement(React.Fragment, null,
+        React.createElement("button", { type: "button", className: "cook-open", onClick: () => show(true) }, saved ? 'Resume cooking' : 'Cook'),
+        open && React.createElement(CookingView, { meal: meal, state: saved || { version, checked: {}, page: 0, timers: {} }, save: store, volatile: volatile, quit: () => show(false), finish: () => { store(null); show(false); } }));
+}
+function CookingView({ meal, state, save, quit, finish, volatile }) {
+    const modal = useRef(null), lit = useKitchenScreen();
+    const [now, setNow] = useState(Date.now);
+    const { page, checked, timers } = state;
+    const end = meal.steps.length + 1, step = meal.steps[page - 1], running = Object.keys(timers).length > 0;
+    const change = patch => save({ ...state, ...patch });
+    useEffect(() => {
+        const el = modal.current, overflow = document.body.style.overflow;
+        el.showModal();
+        document.body.style.overflow = 'hidden';
+        return () => { el.close(); document.body.style.overflow = overflow; };
+    }, []);
+    useEffect(() => { modal.current.scrollTop = 0; }, [page]);
+    useEffect(() => { if (running) {
+        const tick = setInterval(() => setNow(Date.now()), 400);
+        return () => clearInterval(tick);
+    } }, [running]);
+    function timer(id, t) {
+        const next = { ...timers };
+        if (t)
+            next[id] = t;
+        else
+            delete next[id];
+        setNow(Date.now());
+        change({ timers: next });
+    }
+    return React.createElement("dialog", { ref: modal, className: "cooking-room", "aria-label": 'Cooking ' + meal.name, onCancel: e => { e.preventDefault(); quit(); } },
+        React.createElement("div", { className: "cook-main" },
+            React.createElement("div", { className: "cook-top" },
+                React.createElement("span", { className: "shire-eyebrow" },
+                    "At the hearth \u00B7 ",
+                    meal.yieldCount,
+                    " portions"),
+                React.createElement("button", { className: "quiet-button", onClick: quit }, "Save & close")),
+            React.createElement("h2", null, meal.name),
+            React.createElement("div", { className: "cook-progress" }, Array.from({ length: end + 1 }, (_, i) => React.createElement("span", { key: i, className: i <= page ? 'filled' : '' }))),
+            Object.entries(timers).map(([id, t]) => {
+                const seconds = Math.max(0, Math.ceil((t.until - now) / 1000));
+                return React.createElement("div", { key: id, className: 'cook-clock' + (seconds ? '' : ' finished') },
+                    React.createElement("span", null,
+                        "Step ",
+                        t.step,
+                        " \u00B7 ",
+                        t.label),
+                    React.createElement("b", { role: seconds ? 'timer' : 'alert' }, seconds ? clockText(seconds) : 'Check now'),
+                    React.createElement("button", { className: "quiet-button", onClick: () => timer(id, null) }, seconds ? 'Cancel' : 'Dismiss'));
+            }),
+            page === 0 ? React.createElement(React.Fragment, null,
+                React.createElement("h3", null, "Gather your ingredients"),
+                meal.timing?.advancePrep && React.createElement("p", { className: "table-outlook" }, meal.timing.advancePrep),
+                meal.ingredients.map((i, n) => React.createElement("label", { className: "cook-check", key: n },
+                    React.createElement("input", { type: "checkbox", checked: !!checked[n], onChange: () => change({ checked: { ...checked, [n]: !checked[n] } }) }),
+                    React.createElement("span", null, i.item)))) : page === end ? React.createElement(React.Fragment, null,
+                React.createElement("h3", null, "Time to serve"),
+                React.createElement("p", { className: "cook-instruction" }, meal.serving?.comparison || meal.serving?.shares || 'Divide into ' + meal.yieldCount + ' equal portions.'),
+                React.createElement("p", null, meal.serving?.instructions)) : React.createElement(React.Fragment, null,
+                React.createElement("h3", null,
+                    "Step ",
+                    page,
+                    " of ",
+                    end - 1),
+                React.createElement("p", { className: "cook-instruction" }, step),
+                React.createElement("div", { className: "table-actions" }, recipeTimers(step).map((t, n) => {
+                    const id = page + '_' + n;
+                    return React.createElement("button", { className: "shire-button", key: id, disabled: !!timers[id], onClick: () => timer(id, { until: Date.now() + t.seconds * 1000, step: page, label: t.label }) },
+                        timers[id] ? 'Running' : 'Start timer',
+                        " \u00B7 ",
+                        t.label);
+                })),
+                ingredientsAtStep(meal, step).length > 0 && React.createElement("div", { className: "table-outlook" },
+                    React.createElement("b", null, "In this step \u00B7 recipe totals"),
+                    ingredientsAtStep(meal, step).map(i => React.createElement("p", { key: i.foodKey }, i.item))),
+                React.createElement("details", null,
+                    React.createElement("summary", null, "All ingredients"),
+                    meal.ingredients.map((i, n) => React.createElement("p", { key: n }, i.item)))),
+            React.createElement("div", { className: "cook-footer" },
+                React.createElement("div", { className: "table-actions" },
+                    page > 0 && React.createElement("button", { className: "shire-button", onClick: () => change({ page: page - 1 }) }, "Back"),
+                    React.createElement("button", { className: "shire-button selected", disabled: page === end && running, onClick: () => page === end ? finish() : change({ page: page + 1 }) }, page === end ? 'Finish cooking' : page === 0 ? 'Start cooking' : page === end - 1 ? 'Serve' : 'Next step')),
+                React.createElement("small", null,
+                    lit ? 'Screen stays awake' : 'Screen follows your device settings',
+                    " \u00B7 ",
+                    running ? 'Keep this view open for timer alerts.' : isReview ? 'Progress lasts until refresh.' : 'Progress saved on this device.'),
+                page === end && running && React.createElement("small", null, "Dismiss or cancel timers to finish."),
+                volatile && React.createElement("small", null, "Storage unavailable. Keep this tab open."))));
+}
+;
+const kitchenResults = { made: 'Made as written', changed: 'Made with changes', missed: 'Didn’t make' };
+const cookingKey = (week, meal, person) => 'cooked/' + week + '/' + person + '_' + meal.id;
+function cookingRecord(week, meal, person, form) {
+    const missed = form.result === 'missed' || !form.result;
+    return { kind: 'cooked', id: cookingKey(week, meal, person), person, recipe: meal.id,
+        name: meal.name, source: meal.swap?.original || meal.name, option: meal.swap?.selected || '',
+        day: meal.day || 'Batch prep', guests: meal.guests || 0, portions: meal.yieldCount || 1, result: form.result, notes: form.result ? form.notes.trim() : '',
+        repeat: missed ? '' : form.repeat, reheat: missed ? '' : form.reheat,
+        minutes: missed || form.minutes === '' ? null : Number(form.minutes) };
+}
+function KitchenLog({ meal, home, close }) {
+    const w = home.current.id, p = home.person, key = cookingKey(w, meal, p);
+    const record = home.rows[key];
+    const [data, edit] = useState(() => ({ result: record?.result || '', repeat: record?.repeat || '',
+        reheat: record?.reheat || '', minutes: record?.minutes ?? '', notes: record?.notes || '' }));
+    const field = (key, value) => edit({ ...data, [key]: value });
+    const save = f => { home.save(cookingRecord(w, meal, p, f)); close(); };
+    if (!p)
+        return React.createElement("div", { className: "table-form" }, "Choose Jake or Laine in Meal feedback first.");
+    return React.createElement("form", { className: "table-form", onSubmit: e => { e.preventDefault(); save(data); } },
+        React.createElement("strong", null,
+            p,
+            " \u00B7 What we made"),
+        meal.swap?.selected && React.createElement("p", null,
+            "The substitution is included automatically. Original dish \u00B7 ",
+            meal.swap.original),
+        record?.result && record.name !== meal.name && React.createElement("p", null,
+            "Saving will replace your earlier entry for ",
+            record.name,
+            "."),
+        React.createElement("div", { className: "table-actions" }, Object.entries(kitchenResults).map(([key, label]) => React.createElement("button", { type: "button", key: key, className: 'shire-button' + (data.result === key ? ' selected' : ''), "aria-pressed": data.result === key, onClick: () => field('result', key) }, label))),
+        data.result && React.createElement(React.Fragment, null,
+            React.createElement("label", null,
+                data.result === 'changed' ? 'What did you change?' : 'Planning notes',
+                " ",
+                React.createElement("small", null, "Optional"),
+                React.createElement("textarea", { maxLength: 800, rows: 3, value: data.notes, placeholder: data.result === 'changed' ? 'Left out cheese and added extra-hot green chile.' : 'Anything to remember next time?', onChange: e => field('notes', e.target.value) })),
+            data.result !== 'missed' && React.createElement("div", { className: "table-grid" },
+                React.createElement("label", null,
+                    "Make again?",
+                    React.createElement("select", { value: data.repeat, onChange: e => field('repeat', e.target.value) },
+                        React.createElement("option", { value: "" }, "Undecided"),
+                        React.createElement("option", { value: "yes" }, "Yes"),
+                        React.createElement("option", { value: "no" }, "No"))),
+                React.createElement("label", null,
+                    "Reheated well?",
+                    React.createElement("select", { value: data.reheat, onChange: e => field('reheat', e.target.value) },
+                        React.createElement("option", { value: "" }, "Unknown"),
+                        React.createElement("option", { value: "yes" }, "Yes"),
+                        React.createElement("option", { value: "no" }, "No"))),
+                React.createElement("label", null,
+                    "Actual minutes",
+                    React.createElement("input", { type: "number", min: "1", max: "1440", value: data.minutes, placeholder: "Optional", onChange: e => field('minutes', e.target.value) })))),
+        React.createElement("small", null,
+            isReview ? 'Preview notes stay in this tab.' : 'Shared with your household for future menus.',
+            " Notes leave the shopping list and estimated nutrition unchanged."),
+        React.createElement("div", { className: "table-actions" },
+            React.createElement("button", { className: "shire-button selected", disabled: !data.result }, "Save notes"),
+            React.createElement("button", { className: "quiet-button", type: "button", onClick: close }, "Cancel"),
+            record?.result && React.createElement("button", { className: "quiet-button", type: "button", onClick: () => save({ result: '' }) }, "Remove entry")));
+}
+function kitchenHistory(rows) {
+    return Object.values(rows).filter(r => r.kind === 'cooked' && r.result).sort((a, b) => fbTime(b) - fbTime(a));
+}
+function savedDish(row, weeks, db) {
+    if (row.result === 'missed')
+        return null;
+    const w = weeks?.find(w => w.id === row.id.split('/')[1]);
+    if (!w?.guestServingVersion)
+        return null;
+    const m = [...calendarMeals(w), w.jakeLunch, ...(w.jakePlannedExtras || []), ...w.laineChoices.flatMap(s => s.options)]
+        .find(m => m?.id === row.recipe && m.name === row.source);
+    if (!m?.guestPlan)
+        return null;
+    let selected = m;
+    if (row.option) {
+        const option = swapChoices(m).find(o => o.id === row.option);
+        if (!option || !option.changes.every(([, to]) => db?.[alternateFoods[to][0]]))
+            return null;
+        selected = substituteMeal(m, option, db);
+    }
+    if (m.batchDays && row.portions !== m.batchDays + row.guests) {
+        const count = row.portions - row.guests;
+        if (count < 1)
+            return null;
+        const factor = count / m.batchDays;
+        selected = { ...m, batchDays: count, guestPlan: { ...m.guestPlan, baseCount: count, perGuest: 1 / count },
+            ingredients: m.ingredients.map(i => ({ ...i, quantity: i.quantity * factor, displayQuantity: i.displayQuantity * factor })) };
+    }
+    return scaleForTable(selected, row.guests);
+}
+function KitchenHistory({ week }) {
+    const home = useContext(HouseholdContext);
+    const logs = kitchenHistory(home.rows).filter(r => !week || r.id.split('/')[1] === week);
+    if (!logs.length)
+        return null;
+    return React.createElement("details", { className: "choice-card" },
+        React.createElement("summary", null,
+            "What we made \u00B7 ",
+            logs.length),
+        logs.map(r => {
+            const dish = savedDish(r, home.sourceWeeks, home.db);
+            return React.createElement("div", { className: "table-outlook", key: r.id },
+                React.createElement("small", null,
+                    r.id.split('/')[1],
+                    " \u00B7 ",
+                    r.day,
+                    " \u00B7 ",
+                    r.person),
+                React.createElement("h4", null, r.name),
+                r.option && React.createElement("p", null,
+                    "Instead of ",
+                    r.source),
+                React.createElement("p", null,
+                    kitchenResults[r.result],
+                    r.minutes ? ' · ' + r.minutes + ' min' : '',
+                    r.repeat ? ' · Make again? ' + r.repeat : '',
+                    r.reheat ? ' · Reheated well? ' + r.reheat : ''),
+                r.notes && React.createElement("p", null, r.notes),
+                dish && React.createElement("details", null,
+                    React.createElement("summary", null,
+                        "See the recipe \u00B7 ",
+                        dish.yieldCount,
+                        " portions"),
+                    React.createElement("small", null, "Includes selected swaps. Use the notes above for any other changes."),
+                    React.createElement(ShireRecipeDetails, { meal: dish })));
+        }));
+}
+// Transparent scoring on exact dish names. Only credit named ratings to a cook.
+// Recency fades over six menu weeks and a skipped dish isn't a negative review.
+function tasteFeatures(r) {
+    // Broth and bouillon do not identify the main protein of a soup.
+    const ingredients = (r.obj.ingredients || []).map(i => i.itemName || i.item || '').filter(t => !/(broth|stock|bouillon)/i.test(t));
+    const text = fbNorm([r.name, ...ingredients].join(' '));
+    const tags = ['lemon', 'caper', 'dijon', 'ginger', 'sesame', 'chile', 'chipotle', 'mushroom', 'cabbage', 'parmesan',
+        'roasted', 'skillet', 'chowder', 'soup', 'grilled', 'shrimp', 'salmon', 'cod', 'pork', 'chicken', 'turkey', 'steak', 'beef'];
+    return tags.filter(t => new RegExp('\\b' + t + 's?\\b').test(text));
+}
+function rankDishes(recipes, rows, ratings, person) {
+    // The W48 rating was explicitly for the no-cheese, green chile version.
+    const modified = ratings.find(f => f.week === '2026-W48' && f.rater === 'Jake' && f.meal === 'Week 48 work lunch (modified)');
+    const people = ['Jake', 'Laine'], history = kitchenHistory(rows);
+    const profiles = { Jake: {}, Laine: {} };
+    const scored = recipes.map(r => {
+        var _a;
+        const key = fbNorm(r.name), latest = {}, logs = history.filter(h => fbNorm(h.name) === key);
+        for (const f of ratings)
+            if (fbNorm(f.meal) === key && people.includes(f.rater) && Number.isFinite(f.rating)) {
+                if (!latest[f.rater] || fbTime(f) > fbTime(latest[f.rater]))
+                    latest[f.rater] = f;
+            }
+        const variant = modified && r.lastId === '2026-W48' && r.name === 'Creamy Chipotle-Style Chicken Thighs, Bell Peppers, Cheddar & Broccoli';
+        if (variant)
+            latest.Jake = modified;
+        const signals = {}, features = tasteFeatures(r);
+        for (const p of people) {
+            const log = logs.find(h => h.person === p && h.result !== 'missed');
+            const star = !!rows[favoriteId(p, r.name)]?.starred;
+            const rating = latest[p]?.rating;
+            const likes = log?.repeat === 'yes' || star || rating >= 8;
+            const veto = log?.repeat === 'no' || (rating != null && rating <= 4 && !star);
+            const weight = (star ? 4 : 0) + (rating == null ? 0 : rating - 6) + (log?.repeat === 'yes' ? 4 : log?.repeat === 'no' ? -7 : 0);
+            signals[p] = { likes: likes && !veto, veto, weight, rating, star, log };
+            for (const tag of features) {
+                if (!weight)
+                    continue;
+                const a = (_a = profiles[p])[tag] ?? (_a[tag] = { n: 0, total: 0 });
+                a.n++;
+                a.total += weight;
+            }
+        }
+        return { ...r, signals, logs, features, variant: variant ? 'Jake rated the version without cheese, with extra-hot Bueno green chile.' : '' };
+    });
+    return scored.map(r => {
+        const who = people.includes(person) ? [person] : people;
+        const both = people.every(p => r.signals[p].likes);
+        const avoid = who.some(p => r.signals[p].veto);
+        const batch = r.category === 'Lunch' && (r.obj.batchDays > 1 || /work lunch|meal prep|pack .*container/i.test(r.obj.note || ''));
+        const reheats = who.some(p => r.signals[p].log?.reheat === 'yes') && !who.some(p => r.signals[p].log?.reheat === 'no');
+        const loved = who.some(p => r.signals[p].likes);
+        const gap = r.weeksAgo;
+        const reasons = [];
+        let score = both ? 4 : loved ? 2 : 0;
+        for (const p of who) {
+            const s = r.signals[p];
+            score += s.weight;
+            if (s.rating != null)
+                reasons.push(p + ' ' + s.rating + '/10');
+            if (s.star)
+                reasons.push(p + '’s favorite');
+            if (s.log?.repeat === 'yes')
+                reasons.push(p + ' would repeat');
+            if (s.log?.repeat === 'no')
+                reasons.push(p + ' would skip');
+            const matches = r.features.filter(t => profiles[p][t]?.n >= 2 && profiles[p][t].total / profiles[p][t].n >= 1).slice(0, 2);
+            if (matches.length && !s.likes && !s.veto && s.rating == null) {
+                score += 0.6 * matches.length;
+                reasons.push(p + ' rated similar dishes highly (' + matches.join(', ') + ')');
+            }
+        }
+        if (reheats) {
+            score += 1;
+            reasons.push('Reheats well');
+        }
+        else if (batch)
+            reasons.push('Batch lunch');
+        const durations = who.map(p => r.signals[p].log?.minutes).filter(Boolean);
+        if (durations.length)
+            reasons.push('Last cook · ' + durations[0] + ' min');
+        score -= Math.max(0, 6 - gap) * 1.2;
+        if (gap === 0)
+            reasons.push('On this menu');
+        else if (gap >= 1)
+            reasons.push(gap + (gap === 1 ? ' week' : ' weeks') + ' since last planned');
+        return { ...r, both, reheats: !avoid && (reheats || batch && !who.some(p => r.signals[p].log?.reheat === 'no')), reasons, score, worth: loved && !avoid && gap >= 3,
+            suggest: gap > 0 && !avoid && score > 0, rested: gap >= 6 };
+    });
+}
+function TasteSelector({ filter, setFilter, person, setPerson }) {
+    return React.createElement("details", { className: "choice-card taste-box" },
+        React.createElement("summary", null,
+            "Recipe suggestions",
+            filter ? ' · ' + filter : ''),
+        React.createElement("div", { className: "table-form" },
+            React.createElement("div", { className: "table-actions" }, ['Together', 'Jake', 'Laine'].map(p => React.createElement("button", { type: "button", key: p, className: 'shire-button' + (person === p ? ' selected' : ''), onClick: () => setPerson(p) }, p))),
+            React.createElement("div", { className: "table-actions" },
+                ['Recommended', 'Loved by both', 'Worth revisiting', 'Good for meal prep', '6+ weeks since planned'].map(f => React.createElement("button", { type: "button", key: f, className: 'shire-button' + (filter === f ? ' selected' : ''), "aria-pressed": filter === f, onClick: () => setFilter(f === filter ? '' : f) }, f)),
+                filter && React.createElement("button", { className: "quiet-button", onClick: () => setFilter('') }, "Clear")),
+            React.createElement("small", null, "Ratings, favorites and repeat votes guide suggestions. Recently planned meals rank lower. Meal prep includes batch lunches and dishes that reheated well. Recommendations show up to eight picks from the keto weeks. Loved by both always checks both cooks.")));
+}
+;
+// Search whole baskets, including pairs of variations
+// that save nothing on their own. Render the chosen basket with projectMenu.
+function budgetBaseline(home) {
+    const week = home.current;
+    const items = [...week.shoppingItems, ...releasedPurchases(home.raw, week, home.rows).map(i => priceForPlan(i, week.id, home.rows))];
+    const { checks } = shoppingSnapshot({ ...week, shoppingItems: items }, home.rows);
+    let committed = 0;
+    for (const i of items) {
+        const m = provisionState(i, checks[i.id]);
+        if (!m.covered || i.packSpec.pantry)
+            continue;
+        const spec = i.packSpec;
+        const packs = Math.max(0, Math.ceil((m.covered - spec.stock) / spec.packQty - 1e-6));
+        committed += Math.round(packs * spec.price * 100);
+    }
+    const remaining = provisionSummary(week, checks).estimate.remaining;
+    return { checks, committed: committed / 100, remaining, total: roundMoney(committed / 100 + remaining) };
+}
+function budgetTrial(home, changes) {
+    const rows = { ...home.rows };
+    for (const r of changes)
+        rows[r.id] = r;
+    return projectMenu(home.raw, home.portions, rows, home.db);
+}
+function searchBaskets(home, target) {
+    const baseline = budgetBaseline(home), w = home.current;
+    const items = new Map(w.shoppingItems.map(i => [i.id, i]));
+    const plans = [];
+    for (const meal of calendarMeals(w)) {
+        if (!meal.swap)
+            continue;
+        const choices = [];
+        for (const option of [{ id: '', label: 'Original' }, ...meal.swap.options]) {
+            if (option.id === meal.swap.selected)
+                continue;
+            const change = cardChoice(meal, option.id);
+            const trial = budgetTrial(home, [change]), other = findPlate(trial, meal.id);
+            const diff = {};
+            for (const i of meal.ingredients)
+                diff[i.foodKey] = (diff[i.foodKey] || 0) - i.displayQuantity;
+            for (const i of other.ingredients)
+                diff[i.foodKey] = (diff[i.foodKey] || 0) + i.displayQuantity;
+            for (const [key, n] of Object.entries(diff))
+                if (Math.abs(n) < 1e-7)
+                    delete diff[key];
+            for (const i of trial.shoppingItems)
+                if (!items.has(i.id))
+                    items.set(i.id, { ...i, recipeQuantity: 0 });
+            choices.push({ change, diff, meal, other });
+        }
+        if (choices.length)
+            plans.push(choices);
+    }
+    const entries = [...items.values()].filter(i => !i.packSpec.pantry);
+    const qty = Object.fromEntries(entries.map(i => [i.id, i.recipeQuantity]));
+    const cost = () => {
+        let cents = Math.round(baseline.committed * 100);
+        for (const i of entries) {
+            const m = baseline.checks[i.id], s = i.packSpec;
+            const have = typeof m === 'number' ? m : m?.unit === i.unit ? m.covered : s.stock;
+            const packs = Math.max(0, Math.ceil((qty[i.id] - have) / s.packQty - 1e-9));
+            cents += Math.round(packs * s.price * 100);
+        }
+        return cents / 100;
+    };
+    let count = 0, cut = false, lowest = baseline.total, chosen = [], best = baseline.total;
+    const stack = [], byCount = new Map();
+    function visit(n) {
+        if (count >= 50000) {
+            cut = true;
+            return;
+        }
+        if (n === plans.length) {
+            count++;
+            const total = cost();
+            lowest = Math.min(lowest, total);
+            if (total < (byCount.get(stack.length)?.total ?? baseline.total))
+                byCount.set(stack.length, { total, options: [...stack] });
+            const better = best > target ? total < best || (total === best && stack.length < chosen.length) :
+                total <= target && (stack.length < chosen.length || stack.length === chosen.length && total < best);
+            if (better) {
+                best = total;
+                chosen = [...stack];
+            }
+            return;
+        }
+        visit(n + 1);
+        for (const option of plans[n]) {
+            if (cut)
+                break;
+            stack.push(option);
+            for (const [k, d] of Object.entries(option.diff))
+                qty[k] = (qty[k] || 0) + d;
+            visit(n + 1);
+            for (const [k, d] of Object.entries(option.diff))
+                qty[k] -= d;
+            stack.pop();
+        }
+    }
+    visit(0);
+    const alternatives = [...byCount.values()].filter(a => a.options.length < chosen.length &&
+        ![...byCount.values()].some(b => b.options.length < a.options.length && b.total <= a.total));
+    return { chosen, best, lowest, count, cut, alternatives: alternatives.sort((a, b) => a.options.length - b.options.length) };
+}
+function budgetImpact(week) {
+    const meals = calendarMeals(week).filter(m => !m.unplanned);
+    const proteins = new Set(meals.flatMap(m => m.ingredients.filter(i => ['chicken', 'groundchicken', 'loin', 'turkey', 'cod', 'shrimp', 'salmon', 'ribeye', 'steak', 'sausage'].includes(i.foodKey)).map(i => i.foodKey)));
+    let spare = 0;
+    for (const i of week.shoppingItems) {
+        const s = i.packSpec;
+        if (s.pantry || !s.gramsPerUnit)
+            continue;
+        const need = Math.max(0, i.recipeQuantity - s.stock);
+        spare += (Math.ceil(need / s.packQty - 1e-9) * s.packQty - need) * s.gramsPerUnit;
+    }
+    const counts = {};
+    for (const m of meals)
+        for (const i of m.ingredients)
+            if (proteins.has(i.foodKey)) {
+                counts[i.foodKey] = (counts[i.foodKey] || 0) + 1;
+            }
+    const repeat = Object.entries(counts).filter(([, n]) => n >= 3).map(([key, n]) => (alternateFoods[key]?.[1] || week.shoppingItems.find(i => i.id === key)?.itemName || key) + ' · ' + n + ' shared meals');
+    return { repeat, working: meals.reduce((s, m) => s + (m.timing?.workingMinutes || 0), 0), spare: Math.round(spare), variety: proteins.size };
+}
+function BudgetPanel() {
+    const home = useContext(HouseholdContext);
+    const [open, show] = useState(false), [undo, setUndo] = useState(null);
+    return React.createElement("details", { className: "choice-card budget-panel", onToggle: e => show(e.currentTarget.open) },
+        React.createElement("summary", null,
+            "Try a grocery budget",
+            isReview && React.createElement("span", null, " \u00B7 Preview")),
+        open && React.createElement(BudgetForm, { home: home, undo: undo, setUndo: setUndo }));
+}
+function BudgetForm({ home, undo, setUndo }) {
+    const week = home.current;
+    const [input, set] = useState(String(week.budget.targetHigh)), [run, search] = useState(null), [off, exclude] = useState([]);
+    const baseline = budgetBaseline(home);
+    const result = useMemo(() => run === null ? null : searchBaskets(home, run), [run, week, home.rows]);
+    const [limit, pick] = useState(0);
+    const chosen = result?.alternatives.find(a => a.options.length === limit)?.options || result?.chosen || [];
+    const selected = chosen.filter(x => !off.includes(x.change.id));
+    const trial = selected.length ? budgetTrial(home, selected.map(x => x.change)) : week;
+    const left = provisionSummary(trial, shoppingSnapshot(trial, home.rows).checks).estimate.remaining;
+    const estimate = roundMoney(left + baseline.committed);
+    const savings = roundMoney(baseline.total - estimate);
+    const now = budgetImpact(week), after = budgetImpact(trial);
+    const safe = undo?.every(({ change }) => home.rows[change.id]?.option === change.option);
+    function apply() {
+        setUndo(selected.map(({ change, meal }) => ({ change, previous: cardChoice(meal, meal.swap.selected) })));
+        home.saveMany(selected.map(o => o.change));
+        search(null);
+        exclude([]);
+    }
+    return React.createElement("div", { className: "table-form" },
+        React.createElement("form", { className: "table-actions", onSubmit: e => { e.preventDefault(); exclude([]); pick(0); search(+input); } },
+            React.createElement("label", null,
+                "Weekly budget ($)",
+                React.createElement("input", { required: true, min: "0", max: "100000", type: "number", step: "0.01", value: input, onChange: e => { set(e.target.value); search(null); } })),
+            React.createElement("button", { className: "shire-button selected" }, "Compare menus")),
+        React.createElement("p", null,
+            "Current estimate ",
+            React.createElement("b", null, cash(baseline.total)),
+            baseline.committed > 0 ? ' · ' + cash(baseline.committed) + ' in checked packs included' : ''),
+        React.createElement("small", null, "Find the fewest changes to meet your budget, or the lowest estimate if it\u2019s out of reach. Uses whole packs and supported swaps. Excludes the buffer, optional restocks and extras."),
+        undo && React.createElement("div", { className: "table-outlook", role: "status" }, safe ? React.createElement(React.Fragment, null,
+            "Changes applied. ",
+            React.createElement("button", { className: "quiet-button", onClick: () => { home.saveMany(undo.map(o => o.previous)); setUndo(null); search(null); } }, "Undo budget changes")) : 'A substitution changed again. Review it on its meal card.'),
+        result && React.createElement(React.Fragment, null,
+            React.createElement("div", { className: "table-outlook", role: "status" },
+                React.createElement("small", null,
+                    "Compared ",
+                    result.count.toLocaleString(),
+                    " menus",
+                    result.cut ? ' · search limit reached' : ''),
+                React.createElement("h3", null,
+                    cash(estimate),
+                    " \u00B7 ",
+                    savings >= 0 ? 'save ' : 'add ',
+                    cash(Math.abs(savings))),
+                React.createElement("p", null,
+                    estimate > run ? cash(estimate - run) + ' over budget' : cash(run - estimate) + ' under budget',
+                    " \u00B7 ",
+                    cash(left),
+                    " left to buy"),
+                result.lowest > run && React.createElement("p", null,
+                    "Lowest estimate found \u00B7 ",
+                    cash(result.lowest),
+                    ". The remaining gap needs changes beyond these swaps.")),
+            result.alternatives.length > 0 && React.createElement("div", { className: "table-actions", "aria-label": "Compare fewer changes" }, [...result.alternatives, { total: result.best, options: result.chosen }].map(a => React.createElement("button", { type: "button", key: a.options.length, className: 'shire-button' + (chosen === a.options ? ' selected' : ''), onClick: () => { pick(a.options === result.chosen ? 0 : a.options.length); exclude([]); } },
+                a.options.length,
+                " ",
+                a.options.length === 1 ? 'swap' : 'swaps',
+                " \u00B7 ",
+                cash(a.total)))),
+            !chosen.length && React.createElement("p", null, baseline.total <= run ? 'Your current menu already fits.' : 'No tested combination lowers this cart.'),
+            chosen.map(({ meal, other, change }) => React.createElement("label", { key: change.id, className: "budget-option" },
+                React.createElement("input", { type: "checkbox", checked: !off.includes(change.id), onChange: e => exclude(e.target.checked ? off.filter(id => id !== change.id) : [...off, change.id]) }),
+                React.createElement("span", null,
+                    React.createElement("b", null, meal.day),
+                    React.createElement("small", null, meal.name),
+                    other.name))),
+            selected.length > 0 && React.createElement(React.Fragment, null,
+                React.createElement("div", { className: "table-grid" },
+                    React.createElement("p", null,
+                        "Hands-on time",
+                        React.createElement("b", null, signedQty(after.working - now.working, 'min'))),
+                    React.createElement("p", null,
+                        "Meat & fish types",
+                        React.createElement("b", null,
+                            now.variety,
+                            " \u2192 ",
+                            after.variety)),
+                    React.createElement("p", null,
+                        "Spare pack weight",
+                        React.createElement("b", null, signedQty(after.spare - now.spare, 'g')))),
+                after.repeat.length > 0 && React.createElement("p", null,
+                    React.createElement("strong", null, "On repeat"),
+                    " \u00B7 ",
+                    after.repeat.join(' · ')),
+                React.createElement("small", null, "Spare weight estimates unused ingredients from whole packs. Leftovers may be useful."),
+                [...new Set(selected.map(o => o.meal.date))].map(date => {
+                    const m = selected.find(o => o.meal.date === date).meal;
+                    return React.createElement("div", { key: date, className: "budget-day" },
+                        React.createElement("strong", null, week.plannedDays[week.dayDates.indexOf(date)]),
+                        ['jake', 'laine'].map(p => {
+                            const before = dayProtein(week, m, p), a = dayProtein(trial, m, p), gap = proteinTarget(home.rows) - a.protein;
+                            return React.createElement("p", { key: p },
+                                p === 'jake' ? 'Jake' : 'Laine',
+                                " \u00B7 ",
+                                signedQty(a.cal - before.cal, 'kcal'),
+                                " \u00B7 ",
+                                signedQty(a.protein - before.protein, 'g protein'),
+                                " \u00B7 ",
+                                signedQty(a.carbs - before.carbs, 'g net'),
+                                !a.complete ? ' · partial day' : p === 'jake' ? ' · ' + Math.abs(gap).toFixed(1) + ' g ' + (gap > 0 ? 'under' : 'over') + ' your ' + proteinTarget(home.rows) + ' g target before shakes' : '');
+                        }));
+                }),
+                React.createElement("div", { className: "table-actions" },
+                    React.createElement("button", { className: "shire-button selected", disabled: savings <= 0, onClick: apply },
+                        "Apply ",
+                        selected.length === 1 ? 'this swap' : selected.length + ' swaps'),
+                    React.createElement("button", { className: "quiet-button", onClick: () => search(null) }, "Keep current menu")))));
 }
 ;
 // Never put image content in a feedback record, persistent browser storage or a URL.
@@ -19616,6 +20540,7 @@ function MealCard({ meal, personLabel, personColor, forceOpen }) {
         showSteps && React.createElement("div", { style: { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${T.divider}` } },
             React.createElement(SectionLabel, null, "Method"),
             React.createElement(Steps, { items: meal.steps })),
+        meal.guestPlan && React.createElement(TableTools, { meal: meal }),
         React.createElement(MealRating, { mealKey: mealKey, mealName: meal.name })));
 }
 // ── Dinner Card ───────────────────────────────────────────────────────
@@ -19649,13 +20574,21 @@ function DinnerCard({ dinner, week }) {
         return React.createElement("div", { style: { background: T.card, border: `1px solid ${T.border}`, borderRadius: 16, padding: "18px 20px", marginBottom: 12 } },
             React.createElement("div", { style: { fontSize: 10, color: T.textLight } }, dinner.day),
             React.createElement("h3", null, dinner.name),
-            React.createElement("p", null, dinner.note));
+            React.createElement("p", null, dinner.note),
+            dinner.slotId && React.createElement(React.Fragment, null,
+                React.createElement("p", { className: "muted" },
+                    "In place of ",
+                    dinner.heldName),
+                React.createElement(TableTools, { meal: dinner, calendar: true })));
     return (React.createElement("div", { style: { background: T.card, border: `1px solid ${T.border}`, borderRadius: 16, padding: "18px 20px", marginBottom: 12 } },
         React.createElement(MealHeading, { photo: dinner.photo },
             React.createElement("div", { style: { fontSize: 10, color: T.textLight, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 } }, dinner.day),
             React.createElement("div", { style: { fontSize: 16, fontWeight: 500, color: T.text, fontFamily: "'Lora',serif", marginBottom: 6 } },
                 React.createElement(Favorite, { name: dinner.name }),
                 dinner.name)),
+        dinner.movedFrom && React.createElement("p", { className: "muted" },
+            "Moved from ",
+            dinner.movedFrom),
         React.createElement(RecipeTiming, { recipe: dinner }),
         dinner.guestPlan && React.createElement(ServingControl, { meal: dinner }),
         dinner.swap && React.createElement(SwapPanel, { meal: dinner }),
@@ -19678,6 +20611,7 @@ function DinnerCard({ dinner, week }) {
             (hasGroupedSteps || Boolean(dinner.steps?.length)) && React.createElement("button", { onClick: () => setShowSteps(!showSteps), "aria-expanded": showSteps, style: { background: showSteps ? T.accentSoft : T.tag, border: `1px solid ${T.tagBorder}`, borderRadius: 20, padding: "4px 12px", fontSize: 11, color: T.textMid } },
                 showSteps ? "▲" : "▼",
                 " Steps")),
+        dinner.guestPlan && React.createElement(TableTools, { meal: dinner, calendar: true }),
         showIng && React.createElement("div", { style: { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${T.divider}` } },
             React.createElement(SectionLabel, null, dinner.yieldCount ? "Ingredients for " + dinner.yieldCount : dinner.serving ? "Ingredients for two" : "Ingredients"),
             React.createElement(IngList, { ingredients: dinner.ingredients, combined: Boolean(dinner.serving) })),
@@ -20201,6 +21135,7 @@ function ChoiceCard({ meal, slot, selected, onChoose }) {
         React.createElement("p", { className: "meal-description" }, meal.description || meal.note),
         React.createElement(MacroRow, { macros: meal.macros }),
         React.createElement(ShireRecipeDetails, { meal: meal }),
+        meal.guestPlan && React.createElement(TableTools, { meal: meal }),
         React.createElement(MealRating, { mealKey: 'choice_' + meal.id, mealName: meal.name }));
 }
 function HobbitMenu({ week, onWeekend }) {
@@ -20300,6 +21235,7 @@ function ShireLunch({ lunch }) {
                 lunch.batchDays,
                 " planned portions.")),
         React.createElement(ShireRecipeDetails, { meal: meal }),
+        lunch.guestPlan && React.createElement(TableTools, { meal: lunch, packed: true }),
         React.createElement(MealRating, { mealKey: 'lunch_Jake_' + lunch.name, mealName: lunch.name }));
 }
 function ShireWeekView({ week }) {
@@ -20333,7 +21269,7 @@ function ShireWeekView({ week }) {
                     ". See the Supper tab for the recipe."))))),
         tab === 2 && React.createElement(React.Fragment, null,
             React.createElement(ShireHeading, { eyebrow: "Jake \uD83C\uDF46", title: week.guestServingVersion ? "Lunches for the road." : `${week.jakeLunch.batchDays === 3 ? "Three" : "Four"} lunches for the road.` }, week.lunchScheduleNote || `${week.jakeLunchDays.map(i => week.plannedDays[i]).join(", ")}. Thursday is team lunch; no container is assigned.`),
-            week.jakeLunch && React.createElement(ShireLunch, { lunch: week.jakeLunch }),
+            week.jakeLunch ? React.createElement(ShireLunch, { lunch: week.jakeLunch }) : week.calendar && React.createElement(TableTools, { packed: true }),
             (week.jakePlannedExtras || []).map(m => React.createElement(MealCard, { key: m.id, meal: m, personLabel: "Jake \uD83C\uDF46" })),
             React.createElement(React.Fragment, null, week.jakeSnacks?.length > 0 && React.createElement(React.Fragment, null,
                 React.createElement("h3", { className: "weekend-heading" }, "Optional shake"),
@@ -20353,7 +21289,7 @@ function ShireWeekView({ week }) {
                 React.createElement("button", { className: "shire-button", onClick: () => setTab(1) }, "See meals at home"))
             : React.createElement(HobbitMenu, { week: week, onWeekend: () => setTab(1) })),
         tab === 4 && React.createElement(React.Fragment, null,
-            React.createElement(ShireHeading, { eyebrow: "Before the week begins", title: "A little preparation." }, week.guestServingVersion ? "Prepare the work lunches first. Make each soup on its own day." : week.unplannedDays?.length ? "Prepare the three workdays first; make the shared holiday and weekend meals fresh." : "Sunday handles the early week; Wednesday refreshes Laine’s later meals. Packing and storage stay in this section."),
+            React.createElement(ShireHeading, { eyebrow: "Before the week begins", title: "A little preparation." }, week.guestServingVersion ? (week.jakeLunch ? "Prepare the work lunches first. Make each soup on its own day." : "Make each soup on its own day.") : week.unplannedDays?.length ? "Prepare the three workdays first; make the shared holiday and weekend meals fresh." : "Sunday handles the early week; Wednesday refreshes Laine’s later meals. Packing and storage stay in this section."),
             React.createElement("article", { className: "choice-card" },
                 React.createElement(Steps, { items: week.prepPlan })),
             React.createElement(ShireNote, null, "All meat amounts are raw. Ground chicken and turkey: 165\u00B0F. Ground pork and beef: 160\u00B0F. Whole pork: 145\u00B0F and 3 minutes\u2019 rest. Fish: 145\u00B0F. Reheated meals: 165\u00B0F.")));
@@ -20364,7 +21300,7 @@ function ShireNutrition({ week }) {
     const { picks } = useWeekPicks(week);
     const rows = week.plannedDays.map((_, i) => nutritionForWeekDay(week, person, i, picks, sample));
     const plannedRows = rows.filter(r => !r.unplanned);
-    const countedRows = plannedRows.filter(r => !r.leftoversExcluded);
+    const countedRows = plannedRows.filter(r => !r.leftoversExcluded && !r.omitted?.length);
     const hasLeftovers = countedRows.length !== plannedRows.length;
     const complete = countedRows.every(r => r.complete);
     const total = sumMealMacros(countedRows.map(r => ({ macros: r.total })));
@@ -20394,19 +21330,19 @@ function ShireNutrition({ week }) {
                     ['cal', 'protein', 'carbs', 'totalCarbs', 'fat'].map(k => React.createElement("td", { key: k }, r.unplanned ? '—' : React.createElement(React.Fragment, null,
                         r.total.macrosPartial && k !== 'cal' ? '≥' : '',
                         Number(r.total[k]).toFixed(k === 'cal' ? 0 : 1)))),
-                    React.createElement("td", null, r.unplanned ? 'Unplanned' : r.leftoversExcluded ? 'Supper only · leftovers excluded' : r.unplannedSupper ? 'Party food not included' : r.calorieAllowance ? 'Includes lunch allowance' : r.complete ? (person === 'laine' && week.laineSharedDays.includes(i) ? `${r.meals.length} meals` : 'Planned') : `${r.missingChoices} mini-meals missing`)))),
+                    React.createElement("td", null, r.unplanned ? 'Unplanned' : r.omitted?.length ? r.omitted.join(' · ') : r.leftoversExcluded ? 'Supper only · leftovers excluded' : r.unplannedSupper ? 'Party food not included' : r.calorieAllowance ? 'Includes lunch allowance' : r.complete ? (person === 'laine' && week.laineSharedDays.includes(i) ? `${r.meals.length} meals` : 'Planned') : `${r.missingChoices} mini-meals missing`)))),
                 React.createElement("tfoot", null,
                     React.createElement("tr", null,
                         React.createElement("th", null, hasLeftovers ? 'Full days only' : complete && !week.unplannedSupperDays?.length ? 'Daily average' : 'Listed average'),
                         ['cal', 'protein', 'carbs', 'totalCarbs', 'fat'].map(k => React.createElement("td", { key: k },
                             average.macrosPartial && k !== 'cal' ? '≥' : '',
-                            average[k].toFixed(k === 'cal' ? 0 : 1))),
+                            countedRows.length ? average[k].toFixed(k === 'cal' ? 0 : 1) : '—')),
                         React.createElement("td", null, complete ? `${countedRows.length} days` : 'Partial'))))),
         plannedRows.map(r => React.createElement("details", { className: "choice-card", key: r.day },
             React.createElement("summary", null,
                 r.day,
                 " \u00B7 ",
-                r.leftoversExcluded ? "Supper only" : "Included meals"),
+                r.omitted?.length ? 'Partial day' : r.leftoversExcluded ? "Supper only" : "Included meals"),
             r.meals.map((m, i) => React.createElement("div", { key: i, className: "nutrition-meal" },
                 React.createElement("span", null, m.name),
                 React.createElement("span", null,
@@ -20616,6 +21552,7 @@ function ShireShopping({ week }) {
                 canClear && React.createElement("button", { className: "quiet-button", onClick: () => home.save(clear) }, "Clear checks"),
                 undo && React.createElement("button", { className: "quiet-button", onClick: () => home.save(undo) }, "Undo clear")),
             React.createElement(SharedListStatus, { home: home })),
+        week.guestServingVersion && React.createElement(BudgetPanel, null),
         !groups.length && hide && React.createElement("p", { className: "muted" }, "All recipe items are covered."),
         groups.map(([cat, items]) => React.createElement("section", { key: cat },
             React.createElement("h3", { className: "weekend-heading" }, cat),
@@ -20743,6 +21680,8 @@ function detectThemes(r) {
 function RecipesTab({ allWeeks }) {
     const T = getT(useDark());
     const home = useContext(HouseholdContext);
+    const [filter, setFilter] = useState(''), [person, setPerson] = useState('Together');
+    const feedback = useContext(FeedbackContext);
     const [favorites, setFavorites] = useState("");
     const [query, setQuery] = useState("");
     const [mealType, setMealType] = useState("All");
@@ -20751,6 +21690,13 @@ function RecipesTab({ allWeeks }) {
     const recipes = useMemo(() => {
         const ordered = [...allWeeks].reverse(); // newest first
         const byKey = {};
+        const times = new Map(ordered.map(w => {
+            const [year, week] = w.id.split('-W').map(Number);
+            const jan4 = new Date(Date.UTC(year, 0, 4));
+            return [w.label, jan4.getTime() + (7 * (week - 1) - (jan4.getUTCDay() + 6) % 7) * 86400000];
+        }));
+        const weeksByLabel = new Map(ordered.map(w => [w.label, w.id]));
+        const today = times.get(ordered[0].label);
         const add = (cat, o) => {
             if (!o || !o.name || o.unplanned)
                 return;
@@ -20784,15 +21730,21 @@ function RecipesTab({ allWeeks }) {
             note("Sauce", w.tzatziki);
             extraRecipeEntries(w).forEach(([category, recipe]) => note(category, recipe));
         });
-        return Object.values(byKey).map(r => ({ ...r, themes: detectThemes(r) }));
+        return Object.values(byKey).map(r => {
+            const gap = Math.round((today - times.get(r.weeks[0])) / 604800000);
+            return { ...r, lastId: weeksByLabel.get(r.weeks[0]), weeksAgo: Number.isFinite(gap) ? gap : ordered.findIndex(w => w.label === r.weeks[0]), themes: detectThemes(r) };
+        });
     }, [allWeeks]);
     // meal-type subset (before theme/text), used to derive which theme pills to show
-    const typeSubset = recipes.filter(r => mealType === "All" || r.category === mealType);
+    const ranked = useMemo(() => filter ? rankDishes(recipes.filter(r => r.lastId >= '2026-W44'), home.rows, feedback.rows, person) : recipes, [filter, recipes, home.rows, feedback.rows, person]);
+    const typeSubset = ranked.filter(r => mealType === "All" || r.category === mealType);
     const availableThemes = THEME_ORDER.filter(th => typeSubset.some(r => r.themes.includes(th)));
     // drop any selected themes no longer available
     const activeThemes = themes.filter(t => availableThemes.includes(t));
     const q = query.trim().toLowerCase();
     const filtered = typeSubset.filter(r => {
+        if (filter && !({ 'Recommended': r.suggest, 'Loved by both': r.both, 'Worth revisiting': r.worth, 'Good for meal prep': r.reheats, '6+ weeks since planned': r.rested })[filter])
+            return false;
         if (favorites && !home.rows[favoriteId(favorites, r.name)]?.starred)
             return false;
         if (activeThemes.length && !activeThemes.some(t => r.themes.includes(t)))
@@ -20806,7 +21758,9 @@ function RecipesTab({ allWeeks }) {
         return (r.obj.ingredients || []).some(i => (i.item || "").toLowerCase().includes(q));
     });
     const order = { Breakfast: 0, Lunch: 1, Dinner: 2, Dessert: 3, Snack: 4, Sauce: 5, Sides: 6 };
-    filtered.sort((a, b) => (order[a.category] - order[b.category]) || a.name.localeCompare(b.name));
+    filtered.sort((a, b) => (filter ? b.score - a.score : 0) || (order[a.category] - order[b.category]) || a.name.localeCompare(b.name));
+    if (filter === 'Recommended')
+        filtered.splice(8);
     const tc = THEME_COLOR(T);
     const toggleTheme = (th) => setThemes(p => p.includes(th) ? p.filter(x => x !== th) : [...p, th]);
     const selectType = (mt) => { setMealType(mt); setThemes([]); };
@@ -20821,6 +21775,7 @@ function RecipesTab({ allWeeks }) {
                 p,
                 "\u2019s favorites")),
             home.status && React.createElement("small", { role: "status" }, home.status)),
+        React.createElement(TasteSelector, { filter, setFilter, person, setPerson }),
         React.createElement("div", { style: { fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: T.textLight, fontFamily: "'DM Mono',monospace", marginBottom: 8 } }, "Meal"),
         React.createElement("div", { style: { display: "flex", gap: 7, flexWrap: "wrap", marginBottom: 18 } }, MEAL_TYPES.map(mt => {
             const isA = mealType === mt;
@@ -20840,12 +21795,18 @@ function RecipesTab({ allWeeks }) {
             " recipe",
             filtered.length !== 1 ? "s" : "",
             q ? ` matching "${query}"` : ""),
-        filtered.length === 0 && React.createElement("div", { style: { textAlign: "center", padding: "50px 0", color: T.textLight, fontSize: 14 } }, "Nothing found. Try another filter."),
+        filtered.length === 0 && React.createElement("div", { style: { textAlign: "center", padding: "50px 0", color: T.textLight, fontSize: 14 } }, filter ? 'No matches yet. Try another filter or add stars and cooking notes.' : 'Nothing found. Try another filter.'),
         filtered.map((r, idx) => (React.createElement("div", { key: r.category + r.name + idx, style: { marginBottom: 4 } },
             React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", margin: "0 2px 6px" } },
                 React.createElement("span", { style: { fontSize: 9, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "'DM Mono',monospace", color: T.accent, border: `1px solid ${T.accent}44`, borderRadius: 20, padding: "2px 8px" } }, r.category),
                 r.themes.filter(t => t !== "Vegetarian" || r.themes.length === 1).slice(0, 3).map(th => (React.createElement("span", { key: th, style: { fontSize: 9, letterSpacing: "0.06em", textTransform: "uppercase", fontFamily: "'DM Mono',monospace", color: (tc[th] || T.textLight), opacity: 0.85 } }, th))),
                 React.createElement("span", { style: { fontSize: 10, color: T.textLight, fontFamily: "'DM Mono',monospace", marginLeft: "auto" } }, r.weeks.length > 1 ? `${r.weeks.length} weeks` : r.weeks[0])),
+            filter && React.createElement("p", { className: "taste-reason" }, r.reasons.join(' · ')),
+            filter && r.variant && React.createElement("p", { className: "muted" }, r.variant),
+            filter && r.logs?.filter(l => l.notes).map(l => React.createElement("p", { className: "muted", key: l.id },
+                l.person,
+                " \u00B7 ",
+                l.notes)),
             (r.category === "Dinner" || r.category === "Dessert" || r.obj.jake || r.obj.laine)
                 ? React.createElement(DinnerCard, { dinner: r.obj, week: {} })
                 : React.createElement(MealCard, { meal: r.obj, personLabel: r.category === "Sauce" ? "Sauce" : r.category === "Sides" ? "Side" : undefined, personColor: r.category === "Sauce" ? T.green : r.category === "Sides" ? T.gold : T.accent, forceOpen: false }))))));
@@ -21074,6 +22035,7 @@ function HistoryTab({ allWeeks, nutritionDB }) {
         return (React.createElement("div", null,
             React.createElement("button", { onClick: () => setViewing(null), style: { display: "flex", alignItems: "center", gap: 8, background: "none", border: `1px solid ${T.border}`, borderRadius: 8, color: T.textMid, padding: "7px 14px", fontSize: 12, marginBottom: 24 } }, "\u2190 Back"),
             React.createElement("div", { style: { fontSize: 13, color: T.accent, fontFamily: "'Lora',serif", marginBottom: 20 } }, viewing.label),
+            React.createElement(KitchenHistory, { week: viewing.id }),
             React.createElement(WeekView, { week: viewing, nutritionDB: nutritionDB })));
     if (!past.length)
         return React.createElement("div", { style: { textAlign: "center", padding: "60px 0", color: T.textLight, fontSize: 14 } }, "No past weeks yet.");
@@ -21082,6 +22044,7 @@ function HistoryTab({ allWeeks, nutritionDB }) {
             past.length,
             " past week",
             past.length !== 1 ? "s" : ""),
+        React.createElement(KitchenHistory, null),
         past.map(week => (React.createElement("div", { key: week.id, style: { background: T.card, border: `1px solid ${T.border}`, borderRadius: 14, padding: "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 } },
             React.createElement("div", null,
                 React.createElement("div", { style: { fontSize: 15, fontFamily: "'Lora',serif", color: T.text, marginBottom: 4 } }, week.label),
@@ -21179,7 +22142,7 @@ function App() {
             React.createElement(SubsCtx.Provider, { value: { subs, setSub } },
                 React.createElement(NutCtx.Provider, { value: nutritionDB },
                     React.createElement(ServingContext.Provider, { value: portions },
-                        React.createElement(HouseholdContext.Provider, { value: { ...household, raw: sourceWeeks.find(w => w.id === CURRENT_WEEK_ID), current: currentWeek, portions: portions.rows, db: nutritionDB } },
+                        React.createElement(HouseholdContext.Provider, { value: { ...household, sourceWeeks, raw: sourceWeeks.find(w => w.id === CURRENT_WEEK_ID), current: currentWeek, portions: portions.rows, db: nutritionDB } },
                             React.createElement("div", { className: "shire-app", style: { minHeight: "100vh", background: "transparent", color: T.text, padding: "40px 20px 80px", transition: "background 0.3s,color 0.3s" } },
                                 React.createElement("div", { style: { maxWidth: 860, margin: "0 auto" } },
                                     React.createElement("div", { style: { marginBottom: 24, borderBottom: `1px solid ${T.divider}`, paddingBottom: 24 } },

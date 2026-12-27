@@ -7,14 +7,14 @@ function HistoryTab({allWeeks,nutritionDB}) {
     <div>
       <button onClick={()=>setViewing(null)} style={{display:"flex",alignItems:"center",gap:8,background:"none",border:`1px solid ${T.border}`,borderRadius:8,color:T.textMid,padding:"7px 14px",fontSize:12,marginBottom:24}}>← Back</button>
       <div style={{fontSize:13,color:T.accent,fontFamily:"'Lora',serif",marginBottom:20}}>{viewing.label}</div>
-      <WeekView week={viewing} nutritionDB={nutritionDB}/>
+      <KitchenHistory week={viewing.id}/><WeekView week={viewing} nutritionDB={nutritionDB}/>
     </div>
   );
   if(!past.length) return <div style={{textAlign:"center",padding:"60px 0",color:T.textLight,fontSize:14}}>No past weeks yet.</div>;
   return (
     <div>
       <div style={{fontSize:11,textTransform:"uppercase",letterSpacing:"0.1em",color:T.textLight,fontFamily:"'DM Mono',monospace",marginBottom:16}}>{past.length} past week{past.length!==1?"s":""}</div>
-      {past.map(week=>(
+      <KitchenHistory/>{past.map(week=>(
         <div key={week.id} style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:14,padding:"16px 20px",display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10}}>
           <div>
             <div style={{fontSize:15,fontFamily:"'Lora',serif",color:T.text,marginBottom:4}}>{week.label}</div>

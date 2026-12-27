@@ -17,7 +17,7 @@ const alternateFoods={
   broccoli:['Broccoli florets','Broccoli florets',340,'12 oz bag',3.5],
   beans:['Green beans','Green beans',340,'12 oz bag',3.5]
 };
-const swapId=meal=>'swap/'+meal.guestPlan.key;
+const swapId=meal=>'swap/'+(meal.swapKey||meal.guestPlan.key);
 const proteinTarget=rows=>rows['protein/Jake']?.grams||203;
 const findPlate=(week,id)=>[...week.dinners,...week.weekendMeals].find(m=>m.id===id);
 const signedQty=(number,unit)=>((Math.abs(number)<.05)?'0':(number>0?'+':'−')+Number(Math.abs(number).toFixed(1)))+' '+unit;
@@ -186,7 +186,8 @@ function applyVariations(raw,rows,db){
 }
 function projectMenu(raw,portions,rows,db) {
   if(!raw?.guestServingVersion)return raw;
-  const alt=applyVariations(raw,rows,db);
+  const base=applyVariations(raw,rows,db);
+  const alt=rows['schedule/'+raw.id]?.entries?.length?applyCalendar(base,rows['schedule/'+raw.id],portions):base;
   const shopping=Object.fromEntries(Object.entries(alt.shopping).map(([cat,items])=>[cat,items.map(i=>priceForPlan(i,alt.id,rows))]));
   const result=servedWeek({...alt,shopping},portions,rows);
   // A partial reserve (such as this week's 400 g of pork) can turn into a

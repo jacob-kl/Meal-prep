@@ -72,7 +72,7 @@ test('every guest setting changes only the selected meal and its ingredient dema
         assert.deepEqual(changed.laine,changed.jake);
         assert.equal(changed.serving.comparison,(count+2)+' equal portions');
         assert.equal(changed.serving.shares,undefined);
-        assert.ok(changed.serving.instructions.includes('Fill '+(count+2)+' cups to the same weight'));
+        assert.ok(changed.serving.instructions.includes('Fill '+(count+2)+' cups evenly'));
         assert.doesNotMatch(changed.serving.instructions,/Jake|Laine|two-thirds|%/);
         assert.deepEqual(changed.foodQuantities.laine,changed.foodQuantities.jake);
       }else if(count){

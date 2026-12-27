@@ -21,6 +21,8 @@ function detectThemes(r){
 function RecipesTab({allWeeks}) {
   const T = getT(useDark());
   const home=useContext(HouseholdContext);
+  const [filter,setFilter]=useState(''),[person,setPerson]=useState('Together');
+  const feedback=useContext(FeedbackContext);
   const [favorites,setFavorites]=useState("");
   const [query,setQuery]=useState("");
   const [mealType,setMealType]=useState("All");
@@ -30,6 +32,13 @@ function RecipesTab({allWeeks}) {
   const recipes = useMemo(()=>{
     const ordered=[...allWeeks].reverse(); // newest first
     const byKey={};
+    const times=new Map(ordered.map(w=>{
+      const [year,week]=w.id.split('-W').map(Number);
+      const jan4=new Date(Date.UTC(year,0,4));
+      return [w.label,jan4.getTime()+(7*(week-1)-(jan4.getUTCDay()+6)%7)*86400000];
+    }));
+    const weeksByLabel=new Map(ordered.map(w=>[w.label,w.id]));
+    const today=times.get(ordered[0].label);
     const add=(cat,o)=>{
       if(!o||!o.name||o.unplanned)return;
       const obj = cat==="Snack" ? {...o, note:o.note||o.desc} : o;
@@ -55,17 +64,22 @@ function RecipesTab({allWeeks}) {
       note("Sauce",w.tzatziki);
       extraRecipeEntries(w).forEach(([category, recipe]) => note(category, recipe));
     });
-    return Object.values(byKey).map(r=>({...r,themes:detectThemes(r)}));
+    return Object.values(byKey).map(r=>{
+      const gap=Math.round((today-times.get(r.weeks[0]))/604800000);
+      return {...r,lastId:weeksByLabel.get(r.weeks[0]),weeksAgo:Number.isFinite(gap)?gap:ordered.findIndex(w=>w.label===r.weeks[0]),themes:detectThemes(r)};
+    });
   },[allWeeks]);
 
   // meal-type subset (before theme/text), used to derive which theme pills to show
-  const typeSubset = recipes.filter(r=> mealType==="All" || r.category===mealType);
+  const ranked=useMemo(()=>filter?rankDishes(recipes.filter(r=>r.lastId>='2026-W44'),home.rows,feedback.rows,person):recipes,[filter,recipes,home.rows,feedback.rows,person]);
+  const typeSubset = ranked.filter(r=> mealType==="All" || r.category===mealType);
   const availableThemes = THEME_ORDER.filter(th=> typeSubset.some(r=>r.themes.includes(th)));
   // drop any selected themes no longer available
   const activeThemes = themes.filter(t=>availableThemes.includes(t));
 
   const q=query.trim().toLowerCase();
   const filtered = typeSubset.filter(r=>{
+    if(filter&&!({'Recommended':r.suggest,'Loved by both':r.both,'Worth revisiting':r.worth,'Good for meal prep':r.reheats,'6+ weeks since planned':r.rested})[filter])return false;
     if(favorites&&!home.rows[favoriteId(favorites,r.name)]?.starred)return false;
     if(activeThemes.length && !activeThemes.some(t=>r.themes.includes(t))) return false;
     if(!q) return true;
@@ -74,8 +88,9 @@ function RecipesTab({allWeeks}) {
     return (r.obj.ingredients||[]).some(i=>(i.item||"").toLowerCase().includes(q));
   });
   const order={Breakfast:0,Lunch:1,Dinner:2,Dessert:3,Snack:4,Sauce:5,Sides:6};
-  filtered.sort((a,b)=>(order[a.category]-order[b.category])||a.name.localeCompare(b.name));
+  filtered.sort((a,b)=>(filter?b.score-a.score:0)||(order[a.category]-order[b.category])||a.name.localeCompare(b.name));
 
+  if(filter==='Recommended')filtered.splice(8);
   const tc=THEME_COLOR(T);
   const toggleTheme=(th)=>setThemes(p=>p.includes(th)?p.filter(x=>x!==th):[...p,th]);
   const selectType=(mt)=>{setMealType(mt);setThemes([]);};
@@ -96,6 +111,7 @@ function RecipesTab({allWeeks}) {
           className={'shire-button'+(favorites===p?' selected':'')}>★ {p}’s favorites</button>)}
         {home.status&&<small role="status">{home.status}</small>}
       </div>
+      <TasteSelector {...{filter,setFilter,person,setPerson}}/>
       {/* Meal-type pills */}
       <div style={{fontSize:9,letterSpacing:"0.1em",textTransform:"uppercase",color:T.textLight,fontFamily:"'DM Mono',monospace",marginBottom:8}}>Meal</div>
       <div style={{display:"flex",gap:7,flexWrap:"wrap",marginBottom:18}}>
@@ -122,7 +138,7 @@ function RecipesTab({allWeeks}) {
         {filtered.length} recipe{filtered.length!==1?"s":""}{q?` matching "${query}"`:""}
       </div>
 
-      {filtered.length===0&&<div style={{textAlign:"center",padding:"50px 0",color:T.textLight,fontSize:14}}>Nothing found. Try another filter.</div>}
+      {filtered.length===0&&<div style={{textAlign:"center",padding:"50px 0",color:T.textLight,fontSize:14}}>{filter?'No matches yet. Try another filter or add stars and cooking notes.':'Nothing found. Try another filter.'}</div>}
 
       {filtered.map((r,idx)=>(
         <div key={r.category+r.name+idx} style={{marginBottom:4}}>
@@ -133,7 +149,10 @@ function RecipesTab({allWeeks}) {
             ))}
             <span style={{fontSize:10,color:T.textLight,fontFamily:"'DM Mono',monospace",marginLeft:"auto"}}>{r.weeks.length>1?`${r.weeks.length} weeks`:r.weeks[0]}</span>
           </div>
-          {(r.category==="Dinner"||r.category==="Dessert"||r.obj.jake||r.obj.laine)
+          {filter&&<p className="taste-reason">{r.reasons.join(' · ')}</p>}
+          {filter&&r.variant&&<p className="muted">{r.variant}</p>}
+          {filter&&r.logs?.filter(l=>l.notes).map(l=><p className="muted" key={l.id}>{l.person} · {l.notes}</p>)}
+          {(r.category==="Dinner" ||r.category==="Dessert"||r.obj.jake||r.obj.laine)
             ? <DinnerCard dinner={r.obj} week={{}}/>
             : <MealCard meal={r.obj} personLabel={r.category==="Sauce"?"Sauce":r.category==="Sides"?"Side":undefined} personColor={r.category==="Sauce"?T.green:r.category==="Sides"?T.gold:T.accent} forceOpen={false}/>}
         </div>

@@ -55,7 +55,7 @@ def collect(week, get, photos=False, parent=None):
     monday = date.fromisocalendar(*map(int, week.split("-W")), 1)
     year, number, _ = (monday + timedelta(days=7)).isocalendar()
     target = f"{year:04d}-W{number:02d}"
-    info = {"plans": {}, "prices": [], "checkouts": [], "substitutions": [], "jake_protein_g": 203,
+    info = {"cooking_notes": [], "calendar": [], "plans": {}, "prices": [], "checkouts": [], "substitutions": [], "jake_protein_g": 203,
             "shopping_week": week, "planning_week": target, "stock": [], "favorites": {"Jake": [], "Laine": []}}
     for row in get("/household")["rows"]:
         if row["kind"] == "plan" and row["id"].startswith("plan/" + target + "/"):
@@ -71,6 +71,12 @@ def collect(week, get, photos=False, parent=None):
         elif row["kind"] in ("price", "checkout") and row.get("paid") is not None and row["id"].split("/")[1] <= week:
             fields = ("id", "name", "paid", "size", "unit", "regular", "reward", "storeSavings", "rewards", "cart", "guestCost")
             info[row["kind"]+"s"].append({k: row[k] for k in fields if k in row})
+        elif row["kind"] == "cooked" and row["id"].split("/")[1] <= week and row.get("result"):
+            fields = ("id", "person", "day", "name", "recipe", "source", "option", "result",
+                      "notes", "repeat", "reheat", "minutes", "guests", "portions", "updated_at")
+            info["cooking_notes"].append({k: row[k] for k in fields if k in row})
+        elif row["kind"] == "schedule" and row["id"] == "schedule/" + week:
+            info["calendar"] = row["entries"]
         elif row["kind"] == "swap" and row["id"].startswith("swap/"+week+"/") and row.get("option"):
             info["substitutions"].append({k: row[k] for k in ("id", "source", "option")})
         elif row["kind"] == "favorite" and row.get("starred") is True:

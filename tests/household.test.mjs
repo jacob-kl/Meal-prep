@@ -243,3 +243,22 @@ test('private planning authorizes separate authors, shared changes and validated
   assert.equal(got.rows.find(r=>r.kind==='checkout').paid,200);
   assert.equal((await (await req('/feedback','feedback')).json()).feedback.length,0);
 });
+test('the household shares a full exchange and private cooking notes, with one author per note',async()=>{
+  const {req}=service();
+  const send=(person,record)=>req('/household',person+'-test','POST',JSON.stringify({
+    ...record,editor:person,updated_at:new Date().toISOString()
+  }));
+  const entries=['mon','fri'].map((slot,i)=>({slot,recipe:i?'mon':'fri',mode:'cook',note:''}));
+  const schedule={kind:'schedule',name:'Calendar',id:'schedule/2026-W53',entries};
+  assert.equal((await send('Jake',schedule)).status,200);
+  assert.equal((await send('Laine',{...schedule,entries:entries.slice(1)})).status,400);
+  const row={kind:'cooked',id:'cooked/2026-W53/Jake_cod',recipe:'cod',source:'Cod',name:'Ribeye',person:'Jake',
+    day:'Tuesday',option:'ribeye',guests:0,portions:2,minutes:20,result:'changed',notes:'Try more garlic',repeat:'yes',reheat:''};
+  assert.equal((await send('Jake',row)).status,200);
+  assert.equal((await send('Laine',row)).status,400);
+  assert.equal((await send('Jake',{...row,minutes:-1})).status,400);
+  const records=(await (await req('/household','Laine-test')).json()).rows;
+  assert.equal(records.find(r=>r.kind==='cooked').notes,row.notes);
+  assert.deepEqual(records.find(r=>r.kind==='schedule').entries,entries);
+  assert.equal((await req('/household','feedback')).status,403);
+});

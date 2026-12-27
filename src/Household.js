@@ -20,7 +20,7 @@ function useHousehold(config,shopping=false) {
   function merge(list,remote=true) {
     let next=store.current;
     for(const row of list) {
-      if(!row || !/^(favorite|stock|buy|clear|extra|plan|swap|protein|price|checkout)\//.test(row.id)||!fbTime(row))continue;
+      if(!row || !/^(favorite|stock|buy|clear|extra|plan|schedule|cooked|swap|protein|price|checkout)\//.test(row.id)||!fbTime(row))continue;
       const old=next[row.id];
       if(fbTime(row)>fbTime(old)||(fbTime(row)===fbTime(old)&&old.pending&&(remote||!row.pending))){
         if(next===store.current)next={...next};
@@ -83,12 +83,17 @@ function useHousehold(config,shopping=false) {
     persist(next);
     sync();
   }
-  function save(row) {
-    const stamp=Math.max(Date.now(),fbTime(store.current[row.id])+1);
-    persist({...store.current,[row.id]:{...row,updated_at:new Date(stamp).toISOString(),pending:!isReview}});
+  function saveMany(changes) {
+    const next={...store.current};
+    for(const row of changes){
+      const stamp=Math.max(Date.now(),fbTime(next[row.id])+1);
+      next[row.id]={...row,updated_at:new Date(stamp).toISOString(),pending:!isReview};
+    }
+    persist(next);
     sync();
   }
-  return {rows,save,migrate,person,sync,connected,lastSync,status:volatile?'Device storage unavailable. Keep this tab open.':status||(isReview?'':!connected?'On this device only':'')};
+  function save(row){saveMany([row]);}
+  return {rows,save,saveMany,migrate,person,sync,connected,lastSync,status:volatile?'Device storage unavailable. Keep this tab open.':status||(isReview?'':!connected?'On this device only':'')};
 }
 function Favorite({name}) {
   const home=useContext(HouseholdContext);
@@ -129,9 +134,10 @@ function CarryItem({item,saved,estimate,target,home}) {
 function Carryover({week}) {
   const home=useContext(HouseholdContext);
   if(!week?.guestServingVersion)return null;
-  const {checks}=shoppingSnapshot(week,home.rows);
+  const items=[...week.shoppingItems,...releasedPurchases(home.raw||week,week,home.rows)];
+  const {checks}=shoppingSnapshot({...week,shoppingItems:items},home.rows);
   const target=nextShoppingWeek(week.dayDates[0]);
-  const entries=week.shoppingItems.map(item=>{
+  const entries=items.map(item=>{
     const state=provisionState(item,checks[item.id]);
     const saved=home.rows['stock/'+target+'/'+item.id];
     const estimate=state.done?Math.floor((state.covered-item.recipeQuantity+1e-7)*100)/100:0;

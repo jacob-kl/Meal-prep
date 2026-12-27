@@ -47,14 +47,14 @@ function nutritionForWeekDay(week, person, day, picks, sample=false) {
   const base = week.nutritionDays[person][day];
   if (base.leftoversExcluded || base.unplanned || (week.unplannedDays || []).includes(day) || person === 'jake' || (week.laineSharedDays || [5,6]).includes(day) || sample) return {...base,total:sumMealMacros(base.meals)};
   const dinner = week.dinners[day];
-  const meals = [{name:dinner.name,macros:dinner.laine}];
-  for (const dessert of dinner.desserts || []) meals.push({name:dessert.name,macros:dessert.laine});
+  const meals = dinner.unplanned?[]:[{name:dinner.name,macros:dinner.laine}];
+  for (const dessert of dinner.desserts || []) if(!dessert.unplanned)meals.push({name:dessert.name,macros:dessert.laine});
   let count = 0;
   for (const slot of week.laineChoices) {
     const option = choiceOption(week, picks?.[day]?.[slot.id]);
     if (option) { meals.push({name:option.name,macros:option.macros});count++; }
   }
-  return {...base,meals,total:sumMealMacros(meals),complete:count===4,missingChoices:4-count};
+  return {...base,meals,total:sumMealMacros(meals),complete:count===4&&!base.omitted?.length,missingChoices:4-count};
 }
 function scaledLunchIngredients(lunch, count) {
   const factor = count / lunch.batchDays;
