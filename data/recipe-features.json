@@ -45977,6 +45977,2690 @@
       "planned_quantities": {},
       "reported_time": null,
       "observed_texture": null
+    },
+    {
+      "id": "2026-W53:snack-0",
+      "week": "2026-W53",
+      "name": "Cheddar & toasted pecans",
+      "source_path": "weeks/2026-W53/week.json#extras/0",
+      "category": "Snack",
+      "features": {
+        "ingredient": [
+          "pecan",
+          "cheddar"
+        ],
+        "flavor": [
+          "nutty"
+        ],
+        "category": [
+          "snack"
+        ]
+      },
+      "feature_sources": {
+        "ingredient:pecan": [
+          "ingredients"
+        ],
+        "ingredient:cheddar": [
+          "ingredients"
+        ],
+        "flavor:nutty": [
+          "title",
+          "ingredients",
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Cheddar cheese",
+        "Pecans"
+      ],
+      "planned_quantities": {},
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:snack-1",
+      "week": "2026-W53",
+      "name": "Cheddar & smoked almonds",
+      "source_path": "weeks/2026-W53/week.json#extras/1",
+      "category": "Snack",
+      "features": {
+        "ingredient": [
+          "almond",
+          "cheddar"
+        ],
+        "flavor": [
+          "nutty",
+          "smoky",
+          "paprika"
+        ],
+        "category": [
+          "snack"
+        ]
+      },
+      "feature_sources": {
+        "ingredient:almond": [
+          "ingredients"
+        ],
+        "ingredient:cheddar": [
+          "ingredients"
+        ],
+        "flavor:nutty": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "flavor:smoky": [
+          "steps"
+        ],
+        "flavor:paprika": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Cheddar cheese",
+        "Almonds"
+      ],
+      "planned_quantities": {},
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:snack-2",
+      "week": "2026-W53",
+      "name": "Cold turkey bites with Dijon cheddar",
+      "source_path": "weeks/2026-W53/week.json#extras/2",
+      "category": "Snack",
+      "features": {
+        "protein": [
+          "turkey"
+        ],
+        "cut": [
+          "ground"
+        ],
+        "ingredient": [
+          "cheddar"
+        ],
+        "flavor": [
+          "dijon"
+        ],
+        "technique": [
+          "sear",
+          "chill"
+        ],
+        "category": [
+          "snack"
+        ]
+      },
+      "feature_sources": {
+        "protein:turkey": [
+          "ingredients"
+        ],
+        "cut:ground": [
+          "ingredients"
+        ],
+        "ingredient:cheddar": [
+          "ingredients"
+        ],
+        "flavor:dijon": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "technique:sear": [
+          "steps"
+        ],
+        "technique:chill": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Ground turkey 93/7",
+        "Cheddar cheese",
+        "Dijon mustard"
+      ],
+      "planned_quantities": {},
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:snack-0",
+      "week": "2026-W53",
+      "name": "Cheddar & toasted pecans",
+      "source_path": "weeks/2026-W53/week.json#jakePlannedExtras/0",
+      "category": "Snack",
+      "features": {
+        "ingredient": [
+          "pecan",
+          "cheddar"
+        ],
+        "flavor": [
+          "nutty"
+        ],
+        "category": [
+          "snack"
+        ]
+      },
+      "feature_sources": {
+        "ingredient:pecan": [
+          "ingredients"
+        ],
+        "ingredient:cheddar": [
+          "ingredients"
+        ],
+        "flavor:nutty": [
+          "title",
+          "ingredients",
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Cheddar cheese",
+        "Pecans"
+      ],
+      "planned_quantities": {},
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:snack-1",
+      "week": "2026-W53",
+      "name": "Cheddar & smoked almonds",
+      "source_path": "weeks/2026-W53/week.json#jakePlannedExtras/1",
+      "category": "Snack",
+      "features": {
+        "ingredient": [
+          "almond",
+          "cheddar"
+        ],
+        "flavor": [
+          "nutty",
+          "smoky",
+          "paprika"
+        ],
+        "category": [
+          "snack"
+        ]
+      },
+      "feature_sources": {
+        "ingredient:almond": [
+          "ingredients"
+        ],
+        "ingredient:cheddar": [
+          "ingredients"
+        ],
+        "flavor:nutty": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "flavor:smoky": [
+          "steps"
+        ],
+        "flavor:paprika": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Cheddar cheese",
+        "Almonds"
+      ],
+      "planned_quantities": {},
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:snack-2",
+      "week": "2026-W53",
+      "name": "Cold turkey bites with Dijon cheddar",
+      "source_path": "weeks/2026-W53/week.json#jakePlannedExtras/2",
+      "category": "Snack",
+      "features": {
+        "protein": [
+          "turkey"
+        ],
+        "cut": [
+          "ground"
+        ],
+        "ingredient": [
+          "cheddar"
+        ],
+        "flavor": [
+          "dijon"
+        ],
+        "technique": [
+          "sear",
+          "chill"
+        ],
+        "category": [
+          "snack"
+        ]
+      },
+      "feature_sources": {
+        "protein:turkey": [
+          "ingredients"
+        ],
+        "cut:ground": [
+          "ingredients"
+        ],
+        "ingredient:cheddar": [
+          "ingredients"
+        ],
+        "flavor:dijon": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "technique:sear": [
+          "steps"
+        ],
+        "technique:chill": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Ground turkey 93/7",
+        "Cheddar cheese",
+        "Dijon mustard"
+      ],
+      "planned_quantities": {},
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2026-12-28-dinner",
+      "week": "2026-W53",
+      "name": "Crispy chicken thighs with roasted peppers & Parmesan cream",
+      "source_path": "weeks/2026-W53/week.json#dinners/0",
+      "category": "Dinner",
+      "features": {
+        "protein": [
+          "chicken"
+        ],
+        "cut": [
+          "chicken_thigh"
+        ],
+        "ingredient": [
+          "garlic",
+          "heavy_cream",
+          "parmesan"
+        ],
+        "flavor": [
+          "herbal"
+        ],
+        "technique": [
+          "roast"
+        ],
+        "intended_texture": [
+          "crispy",
+          "coats_spoon"
+        ],
+        "category": [
+          "dinner"
+        ]
+      },
+      "feature_sources": {
+        "protein:chicken": [
+          "ingredients"
+        ],
+        "cut:chicken_thigh": [
+          "ingredients"
+        ],
+        "ingredient:garlic": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:parmesan": [
+          "ingredients"
+        ],
+        "flavor:herbal": [
+          "steps"
+        ],
+        "technique:roast": [
+          "steps"
+        ],
+        "intended_texture:crispy": [
+          "title",
+          "steps"
+        ],
+        "intended_texture:coats_spoon": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Chicken thighs (boneless, skinless)",
+        "Bell pepper",
+        "Kale",
+        "Parmesan cheese (grated)",
+        "Heavy cream",
+        "Garlic",
+        "Olive oil"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Chicken thighs (boneless, skinless)": 330.0,
+            "Bell pepper": 68.0,
+            "Kale": 106.66666666666667,
+            "Heavy cream": 61.333333333333336
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Olive oil",
+            "Parmesan cheese (grated)"
+          ],
+          "cream_g": 61.333333333333336,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": null,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 330.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 0.2061,
+          "known_ingredient_mass_g": 566.0,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 871.9800000000001,
+          "protein_g": 79.49066666666667,
+          "net_carbs_g": 7.3693333333333335,
+          "protein_g_per_100kcal": 9.1161,
+          "net_carbs_g_per_100kcal": 0.8451
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Chicken thighs (boneless, skinless)": 165.0,
+            "Bell pepper": 34.0,
+            "Kale": 53.333333333333336,
+            "Heavy cream": 30.666666666666668
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Olive oil",
+            "Parmesan cheese (grated)"
+          ],
+          "cream_g": 30.666666666666668,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": null,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 165.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 0.2061,
+          "known_ingredient_mass_g": 283.0,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 435.98999999999995,
+          "protein_g": 39.74533333333332,
+          "net_carbs_g": 3.6846666666666663,
+          "protein_g_per_100kcal": 9.1161,
+          "net_carbs_g_per_100kcal": 0.8451
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2026-12-29-dinner",
+      "week": "2026-W53",
+      "name": "Parmesan almond cod with lemon butter & roasted beans",
+      "source_path": "weeks/2026-W53/week.json#dinners/1",
+      "category": "Dinner",
+      "features": {
+        "protein": [
+          "seafood"
+        ],
+        "ingredient": [
+          "garlic",
+          "almond",
+          "butter",
+          "parmesan",
+          "green_beans"
+        ],
+        "flavor": [
+          "nutty",
+          "citrus"
+        ],
+        "technique": [
+          "roast"
+        ],
+        "intended_texture": [
+          "crispy"
+        ],
+        "category": [
+          "dinner"
+        ]
+      },
+      "feature_sources": {
+        "protein:seafood": [
+          "ingredients"
+        ],
+        "ingredient:garlic": [
+          "ingredients"
+        ],
+        "ingredient:almond": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "ingredient:parmesan": [
+          "ingredients"
+        ],
+        "ingredient:green_beans": [
+          "ingredients"
+        ],
+        "flavor:nutty": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "flavor:citrus": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "technique:roast": [
+          "steps"
+        ],
+        "intended_texture:crispy": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Frozen cod",
+        "Almond flour",
+        "Parmesan cheese (grated)",
+        "Butter",
+        "Green beans",
+        "Lemon juice",
+        "Olive oil",
+        "Garlic"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Frozen cod": 300.0,
+            "Almond flour": 28.0,
+            "Butter": 28.0,
+            "Green beans": 108.0
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Lemon juice",
+            "Olive oil",
+            "Parmesan cheese (grated)"
+          ],
+          "cream_g": null,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 28.0,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 464.0,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 854.8933333333333,
+          "protein_g": 70.13600000000001,
+          "net_carbs_g": 9.573333333333334,
+          "protein_g_per_100kcal": 8.2041,
+          "net_carbs_g_per_100kcal": 1.1198
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Frozen cod": 150.0,
+            "Almond flour": 14.0,
+            "Butter": 14.0,
+            "Green beans": 54.0
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Lemon juice",
+            "Olive oil",
+            "Parmesan cheese (grated)"
+          ],
+          "cream_g": null,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 14.0,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 232.0,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 427.44666666666654,
+          "protein_g": 35.06799999999999,
+          "net_carbs_g": 4.786666666666665,
+          "protein_g_per_100kcal": 8.2041,
+          "net_carbs_g_per_100kcal": 1.1198
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2026-12-30-dinner",
+      "week": "2026-W53",
+      "name": "Ginger chicken, sesame cabbage & crisp bacon",
+      "source_path": "weeks/2026-W53/week.json#dinners/2",
+      "category": "Dinner",
+      "features": {
+        "protein": [
+          "pork",
+          "chicken"
+        ],
+        "cut": [
+          "chicken_thigh"
+        ],
+        "ingredient": [
+          "garlic",
+          "cabbage",
+          "bacon"
+        ],
+        "technique": [
+          "sear"
+        ],
+        "intended_texture": [
+          "crispy"
+        ],
+        "category": [
+          "dinner"
+        ]
+      },
+      "feature_sources": {
+        "protein:pork": [
+          "ingredients"
+        ],
+        "protein:chicken": [
+          "ingredients"
+        ],
+        "cut:chicken_thigh": [
+          "ingredients"
+        ],
+        "ingredient:garlic": [
+          "ingredients"
+        ],
+        "ingredient:cabbage": [
+          "ingredients"
+        ],
+        "ingredient:bacon": [
+          "ingredients"
+        ],
+        "technique:sear": [
+          "steps"
+        ],
+        "intended_texture:crispy": [
+          "title",
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Chicken thighs (boneless, skinless)",
+        "Green cabbage",
+        "Bacon (raw, cooked and drained)",
+        "Sesame oil",
+        "Soy sauce (reduced sodium)",
+        "Rice vinegar",
+        "Fresh ginger",
+        "Garlic",
+        "Olive oil"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Chicken thighs (boneless, skinless)": 350.0,
+            "Green cabbage": 163.33333333333334,
+            "Bacon (raw, cooked and drained)": 76.66666666666667,
+            "Fresh ginger": 6.666666666666667
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Olive oil",
+            "Rice vinegar",
+            "Sesame oil",
+            "Soy sauce (reduced sodium)"
+          ],
+          "cream_g": null,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": null,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 350.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 0.4667,
+          "known_ingredient_mass_g": 596.667,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 799.6683333333334,
+          "protein_g": 83.185,
+          "net_carbs_g": 8.765666666666666,
+          "protein_g_per_100kcal": 10.4024,
+          "net_carbs_g_per_100kcal": 1.0962
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Chicken thighs (boneless, skinless)": 175.0,
+            "Green cabbage": 81.66666666666667,
+            "Bacon (raw, cooked and drained)": 38.333333333333336,
+            "Fresh ginger": 3.3333333333333335
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Olive oil",
+            "Rice vinegar",
+            "Sesame oil",
+            "Soy sauce (reduced sodium)"
+          ],
+          "cream_g": null,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": null,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 175.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 0.4667,
+          "known_ingredient_mass_g": 298.333,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 399.83416666666665,
+          "protein_g": 41.592499999999994,
+          "net_carbs_g": 4.382833333333332,
+          "protein_g_per_100kcal": 10.4024,
+          "net_carbs_g_per_100kcal": 1.0962
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2026-12-31-dinner",
+      "week": "2026-W53",
+      "name": "New Year’s Eve sirloin with Dijon pan jus & crisp green beans",
+      "source_path": "weeks/2026-W53/week.json#dinners/3",
+      "category": "Dinner",
+      "features": {
+        "protein": [
+          "beef"
+        ],
+        "ingredient": [
+          "garlic",
+          "heavy_cream",
+          "butter",
+          "broth",
+          "green_beans"
+        ],
+        "flavor": [
+          "dijon"
+        ],
+        "technique": [
+          "sear",
+          "roast",
+          "reduce"
+        ],
+        "intended_texture": [
+          "crispy"
+        ],
+        "category": [
+          "dinner"
+        ]
+      },
+      "feature_sources": {
+        "protein:beef": [
+          "ingredients"
+        ],
+        "ingredient:garlic": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "ingredient:broth": [
+          "ingredients"
+        ],
+        "ingredient:green_beans": [
+          "ingredients"
+        ],
+        "flavor:dijon": [
+          "title",
+          "ingredients",
+          "steps",
+          "description"
+        ],
+        "technique:sear": [
+          "steps"
+        ],
+        "technique:roast": [
+          "steps"
+        ],
+        "technique:reduce": [
+          "steps"
+        ],
+        "intended_texture:crispy": [
+          "title"
+        ]
+      },
+      "ingredient_keys": [
+        "Flank/sirloin steak",
+        "Green beans",
+        "Olive oil",
+        "Butter",
+        "Heavy cream",
+        "Beef bouillon cube",
+        "Dijon mustard",
+        "Garlic"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Flank/sirloin steak": 264.0,
+            "Green beans": 102.0,
+            "Butter": 21.0,
+            "Heavy cream": 33.0
+          },
+          "unconverted_ingredients": [
+            "Beef bouillon cube",
+            "Dijon mustard",
+            "Garlic",
+            "Olive oil"
+          ],
+          "cream_g": 33.0,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 21.0,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 420.0,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 785.04,
+          "protein_g": 59.01000000000001,
+          "net_carbs_g": 6.090000000000001,
+          "protein_g_per_100kcal": 7.5168,
+          "net_carbs_g_per_100kcal": 0.7758
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Flank/sirloin steak": 176.0,
+            "Green beans": 68.0,
+            "Butter": 14.0,
+            "Heavy cream": 22.0
+          },
+          "unconverted_ingredients": [
+            "Beef bouillon cube",
+            "Dijon mustard",
+            "Garlic",
+            "Olive oil"
+          ],
+          "cream_g": 22.0,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 14.0,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 280.0,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 523.36,
+          "protein_g": 39.34,
+          "net_carbs_g": 4.060000000000001,
+          "protein_g_per_100kcal": 7.5168,
+          "net_carbs_g_per_100kcal": 0.7758
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2027-01-01-dinner",
+      "week": "2026-W53",
+      "name": "Lemon-caper chicken with crisp Parmesan zucchini",
+      "source_path": "weeks/2026-W53/week.json#dinners/4",
+      "category": "Dinner",
+      "features": {
+        "protein": [
+          "chicken"
+        ],
+        "cut": [
+          "chicken_thigh"
+        ],
+        "ingredient": [
+          "heavy_cream",
+          "butter",
+          "parmesan",
+          "zucchini"
+        ],
+        "flavor": [
+          "citrus"
+        ],
+        "technique": [
+          "sear",
+          "roast"
+        ],
+        "intended_texture": [
+          "crispy"
+        ],
+        "category": [
+          "dinner"
+        ]
+      },
+      "feature_sources": {
+        "protein:chicken": [
+          "ingredients"
+        ],
+        "cut:chicken_thigh": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "ingredient:parmesan": [
+          "ingredients"
+        ],
+        "ingredient:zucchini": [
+          "ingredients"
+        ],
+        "flavor:citrus": [
+          "title",
+          "ingredients",
+          "steps",
+          "description"
+        ],
+        "technique:sear": [
+          "steps"
+        ],
+        "technique:roast": [
+          "steps"
+        ],
+        "intended_texture:crispy": [
+          "title"
+        ]
+      },
+      "ingredient_keys": [
+        "Chicken thighs (boneless, skinless)",
+        "Zucchini",
+        "Parmesan cheese (grated)",
+        "Butter",
+        "Olive oil",
+        "Lemon juice",
+        "Capers",
+        "Heavy cream"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Chicken thighs (boneless, skinless)": 234.0,
+            "Zucchini": 153.0,
+            "Butter": 12.6,
+            "Heavy cream": 18.0
+          },
+          "unconverted_ingredients": [
+            "Capers",
+            "Lemon juice",
+            "Olive oil",
+            "Parmesan cheese (grated)"
+          ],
+          "cream_g": 18.0,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 12.6,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 234.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 0.6538,
+          "known_ingredient_mass_g": 417.6,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 599.37,
+          "protein_g": 55.16400000000001,
+          "net_carbs_g": 4.884,
+          "protein_g_per_100kcal": 9.2037,
+          "net_carbs_g_per_100kcal": 0.8149
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Chicken thighs (boneless, skinless)": 156.0,
+            "Zucchini": 102.0,
+            "Butter": 8.4,
+            "Heavy cream": 12.0
+          },
+          "unconverted_ingredients": [
+            "Capers",
+            "Lemon juice",
+            "Olive oil",
+            "Parmesan cheese (grated)"
+          ],
+          "cream_g": 12.0,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 8.4,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 156.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 0.6538,
+          "known_ingredient_mass_g": 278.4,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 399.58,
+          "protein_g": 36.776,
+          "net_carbs_g": 3.2560000000000002,
+          "protein_g_per_100kcal": 9.2037,
+          "net_carbs_g_per_100kcal": 0.8149
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2027-01-01-dessert",
+      "week": "2026-W53",
+      "name": "Salted dark chocolate pots with butter-toasted pecans",
+      "source_path": "weeks/2026-W53/week.json#dinners/4/desserts/0",
+      "category": "Dessert",
+      "features": {
+        "ingredient": [
+          "pecan",
+          "cocoa",
+          "heavy_cream",
+          "butter"
+        ],
+        "flavor": [
+          "chocolate",
+          "nutty",
+          "vanilla"
+        ],
+        "technique": [
+          "steam",
+          "chill"
+        ],
+        "sweetener": [
+          "monk_fruit"
+        ],
+        "category": [
+          "dessert"
+        ]
+      },
+      "feature_sources": {
+        "ingredient:pecan": [
+          "ingredients"
+        ],
+        "ingredient:cocoa": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "flavor:chocolate": [
+          "title",
+          "ingredients",
+          "steps",
+          "description"
+        ],
+        "flavor:nutty": [
+          "title",
+          "ingredients",
+          "steps",
+          "description"
+        ],
+        "flavor:vanilla": [
+          "ingredients",
+          "steps"
+        ],
+        "technique:steam": [
+          "steps"
+        ],
+        "technique:chill": [
+          "steps"
+        ],
+        "sweetener:monk_fruit": [
+          "ingredients",
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Dark chocolate 85%",
+        "Heavy cream",
+        "Pecans",
+        "Butter",
+        "Vanilla extract",
+        "Monk fruit sweetener (zero-net-carb blend)"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Dark chocolate 85%": 19.2,
+            "Heavy cream": 21.6,
+            "Pecans": 6.0,
+            "Butter": 2.1
+          },
+          "unconverted_ingredients": [
+            "Monk fruit sweetener (zero-net-carb blend)",
+            "Vanilla extract"
+          ],
+          "cream_g": 21.6,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 2.1,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 48.9,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 247.20000000000005,
+          "protein_g": 3.0918,
+          "net_carbs_g": 2.4783000000000004,
+          "protein_g_per_100kcal": 1.2507,
+          "net_carbs_g_per_100kcal": 1.0025
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Dark chocolate 85%": 19.2,
+            "Heavy cream": 21.6,
+            "Pecans": 6.0,
+            "Butter": 2.1
+          },
+          "unconverted_ingredients": [
+            "Monk fruit sweetener (zero-net-carb blend)",
+            "Vanilla extract"
+          ],
+          "cream_g": 21.6,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 2.1,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 48.9,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 247.20000000000005,
+          "protein_g": 3.0918,
+          "net_carbs_g": 2.4783000000000004,
+          "protein_g_per_100kcal": 1.2507,
+          "net_carbs_g_per_100kcal": 1.0025
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2027-01-02-dinner",
+      "week": "2026-W53",
+      "name": "Sausage-stuffed zucchini boats with cheddar & peppers",
+      "source_path": "weeks/2026-W53/week.json#dinners/5",
+      "category": "Dinner",
+      "features": {
+        "protein": [
+          "pork"
+        ],
+        "ingredient": [
+          "garlic",
+          "cheddar",
+          "zucchini"
+        ],
+        "flavor": [
+          "herbal"
+        ],
+        "technique": [
+          "roast",
+          "bake"
+        ],
+        "category": [
+          "dinner"
+        ]
+      },
+      "feature_sources": {
+        "protein:pork": [
+          "ingredients"
+        ],
+        "ingredient:garlic": [
+          "ingredients"
+        ],
+        "ingredient:cheddar": [
+          "ingredients"
+        ],
+        "ingredient:zucchini": [
+          "ingredients"
+        ],
+        "flavor:herbal": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "technique:roast": [
+          "steps"
+        ],
+        "technique:bake": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Ground sausage (pork)",
+        "Zucchini",
+        "Cheddar cheese",
+        "Bell pepper",
+        "Garlic",
+        "Olive oil"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Ground sausage (pork)": 204.0,
+            "Zucchini": 240.0,
+            "Cheddar cheese": 51.6,
+            "Bell pepper": 36.0
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Olive oil"
+          ],
+          "cream_g": null,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": null,
+          "cheese_g": 51.6,
+          "garlic_g": null,
+          "raw_meat_g": 204.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 1.3529,
+          "known_ingredient_mass_g": 531.6,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 804.9479999999999,
+          "protein_g": 43.136399999999995,
+          "net_carbs_g": 8.7036,
+          "protein_g_per_100kcal": 5.3589,
+          "net_carbs_g_per_100kcal": 1.0813
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Ground sausage (pork)": 136.0,
+            "Zucchini": 160.0,
+            "Cheddar cheese": 34.4,
+            "Bell pepper": 24.0
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Olive oil"
+          ],
+          "cream_g": null,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": null,
+          "cheese_g": 34.4,
+          "garlic_g": null,
+          "raw_meat_g": 136.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 1.3529,
+          "known_ingredient_mass_g": 354.4,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 536.632,
+          "protein_g": 28.757599999999996,
+          "net_carbs_g": 5.8024000000000004,
+          "protein_g_per_100kcal": 5.3589,
+          "net_carbs_g_per_100kcal": 1.0813
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2027-01-03-dinner",
+      "week": "2026-W53",
+      "name": "Garlic butter shrimp over cheddar cauliflower grits",
+      "source_path": "weeks/2026-W53/week.json#dinners/6",
+      "category": "Dinner",
+      "features": {
+        "protein": [
+          "seafood"
+        ],
+        "ingredient": [
+          "garlic",
+          "heavy_cream",
+          "butter",
+          "cheddar",
+          "cauliflower"
+        ],
+        "flavor": [
+          "citrus",
+          "smoky",
+          "paprika"
+        ],
+        "technique": [
+          "sear",
+          "steam"
+        ],
+        "intended_texture": [
+          "tender"
+        ],
+        "category": [
+          "dinner"
+        ]
+      },
+      "feature_sources": {
+        "protein:seafood": [
+          "ingredients"
+        ],
+        "ingredient:garlic": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "ingredient:cheddar": [
+          "ingredients"
+        ],
+        "ingredient:cauliflower": [
+          "ingredients"
+        ],
+        "flavor:citrus": [
+          "ingredients",
+          "steps"
+        ],
+        "flavor:smoky": [
+          "steps"
+        ],
+        "flavor:paprika": [
+          "steps"
+        ],
+        "technique:sear": [
+          "steps"
+        ],
+        "technique:steam": [
+          "steps"
+        ],
+        "intended_texture:tender": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Frozen shrimp",
+        "Cauliflower",
+        "Cheddar cheese",
+        "Heavy cream",
+        "Butter",
+        "Garlic",
+        "Lemon juice"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Frozen shrimp": 225.0,
+            "Cauliflower": 156.0,
+            "Cheddar cheese": 44.4,
+            "Heavy cream": 33.0,
+            "Butter": 25.2
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Lemon juice"
+          ],
+          "cream_g": 33.0,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 25.2,
+          "cheese_g": 44.4,
+          "garlic_g": null,
+          "raw_meat_g": 225.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 0.6933,
+          "known_ingredient_mass_g": 483.6,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 741.882,
+          "protein_g": 68.3916,
+          "net_carbs_g": 8.2804,
+          "protein_g_per_100kcal": 9.2187,
+          "net_carbs_g_per_100kcal": 1.1161
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Frozen shrimp": 150.0,
+            "Cauliflower": 104.0,
+            "Cheddar cheese": 29.6,
+            "Heavy cream": 22.0,
+            "Butter": 16.8
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Lemon juice"
+          ],
+          "cream_g": 22.0,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 16.8,
+          "cheese_g": 29.6,
+          "garlic_g": null,
+          "raw_meat_g": 150.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 0.6933,
+          "known_ingredient_mass_g": 322.4,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 494.588,
+          "protein_g": 45.59440000000001,
+          "net_carbs_g": 5.520266666666668,
+          "protein_g_per_100kcal": 9.2187,
+          "net_carbs_g_per_100kcal": 1.1161
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2026-12-31-breakfast",
+      "week": "2026-W53",
+      "name": "Swiss, kale & bacon frittata",
+      "source_path": "weeks/2026-W53/week.json#weekendMeals/0",
+      "category": "Breakfast",
+      "features": {
+        "protein": [
+          "pork",
+          "eggs"
+        ],
+        "ingredient": [
+          "butter",
+          "bacon"
+        ],
+        "technique": [
+          "bake"
+        ],
+        "intended_texture": [
+          "crispy"
+        ],
+        "category": [
+          "breakfast"
+        ]
+      },
+      "feature_sources": {
+        "protein:pork": [
+          "ingredients"
+        ],
+        "protein:eggs": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "ingredient:bacon": [
+          "ingredients"
+        ],
+        "technique:bake": [
+          "steps"
+        ],
+        "intended_texture:crispy": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Eggs (large)",
+        "Bacon (raw, cooked and drained)",
+        "Swiss cheese",
+        "Kale",
+        "Butter"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Bacon (raw, cooked and drained)": 63.0,
+            "Swiss cheese": 27.0,
+            "Kale": 39.0,
+            "Butter": 6.3
+          },
+          "unconverted_ingredients": [
+            "Eggs (large)"
+          ],
+          "cream_g": null,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 6.3,
+          "cheese_g": 27.0,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 135.3,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 497.44050000000004,
+          "protein_g": 34.6245,
+          "net_carbs_g": 1.8837000000000002,
+          "protein_g_per_100kcal": 6.9605,
+          "net_carbs_g_per_100kcal": 0.3787
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Bacon (raw, cooked and drained)": 42.0,
+            "Swiss cheese": 18.0,
+            "Kale": 26.0,
+            "Butter": 4.2
+          },
+          "unconverted_ingredients": [
+            "Eggs (large)"
+          ],
+          "cream_g": null,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 4.2,
+          "cheese_g": 18.0,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 90.2,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 331.62699999999995,
+          "protein_g": 23.083,
+          "net_carbs_g": 1.2558,
+          "protein_g_per_100kcal": 6.9605,
+          "net_carbs_g_per_100kcal": 0.3787
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2026-12-31-lunch",
+      "week": "2026-W53",
+      "name": "Loaded cauliflower soup with bacon & cheddar",
+      "source_path": "weeks/2026-W53/week.json#weekendMeals/1",
+      "category": "Lunch",
+      "features": {
+        "protein": [
+          "pork"
+        ],
+        "ingredient": [
+          "garlic",
+          "heavy_cream",
+          "butter",
+          "broth",
+          "cheddar",
+          "cauliflower",
+          "bacon"
+        ],
+        "style": [
+          "soup"
+        ],
+        "technique": [
+          "blend"
+        ],
+        "intended_texture": [
+          "crispy"
+        ],
+        "category": [
+          "lunch"
+        ]
+      },
+      "feature_sources": {
+        "protein:pork": [
+          "ingredients"
+        ],
+        "ingredient:garlic": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "ingredient:broth": [
+          "ingredients"
+        ],
+        "ingredient:cheddar": [
+          "ingredients"
+        ],
+        "ingredient:cauliflower": [
+          "ingredients"
+        ],
+        "ingredient:bacon": [
+          "ingredients"
+        ],
+        "style:soup": [
+          "title"
+        ],
+        "technique:blend": [
+          "steps"
+        ],
+        "intended_texture:crispy": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Cauliflower",
+        "Bacon (raw, cooked and drained)",
+        "Cheddar cheese",
+        "Heavy cream",
+        "Chicken broth",
+        "Garlic",
+        "Butter"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Cauliflower": 153.0,
+            "Bacon (raw, cooked and drained)": 66.0,
+            "Cheddar cheese": 38.4,
+            "Heavy cream": 41.4,
+            "Chicken broth": 177.0,
+            "Butter": 4.2
+          },
+          "unconverted_ingredients": [
+            "Garlic"
+          ],
+          "cream_g": 41.4,
+          "broth_g": 177.0,
+          "cream_to_broth": 0.2339,
+          "butter_g": 4.2,
+          "cheese_g": 38.4,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 480.0,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 502.353,
+          "protein_g": 22.474800000000002,
+          "net_carbs_g": 8.688,
+          "protein_g_per_100kcal": 4.4739,
+          "net_carbs_g_per_100kcal": 1.7295
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Cauliflower": 102.0,
+            "Bacon (raw, cooked and drained)": 44.0,
+            "Cheddar cheese": 25.6,
+            "Heavy cream": 27.6,
+            "Chicken broth": 118.0,
+            "Butter": 2.8000000000000003
+          },
+          "unconverted_ingredients": [
+            "Garlic"
+          ],
+          "cream_g": 27.6,
+          "broth_g": 118.0,
+          "cream_to_broth": 0.2339,
+          "butter_g": 2.8000000000000003,
+          "cheese_g": 25.6,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 320.0,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 334.902,
+          "protein_g": 14.9832,
+          "net_carbs_g": 5.792000000000001,
+          "protein_g_per_100kcal": 4.4739,
+          "net_carbs_g_per_100kcal": 1.7295
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2027-01-01-breakfast",
+      "week": "2026-W53",
+      "name": "Brown-butter almond waffles with vanilla cream",
+      "source_path": "weeks/2026-W53/week.json#weekendMeals/2",
+      "category": "Breakfast",
+      "features": {
+        "protein": [
+          "eggs"
+        ],
+        "ingredient": [
+          "almond",
+          "heavy_cream",
+          "butter"
+        ],
+        "flavor": [
+          "nutty",
+          "vanilla"
+        ],
+        "style": [
+          "waffle"
+        ],
+        "technique": [
+          "whip",
+          "steam"
+        ],
+        "sweetener": [
+          "monk_fruit"
+        ],
+        "category": [
+          "breakfast"
+        ]
+      },
+      "feature_sources": {
+        "protein:eggs": [
+          "ingredients"
+        ],
+        "ingredient:almond": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "flavor:nutty": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "flavor:vanilla": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "style:waffle": [
+          "title"
+        ],
+        "technique:whip": [
+          "steps"
+        ],
+        "technique:steam": [
+          "steps"
+        ],
+        "sweetener:monk_fruit": [
+          "ingredients",
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Eggs (large)",
+        "Almond flour",
+        "Butter",
+        "Heavy cream",
+        "Vanilla extract",
+        "Monk fruit sweetener (zero-net-carb blend)"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Almond flour": 41.4,
+            "Butter": 8.4,
+            "Heavy cream": 27.6
+          },
+          "unconverted_ingredients": [
+            "Eggs (large)",
+            "Monk fruit sweetener (zero-net-carb blend)",
+            "Vanilla extract"
+          ],
+          "cream_g": 27.6,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 8.4,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 77.4,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 481.434,
+          "protein_g": 16.8924,
+          "net_carbs_g": 5.361599999999999,
+          "protein_g_per_100kcal": 3.5088,
+          "net_carbs_g_per_100kcal": 1.1137
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Almond flour": 27.6,
+            "Butter": 5.6000000000000005,
+            "Heavy cream": 18.4
+          },
+          "unconverted_ingredients": [
+            "Eggs (large)",
+            "Monk fruit sweetener (zero-net-carb blend)",
+            "Vanilla extract"
+          ],
+          "cream_g": 18.4,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 5.6000000000000005,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 51.6,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 320.95599999999996,
+          "protein_g": 11.261600000000001,
+          "net_carbs_g": 3.5744,
+          "protein_g_per_100kcal": 3.5088,
+          "net_carbs_g_per_100kcal": 1.1137
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2027-01-01-lunch",
+      "week": "2026-W53",
+      "name": "Creamy Italian sausage & kale soup",
+      "source_path": "weeks/2026-W53/week.json#weekendMeals/3",
+      "category": "Lunch",
+      "features": {
+        "protein": [
+          "pork"
+        ],
+        "ingredient": [
+          "garlic",
+          "heavy_cream",
+          "broth",
+          "parmesan"
+        ],
+        "flavor": [
+          "herbal"
+        ],
+        "style": [
+          "soup",
+          "thick_soup"
+        ],
+        "technique": [
+          "blend"
+        ],
+        "intended_texture": [
+          "creamy",
+          "coats_spoon"
+        ],
+        "cuisine": [
+          "italian"
+        ],
+        "category": [
+          "lunch"
+        ]
+      },
+      "feature_sources": {
+        "protein:pork": [
+          "ingredients"
+        ],
+        "ingredient:garlic": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:broth": [
+          "ingredients"
+        ],
+        "ingredient:parmesan": [
+          "ingredients"
+        ],
+        "flavor:herbal": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "style:soup": [
+          "title"
+        ],
+        "style:thick_soup": [
+          "title"
+        ],
+        "technique:blend": [
+          "steps"
+        ],
+        "intended_texture:creamy": [
+          "title"
+        ],
+        "intended_texture:coats_spoon": [
+          "steps"
+        ],
+        "cuisine:italian": [
+          "title"
+        ]
+      },
+      "ingredient_keys": [
+        "Ground sausage (pork)",
+        "Kale",
+        "Chicken broth",
+        "Heavy cream",
+        "Garlic",
+        "Parmesan cheese (grated)"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Ground sausage (pork)": 124.8,
+            "Kale": 69.0,
+            "Chicken broth": 192.0,
+            "Heavy cream": 33.0
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Parmesan cheese (grated)"
+          ],
+          "cream_g": 33.0,
+          "broth_g": 192.0,
+          "cream_to_broth": 0.1719,
+          "butter_g": null,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 124.8,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 418.8,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": 1.8029,
+          "cost_per_serving_usd": null,
+          "calories": 491.358,
+          "protein_g": 26.156999999999996,
+          "net_carbs_g": 3.111,
+          "protein_g_per_100kcal": 5.3234,
+          "net_carbs_g_per_100kcal": 0.6331
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Ground sausage (pork)": 83.2,
+            "Kale": 46.0,
+            "Chicken broth": 128.0,
+            "Heavy cream": 22.0
+          },
+          "unconverted_ingredients": [
+            "Garlic",
+            "Parmesan cheese (grated)"
+          ],
+          "cream_g": 22.0,
+          "broth_g": 128.0,
+          "cream_to_broth": 0.1719,
+          "butter_g": null,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 83.2,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 279.2,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": 1.8029,
+          "cost_per_serving_usd": null,
+          "calories": 327.57200000000006,
+          "protein_g": 17.438,
+          "net_carbs_g": 2.0740000000000003,
+          "protein_g_per_100kcal": 5.3234,
+          "net_carbs_g_per_100kcal": 0.6331
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2027-01-02-breakfast",
+      "week": "2026-W53",
+      "name": "Crisp cheddar egg rounds with bacon & radishes",
+      "source_path": "weeks/2026-W53/week.json#weekendMeals/4",
+      "category": "Breakfast",
+      "features": {
+        "protein": [
+          "pork",
+          "eggs"
+        ],
+        "ingredient": [
+          "butter",
+          "cheddar",
+          "bacon"
+        ],
+        "technique": [
+          "roast",
+          "bake"
+        ],
+        "intended_texture": [
+          "crispy"
+        ],
+        "category": [
+          "breakfast"
+        ]
+      },
+      "feature_sources": {
+        "protein:pork": [
+          "ingredients"
+        ],
+        "protein:eggs": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "ingredient:cheddar": [
+          "ingredients"
+        ],
+        "ingredient:bacon": [
+          "ingredients"
+        ],
+        "technique:roast": [
+          "steps"
+        ],
+        "technique:bake": [
+          "steps"
+        ],
+        "intended_texture:crispy": [
+          "title",
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Eggs (large)",
+        "Cheddar cheese",
+        "Bacon (raw, cooked and drained)",
+        "Radish",
+        "Butter"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Cheddar cheese": 28.8,
+            "Bacon (raw, cooked and drained)": 66.0,
+            "Radish": 66.0,
+            "Butter": 6.3
+          },
+          "unconverted_ingredients": [
+            "Eggs (large)"
+          ],
+          "cream_g": null,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 6.3,
+          "cheese_g": 28.8,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 167.1,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 513.495,
+          "protein_g": 33.6492,
+          "net_carbs_g": 2.4042000000000003,
+          "protein_g_per_100kcal": 6.553,
+          "net_carbs_g_per_100kcal": 0.4682
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Cheddar cheese": 19.2,
+            "Bacon (raw, cooked and drained)": 44.0,
+            "Radish": 44.0,
+            "Butter": 4.2
+          },
+          "unconverted_ingredients": [
+            "Eggs (large)"
+          ],
+          "cream_g": null,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 4.2,
+          "cheese_g": 19.2,
+          "garlic_g": null,
+          "raw_meat_g": null,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 111.4,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 342.33,
+          "protein_g": 22.4328,
+          "net_carbs_g": 1.6028000000000002,
+          "protein_g_per_100kcal": 6.553,
+          "net_carbs_g_per_100kcal": 0.4682
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2027-01-02-lunch",
+      "week": "2026-W53",
+      "name": "Roasted poblano & chicken chowder",
+      "source_path": "weeks/2026-W53/week.json#weekendMeals/5",
+      "category": "Lunch",
+      "features": {
+        "protein": [
+          "chicken"
+        ],
+        "cut": [
+          "chicken_thigh"
+        ],
+        "ingredient": [
+          "garlic",
+          "cream_cheese",
+          "heavy_cream",
+          "butter",
+          "broth"
+        ],
+        "flavor": [
+          "smoky",
+          "green_chile",
+          "cumin"
+        ],
+        "style": [
+          "soup",
+          "thick_soup"
+        ],
+        "technique": [
+          "reduce",
+          "blend"
+        ],
+        "category": [
+          "lunch"
+        ]
+      },
+      "feature_sources": {
+        "protein:chicken": [
+          "ingredients"
+        ],
+        "cut:chicken_thigh": [
+          "ingredients"
+        ],
+        "ingredient:garlic": [
+          "ingredients"
+        ],
+        "ingredient:cream_cheese": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "ingredient:broth": [
+          "ingredients"
+        ],
+        "flavor:smoky": [
+          "description"
+        ],
+        "flavor:green_chile": [
+          "title",
+          "ingredients",
+          "steps",
+          "description"
+        ],
+        "flavor:cumin": [
+          "steps"
+        ],
+        "style:soup": [
+          "title"
+        ],
+        "style:thick_soup": [
+          "title"
+        ],
+        "technique:reduce": [
+          "steps"
+        ],
+        "technique:blend": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Chicken thighs (boneless, skinless)",
+        "Poblano pepper",
+        "Heavy cream",
+        "Cream cheese",
+        "Chicken broth",
+        "Garlic",
+        "Butter"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Chicken thighs (boneless, skinless)": 186.0,
+            "Poblano pepper": 49.2,
+            "Heavy cream": 46.8,
+            "Chicken broth": 156.0,
+            "Butter": 4.2
+          },
+          "unconverted_ingredients": [
+            "Cream cheese",
+            "Garlic"
+          ],
+          "cream_g": 46.8,
+          "broth_g": 156.0,
+          "cream_to_broth": 0.3,
+          "butter_g": 4.2,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 186.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 442.2,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": 1.0903,
+          "cost_per_serving_usd": null,
+          "calories": 497.68096551724136,
+          "protein_g": 41.05377931034482,
+          "net_carbs_g": 5.987379310344827,
+          "protein_g_per_100kcal": 8.249,
+          "net_carbs_g_per_100kcal": 1.2031
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Chicken thighs (boneless, skinless)": 124.0,
+            "Poblano pepper": 32.8,
+            "Heavy cream": 31.2,
+            "Chicken broth": 104.0,
+            "Butter": 2.8000000000000003
+          },
+          "unconverted_ingredients": [
+            "Cream cheese",
+            "Garlic"
+          ],
+          "cream_g": 31.2,
+          "broth_g": 104.0,
+          "cream_to_broth": 0.3,
+          "butter_g": 2.8000000000000003,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 124.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 294.8,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": 1.0903,
+          "cost_per_serving_usd": null,
+          "calories": 331.7873103448276,
+          "protein_g": 27.36918620689655,
+          "net_carbs_g": 3.9915862068965513,
+          "protein_g_per_100kcal": 8.249,
+          "net_carbs_g_per_100kcal": 1.2031
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2027-01-03-breakfast",
+      "week": "2026-W53",
+      "name": "Soft scrambled eggs, breakfast sausage & crispy kale",
+      "source_path": "weeks/2026-W53/week.json#weekendMeals/6",
+      "category": "Breakfast",
+      "features": {
+        "protein": [
+          "pork",
+          "eggs"
+        ],
+        "ingredient": [
+          "heavy_cream",
+          "butter"
+        ],
+        "flavor": [
+          "herbal"
+        ],
+        "intended_texture": [
+          "crispy"
+        ],
+        "category": [
+          "breakfast"
+        ]
+      },
+      "feature_sources": {
+        "protein:pork": [
+          "ingredients"
+        ],
+        "protein:eggs": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "flavor:herbal": [
+          "title",
+          "ingredients",
+          "steps"
+        ],
+        "intended_texture:crispy": [
+          "title",
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Eggs (large)",
+        "Ground sausage (pork)",
+        "Kale",
+        "Butter",
+        "Heavy cream"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Ground sausage (pork)": 75.0,
+            "Kale": 48.0,
+            "Butter": 10.5,
+            "Heavy cream": 12.0
+          },
+          "unconverted_ingredients": [
+            "Eggs (large)"
+          ],
+          "cream_g": 12.0,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 10.5,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 75.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 145.5,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 523.35,
+          "protein_g": 30.303,
+          "net_carbs_g": 0.48000000000000015,
+          "protein_g_per_100kcal": 5.7902,
+          "net_carbs_g_per_100kcal": 0.0917
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Ground sausage (pork)": 50.0,
+            "Kale": 32.0,
+            "Butter": 7.0,
+            "Heavy cream": 8.0
+          },
+          "unconverted_ingredients": [
+            "Eggs (large)"
+          ],
+          "cream_g": 8.0,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 7.0,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 50.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": null,
+          "known_ingredient_mass_g": 97.0,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 348.9,
+          "protein_g": 20.202,
+          "net_carbs_g": 0.3200000000000001,
+          "protein_g_per_100kcal": 5.7902,
+          "net_carbs_g_per_100kcal": 0.0917
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:2027-01-03-lunch",
+      "week": "2026-W53",
+      "name": "Thyme turkey chowder with celery & bacon",
+      "source_path": "weeks/2026-W53/week.json#weekendMeals/7",
+      "category": "Lunch",
+      "features": {
+        "protein": [
+          "pork",
+          "turkey"
+        ],
+        "cut": [
+          "ground"
+        ],
+        "ingredient": [
+          "heavy_cream",
+          "butter",
+          "broth",
+          "cauliflower",
+          "bacon"
+        ],
+        "flavor": [
+          "herbal"
+        ],
+        "style": [
+          "soup",
+          "thick_soup"
+        ],
+        "intended_texture": [
+          "crispy",
+          "tender"
+        ],
+        "category": [
+          "lunch"
+        ]
+      },
+      "feature_sources": {
+        "protein:pork": [
+          "ingredients"
+        ],
+        "protein:turkey": [
+          "ingredients"
+        ],
+        "cut:ground": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "ingredient:broth": [
+          "ingredients"
+        ],
+        "ingredient:cauliflower": [
+          "ingredients"
+        ],
+        "ingredient:bacon": [
+          "ingredients"
+        ],
+        "flavor:herbal": [
+          "title",
+          "steps"
+        ],
+        "style:soup": [
+          "title"
+        ],
+        "style:thick_soup": [
+          "title"
+        ],
+        "intended_texture:crispy": [
+          "steps"
+        ],
+        "intended_texture:tender": [
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Ground turkey 93/7",
+        "Bacon (raw, cooked and drained)",
+        "Celery",
+        "Cauliflower",
+        "Chicken broth",
+        "Heavy cream",
+        "Butter"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Ground turkey 93/7": 195.0,
+            "Bacon (raw, cooked and drained)": 48.0,
+            "Celery": 54.0,
+            "Cauliflower": 78.0,
+            "Chicken broth": 150.0,
+            "Heavy cream": 24.0,
+            "Butter": 4.2
+          },
+          "unconverted_ingredients": [],
+          "cream_g": 24.0,
+          "broth_g": 150.0,
+          "cream_to_broth": 0.16,
+          "butter_g": 4.2,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 195.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 0.4,
+          "known_ingredient_mass_g": 553.2,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": 0.8923,
+          "cost_per_serving_usd": null,
+          "calories": 528.828,
+          "protein_g": 46.65599999999999,
+          "net_carbs_g": 4.7532,
+          "protein_g_per_100kcal": 8.8225,
+          "net_carbs_g_per_100kcal": 0.8988
+        },
+        "laine": {
+          "ingredient_grams": {
+            "Ground turkey 93/7": 130.0,
+            "Bacon (raw, cooked and drained)": 32.0,
+            "Celery": 36.0,
+            "Cauliflower": 52.0,
+            "Chicken broth": 100.0,
+            "Heavy cream": 16.0,
+            "Butter": 2.8000000000000003
+          },
+          "unconverted_ingredients": [],
+          "cream_g": 16.0,
+          "broth_g": 100.0,
+          "cream_to_broth": 0.16,
+          "butter_g": 2.8000000000000003,
+          "cheese_g": null,
+          "garlic_g": null,
+          "raw_meat_g": 130.0,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 0.4,
+          "known_ingredient_mass_g": 368.8,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": 0.8923,
+          "cost_per_serving_usd": null,
+          "calories": 352.55199999999996,
+          "protein_g": 31.103999999999996,
+          "net_carbs_g": 3.1688,
+          "protein_g_per_100kcal": 8.8225,
+          "net_carbs_g_per_100kcal": 0.8988
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
+    },
+    {
+      "id": "2026-W53:work-lunch",
+      "week": "2026-W53",
+      "name": "Smoky pork, bacon & Swiss skillet with Dijon cream",
+      "source_path": "weeks/2026-W53/week.json#jakeLunch",
+      "category": "Lunch",
+      "features": {
+        "protein": [
+          "pork"
+        ],
+        "cut": [
+          "pork_loin"
+        ],
+        "ingredient": [
+          "garlic",
+          "heavy_cream",
+          "butter",
+          "zucchini",
+          "bacon"
+        ],
+        "flavor": [
+          "smoky",
+          "dijon",
+          "paprika"
+        ],
+        "style": [
+          "cream_sauce"
+        ],
+        "intended_texture": [
+          "crispy"
+        ],
+        "category": [
+          "lunch"
+        ]
+      },
+      "feature_sources": {
+        "protein:pork": [
+          "ingredients"
+        ],
+        "cut:pork_loin": [
+          "ingredients"
+        ],
+        "ingredient:garlic": [
+          "ingredients"
+        ],
+        "ingredient:heavy_cream": [
+          "ingredients"
+        ],
+        "ingredient:butter": [
+          "ingredients"
+        ],
+        "ingredient:zucchini": [
+          "ingredients"
+        ],
+        "ingredient:bacon": [
+          "ingredients"
+        ],
+        "flavor:smoky": [
+          "title",
+          "steps",
+          "description"
+        ],
+        "flavor:dijon": [
+          "title",
+          "ingredients",
+          "steps",
+          "description"
+        ],
+        "flavor:paprika": [
+          "steps"
+        ],
+        "style:cream_sauce": [
+          "title"
+        ],
+        "intended_texture:crispy": [
+          "description",
+          "steps"
+        ]
+      },
+      "ingredient_keys": [
+        "Pork loin",
+        "Bacon (raw, cooked and drained)",
+        "Zucchini",
+        "Swiss cheese",
+        "Heavy cream",
+        "Dijon mustard",
+        "Garlic",
+        "Butter"
+      ],
+      "planned_quantities": {
+        "jake": {
+          "ingredient_grams": {
+            "Pork loin": 133.33333333333334,
+            "Bacon (raw, cooked and drained)": 70.0,
+            "Zucchini": 140.0,
+            "Swiss cheese": 35.0,
+            "Heavy cream": 50.0,
+            "Butter": 7.0
+          },
+          "unconverted_ingredients": [
+            "Dijon mustard",
+            "Garlic"
+          ],
+          "cream_g": 50.0,
+          "broth_g": null,
+          "cream_to_broth": null,
+          "butter_g": 7.0,
+          "cheese_g": 35.0,
+          "garlic_g": null,
+          "raw_meat_g": 133.33333333333334,
+          "garlic_g_per_100g_meat": null,
+          "vegetable_to_meat_ratio": 1.05,
+          "known_ingredient_mass_g": 435.333,
+          "total_portion_weight_g": null,
+          "sauce_to_meat_ratio": null,
+          "cream_plus_broth_to_meat_ratio": null,
+          "cost_per_serving_usd": null,
+          "calories": 711.6783333333333,
+          "protein_g": 49.845,
+          "net_carbs_g": 7.353,
+          "protein_g_per_100kcal": 7.0039,
+          "net_carbs_g_per_100kcal": 1.0332
+        }
+      },
+      "reported_time": null,
+      "observed_texture": null
     }
   ],
   "feedback_joins": [
