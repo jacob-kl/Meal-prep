@@ -2,7 +2,7 @@
 function HistoryTab({allWeeks,nutritionDB}) {
   const T = getT(useDark());
   const [viewing,setViewing]=useState(null);
-  const past=allWeeks.filter(w=>w.id!==CURRENT_WEEK_ID).reverse();
+  const past=allWeeks.filter(w=>w.id!==ACTIVE_WEEK_ID).reverse();
   if(viewing) return (
     <div>
       <button onClick={()=>setViewing(null)} style={{display:"flex",alignItems:"center",gap:8,background:"none",border:`1px solid ${T.border}`,borderRadius:8,color:T.textMid,padding:"7px 14px",fontSize:12,marginBottom:24}}>← Back</button>

@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { makeMenu } from '../scripts/phone-menu.cjs';
+import worker from '../sync/worker.mjs';
+
+const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const menuPack=makeMenu();
+const other='0'.repeat(64);
+const current=menuPack.revision;
+function service(){
+  const reads=[];
+  const env={JAKE_CODE:'a-test',LAINE_CODE:'b-test',EXPORT_CODE:'export-test',HOUSEHOLD_REVIEW_CODE:'review-test',
+    MENUS:{fetch:async request=>{
+      assert.equal(request.headers.has('Authorization'),false);
+      const path=new URL(request.url).pathname;
+      reads.push(path);
+      return Response.json(path==='/revision.json'?{revision:current}:menuPack);
+    }}};
+  const call=(path,code='a-test',cook='Jake',method='GET')=>worker.fetch(new Request('https://example.invalid/'+path,
+    {method,headers:{Authorization:'Bearer '+code,'X-Shire-Cook':cook}}),env);
+  return {call,reads,env};
+}
+
+test('phone release carries the approved active week, nutrition and local photos without raw feedback or receipts',()=>{
+  const {menu,revision}=menuPack;
+  const current=read('src/theme.js').match(/const CURRENT_WEEK_ID = "([^"]+)"/)[1];
+  assert.equal(menu.active,current);
+  assert.equal(menu.weeks.at(-1).id,current);
+  assert.deepEqual(menu.weeks.at(-1),JSON.parse(read('weeks/'+current+'/week.json')));
+  assert.deepEqual(menu.nutrition,JSON.parse(read('data/nutrition.json')));
+  assert.deepEqual(Object.keys(menu).sort(),['active','guide','nutrition','photos','schema','weeks']);
+  assert.equal(createHash('sha256').update(JSON.stringify(menu)).digest('hex'),revision);
+  assert.ok(Object.values(menu.photos).length>0);
+  for(const url of Object.values(menu.photos))assert.match(url,/^data:image\/webp;base64,UklGR/);
+  assert.ok(menu.weeks.every((w,i)=>!i||menu.weeks[i-1].id<w.id));
+  assert.ok(!JSON.stringify(menu).includes('private_receipts'));
+});
+
+test('phone menu files cannot be read directly or by mismatched, export or review logins',async()=>{
+  const {call,reads}=service();
+  const path='menu/'+other;
+  for(const file of ['menu.json','revision.json','menu/bad'])assert.equal((await call(file)).status,404);
+  assert.equal((await call(path,'unknown')).status,401);
+  assert.equal((await call(path,'review-test')).status,401);
+  for (const code of ['b-test','export-test']) assert.equal((await call(path,code)).status,403);
+  assert.equal((await call(path,'a-test','Jake','POST')).status,405);
+  assert.deepEqual(reads,[]);
+  assert.match(read('sync/wrangler.example.toml'),/run_worker_first\s*=\s*true/);
+});
+
+test('only changed menus need the full download and missing assets leave the existing menu usable',async()=>{
+  const {call,reads,env}=service();
+  const unchanged=await call('menu/'+current,'b-test','Laine');
+  assert.equal(unchanged.status,200);
+  assert.deepEqual(await unchanged.json(),{revision:current});
+  assert.deepEqual(reads,['/revision.json']);
+  const response=await call('menu/'+other);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  assert.equal((await response.json()).revision,current);
+  assert.deepEqual(reads,['/revision.json','/revision.json','/menu.json']);
+  delete env.MENUS;
+  assert.equal((await call('menu/'+current)).status,503);
+});
+
+test('Android app and shared client agree on service, launch origin and file types',()=>{
+  const boot=read('mobile/web/boot.js');
+  const client=read('mobile/android/src/HouseholdClient.java');
+  const host=read('mobile/android/src/TableActivity.java');
+  assert.ok(client.includes(boot.match(/const api = '([^']+)'/)[1]));
+  assert.doesNotMatch(boot+client+host,/github\.io|addJavascriptInterface|file:\/\//);
+  assert.match(host,/https:\/\/appassets.androidplatform.net/);
+  assert.match(host,/ACTION_IMAGE_CAPTURE/);
+  assert.match(host,/ACTION_OPEN_DOCUMENT/);
+  const manifest=read('mobile/android/AndroidManifest.xml');
+  assert.deepEqual([...manifest.matchAll(/<uses-permission android:name="([^"]+)"/g)].map(m=>m[1]),['android.permission.INTERNET']);
+  assert.match(manifest,/android:allowBackup="false"/);
+});

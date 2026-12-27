@@ -6,7 +6,7 @@ const ts=require('typescript');
 const week=require('../weeks/2026-W53/week.json');
 const prior=require('../weeks/2026-W52/week.json');
 const read=name=>fs.readFileSync(require.resolve('../src/'+name+'.js'),'utf8');
-const ctx={CURRENT_WEEK_ID:week.id, FeedbackWeekContext:{Provider:'feedback'},HouseholdContext:{},
+const ctx={ACTIVE_WEEK_ID:week.id, FeedbackWeekContext:{Provider:'feedback'},HouseholdContext:{},
   React:{createElement:(type,props,...children)=>({type,props:props||{},children:children.flat()})},
   useDark:()=>false,getT:()=>({}),useEffect:()=>{},NextJourney:()=>{},ServingControl:()=>{}};
 vm.createContext(ctx);

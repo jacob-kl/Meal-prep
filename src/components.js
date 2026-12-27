@@ -302,7 +302,7 @@ function MealHeading({photo,children}) {
   return (
     <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:10}}>
       <div style={{position:"relative",flexShrink:0,width:"clamp(76px, 20vw, 118px)",aspectRatio:"1",overflow:"hidden",borderRadius:10}}>
-        <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={{
+        <img src={globalThis.MEAL_PLAN_DATA?.photos?.[photo.src] || photo.src} alt={photo.alt} loading="lazy" decoding="async" style={{
           display:"block",position:"absolute",width:tiled?"200%":"100%",height:tiled?"200%":"100%",
           left:tiled&&tile%2?"-100%":0,top:tiled&&tile>=2?"-100%":0,objectFit:"cover",maxWidth:"none"
         }}/>

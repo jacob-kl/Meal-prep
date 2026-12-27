@@ -17151,7 +17151,8 @@ exports.unstable_wrapCallback = function (callback) {
 };
 
 }};const cache={};function require(id){if(cache[id])return cache[id].exports;if(!modules[id])throw new Error("Missing bundled module: "+id);const module={exports:{}};cache[id]=module;modules[id](require,module,module.exports);return module.exports;}const React=require("react");const ReactDOM=require("react-dom/client");
-const TABLE_GUIDE = { "trips": [{ "week": "2026-W46", "cart": 225.82, "range": null, "paid": 234.7, "receipts": 1, "rewards": null, "storeSavings": null }, { "week": "2026-W47", "cart": 298.5, "range": null, "paid": 269.3, "receipts": 1, "rewards": null, "storeSavings": null }, { "week": "2026-W49", "cart": null, "range": [135, 150], "paid": 221.6, "receipts": 1, "rewards": 25, "storeSavings": null }, { "week": "2026-W50", "cart": 153, "range": null, "paid": 208.9, "receipts": 1, "rewards": null, "storeSavings": null }, { "week": "2026-W51", "cart": 180.5, "range": null, "paid": 177.05, "receipts": 1, "rewards": null, "storeSavings": 54.33 }, { "week": "2026-W52", "cart": 186.5, "range": null, "paid": 169.68, "receipts": 1, "rewards": null, "storeSavings": 15.51 }], "prices": [{ "week": "2026-W51", "food": "salmon", "name": "Salmon 16 oz", "size": 453.59237, "unit": "g", "paid": 8.99, "regular": 8.99, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Baby bok choy", "size": 317.514659, "unit": "g", "paid": 1.91, "regular": 2.09, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Yellow onions", "size": 612.3496995, "unit": "g", "paid": 1.23, "regular": 1.74, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Savoy cabbage", "size": 521.6312255, "unit": "g", "paid": 2.09, "regular": 2.29, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Yellow squash", "size": 508.02345440000005, "unit": "g", "paid": 1.83, "regular": 2.23, "reward": 0 }, { "week": "2026-W52", "food": "cabbage", "name": "Green cabbage", "size": 984.2954429, "unit": "g", "paid": 2.15, "regular": 2.15, "reward": 0 }, { "week": "2026-W52", "food": null, "name": "Purple cauliflower", "size": 1034.1906036, "unit": "g", "paid": 9.1, "regular": 9.1, "reward": 0 }], "exceptions": { "2026-W53": { "daysOff": ["2026-12-31", "2027-01-01"], "notes": "Soup both lunches. Add two adults from Friday supper including dessert through Sunday. Match each guest portion to Jake’s. Shop only through Sunday. Laine uses existing leftovers for all four daytime slots Monday through Wednesday. Exclude extra snacks from the cart.", "laineDaytimeLeftovers": ["2026-12-28", "2026-12-29", "2026-12-30"] }, "2027-W01": { "daysOff": ["2027-01-04", "2027-01-05"], "extraAdults": { "2027-01-04": { "Breakfast": 2, "Lunch": 2, "Dinner": 2 }, "2027-01-05": { "Breakfast": 2, "Lunch": 2, "Dinner": 2 } }, "notes": "Monday and Tuesday at home, three shared keto meals for four both days. Each guest gets the same portion as Jake at every meal. Show total and net carbs. No office containers or mini-meals those two days. Revert to the usual household after Tuesday dinner. Only this week's cart covers these meals. Serve grilled cabbage steaks for four at Monday dinner, or Tuesday dinner if that pairs better. Include them only once.", "requestedSides": [{ "name": "Grilled cabbage steaks", "preferredDate": "2027-01-04", "alternateDate": "2027-01-05", "meal": "Dinner", "servings": 4 }] } } };
+const TABLE_GUIDE = globalThis.MEAL_PLAN_DATA?.guide || { "trips": [{ "week": "2026-W46", "cart": 225.82, "range": null, "paid": 234.7, "receipts": 1, "rewards": null, "storeSavings": null }, { "week": "2026-W47", "cart": 298.5, "range": null, "paid": 269.3, "receipts": 1, "rewards": null, "storeSavings": null }, { "week": "2026-W49", "cart": null, "range": [135, 150], "paid": 221.6, "receipts": 1, "rewards": 25, "storeSavings": null }, { "week": "2026-W50", "cart": 153, "range": null, "paid": 208.9, "receipts": 1, "rewards": null, "storeSavings": null }, { "week": "2026-W51", "cart": 180.5, "range": null, "paid": 177.05, "receipts": 1, "rewards": null, "storeSavings": 54.33 }, { "week": "2026-W52", "cart": 186.5, "range": null, "paid": 169.68, "receipts": 1, "rewards": null, "storeSavings": 15.51 }], "prices": [{ "week": "2026-W51", "food": "salmon", "name": "Salmon 16 oz", "size": 453.59237, "unit": "g", "paid": 8.99, "regular": 8.99, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Baby bok choy", "size": 317.514659, "unit": "g", "paid": 1.91, "regular": 2.09, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Yellow onions", "size": 612.3496995, "unit": "g", "paid": 1.23, "regular": 1.74, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Savoy cabbage", "size": 521.6312255, "unit": "g", "paid": 2.09, "regular": 2.29, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Yellow squash", "size": 508.02345440000005, "unit": "g", "paid": 1.83, "regular": 2.23, "reward": 0 }, { "week": "2026-W52", "food": "cabbage", "name": "Green cabbage", "size": 984.2954429, "unit": "g", "paid": 2.15, "regular": 2.15, "reward": 0 }, { "week": "2026-W52", "food": null, "name": "Purple cauliflower", "size": 1034.1906036, "unit": "g", "paid": 9.1, "regular": 9.1, "reward": 0 }], "exceptions": { "2026-W53": { "daysOff": ["2026-12-31", "2027-01-01"], "notes": "Soup both lunches. Add two adults from Friday supper including dessert through Sunday. Match each guest portion to Jake’s. Shop only through Sunday. Laine uses existing leftovers for all four daytime slots Monday through Wednesday. Exclude extra snacks from the cart.", "laineDaytimeLeftovers": ["2026-12-28", "2026-12-29", "2026-12-30"] }, "2027-W01": { "daysOff": ["2027-01-04", "2027-01-05"], "extraAdults": { "2027-01-04": { "Breakfast": 2, "Lunch": 2, "Dinner": 2 }, "2027-01-05": { "Breakfast": 2, "Lunch": 2, "Dinner": 2 } }, "notes": "Monday and Tuesday at home, three shared keto meals for four both days. Each guest gets the same portion as Jake at every meal. Show total and net carbs. No office containers or mini-meals those two days. Revert to the usual household after Tuesday dinner. Only this week's cart covers these meals. Serve grilled cabbage steaks for four at Monday dinner, or Tuesday dinner if that pairs better. Include them only once.", "requestedSides": [{ "name": "Grilled cabbage steaks", "preferredDate": "2027-01-04", "alternateDate": "2027-01-05", "meal": "Dinner", "servings": 4 }] } } };
+const fetch = (...args) => globalThis.ShireMobile ? globalThis.ShireMobile.request(...args) : globalThis.fetch(...args);
 const SHIRE_FOOTER_ART = "data:image/webp;base64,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";
 const { useState, useEffect, useContext, createContext, useCallback, useRef, useMemo } = React;
 // ── Config ────────────────────────────────────────────────────────────
@@ -17183,6 +17184,7 @@ const WEEK_REGISTRY = [
     { id: "2026-W53", label: "Dec 28, 2026 – Jan 3, 2027" },
 ];
 const CURRENT_WEEK_ID = "2026-W53";
+const ACTIVE_WEEK_ID = globalThis.MEAL_PLAN_DATA?.active || CURRENT_WEEK_ID;
 const WATER_GLASSES = 8;
 const WATER_OZ_EACH = 16;
 const WATER_TOTAL_OZ = 128;
@@ -17427,7 +17429,18 @@ const fbMerge = (a, b) => { const result = { ...a }; for (const r of b) {
         result[r.id] = r;
 } return result; };
 const fbPending = (rows, acks, person) => Object.values(rows).filter(r => r.rater === person && acks[r.id] !== r.updated_at);
-function fbDownload(data, name) { const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+function fbDownload(data, name) {
+    if (globalThis.ShireMobile)
+        return globalThis.ShireMobile.exportFeedback(data);
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 function FeedbackProvider({ children }) {
     const [config, setConfig] = useState(() => fbRead(FB_CONFIG));
     const [local, setLocal] = useState(() => fbRead(FB_KEY));
@@ -17502,22 +17515,31 @@ function FeedbackSettings() {
     const [url, setUrl] = useState(fb.config.url || '');
     const [code, setCode] = useState(fb.config.code || '');
     const [msg, setMsg] = useState('');
-    function apply() { try {
-        if (url.trim()) {
-            const u = new URL(url.trim());
-            if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash)
-                throw Error('Enter an HTTPS Worker URL without credentials or query.');
+    function apply() {
+        try {
+            if (globalThis.ShireMobile) {
+                if (!person)
+                    throw Error('Choose a person.');
+                fb.configure({ person, url: code.trim() ? globalThis.ShireMobile.api : '', code: code.trim() });
+                setMsg(code.trim() ? 'Saved.' : 'Only on this phone.');
+                return;
+            }
+            if (url.trim()) {
+                const u = new URL(url.trim());
+                if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash)
+                    throw Error('Enter an HTTPS Worker URL without credentials or query.');
+            }
+            if ((url.trim() && !code.trim()) || (!url.trim() && code.trim()))
+                throw Error('Enter both URL and access code, or leave both blank.');
+            if (!person)
+                throw Error('Choose a person.');
+            fb.configure({ person, url: url.trim().replace(/\/+$/, ''), code: code.trim() });
+            setMsg('Saved.');
         }
-        if ((url.trim() && !code.trim()) || (!url.trim() && code.trim()))
-            throw Error('Enter both URL and access code, or leave both blank.');
-        if (!person)
-            throw Error('Choose a person.');
-        fb.configure({ person, url: url.trim().replace(/\/+$/, ''), code: code.trim() });
-        setMsg('Saved.');
+        catch (e) {
+            setMsg(e.message);
+        }
     }
-    catch (e) {
-        setMsg(e.message);
-    } }
     const pending = fbPending(fb.local, fb.acks, fb.config.person).length;
     const style = { width: '100%', boxSizing: 'border-box', padding: 8, margin: '5px 0 10px', background: T.card, color: T.text, border: `1px solid ${T.border}`, borderRadius: 8 };
     return React.createElement("details", { className: "choice-card", style: { marginBottom: 18 } },
@@ -17532,7 +17554,7 @@ function FeedbackSettings() {
                 React.createElement("option", { value: "" }, "Select"),
                 React.createElement("option", null, "Jake"),
                 React.createElement("option", null, "Laine"))),
-        React.createElement("label", null,
+        !globalThis.ShireMobile && React.createElement("label", null,
             "Shared sync URL",
             React.createElement("input", { style: style, type: "url", value: url, onChange: e => setUrl(e.target.value), placeholder: "https://\u2026workers.dev" })),
         React.createElement("label", null,
@@ -20089,6 +20111,7 @@ function ReceiptInbox({ week, config }) {
         }
         finally {
             setBusy(false);
+            globalThis.ShireMobile?.discardPhoto();
         }
     }
     useEffect(() => {
@@ -20490,7 +20513,7 @@ function MealHeading({ photo, children }) {
     const tiled = Number.isInteger(tile);
     return (React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 12, marginBottom: 10 } },
         React.createElement("div", { style: { position: "relative", flexShrink: 0, width: "clamp(76px, 20vw, 118px)", aspectRatio: "1", overflow: "hidden", borderRadius: 10 } },
-            React.createElement("img", { src: photo.src, alt: photo.alt, loading: "lazy", decoding: "async", style: {
+            React.createElement("img", { src: globalThis.MEAL_PLAN_DATA?.photos?.[photo.src] || photo.src, alt: photo.alt, loading: "lazy", decoding: "async", style: {
                     display: "block", position: "absolute", width: tiled ? "200%" : "100%", height: tiled ? "200%" : "100%",
                     left: tiled && tile % 2 ? "-100%" : 0, top: tiled && tile >= 2 ? "-100%" : 0, objectFit: "cover", maxWidth: "none"
                 } })),
@@ -21317,7 +21340,7 @@ function TonightsSupper({ week, onWeek }) {
 }
 function ShireWeekView({ week }) {
     const [tab, setTab] = useState(0);
-    const active = week.id === CURRENT_WEEK_ID;
+    const active = week.id === ACTIVE_WEEK_ID;
     const homeTab = week.sharedDayNote ? 'At home' : 'Weekend';
     const weeklyTab = active ? 'The Journey Ahead' : 'Supper';
     const tabs = [...(active ? ['Supper'] : []), weeklyTab, homeTab, 'Jake', 'Laine', 'Prep'];
@@ -22055,7 +22078,7 @@ function PantryTab({ allWeeks }) {
         { label: "Missing 2", color: T.accent, items: scored.filter(r => r.missing.length === 2) },
     ].filter(g => g.items.length > 0);
     return (React.createElement("div", null,
-        React.createElement(Carryover, { week: allWeeks.find(w => w.id === CURRENT_WEEK_ID) }),
+        React.createElement(Carryover, { week: allWeeks.find(w => w.id === ACTIVE_WEEK_ID) }),
         React.createElement("div", { style: { marginBottom: 22 } },
             React.createElement("div", { style: { fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase",
                     color: T.textLight, fontFamily: "'DM Mono',monospace", marginBottom: 10 } }, "What's in your fridge / pantry?"),
@@ -22117,7 +22140,7 @@ function PantryTab({ allWeeks }) {
 function HistoryTab({ allWeeks, nutritionDB }) {
     const T = getT(useDark());
     const [viewing, setViewing] = useState(null);
-    const past = allWeeks.filter(w => w.id !== CURRENT_WEEK_ID).reverse();
+    const past = allWeeks.filter(w => w.id !== ACTIVE_WEEK_ID).reverse();
     if (viewing)
         return (React.createElement("div", null,
             React.createElement("button", { onClick: () => setViewing(null), style: { display: "flex", alignItems: "center", gap: 8, background: "none", border: `1px solid ${T.border}`, borderRadius: 8, color: T.textMid, padding: "7px 14px", fontSize: 12, marginBottom: 24 } }, "\u2190 Back"),
@@ -22152,6 +22175,47 @@ function DarkToggle({ dark, setDark }) {
 }
 // ── App ───────────────────────────────────────────────────────────────
 ;
+// This panel is mounted only in the installed phone app.
+function PhoneMenus({ config }) {
+    const phone = globalThis.ShireMobile;
+    const [state, setState] = useState(phone.state);
+    const file = useRef(null);
+    useEffect(() => phone.subscribe(setState), [phone]);
+    useEffect(() => {
+        const check = () => {
+            if (!document.hidden && config.code && config.person)
+                phone.check(config);
+        };
+        check();
+        window.addEventListener('online', check);
+        document.addEventListener('visibilitychange', check);
+        return () => {
+            document.removeEventListener('visibilitychange', check);
+            window.removeEventListener('online', check);
+        };
+    }, [config, phone]);
+    async function importFile(e) {
+        const selection = e.target.files?.[0];
+        e.target.value = '';
+        if (selection)
+            await phone.importMenu(selection);
+    }
+    return React.createElement("details", { className: "choice-card", style: { marginBottom: 18 }, open: state.pending || undefined },
+        React.createElement("summary", null,
+            state.pending ? 'A new menu is ready' : 'Menus on this phone',
+            " \u00B7 ",
+            state.week),
+        React.createElement("p", { role: "status", className: "muted" }, state.message),
+        !config.code && React.createElement("p", { className: "muted" }, "Choose your name and enter your personal code in Meal feedback to share groceries and check for menus."),
+        React.createElement("div", { className: "button-row" }, state.pending
+            ? React.createElement("button", { className: "shire-button selected", onClick: () => location.reload() }, "Open updated menu")
+            : React.createElement(React.Fragment, null,
+                React.createElement("button", { disabled: state.busy || !config.code, className: "shire-button", onClick: () => phone.check(config, true) }, "Check for updates"),
+                React.createElement("button", { disabled: state.busy, className: "shire-button", onClick: () => file.current.click() }, "Import menu file"))),
+        React.createElement("input", { ref: file, hidden: true, type: "file", accept: "application/json", onChange: importFile }),
+        React.createElement("p", { className: "muted" }, "The menu works offline. Only open menu files you trust. Importing a menu keeps your shopping checks and ratings."));
+}
+;
 // Two windows onto the same artwork. The inverted ink masks out the white paper.
 function FooterArt({ viewBox }) {
     const maskId = React.useId();
@@ -22176,7 +22240,7 @@ function App() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [nutritionDB, setNutritionDB] = useState({});
-    const allWeeks = useMemo(() => sourceWeeks.map(w => w.id === CURRENT_WEEK_ID ?
+    const allWeeks = useMemo(() => sourceWeeks.map(w => w.id === ACTIVE_WEEK_ID ?
         projectMenu(w, portions.rows, household.rows, nutritionDB) : w), [sourceWeeks, portions.rows, household.rows, nutritionDB]);
     const [subs, setSubs] = useState(() => { try {
         return JSON.parse(localStorage.getItem("jl_subs") || "{}");
@@ -22223,7 +22287,7 @@ function App() {
             }
         })();
     }, []);
-    const currentWeek = allWeeks.find(w => w.id === CURRENT_WEEK_ID);
+    const currentWeek = allWeeks.find(w => w.id === ACTIVE_WEEK_ID);
     const MAIN_TABS = ["The Shire", "Provisions", "Nourishment", "Recipe Book", "Pantry", "Past Journeys"];
     if (loading)
         return React.createElement("div", { style: { minHeight: "100vh", background: T.bg, display: "flex", alignItems: "center", justifyContent: "center", color: T.textLight, fontSize: 13, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em" } }, "Loading\u2026");
@@ -22237,7 +22301,7 @@ function App() {
             React.createElement(SubsCtx.Provider, { value: { subs, setSub } },
                 React.createElement(NutCtx.Provider, { value: nutritionDB },
                     React.createElement(ServingContext.Provider, { value: portions },
-                        React.createElement(HouseholdContext.Provider, { value: { ...household, sourceWeeks, raw: sourceWeeks.find(w => w.id === CURRENT_WEEK_ID), current: currentWeek, portions: portions.rows, db: nutritionDB } },
+                        React.createElement(HouseholdContext.Provider, { value: { ...household, sourceWeeks, raw: sourceWeeks.find(w => w.id === ACTIVE_WEEK_ID), current: currentWeek, portions: portions.rows, db: nutritionDB } },
                             React.createElement("div", { className: "shire-app", style: { minHeight: "100vh", background: "transparent", color: T.text, padding: "40px 20px 80px", transition: "background 0.3s,color 0.3s" } },
                                 React.createElement("div", { style: { maxWidth: 860, margin: "0 auto" } },
                                     React.createElement("div", { style: { marginBottom: 24, borderBottom: `1px solid ${T.divider}`, paddingBottom: 24 } },
@@ -22253,6 +22317,7 @@ function App() {
                                             React.createElement(DarkToggle, { dark: dark, setDark: setDark }))),
                                     React.createElement(WaterTracker, null),
                                     React.createElement(FeedbackSettings, null),
+                                    globalThis.ShireMobile && React.createElement(PhoneMenus, { config: feedback.config }),
                                     currentWeek?.guestServingVersion && React.createElement(VisitingGuests, { key: currentWeek.id, week: currentWeek }),
                                     React.createElement("div", { className: "main-tabs", style: { display: "flex", gap: 3, background: T.tag, border: `1px solid ${T.border}`, borderRadius: 14, padding: 4, marginBottom: 28, overflowX: "auto" } }, MAIN_TABS.map((t, i) => (React.createElement("button", { key: t, onClick: () => setMainTab(i), style: { flexShrink: 0, padding: "9px 14px", background: mainTab === i ? T.card : "none", border: `1px solid ${mainTab === i ? T.border : "transparent"}`, borderRadius: 10, color: mainTab === i ? T.text : T.textLight, fontSize: 12, fontWeight: mainTab === i ? 500 : 400, transition: "all 0.15s", whiteSpace: "nowrap" } }, t)))),
                                     mainTab === 0 && currentWeek && React.createElement(WeekView, { week: currentWeek, nutritionDB: nutritionDB }),

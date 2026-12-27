@@ -6,3 +6,12 @@ __pycache__/
 .env.local
 
 .meal-planner/
+
+# Phone builds, private signing keys and generated menu feeds
+mobile/out/
+sync/menu-assets/
+*.apk
+*.aab
+*.jks
+*.p12
+*.keystore

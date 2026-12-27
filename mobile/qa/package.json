@@ -1,0 +1,8 @@
+{
+  "name": "shire-phone-tests",
+  "private": true,
+  "devDependencies": {
+    "fake-indexeddb": "6.2.4",
+    "jsdom": "26.1.0"
+  }
+}

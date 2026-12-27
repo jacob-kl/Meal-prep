@@ -2,6 +2,8 @@
 
 Open [offline.html](offline.html) directly, or run `npm start` from the repository root to serve [index.html](index.html) at http://127.0.0.1:8000. Keep the assets and week folders alongside the HTML files for backgrounds and photos.
 
+See [The Shire Table for Android](docs/ANDROID.md) for private installation, weekly menu delivery and signed app updates.
+
 ## Find a file
 
 | Directory | Contents |

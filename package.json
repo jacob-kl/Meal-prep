@@ -3,6 +3,8 @@
   "version": "2026.50.2",
   "private": true,
   "scripts": {
+    "android": "bash mobile/android/build.sh",
+    "menu:phone": "node scripts/phone-menu.cjs",
     "build": "node scripts/build.js",
     "test": "node --test tests/*.test.js tests/*.test.cjs tests/*.test.mjs",
     "start": "python3 scripts/serve.py",

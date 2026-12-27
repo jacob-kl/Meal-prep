@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.jacobkl.shiretable.home">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36" />
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:label="The Shire Table" android:icon="@mipmap/shire"
+        android:allowBackup="false" android:usesCleartextTraffic="false"
+        android:theme="@style/ShireTheme" android:supportsRtl="true">
+        <activity android:name=".TableActivity" android:exported="true" android:launchMode="singleTop"
+            android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <provider android:name=".CameraOutput" android:authorities="com.jacobkl.shiretable.home.photo"
+            android:exported="false" android:grantUriPermissions="true" />
+    </application>
+</manifest>

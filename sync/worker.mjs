@@ -193,15 +193,32 @@ export default {
   const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
   if(origin&&!allowed.includes(origin))return reply({error:'Origin not allowed'},403);
   const path=new URL(req.url).pathname;
+  const menu=/^\/menu\/([0-9a-f]{64})$/.exec(path);
   const photo=/^\/receipts\/\d{4}-W\d{2}(?:\/[a-f0-9]{32})?$/.test(path);
   const privatePath=photo||path==='/household';
-  if(!privatePath&&!['/feedback','/servings'].includes(path))return reply({error:'Not found'},404);
+  if(!menu&&!privatePath&&!['/feedback','/servings'].includes(path))return reply({error:'Not found'},404);
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
   const code=(req.headers.get('Authorization')||'').replace(/^Bearer /,'');
   const person=await equal(code,env.JAKE_CODE)?'Jake':await equal(code,env.LAINE_CODE)?'Laine':await equal(code,env.EXPORT_CODE)?'export':
     privatePath&&reviewerReady(env)&&await equal(code,env.HOUSEHOLD_REVIEW_CODE)?'review':null;
   if(!person)return reply({error:'Unauthorized'},401);
   try{
+    if(menu){
+      if(!persons.includes(person)||req.headers.get('X-Shire-Cook')!==person)
+        return reply({error:'Household access required'},403);
+      if(req.method!=='GET')return reply({error:'Method not allowed'},405);
+      if(!env.MENUS)return reply({error:'Menu delivery unavailable'},503);
+      // Read only the two packaged assets after authentication. Never forward household credentials.
+      const asset=name=>env.MENUS.fetch(new Request(new URL('/'+name,req.url)));
+      const check=await asset('revision.json');
+      if(!check.ok)return reply({error:'Menu delivery unavailable'},503);
+      const {revision}=await check.json();
+      if(!/^[a-f0-9]{64}$/.test(revision))return reply({error:'Menu not ready'},503);
+      if(revision===menu[1])return reply({revision});
+      const pack=await asset('menu.json');
+      if(!pack.ok)return reply({error:'Menu not ready'},503);
+      return new Response(pack.body,{headers});
+    }
     if(privatePath){
       if(person==='export'||(person==='review'&&req.method!=='GET'))return reply({error:'Access denied'},403);
       if(photo)return await photoRequest(req,env,person,reply,headers,path);

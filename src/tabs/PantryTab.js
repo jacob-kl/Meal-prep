@@ -185,7 +185,7 @@ function PantryTab({allWeeks}) {
 
   return (
     <div>
-      <Carryover week={allWeeks.find(w=>w.id===CURRENT_WEEK_ID)}/>
+      <Carryover week={allWeeks.find(w=>w.id===ACTIVE_WEEK_ID)}/>
       {/* ── Input ── */}
       <div style={{marginBottom:22}}>
         <div style={{fontSize:9,letterSpacing:"0.1em",textTransform:"uppercase",

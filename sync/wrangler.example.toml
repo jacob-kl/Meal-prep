@@ -1,6 +1,13 @@
 name = "shire-meal-feedback"
 main = "worker.mjs"
 compatibility_date = "2026-12-01"
+
+# Generate with npm run menu:phone before deploying. Require Worker authentication for every path.
+[assets]
+directory = "./menu-assets"
+binding = "MENUS"
+run_worker_first = true
+
 [vars]
 # Include null only if you want authenticated sync from file:// offline snapshots.
 ALLOWED_ORIGINS = "https://jacob-kl.github.io,null,http://localhost:8000,http://127.0.0.1:8000"

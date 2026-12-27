@@ -22,7 +22,7 @@ function App() {
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState(null);
   const [nutritionDB,setNutritionDB]=useState({});
-  const allWeeks=useMemo(()=>sourceWeeks.map(w=>w.id===CURRENT_WEEK_ID?
+  const allWeeks=useMemo(()=>sourceWeeks.map(w=>w.id===ACTIVE_WEEK_ID?
     projectMenu(w,portions.rows,household.rows,nutritionDB):w),[sourceWeeks,portions.rows,household.rows,nutritionDB]);
   const [subs,setSubs]=useState(()=>{try{return JSON.parse(localStorage.getItem("jl_subs")||"{}");}catch{return {};}});
   const setSub=useCallback((k,v)=>setSubs(p=>{const n={...p};if(v==null)delete n[k];else n[k]=v;localStorage.setItem("jl_subs",JSON.stringify(n));return n;}),[]);
@@ -55,7 +55,7 @@ function App() {
     })();
   },[]);
  
-  const currentWeek=allWeeks.find(w=>w.id===CURRENT_WEEK_ID);
+  const currentWeek=allWeeks.find(w=>w.id===ACTIVE_WEEK_ID);
   const MAIN_TABS=["The Shire","Provisions","Nourishment","Recipe Book","Pantry","Past Journeys"];
  
   if(loading) return <div style={{minHeight:"100vh",background:T.bg,display:"flex",alignItems:"center",justifyContent:"center",color:T.textLight,fontSize:13,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em"}}>Loading…</div>;
@@ -67,7 +67,7 @@ function App() {
     <SubsCtx.Provider value={{subs,setSub}}>
     <NutCtx.Provider value={nutritionDB}>
     <ServingContext.Provider value={portions}>
-    <HouseholdContext.Provider value={{...household,sourceWeeks,raw:sourceWeeks.find(w=>w.id===CURRENT_WEEK_ID),current:currentWeek,portions:portions.rows,db:nutritionDB}}>
+    <HouseholdContext.Provider value={{...household,sourceWeeks,raw:sourceWeeks.find(w=>w.id===ACTIVE_WEEK_ID),current:currentWeek,portions:portions.rows,db:nutritionDB}}>
       <div className="shire-app" style={{minHeight:"100vh",background:"transparent",color:T.text,padding:"40px 20px 80px",transition:"background 0.3s,color 0.3s"}}>
         <div style={{maxWidth:860,margin:"0 auto"}}>
  
@@ -87,6 +87,7 @@ function App() {
  
           <WaterTracker/>
           <FeedbackSettings/>
+          {globalThis.ShireMobile&&<PhoneMenus config={feedback.config}/>}
           {currentWeek?.guestServingVersion&&<VisitingGuests key={currentWeek.id} week={currentWeek}/>}
  
           {/* Nav */}

@@ -136,7 +136,7 @@ function TonightsSupper({week,onWeek}){
 }
 function ShireWeekView({week}) {
   const [tab,setTab] = useState(0);
-  const active=week.id===CURRENT_WEEK_ID;
+  const active=week.id===ACTIVE_WEEK_ID;
   const homeTab=week.sharedDayNote?'At home':'Weekend';
   const weeklyTab=active?'The Journey Ahead':'Supper';
   const tabs=[...(active?['Supper']:[]),weeklyTab,homeTab,'Jake','Laine','Prep'];

@@ -97,7 +97,7 @@ function ReceiptInbox({week,config}) {
       const next=await readReceiptPhoto(picked);
       setTop(0);setBottom(0);setShot(null);setImage(next);
     }catch(err){setNote(err.message);}
-    finally{setBusy(false);}
+    finally{setBusy(false);globalThis.ShireMobile?.discardPhoto();}
   }
   useEffect(()=>{
     if(!image)return;

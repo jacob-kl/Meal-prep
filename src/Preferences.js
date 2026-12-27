@@ -9,7 +9,9 @@ const fbId=(week,key,person)=>'meal:'+encodeURIComponent(week)+':'+encodeURIComp
 const fbTime=r=>Date.parse(r?.updated_at||'')||0;
 const fbMerge=(a,b)=>{const result={...a};for(const r of b){if(!result[r.id]||fbTime(r)>fbTime(result[r.id]))result[r.id]=r;}return result;};
 const fbPending=(rows,acks,person)=>Object.values(rows).filter(r=>r.rater===person && acks[r.id]!==r.updated_at);
-function fbDownload(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function fbDownload(data,name){
+  if(globalThis.ShireMobile) return globalThis.ShireMobile.exportFeedback(data);
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function FeedbackProvider({children}){
   const [config,setConfig]=useState(()=>fbRead(FB_CONFIG));
   const [local,setLocal]=useState(()=>fbRead(FB_KEY));
@@ -43,13 +45,20 @@ function FeedbackProvider({children}){
 function FeedbackSettings(){
   const fb=useContext(FeedbackContext);const T=getT(useDark());
   const [person,setPerson]=useState(fb.config.person||'');const [url,setUrl]=useState(fb.config.url||'');const [code,setCode]=useState(fb.config.code||'');const [msg,setMsg]=useState('');
-  function apply(){try{if(url.trim()){const u=new URL(url.trim());if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Enter an HTTPS Worker URL without credentials or query.');}if((url.trim()&&!code.trim())||(!url.trim()&&code.trim()))throw Error('Enter both URL and access code, or leave both blank.');if(!person)throw Error('Choose a person.');fb.configure({person,url:url.trim().replace(/\/+$/,''),code:code.trim()});setMsg('Saved.');}catch(e){setMsg(e.message);}}
+  function apply(){try{
+    if(globalThis.ShireMobile){
+      if(!person)throw Error('Choose a person.');
+      fb.configure({person,url:code.trim()?globalThis.ShireMobile.api:'',code:code.trim()});
+      setMsg(code.trim()?'Saved.':'Only on this phone.');
+      return;
+    }
+    if(url.trim()){const u=new URL(url.trim());if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Enter an HTTPS Worker URL without credentials or query.');}if((url.trim()&&!code.trim())||(!url.trim()&&code.trim()))throw Error('Enter both URL and access code, or leave both blank.');if(!person)throw Error('Choose a person.');fb.configure({person,url:url.trim().replace(/\/+$/,''),code:code.trim()});setMsg('Saved.');}catch(e){setMsg(e.message);}}
   const pending=fbPending(fb.local,fb.acks,fb.config.person).length;
   const style={width:'100%',boxSizing:'border-box',padding:8,margin:'5px 0 10px',background:T.card,color:T.text,border:`1px solid ${T.border}`,borderRadius:8};
   return <details className="choice-card" style={{marginBottom:18}}><summary>Meal feedback · {fb.config.person||'choose your name'}{pending?' · '+pending+' unsynced':''}</summary>
     <p className="muted">Set your identity once on this phone. Ratings and optional notes are saved separately. Feedback syncs when connected; no GitHub credentials required.</p>
     <label>Who is rating?<select style={style} value={person} onChange={e=>setPerson(e.target.value)}><option value="">Select</option><option>Jake</option><option>Laine</option></select></label>
-    <label>Shared sync URL<input style={style} type="url" value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://…workers.dev"/></label>
+    {!globalThis.ShireMobile&&<label>Shared sync URL<input style={style} type="url" value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://…workers.dev"/></label>}
     <label>Personal access code<input style={style} type="password" autoComplete="off" value={code} onChange={e=>setCode(e.target.value)}/></label>
     <div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button className="shire-button" onClick={apply}>Save settings</button><button className="shire-button" onClick={fb.sync}>Sync now</button><button className="shire-button" onClick={()=>fbDownload({schema_version:1,export_type:'meal_feedback',feedback:[...Object.values(fbRead('jl_feedback_v1')),...Object.values(fb.local)],legacy_ratings:fbRead('jl_ratings')},'meal-feedback-'+new Date().toISOString().slice(0,10)+'.json')}>Export feedback</button></div>
     <p role="status" className="muted">{msg} {fb.status}</p><p className="muted">Notes may become public in the GitHub repository. The access code is stored on this device only; do not share it or commit it.</p>
