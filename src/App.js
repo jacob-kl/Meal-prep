@@ -91,8 +91,8 @@ function App() {
           {mainTab===5&&<HistoryTab allWeeks={allWeeks} nutritionDB={nutritionDB}/>}
  
           <div style={{marginTop:64,paddingTop:28,borderTop:`1px solid ${T.divider}`,textAlign:"center"}}>
-            <div style={{fontFamily:"'Lora',serif",fontSize:"clamp(1.1rem,3vw,1.4rem)",fontWeight:400,fontStyle:"italic",color:T.textLight}}>
-              Love you both. <span style={{color:T.accent}}>♥</span>
+            <div style={{fontFamily:"'Lora',serif",fontSize:"clamp(1.1rem,3vw,1.4rem)",fontWeight:400,fontStyle:"italic",color:T.textLight,textWrap:"balance"}}>
+              May every road lead back to the Shire in time for supper.
             </div>
           </div>
         </div>
