@@ -32,6 +32,13 @@ body.light {background-color:#f3efe3;background-image:url('shire-day.svg');}
 body.dark {background-color:#142018;background-image:url('shire-night.svg');}
 body.light,body.dark {background-size:1600px 800px;background-position:center bottom;background-repeat:repeat-x;background-attachment:fixed;}
 .shire-app {background:transparent!important;}
+.shire-footer {
+  display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.7vw,18px);
+  margin-top:64px;padding-top:28px;border-top:1px solid;color:var(--forest);
+  font:italic 400 clamp(1.1rem,3vw,1.4rem)/1.4 'Lora',serif;text-align:center;text-wrap:balance;
+}
+.shire-footer svg {flex:none;width:clamp(44px,13vw,74px);height:auto;overflow:hidden;}
+.shire-footer span {min-width:0;overflow-wrap:anywhere;}
 .meal-description {font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:13px;color:var(--muted);line-height:1.7;margin:10px 0 12px;}
 .shopping-uses {display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.6;text-decoration:none;}
 .shire-app h2,.shire-app h3,.shire-app h4 {font-family:Georgia,'Times New Roman',serif;font-weight:400;color:var(--ink);}

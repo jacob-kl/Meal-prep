@@ -1,3 +1,16 @@
+// Two windows onto the same artwork. The inverted ink masks out the white paper.
+function FooterArt({viewBox}) {
+  const maskId = React.useId();
+  return (
+    <svg viewBox={viewBox} aria-hidden="true" focusable="false">
+      <mask id={maskId}>
+        <image href={SHIRE_FOOTER_ART} width="725" height="271" style={{filter:"invert(1)"}}/>
+      </mask>
+      <rect width="725" height="271" fill="currentColor" mask={`url(#${maskId})`}/>
+    </svg>
+  );
+}
+
 function App() {
   const [dark,setDark]=useState(()=>{try{const s=localStorage.getItem(DARK_KEY);if(s!=null)return s==="true";}catch{}return window.matchMedia("(prefers-color-scheme: dark)").matches;});
   const T = getT(dark);
@@ -90,11 +103,13 @@ function App() {
           {mainTab===4&&<PantryTab allWeeks={allWeeks}/>}
           {mainTab===5&&<HistoryTab allWeeks={allWeeks} nutritionDB={nutritionDB}/>}
  
-          <div style={{marginTop:64,paddingTop:28,borderTop:`1px solid ${T.divider}`,textAlign:"center"}}>
-            <div style={{fontFamily:"'Lora',serif",fontSize:"clamp(1.1rem,3vw,1.4rem)",fontWeight:400,fontStyle:"italic",color:T.textLight,textWrap:"balance"}}>
+          <footer className="shire-footer" style={{borderColor:T.divider}}>
+            <FooterArt viewBox="460 33 240 204"/>
+            <span style={{color:T.textLight}}>
               May every road lead back to the Shire in time for supper.
-            </div>
-          </div>
+            </span>
+            <FooterArt viewBox="36 20 240 204"/>
+          </footer>
         </div>
       </div>
     </HouseholdContext.Provider>
