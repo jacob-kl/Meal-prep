@@ -78,56 +78,81 @@ function WaterGlass({ full, onClick, index }) {
   const T = getT(useDark());
   const W=32,H=44;
   return (
-    <button onClick={onClick} title={full?`Tap when you drink glass ${index+1}`:"Tap to undo"}
+    <button type="button" onClick={onClick} aria-pressed={!full} aria-label={`Glass ${index+1}, ${WATER_OZ_EACH} oz`} title={full?`Tap when you drink glass ${index+1}`:"Tap to undo"}
       style={{background:"none",border:"none",padding:4,display:"flex",flexDirection:"column",alignItems:"center",gap:3}}>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} fill="none">
+      <svg aria-hidden="true" width={W} height={H} viewBox={`0 0 ${W} ${H}`} fill="none">
         <clipPath id={`gc${index}`}><path d={`M5 3 L${W-5} 3 L${W-6.5} ${H-3} L6.5 ${H-3} Z`}/></clipPath>
         <rect x="0" y={full?6:H+2} width={W} height={H} fill="#7ab8d8" fillOpacity="0.85" clipPath={`url(#gc${index})`} style={{transition:"y 0.35s cubic-bezier(.4,0,.2,1)"}}/>
         {full&&<line x1="7" y1="10" x2={W-7} y2="10" stroke="#a8d4ea" strokeWidth="1" strokeOpacity="0.6"/>}
         <path d={`M4 3 L${W-4} 3 L${W-6} ${H-3} L6 ${H-3} Z`} fill="none" stroke={full?"#5a9ec0":T.text} strokeWidth={full?1.5:2} strokeLinejoin="round"/>
         {!full&&<text x={W/2} y={H/2+5} textAnchor="middle" fontSize="12" fill={T.text} fontWeight="bold">✓</text>}
       </svg>
-      <span style={{fontSize:8,color:full?T.blue:T.textMid,fontFamily:"monospace"}}>{(index+1)*WATER_OZ_EACH}oz</span>
+      <span style={{fontSize:10,color:full?T.blue:T.textMid,fontFamily:"monospace"}}>{(index+1)*WATER_OZ_EACH} oz</span>
     </button>
   );
 }
+// Keep the previous eight-glass record. Remount the log on the local date change,
+// including when the phone resumes after midnight with the app still open.
 function WaterTracker() {
-  const T = getT(useDark());
-  const [glasses, setGlasses] = useState(loadWater);
-  useEffect(()=>{
-    const ms=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n;};
-    const t=setTimeout(()=>{const f=Array(WATER_GLASSES).fill(true);setGlasses(f);saveWater(f);},ms());
-    return ()=>clearTimeout(t);
-  },[glasses]);
-  const toggle = i => setGlasses(prev=>{const n=[...prev];n[i]=!n[i];saveWater(n);return n;});
+  const today=useSupperDate();
+  return <WaterLog key={today}/>;
+}
+function WaterLog() {
+  const T=getT(useDark());
+  const [expanded,setExpanded]=useState(()=>{
+    try{return localStorage.getItem('jl_water_expanded')==='true';}catch{return false;}
+  });
+  const [glasses,setGlasses]=useState(loadWater);
+  const [previous,setPrevious]=useState(null);
+  const next=glasses.indexOf(true);
   const drunk=glasses.filter(g=>!g).length;
-  const ozDone=drunk*WATER_OZ_EACH;
-  const allDone=drunk===WATER_GLASSES;
-  const pct=(ozDone/WATER_TOTAL_OZ)*100;
-  return (
-    <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"16px 20px",marginBottom:24}}>
-      <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:12}}>
-        <div>
-          <div style={{fontSize:11,letterSpacing:"0.12em",textTransform:"uppercase",color:T.blue,fontFamily:"'DM Mono',monospace",marginBottom:3}}>The Shire’s waters</div>
-          <div style={{fontSize:13,fontFamily:"'Lora',serif",color:T.text}}>
-            {allDone?"✓ Full gallon — nice.":`${ozDone}oz of ${WATER_TOTAL_OZ}oz · ${WATER_TOTAL_OZ-ozDone}oz to go`}
-          </div>
-        </div>
-        <span style={{fontSize:10,color:T.textLight,fontFamily:"'DM Mono',monospace",textAlign:"right",lineHeight:1.6}}>Tap when<br/>you drink it</span>
-      </div>
-      <div style={{height:4,background:T.divider,borderRadius:3,marginBottom:14,overflow:"hidden"}}>
-        <div style={{height:"100%",width:`${pct}%`,background:"linear-gradient(to right,#7ab8d8,#2e5a7a)",borderRadius:3,transition:"width 0.4s cubic-bezier(.4,0,.2,1)"}}/>
-      </div>
-      <div style={{display:"flex",gap:4,flexWrap:"wrap"}}>
+  const oz=drunk*WATER_OZ_EACH;
+  function change(updated,undo=false){
+    setPrevious(undo?null:glasses);
+    setGlasses(updated);
+    saveWater(updated);
+  }
+  function toggle(index){
+    change(glasses.map((full,i)=>index===i?!full:full));
+  }
+  function expand(){
+    setExpanded(!expanded);
+    try{localStorage.setItem('jl_water_expanded',String(!expanded));}catch{}
+  }
+  return <section aria-label="Water tracker" className="water-log" style={{'--water':T.blue,'--water-soft':T.blueSoft}}>
+    <div className="water-row">
+      <button type="button" className="water-toggle" aria-controls="water-glasses" aria-expanded={expanded} onClick={expand}>
+        <span className="water-title">The Shire’s waters
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16">
+            <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </span>
+        <span className="water-amount" aria-live="polite">{oz} of {WATER_TOTAL_OZ} oz{next<0?' · Goal met':''}</span>
+      </button>
+      {previous&&<button className="water-undo" type="button" onClick={()=>change(previous,true)}
+        aria-label="Undo last water change" title="Undo last water change">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 5L4 10l5 5M5 10h9a6 6 0 0 1 0 12h-2" transform="translate(0 -1.5)"/>
+        </svg>
+      </button>}
+      <button className="water-add" type="button" onClick={()=>toggle(next)} disabled={next<0}
+        aria-label={'Add '+WATER_OZ_EACH+' oz of water'}>+{WATER_OZ_EACH} oz</button>
+    </div>
+    <div className="water-progress" aria-hidden="true">
+      {glasses.map((_,i)=><span key={i} className={i<drunk?'logged':''}/>)}
+    </div>
+    <div id="water-glasses" hidden={!expanded}>
+      <div className="water-grid">
         {glasses.map((full,i)=><WaterGlass key={i} index={i} full={full} onClick={()=>toggle(i)}/>)}
       </div>
-      {drunk>0&&!allDone&&(
-        <button onClick={()=>{const f=Array(WATER_GLASSES).fill(true);setGlasses(f);saveWater(f);}} style={{marginTop:8,background:"none",border:"none",fontSize:10,color:T.textLight,padding:0}}>↺ Reset</button>
-      )}
+      <div className="water-help">
+        <span>{next<0?'All eight glasses logged.':(WATER_TOTAL_OZ-oz)+' oz to go.'} Tap a glass to adjust.</span>
+        {drunk>0&&<button className="quiet-button" type="button" onClick={()=>change(Array(WATER_GLASSES).fill(true))}>Reset</button>}
+      </div>
     </div>
-  );
+  </section>;
 }
- 
+
 // ── Macro Water-Level Cells ───────────────────────────────────────────
 function WaterCell({ label, value, unit, pct, color, bg, dark }) {
   const clamp = Math.min(Math.max(pct,0),100);

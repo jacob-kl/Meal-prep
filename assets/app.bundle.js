@@ -17234,14 +17234,13 @@ const MICRO_CLR = {
 function getTodayKey() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
 function loadWater() {
     try {
-        const r = JSON.parse(localStorage.getItem(WATER_KEY) || "{}");
-        if (r.date !== getTodayKey())
-            return Array(WATER_GLASSES).fill(true);
-        return r.glasses;
+        const { date, glasses } = JSON.parse(localStorage.getItem(WATER_KEY) || '{}');
+        if (date === getTodayKey() && Array.isArray(glasses) && glasses.length === WATER_GLASSES &&
+            glasses.every(v => typeof v === 'boolean'))
+            return glasses;
     }
-    catch {
-        return Array(WATER_GLASSES).fill(true);
-    }
+    catch { }
+    return Array(WATER_GLASSES).fill(true);
 }
 function saveWater(g) { try {
     localStorage.setItem(WATER_KEY, JSON.stringify({ date: getTodayKey(), glasses: g }));
@@ -20348,44 +20347,82 @@ function MealRating({ mealKey, mealName }) {
 function WaterGlass({ full, onClick, index }) {
     const T = getT(useDark());
     const W = 32, H = 44;
-    return (React.createElement("button", { onClick: onClick, title: full ? `Tap when you drink glass ${index + 1}` : "Tap to undo", style: { background: "none", border: "none", padding: 4, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 } },
-        React.createElement("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, fill: "none" },
+    return (React.createElement("button", { type: "button", onClick: onClick, "aria-pressed": !full, "aria-label": `Glass ${index + 1}, ${WATER_OZ_EACH} oz`, title: full ? `Tap when you drink glass ${index + 1}` : "Tap to undo", style: { background: "none", border: "none", padding: 4, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 } },
+        React.createElement("svg", { "aria-hidden": "true", width: W, height: H, viewBox: `0 0 ${W} ${H}`, fill: "none" },
             React.createElement("clipPath", { id: `gc${index}` },
                 React.createElement("path", { d: `M5 3 L${W - 5} 3 L${W - 6.5} ${H - 3} L6.5 ${H - 3} Z` })),
             React.createElement("rect", { x: "0", y: full ? 6 : H + 2, width: W, height: H, fill: "#7ab8d8", fillOpacity: "0.85", clipPath: `url(#gc${index})`, style: { transition: "y 0.35s cubic-bezier(.4,0,.2,1)" } }),
             full && React.createElement("line", { x1: "7", y1: "10", x2: W - 7, y2: "10", stroke: "#a8d4ea", strokeWidth: "1", strokeOpacity: "0.6" }),
             React.createElement("path", { d: `M4 3 L${W - 4} 3 L${W - 6} ${H - 3} L6 ${H - 3} Z`, fill: "none", stroke: full ? "#5a9ec0" : T.text, strokeWidth: full ? 1.5 : 2, strokeLinejoin: "round" }),
             !full && React.createElement("text", { x: W / 2, y: H / 2 + 5, textAnchor: "middle", fontSize: "12", fill: T.text, fontWeight: "bold" }, "\u2713")),
-        React.createElement("span", { style: { fontSize: 8, color: full ? T.blue : T.textMid, fontFamily: "monospace" } },
+        React.createElement("span", { style: { fontSize: 10, color: full ? T.blue : T.textMid, fontFamily: "monospace" } },
             (index + 1) * WATER_OZ_EACH,
-            "oz")));
+            " oz")));
 }
+// Keep the previous eight-glass record. Remount the log on the local date change,
+// including when the phone resumes after midnight with the app still open.
 function WaterTracker() {
+    const today = useSupperDate();
+    return React.createElement(WaterLog, { key: today });
+}
+function WaterLog() {
     const T = getT(useDark());
+    const [expanded, setExpanded] = useState(() => {
+        try {
+            return localStorage.getItem('jl_water_expanded') === 'true';
+        }
+        catch {
+            return false;
+        }
+    });
     const [glasses, setGlasses] = useState(loadWater);
-    useEffect(() => {
-        const ms = () => { const n = new Date(), m = new Date(n); m.setHours(24, 0, 0, 0); return m - n; };
-        const t = setTimeout(() => { const f = Array(WATER_GLASSES).fill(true); setGlasses(f); saveWater(f); }, ms());
-        return () => clearTimeout(t);
-    }, [glasses]);
-    const toggle = i => setGlasses(prev => { const n = [...prev]; n[i] = !n[i]; saveWater(n); return n; });
+    const [previous, setPrevious] = useState(null);
+    const next = glasses.indexOf(true);
     const drunk = glasses.filter(g => !g).length;
-    const ozDone = drunk * WATER_OZ_EACH;
-    const allDone = drunk === WATER_GLASSES;
-    const pct = (ozDone / WATER_TOTAL_OZ) * 100;
-    return (React.createElement("div", { style: { background: T.card, border: `1px solid ${T.border}`, borderRadius: 16, padding: "16px 20px", marginBottom: 24 } },
-        React.createElement("div", { style: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 12 } },
-            React.createElement("div", null,
-                React.createElement("div", { style: { fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: T.blue, fontFamily: "'DM Mono',monospace", marginBottom: 3 } }, "The Shire\u2019s waters"),
-                React.createElement("div", { style: { fontSize: 13, fontFamily: "'Lora',serif", color: T.text } }, allDone ? "✓ Full gallon — nice." : `${ozDone}oz of ${WATER_TOTAL_OZ}oz · ${WATER_TOTAL_OZ - ozDone}oz to go`)),
-            React.createElement("span", { style: { fontSize: 10, color: T.textLight, fontFamily: "'DM Mono',monospace", textAlign: "right", lineHeight: 1.6 } },
-                "Tap when",
-                React.createElement("br", null),
-                "you drink it")),
-        React.createElement("div", { style: { height: 4, background: T.divider, borderRadius: 3, marginBottom: 14, overflow: "hidden" } },
-            React.createElement("div", { style: { height: "100%", width: `${pct}%`, background: "linear-gradient(to right,#7ab8d8,#2e5a7a)", borderRadius: 3, transition: "width 0.4s cubic-bezier(.4,0,.2,1)" } })),
-        React.createElement("div", { style: { display: "flex", gap: 4, flexWrap: "wrap" } }, glasses.map((full, i) => React.createElement(WaterGlass, { key: i, index: i, full: full, onClick: () => toggle(i) }))),
-        drunk > 0 && !allDone && (React.createElement("button", { onClick: () => { const f = Array(WATER_GLASSES).fill(true); setGlasses(f); saveWater(f); }, style: { marginTop: 8, background: "none", border: "none", fontSize: 10, color: T.textLight, padding: 0 } }, "\u21BA Reset"))));
+    const oz = drunk * WATER_OZ_EACH;
+    function change(updated, undo = false) {
+        setPrevious(undo ? null : glasses);
+        setGlasses(updated);
+        saveWater(updated);
+    }
+    function toggle(index) {
+        change(glasses.map((full, i) => index === i ? !full : full));
+    }
+    function expand() {
+        setExpanded(!expanded);
+        try {
+            localStorage.setItem('jl_water_expanded', String(!expanded));
+        }
+        catch { }
+    }
+    return React.createElement("section", { "aria-label": "Water tracker", className: "water-log", style: { '--water': T.blue, '--water-soft': T.blueSoft } },
+        React.createElement("div", { className: "water-row" },
+            React.createElement("button", { type: "button", className: "water-toggle", "aria-controls": "water-glasses", "aria-expanded": expanded, onClick: expand },
+                React.createElement("span", { className: "water-title" },
+                    "The Shire\u2019s waters",
+                    React.createElement("svg", { "aria-hidden": "true", width: "14", height: "14", viewBox: "0 0 16 16" },
+                        React.createElement("path", { d: "M3 6l5 5 5-5", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }))),
+                React.createElement("span", { className: "water-amount", "aria-live": "polite" },
+                    oz,
+                    " of ",
+                    WATER_TOTAL_OZ,
+                    " oz",
+                    next < 0 ? ' · Goal met' : '')),
+            previous && React.createElement("button", { className: "water-undo", type: "button", onClick: () => change(previous, true), "aria-label": "Undo last water change", title: "Undo last water change" },
+                React.createElement("svg", { width: "21", height: "21", viewBox: "0 0 24 24", "aria-hidden": "true", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" },
+                    React.createElement("path", { d: "M9 5L4 10l5 5M5 10h9a6 6 0 0 1 0 12h-2", transform: "translate(0 -1.5)" }))),
+            React.createElement("button", { className: "water-add", type: "button", onClick: () => toggle(next), disabled: next < 0, "aria-label": 'Add ' + WATER_OZ_EACH + ' oz of water' },
+                "+",
+                WATER_OZ_EACH,
+                " oz")),
+        React.createElement("div", { className: "water-progress", "aria-hidden": "true" }, glasses.map((_, i) => React.createElement("span", { key: i, className: i < drunk ? 'logged' : '' }))),
+        React.createElement("div", { id: "water-glasses", hidden: !expanded },
+            React.createElement("div", { className: "water-grid" }, glasses.map((full, i) => React.createElement(WaterGlass, { key: i, index: i, full: full, onClick: () => toggle(i) }))),
+            React.createElement("div", { className: "water-help" },
+                React.createElement("span", null,
+                    next < 0 ? 'All eight glasses logged.' : (WATER_TOTAL_OZ - oz) + ' oz to go.',
+                    " Tap a glass to adjust."),
+                drunk > 0 && React.createElement("button", { className: "quiet-button", type: "button", onClick: () => change(Array(WATER_GLASSES).fill(true)) }, "Reset"))));
 }
 // ── Macro Water-Level Cells ───────────────────────────────────────────
 function WaterCell({ label, value, unit, pct, color, bg, dark }) {

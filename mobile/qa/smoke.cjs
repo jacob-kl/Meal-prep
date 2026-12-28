@@ -12,7 +12,8 @@ const assertLoaded=async (test,message)=>{
 const db=new DatabaseSync(':memory:');
 db.exec(fs.readFileSync('sync/schema.sql','utf8'));
 const DB={prepare(sql){return {bind(...args){return this.proxy(args)},proxy(args){const st=db.prepare(sql);return {run(){return st.run(...args)},all(){return {results:st.all(...args)}},first(){return st.get(...args)}}},all(){return this.proxy([]).all()},run(){return this.proxy([]).run()}}}};
-const release={versionCode:5,versionName:'1.0.5',bytes:4000000,sha256:'a'.repeat(64),packageName:'com.jacobkl.shiretable.home'};
+const installed=Number(process.env.VERSION_CODE||6);
+const release={versionCode:installed,versionName:'1.0.'+installed,bytes:4000000,sha256:'a'.repeat(64),packageName:'com.jacobkl.shiretable.home'};
 const env={JAKE_CODE:'fake-jake',LAINE_CODE:'fake-laine',DB,HOUSEHOLD_REVIEW_CODE:'fake-review',
  MENUS:{fetch:async req=>new URL(req.url).pathname==='/android-release.json'?Response.json(release):
    new Response(fs.readFileSync('sync/menu-assets'+new URL(req.url).pathname))}};
@@ -33,7 +34,7 @@ const open=async (worker,who)=>{
  const port={postMessage:async payload=>{
    const msg=JSON.parse(payload);
    const reply=values=>port.onmessage({data:JSON.stringify({id:msg.id,status:200,...values})});
-   if(msg.kind==='appInfo')return reply({versionCode:5,versionName:'1.0.5',network:device.network,cached:device.cached});
+   if(msg.kind==='appInfo')return reply({versionCode:installed,versionName:'1.0.'+installed,network:device.network,cached:device.cached});
    if(msg.kind==='appDownload'){
      assert.equal(msg.auth,'Bearer fake-'+who.toLowerCase());
      assert.equal(msg.cook,who);
@@ -119,6 +120,12 @@ const open=async (worker,who)=>{
 (async()=>{
  const worker=(await import(pathToFileURL(path.resolve('sync/worker.mjs')))).default;
  const offline=await open(worker,null);
+ const water=offline.d.querySelector('.water-log');
+ assert(water.querySelector('#water-glasses').hidden);
+ water.querySelector('.water-add').click();
+ await assertLoaded(()=>water.querySelector('.water-amount').textContent==='16 of 128 oz','Water quick add failed');
+ water.querySelector('.water-undo').click();
+ await assertLoaded(()=>water.querySelector('.water-amount').textContent==='0 of 128 oz','Water undo failed');
  offline.w.close();
  console.log('First launch without a code or server rendered the menu');
  const first=await open(worker,'Jake');
@@ -155,14 +162,14 @@ const open=async (worker,who)=>{
  console.log('Invalid file rejected, valid file stored and staged without interrupting the page');
  // New binaries are never installed just because an update is ready.
  const phone=other.w.ShireMobile, device=other.device;
- const provide=n=>Object.assign(release,{versionCode:n,versionName:'1.0.'+n,sha256:String(n).repeat(64)});
+ const provide=n=>Object.assign(release,{versionCode:n,versionName:'1.0.'+n,sha256:n.toString(16).padStart(64,'0')});
  const check=async()=>{
    await tap('Check for app updates');
    await assertLoaded(()=>!phone.state.app.busy,'App check never finished');
  };
  const button=text=>[...other.d.querySelectorAll('.app-updates button')].find(el=>el.textContent===text&&!el.disabled);
  const tap=async text=>{await assertLoaded(()=>button(text),'Missing action '+text);button(text).click();};
- provide(6);
+ provide(installed+1);
  await check();
  assert.equal(phone.state.app.phase,'waiting');
  assert.equal(device.downloads.length,0);
@@ -176,13 +183,13 @@ const open=async (worker,who)=>{
  other.d.querySelector('.settings-trigger').click();
  await tap('Use mobile data this time');
  await assertLoaded(()=>phone.state.app.phase==='ready','Download did not stage');
- assert.deepEqual(device.downloads,[{once:true,network:'mobile',sha256:'6'.repeat(64)}]);
+ assert.deepEqual(device.downloads,[{once:true,network:'mobile',sha256:release.sha256}]);
  assert.equal(device.installs.length,0);
  await tap('Install update');
  await assertLoaded(()=>phone.state.app.message.includes('Allow installs'),'No permission guidance');
  await tap('Install update');
  await assertLoaded(()=>device.installs.length===2,'Manual install not requested');
- provide(7);
+ provide(installed+2);
  await check();
  assert.equal(phone.state.app.phase,'waiting');
  assert.equal(device.downloads.length,1);
@@ -199,7 +206,7 @@ const open=async (worker,who)=>{
  assert.equal(device.downloads.length,3);
  assert.equal(device.downloads[2].once,false);
  assert.equal(device.installs.length,2);
- provide(8);
+ provide(installed+3);
  device.fail=true;
  await check();
  assert.equal(phone.state.app.phase,'error');

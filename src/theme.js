@@ -81,8 +81,12 @@ const MICRO_CLR = {
 // ── Water helpers ─────────────────────────────────────────────────────
 function getTodayKey() { const d=new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
 function loadWater() {
-  try { const r=JSON.parse(localStorage.getItem(WATER_KEY)||"{}"); if(r.date!==getTodayKey()) return Array(WATER_GLASSES).fill(true); return r.glasses; }
-  catch { return Array(WATER_GLASSES).fill(true); }
+  try {
+    const {date,glasses}=JSON.parse(localStorage.getItem(WATER_KEY)||'{}');
+    if(date===getTodayKey()&&Array.isArray(glasses)&&glasses.length===WATER_GLASSES&&
+      glasses.every(v=>typeof v==='boolean'))return glasses;
+  }catch{}
+  return Array(WATER_GLASSES).fill(true);
 }
 function saveWater(g) { try{localStorage.setItem(WATER_KEY,JSON.stringify({date:getTodayKey(),glasses:g}));}catch{} }
  

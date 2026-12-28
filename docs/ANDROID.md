@@ -11,6 +11,12 @@ This household package is for Jake and Laine. Keep it private. The APK contains 
 
 The package targets Android 16 and supports Android 9 or later with an up-to-date Android System WebView. It opens local React assets through an app-only HTTPS origin. It makes no request to GitHub Pages. Android handles the camera, document picker, JSON export and HTTPS requests to the existing household Worker. Network requests require the household code. The app does not request camera or broad storage permissions. The system camera receives a temporary output URI. A camera file is cleared after the image loads, on cancellation, or when the activity restarts.
 
+## Test the upgrade to 1.0.6
+
+On a connected 1.0.5 phone, note the current water total. After publishing the signed release, open **Settings → App updates → Check for app updates**. Check for the 1.0.6 version and download size. Choose **Use mobile data this time** on cellular or let the download start on unmetered Wi-Fi. Tap **Install update** and confirm in Android. Keep the installed copy and its data in place.
+
+Reopen the app. Confirm **Installed 1.0.6** and the same water total if it is still the same local day. The tracker starts compact. Tap **+16 oz** once and use the curved arrow to undo. Tap the title to see each glass. The view preference stays on this device. Test the other network type on the second phone.
+
 ## App updates from 1.0.5 onward
 
 Install the signed 1.0.5 build manually over the existing version on each phone. Once each phone is connected in **Settings → Meal feedback**, the installer can receive future releases. The gear shows a gold dot for available releases and menus. **Settings → App updates** shows the installed version, release size, progress and install action.
@@ -25,8 +31,8 @@ Install the signed 1.0.5 build manually over the existing version on each phone.
 Build on Fedora with the original signing setup. The normal build stays local. For a private release use the versioned installer’s `--publish` step or the equivalent commands below. Use the correct APK and version code for that release. The publisher needs Python 3.11+, the Android SDK, Node and an authenticated Wrangler session with access to the existing Worker. It uses an installed Wrangler or fetches a pinned version via npx.
 
 ```sh
-python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 5
-python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 5 --publish
+python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 6
+python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 6 --publish
 ```
 
 The first command checks the production signer and performs a Wrangler dry run. The second also deploys. The publisher stages a temporary copy of the existing private `sync/wrangler.toml` and Worker with exactly four assets. It adds the protected assets block to the temporary config if absent. The existing Worker name, D1 binding and secrets must be in place. No signing key or phone code is uploaded. Only a matching household code and cook may read `/app/latest` and `/app/<sha256>`. Direct asset paths must return 404 and unauthenticated update requests must return 401. After deployment verify both phones can check and confirm the current version.
@@ -61,11 +67,11 @@ The command creates a menu pack and a small revision file under the ignored `syn
 
 The phone and website use the same application source under `src/`. The mobile boot code supplies the active week, offline photos, nutrition, grocery guide and a platform-specific transport. The existing browser and offline builds remain available. A future iOS client can reuse the planner and menu format with a separate native host.
 
-The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.5 has code 5. Increase the code for each subsequent release.
+The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.6 has code 6. Increase the code for each subsequent release.
 
 ```sh
 npm install --no-package-lock
-VERSION_CODE=5 npm run android
+VERSION_CODE=6 npm run android
 npm test
 npm run test:python
 npm install --prefix mobile/qa --no-package-lock --ignore-scripts
