@@ -4,7 +4,9 @@ function PhoneMenus({config,state}) {
   const file = useRef(null);
   useEffect(()=>{
     const check = () => {
-      if (!document.hidden && config.code && config.person) phone.check(config);
+      if(document.hidden)return;
+      phone.checkApp(config);
+      if(config.code&&config.person)phone.check(config);
     };
     check();
     window.addEventListener('online',check);
@@ -31,5 +33,31 @@ function PhoneMenus({config,state}) {
     </div>
     <input ref={file} hidden type="file" accept="application/json" onChange={importFile}/>
     <p className="muted">The menu works offline. Only open menu files you trust. Importing a menu keeps your shopping checks and ratings.</p>
+  </details>;
+}
+
+function AppUpdates({config,app={}}) {
+  const {release,phase,versionName,busy,network}=app;
+  const current=versionName?'Installed '+versionName:'The Shire Table';
+  const size=release?(release.bytes/1000000).toFixed(1)+' MB':'';
+  const next=release&&release.versionName+' · '+size;
+  const once=phase==='waiting'&&['mobile','metered','other'].includes(network);
+  const act=action=>globalThis.ShireMobile.checkApp(config,action);
+  return <details className="choice-card app-updates" name="table-option">
+    <summary>App updates <span>{release?(phase==='ready'?'Ready to install · ':'Available · ')+next:current}</span></summary>
+    {release&&<p className="muted">{current}</p>}
+    <p className="muted" role="status">{app.message||'Checking for app updates…'}</p>
+    {phase==='downloading'&&release&&<progress aria-label="Update download" value={app.progress} max={release.bytes}/>}
+    <div className="button-row">
+      {once&&<button className="shire-button selected" disabled={busy} onClick={()=>act('once')}>
+        {network==='mobile'?'Use mobile data this time':network==='metered'?'Use metered Wi-Fi this time':'Download once · may use mobile data'}
+      </button>}
+      {phase==='ready'&&<button className="shire-button selected" disabled={busy} onClick={()=>act('install')}>Install update</button>}
+      {once&&<button className="shire-button" disabled={busy} onClick={e=>e.currentTarget.closest('dialog').close()}>Wait for Wi-Fi</button>}
+      {!once&&phase!=='downloading'&&config.code&&config.person&&
+        <button className="shire-button" disabled={busy} onClick={()=>act('check')}>Check for app updates</button>}
+    </div>
+    <p className="muted">{once?'This choice applies to one download. Android will ask before installing.':
+      'App updates download automatically on unmetered Wi-Fi. You choose when to install.'}</p>
   </details>;
 }

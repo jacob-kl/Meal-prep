@@ -75,6 +75,58 @@ test('Android app and shared client agree on service, launch origin and file typ
   assert.match(host,/ACTION_IMAGE_CAPTURE/);
   assert.match(host,/ACTION_OPEN_DOCUMENT/);
   const manifest=read('mobile/android/AndroidManifest.xml');
-  assert.deepEqual([...manifest.matchAll(/<uses-permission android:name="([^"]+)"/g)].map(m=>m[1]),['android.permission.INTERNET']);
+  assert.deepEqual([...manifest.matchAll(/<uses-permission android:name="([^"]+)"/g)].map(m=>m[1]),['android.permission.INTERNET',
+    'android.permission.ACCESS_NETWORK_STATE','android.permission.REQUEST_INSTALL_PACKAGES']);
   assert.match(manifest,/android:allowBackup="false"/);
+});
+
+function appService() {
+  const {call,reads,env}=service();
+  const binary=Buffer.from('Synthetic app fixture');
+  const release={packageName:'com.jacobkl.shiretable.home',versionCode:6,versionName:'1.0.6',
+    sha256:createHash('sha256').update(binary).digest('hex'),bytes:binary.length};
+  env.MENUS={fetch:async req=>{
+    assert.equal(req.headers.has('Authorization'),false);
+    assert.equal(req.headers.has('X-Shire-Cook'),false);
+    const file=new URL(req.url).pathname;
+    reads.push(file);
+    if(file==='/android-release.json')return Response.json({...release,ignored:'private'});
+    if(file==='/android-release.apk')return new Response(binary,{headers:{'Content-Length':binary.length}});
+    return new Response(null,{status:404});
+  }};
+  return {call,reads,env,binary,release};
+}
+test('private app assets require a matching cook and code and have no direct route',async()=>{
+  const {call,reads,release}=appService();
+  for(const file of ['android-release.json','android-release.apk','app/bad','app/latest.apk'])
+    assert.equal((await call(file)).status,404);
+  for(const path of ['app/latest','app/'+release.sha256]){
+    for(const code of ['','wrong','review-test'])assert.equal((await call(path,code)).status,401);
+    for(const code of ['b-test','export-test'])assert.equal((await call(path,code)).status,403);
+    assert.equal((await call(path,'a-test','Jake','POST')).status,405);
+  }
+  assert.deepEqual(reads,[]);
+});
+test('release checks only read metadata, stale links fail and the signed file streams separately',async()=>{
+  const {call,reads,binary,release}=appService();
+  assert.deepEqual(await (await call('app/latest')).json(),release);
+  assert.equal((await call('app/'+other)).status,409);
+  assert.deepEqual(reads,['/android-release.json','/android-release.json']);
+  const apk=await call('app/'+release.sha256,'b-test','Laine');
+  assert.equal(apk.status,200);
+  assert.equal(apk.headers.get('Cache-Control'),'no-store');
+  assert.equal(apk.headers.get('Content-Type'),'application/vnd.android.package-archive');
+  assert.deepEqual(Buffer.from(await apk.arrayBuffer()),binary);
+});
+test('release endpoint fails closed with the wrong app, missing binding or invalid release data',async()=>{
+  const {call,env,release}=appService();
+  for(const [field,value] of Object.entries({bytes:260000000,versionCode:-1,versionName:'wrong',packageName:'another.app',sha256:'invalid'})){
+    const original=release[field];release[field]=value;
+    assert.equal((await call('app/latest')).status,503);
+    release[field]=original;
+  }
+  release.bytes++;
+  assert.equal((await call('app/'+release.sha256)).status,503);
+  delete env.MENUS;
+  assert.equal((await call('app/latest')).status,503);
 });

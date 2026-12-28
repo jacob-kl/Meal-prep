@@ -12,8 +12,10 @@ const assertLoaded=async (test,message)=>{
 const db=new DatabaseSync(':memory:');
 db.exec(fs.readFileSync('sync/schema.sql','utf8'));
 const DB={prepare(sql){return {bind(...args){return this.proxy(args)},proxy(args){const st=db.prepare(sql);return {run(){return st.run(...args)},all(){return {results:st.all(...args)}},first(){return st.get(...args)}}},all(){return this.proxy([]).all()},run(){return this.proxy([]).run()}}}};
+const release={versionCode:5,versionName:'1.0.5',bytes:4000000,sha256:'a'.repeat(64),packageName:'com.jacobkl.shiretable.home'};
 const env={JAKE_CODE:'fake-jake',LAINE_CODE:'fake-laine',DB,HOUSEHOLD_REVIEW_CODE:'fake-review',
- MENUS:{fetch:async req=>new Response(fs.readFileSync('sync/menu-assets'+new URL(req.url).pathname))}};
+ MENUS:{fetch:async req=>new URL(req.url).pathname==='/android-release.json'?Response.json(release):
+   new Response(fs.readFileSync('sync/menu-assets'+new URL(req.url).pathname))}};
 const open=async (worker,who)=>{
  const errors=[],requests=[],v=new VirtualConsole();
  v.on("jsdomError",e=>{errors.push(e.message);console.error('DOM error',e.message.slice(0,220))});
@@ -27,8 +29,26 @@ const open=async (worker,who)=>{
  if(who)w.localStorage.setItem('jl_feedback_config_v2',JSON.stringify({person:who,url:"https://shire-meal-feedback.jacob-kl.workers.dev",code:'fake-'+who.toLowerCase()}));
  const append=d.head.appendChild.bind(d.head);
  d.head.appendChild=el=>{append(el);if(el.tagName==='SCRIPT')w.eval(read(new URL(el.src).pathname.slice(1)));return el;};
+ const device={network:'mobile',downloads:[],installs:[],cached:null};
  const port={postMessage:async payload=>{
-   const msg=JSON.parse(payload); requests.push(msg.path);
+   const msg=JSON.parse(payload);
+   const reply=values=>port.onmessage({data:JSON.stringify({id:msg.id,status:200,...values})});
+   if(msg.kind==='appInfo')return reply({versionCode:5,versionName:'1.0.5',network:device.network,cached:device.cached});
+   if(msg.kind==='appDownload'){
+     assert.equal(msg.auth,'Bearer fake-'+who.toLowerCase());
+     assert.equal(msg.cook,who);
+     device.downloads.push({once:msg.once,network:msg.network,sha256:msg.release.sha256});
+     if(device.interrupt){device.interrupt=false;device.network='mobile';return reply({result:'wait',network:'mobile'});}
+     if(device.fail){device.fail=false;return reply({result:'invalid'});}
+     device.cached=msg.release;
+     return reply({result:'ready'});
+   }
+   if(msg.kind==='appInstall'){
+     assert.equal(msg.sha256,device.cached.sha256);
+     device.installs.push(msg.sha256);
+     return reply({result:device.installs.length===1?'permission':'submitted'});
+   }
+   requests.push(msg.path);
    const headers={Authorization:msg.auth,'Content-Type':msg.type};
    if(msg.cook)headers['X-Shire-Cook']=msg.cook;
    const body=msg.body?(msg.type==="image/jpeg"?Buffer.from(msg.body,"base64"):msg.body):undefined;
@@ -44,7 +64,7 @@ const open=async (worker,who)=>{
  await assertLoaded(()=>d.querySelector('footer'),'No footer. '+d.body.textContent.slice(0,200));
  const settings=d.getElementById('table-settings');
  assert(settings&&!settings.open);
- assert.equal(settings.querySelectorAll('.settings-body > details').length,3);
+ assert.equal(settings.querySelectorAll('.settings-body > details').length,4);
  assert(settings.querySelector('.phone-menus')&&settings.querySelector('.visit-panel'));
  if(!who) {
     assert.equal(requests.length,0);
@@ -54,7 +74,8 @@ const open=async (worker,who)=>{
     return {w,d,requests};
  }
  await assertLoaded(()=>d.body.textContent.includes('This menu is up to date.'),'Menu error '+d.body.textContent.slice(0,620));
- for(const path of ['/feedback','/household','/servings'])assert(requests.includes(path),path);
+ await assertLoaded(()=>w.ShireMobile.state.app?.phase==='idle','App version check failed');
+ for(const path of ['/feedback','/household','/servings','/app/latest'])assert(requests.includes(path),path);
  assert.equal(d.querySelectorAll('.main-tabs button').length,6);
  assert.equal(d.querySelectorAll('.shire-footer svg').length,2);
  assert(!d.querySelector('input[type=url]'));
@@ -90,7 +111,10 @@ const open=async (worker,who)=>{
  assert(!d.body.textContent.includes('Couldn’t reach the private inbox'));
  assert.deepEqual(errors,[]);
  console.log(who,'opened packaged app, 6 tabs, menu, sync and receipt inbox checked');
- return {w,d,requests};
+ return {w,d,requests,device,network:net=>{
+   device.network=net;
+   port.onmessage({data:JSON.stringify({kind:'appNetwork'})});
+ }};
 };
 (async()=>{
  const worker=(await import(pathToFileURL(path.resolve('sync/worker.mjs')))).default;
@@ -129,6 +153,59 @@ const open=async (worker,who)=>{
  assert(first.d.querySelector('#table-settings[open] .phone-menus[open]'));
  assert.equal(first.d.querySelector('.phone-menus button').textContent,'Open updated menu');
  console.log('Invalid file rejected, valid file stored and staged without interrupting the page');
+ // New binaries are never installed just because an update is ready.
+ const phone=other.w.ShireMobile, device=other.device;
+ const provide=n=>Object.assign(release,{versionCode:n,versionName:'1.0.'+n,sha256:String(n).repeat(64)});
+ const check=async()=>{
+   await tap('Check for app updates');
+   await assertLoaded(()=>!phone.state.app.busy,'App check never finished');
+ };
+ const button=text=>[...other.d.querySelectorAll('.app-updates button')].find(el=>el.textContent===text&&!el.disabled);
+ const tap=async text=>{await assertLoaded(()=>button(text),'Missing action '+text);button(text).click();};
+ provide(6);
+ await check();
+ assert.equal(phone.state.app.phase,'waiting');
+ assert.equal(device.downloads.length,0);
+ await assertLoaded(()=>other.d.querySelector('#menu-ready'),'No update badge');
+ other.d.querySelector('.settings-trigger').click();
+ assert(other.d.querySelector('.app-updates[open]'));
+ assert(other.d.querySelector('.app-updates summary').textContent.includes('4.0 MB'));
+ await tap('Wait for Wi-Fi');
+ assert(!other.d.querySelector('#table-settings').open);
+ assert.equal(device.downloads.length,0);
+ other.d.querySelector('.settings-trigger').click();
+ await tap('Use mobile data this time');
+ await assertLoaded(()=>phone.state.app.phase==='ready','Download did not stage');
+ assert.deepEqual(device.downloads,[{once:true,network:'mobile',sha256:'6'.repeat(64)}]);
+ assert.equal(device.installs.length,0);
+ await tap('Install update');
+ await assertLoaded(()=>phone.state.app.message.includes('Allow installs'),'No permission guidance');
+ await tap('Install update');
+ await assertLoaded(()=>device.installs.length===2,'Manual install not requested');
+ provide(7);
+ await check();
+ assert.equal(phone.state.app.phase,'waiting');
+ assert.equal(device.downloads.length,1);
+ device.interrupt=true;
+ other.network('wifi');
+ await assertLoaded(()=>device.downloads.length===2&&phone.state.app.phase==='waiting','Wi-Fi loss did not pause transfer');
+ assert.equal(device.downloads[1].once,false);
+ assert.equal(device.downloads[1].network,'wifi');
+ other.network('metered');
+ await assertLoaded(()=>button('Use metered Wi-Fi this time'),'Metered network did not wait');
+ assert.equal(device.downloads.length,2);
+ other.network('wifi');
+ await assertLoaded(()=>phone.state.app.phase==='ready','Wi-Fi did not automatically resume');
+ assert.equal(device.downloads.length,3);
+ assert.equal(device.downloads[2].once,false);
+ assert.equal(device.installs.length,2);
+ provide(8);
+ device.fail=true;
+ await check();
+ assert.equal(phone.state.app.phase,'error');
+ assert.equal(device.installs.length,2);
+ assert(!device.downloads.at(-1).once);
+ console.log('App updates passed: size, one-use mobile data, Wi-Fi loss, metered pause, retry, verification failure and explicit install.');
  first.w.close();other.w.close();
  const restarted=await open(worker,null);
  assert.equal(restarted.w.MEAL_PLAN_DATA.weeks.at(-1).subtitle,'test revision');

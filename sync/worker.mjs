@@ -195,14 +195,39 @@ export default {
   const path=new URL(req.url).pathname;
   const menu=/^\/menu\/([0-9a-f]{64})$/.exec(path);
   const photo=/^\/receipts\/\d{4}-W\d{2}(?:\/[a-f0-9]{32})?$/.test(path);
+  const release=/^\/app\/(latest|[0-9a-f]{64})$/.exec(path);
   const privatePath=photo||path==='/household';
-  if(!menu&&!privatePath&&!['/feedback','/servings'].includes(path))return reply({error:'Not found'},404);
+  if(!release&&!menu&&!privatePath&&!['/feedback','/servings'].includes(path))return reply({error:'Not found'},404);
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
   const code=(req.headers.get('Authorization')||'').replace(/^Bearer /,'');
   const person=await equal(code,env.JAKE_CODE)?'Jake':await equal(code,env.LAINE_CODE)?'Laine':await equal(code,env.EXPORT_CODE)?'export':
     privatePath&&reviewerReady(env)&&await equal(code,env.HOUSEHOLD_REVIEW_CODE)?'review':null;
   if(!person)return reply({error:'Unauthorized'},401);
   try{
+    if(release){
+      if(!persons.includes(person)||req.headers.get('X-Shire-Cook')!==person||
+         req.headers.get('Authorization')!=='Bearer '+code)
+        return reply({error:'Household access required'},403);
+      if(req.method!=='GET')return reply({error:'Method not allowed'},405);
+      const unavailable=()=>reply({error:'App release unavailable'},503);
+      if(!env.MENUS)return unavailable();
+      // The files have no public routes. Never forward access codes to the asset binding.
+      const asset=name=>env.MENUS.fetch(new Request(new URL('/'+name,req.url)));
+      const metadata=await asset('android-release.json');
+      if(metadata.status!==200)return unavailable();
+      const {packageName,versionCode,versionName,bytes,sha256}=await metadata.json();
+      if(packageName!=='com.jacobkl.shiretable.home'||!Number.isSafeInteger(versionCode)||
+         versionCode<1||versionCode>999999999||versionName!=='1.0.'+versionCode||
+         !Number.isSafeInteger(bytes)||bytes<=0||bytes>25*1024*1024||
+         typeof sha256!=='string'||!/^[0-9a-f]{64}$/.test(sha256))return unavailable();
+      if(release[1]==='latest')return reply({packageName,versionCode,versionName,bytes,sha256});
+      if(release[1]!==sha256)return reply({error:'Check for a newer release'},409);
+      const apk=await asset('android-release.apk');
+      if(apk.status!==200||!apk.body||
+         (apk.headers.has('Content-Length')&&Number(apk.headers.get('Content-Length'))!==bytes))return unavailable();
+      return new Response(apk.body,{headers:{...headers,'Content-Type':'application/vnd.android.package-archive',
+        'X-Content-Type-Options':'nosniff','Content-Disposition':'attachment; filename="The-Shire-Table.apk"'}});
+    }
     if(menu){
       if(!persons.includes(person)||req.headers.get('X-Shire-Cook')!==person)
         return reply({error:'Household access required'},403);

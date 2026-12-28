@@ -3,7 +3,7 @@ package com.jacobkl.shiretable.home;
 import android.app.Activity;
 import android.content.*;
 import android.graphics.Color;
-import android.net.Uri;
+import android.net.*;
 import android.os.*;
 import android.provider.MediaStore;
 import android.view.*;
@@ -19,6 +19,21 @@ public final class TableActivity extends Activity {
     private static final String HOME=ORIGIN+"/index.html";
     private static final int PHOTO=1, CHOOSE=2, SAVE=3, MENU=4;
     private final ExecutorService work=Executors.newFixedThreadPool(4);
+    private AppUpdater updater;
+    private ConnectivityManager networks;
+    private final ConnectivityManager.NetworkCallback monitor=new ConnectivityManager.NetworkCallback(){
+        private String last;
+        @Override public void onCapabilitiesChanged(Network n,NetworkCapabilities c){changed();}
+        @Override public void onLost(Network n){changed();}
+        private void changed(){
+            runOnUiThread(()->{
+                if(isDestroyed())return;
+                String next=updater.connection();
+                if(!next.equals(last)&&port!=null)port.postMessage(new WebMessage("{\"kind\":\"appNetwork\"}"));
+                last=next;
+            });
+        }
+    };
     private WebView page;
     private WebMessagePort port;
     private ValueCallback<Uri[]> selection;
@@ -78,6 +93,9 @@ public final class TableActivity extends Activity {
         });
         if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
             android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::back);
+        updater=new AppUpdater(this);
+        networks=getSystemService(ConnectivityManager.class);
+        networks.registerDefaultNetworkCallback(monitor);
         page.loadUrl(HOME);
     }
 
@@ -123,6 +141,17 @@ public final class TableActivity extends Activity {
             JSONObject reply=new JSONObject().put("status",0);
             if("sync".equals(msg.optString("kind"))) {
                 try{reply=HouseholdClient.exchange(msg);}catch(Exception ignored){}
+            } else if(msg.optString("kind").matches("appInfo|appDownload|appInstall")){
+                long[] last={0};
+                try{
+                    reply=updater.handle(msg,n->{
+                        long now=SystemClock.elapsedRealtime();
+                        if(now-last[0]<250)return;
+                        last[0]=now;
+                        String event="{\"id\":"+id+",\"progress\":"+n+"}";
+                        runOnUiThread(()->{if(channel==port)channel.postMessage(new WebMessage(event));});
+                    });
+                }catch(Exception ignored){}
             } else if("discardPhoto".equals(msg.optString("kind"))) {
                 runOnUiThread(()->{if(channel==port && shot==null)CameraOutput.clear(this);});
                 reply.put("status",200);
@@ -179,9 +208,14 @@ public final class TableActivity extends Activity {
             result->{if(!"true".equals(result))moveTaskToBack(true);});
     }
     @Override public void onBackPressed(){back();}
-    @Override protected void onResume(){super.onResume();page.onResume();}
+    @Override protected void onResume(){
+        super.onResume();
+        page.onResume();
+        if(port!=null)port.postMessage(new WebMessage("{\"kind\":\"appNetwork\"}"));
+    }
     @Override protected void onPause(){page.onPause();super.onPause();}
     @Override protected void onDestroy(){
+        networks.unregisterNetworkCallback(monitor);
         finishSelection(null);
         if(port!=null){port.close();port=null;}
         work.shutdownNow();

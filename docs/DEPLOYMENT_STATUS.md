@@ -2,6 +2,10 @@
 
 Last verified December 12, 2026. **The Worker is live. Jake has synced feedback. GitHub Actions imports and analysis are verified.** Update this file with every infrastructure change, including the date, verification results and outstanding work. Record secret names only.
 
+## December 28, 2026 · Android 1.0.5 update feed
+
+Local preparation only. The Worker adds authenticated GETs for release metadata and a digest-specific APK. Both share the protected MENUS binding with the weekly menu. Existing D1, household access and receipt handling are unchanged. The release script checks the existing signing certificate and stages only the approved feed files. Local tests cover access control and a simulated update flow. A Wrangler dry run used a disposable fixture configuration. Live deployment and real-device confirmation remain outstanding. See [Android release instructions](ANDROID.md).
+
 ## Preferences v2 on December 12, 2026
 
 Local commit `d6aa7022b98953d6470624c6c5f1a275dc38c3dc` applies the checked patch to `4428ed9` and links a unique supplemental clarification to an otherwise unknown modification outcome. The matching week, meal, rater, ingredient, action and attempt status keep the clarification specific to the source record. No changes to synchronization settings, Worker, frontend or weekly plans.

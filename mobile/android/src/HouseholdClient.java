@@ -15,6 +15,7 @@ final class HouseholdClient {
     static boolean permitted(String method, String path) {
         boolean read = method.equals("GET"), write = method.equals("POST");
         if (path.matches("/(household|feedback|servings)")) return read || write;
+        if (path.equals("/app/latest")) return read;
         if (path.matches("/menu/[a-f0-9]{64}")) return read;
         if (path.matches("/receipts/[0-9]{4}-W[0-9]{2}")) return read;
         return path.matches("/receipts/[0-9]{4}-W[0-9]{2}/[0-9a-f]{32}") &&
@@ -62,7 +63,7 @@ final class HouseholdClient {
             boolean jpeg=ok && "image/jpeg".equals(c.getContentType()) && path.startsWith("/receipts/");
             String body="";
             if(ok) {
-                byte[] bytes=read(c.getInputStream(),jpeg?1200000:MAX_MENU);
+                byte[] bytes=read(c.getInputStream(),jpeg?1200000:path.equals("/app/latest")?4096:MAX_MENU);
                 body=jpeg?Base64.encodeToString(bytes,Base64.NO_WRAP):new String(bytes,StandardCharsets.UTF_8);
             }
             return new JSONObject().put("status",status).put("body",body)

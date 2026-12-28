@@ -22213,7 +22213,10 @@ function PhoneMenus({ config, state }) {
     const file = useRef(null);
     useEffect(() => {
         const check = () => {
-            if (!document.hidden && config.code && config.person)
+            if (document.hidden)
+                return;
+            phone.checkApp(config);
+            if (config.code && config.person)
                 phone.check(config);
         };
         check();
@@ -22246,6 +22249,29 @@ function PhoneMenus({ config, state }) {
         React.createElement("input", { ref: file, hidden: true, type: "file", accept: "application/json", onChange: importFile }),
         React.createElement("p", { className: "muted" }, "The menu works offline. Only open menu files you trust. Importing a menu keeps your shopping checks and ratings."));
 }
+function AppUpdates({ config, app = {} }) {
+    const { release, phase, versionName, busy, network } = app;
+    const current = versionName ? 'Installed ' + versionName : 'The Shire Table';
+    const size = release ? (release.bytes / 1000000).toFixed(1) + ' MB' : '';
+    const next = release && release.versionName + ' · ' + size;
+    const once = phase === 'waiting' && ['mobile', 'metered', 'other'].includes(network);
+    const act = action => globalThis.ShireMobile.checkApp(config, action);
+    return React.createElement("details", { className: "choice-card app-updates", name: "table-option" },
+        React.createElement("summary", null,
+            "App updates ",
+            React.createElement("span", null, release ? (phase === 'ready' ? 'Ready to install · ' : 'Available · ') + next : current)),
+        release && React.createElement("p", { className: "muted" }, current),
+        React.createElement("p", { className: "muted", role: "status" }, app.message || 'Checking for app updates…'),
+        phase === 'downloading' && release && React.createElement("progress", { "aria-label": "Update download", value: app.progress, max: release.bytes }),
+        React.createElement("div", { className: "button-row" },
+            once && React.createElement("button", { className: "shire-button selected", disabled: busy, onClick: () => act('once') }, network === 'mobile' ? 'Use mobile data this time' : network === 'metered' ? 'Use metered Wi-Fi this time' : 'Download once · may use mobile data'),
+            phase === 'ready' && React.createElement("button", { className: "shire-button selected", disabled: busy, onClick: () => act('install') }, "Install update"),
+            once && React.createElement("button", { className: "shire-button", disabled: busy, onClick: e => e.currentTarget.closest('dialog').close() }, "Wait for Wi-Fi"),
+            !once && phase !== 'downloading' && config.code && config.person &&
+                React.createElement("button", { className: "shire-button", disabled: busy, onClick: () => act('check') }, "Check for app updates")),
+        React.createElement("p", { className: "muted" }, once ? 'This choice applies to one download. Android will ask before installing.' :
+            'App updates download automatically on unmetered Wi-Fi. You choose when to install.'));
+}
 ;
 // Two windows onto the same artwork. The inverted ink masks out the white paper.
 function FooterArt({ viewBox }) {
@@ -22261,24 +22287,26 @@ function TableSettings({ config, week }) {
     const phone = globalThis.ShireMobile;
     const [menu, setMenu] = useState(() => phone?.state);
     useEffect(() => phone?.subscribe(setMenu), [phone]);
-    const pending = menu?.pending;
+    const appPending = !!menu?.app?.release;
+    const pending = appPending || menu?.pending;
+    const notice = appPending ? (menu.pending ? 'App and menu updates available' : 'App update available') : 'A new menu is ready';
     function closePanels(e) {
         const sheet = e.currentTarget;
         for (const panel of sheet.querySelectorAll('details[open]'))
             panel.open = false;
     }
     return React.createElement(React.Fragment, null,
-        React.createElement("button", { type: "button", className: "settings-trigger", "aria-label": "Settings", "aria-haspopup": "dialog", "aria-controls": "table-settings", title: pending ? 'Settings · A new menu is ready' : 'Settings', "aria-describedby": pending ? 'menu-ready' : undefined, onClick: () => {
+        React.createElement("button", { type: "button", className: "settings-trigger", "aria-label": "Settings", "aria-haspopup": "dialog", "aria-controls": "table-settings", title: pending ? 'Settings · ' + notice : 'Settings', "aria-describedby": pending ? 'menu-ready' : undefined, onClick: () => {
                 const sheet = dialog.current;
                 if (pending)
-                    sheet.querySelector('.phone-menus').open = true;
+                    sheet.querySelector(appPending ? '.app-updates' : '.phone-menus').open = true;
                 sheet.showModal();
                 sheet.scrollTop = 0;
             } },
             React.createElement("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinejoin: "round", "aria-hidden": "true" },
                 React.createElement("path", { d: "M19.55 10.26 21.90 10.61 21.90 13.39 19.55 13.74 18.57 16.11 19.99 18.02 18.02 19.99 16.11 18.57 13.74 19.55 13.39 21.90 10.61 21.90 10.26 19.55 7.89 18.57 5.98 19.99 4.01 18.02 5.43 16.11 4.45 13.74 2.10 13.39 2.10 10.61 4.45 10.26 5.43 7.89 4.01 5.98 5.98 4.01 7.89 5.43 10.26 4.45 10.61 2.10 13.39 2.10 13.74 4.45 16.11 5.43 18.02 4.01 19.99 5.98 18.57 7.89Z" }),
                 React.createElement("circle", { cx: "12", cy: "12", r: "3.4" })),
-            pending && React.createElement("span", { id: "menu-ready", role: "status" }, "A new menu is ready")),
+            pending && React.createElement("span", { id: "menu-ready", role: "status" }, notice)),
         React.createElement("dialog", { id: "table-settings", className: "table-settings", ref: dialog, "aria-labelledby": "settings-title", onClose: closePanels, onClick: e => { if (e.target === e.currentTarget)
                 dialog.current.close(); } },
             React.createElement("div", { className: "settings-body" },
@@ -22287,6 +22315,7 @@ function TableSettings({ config, week }) {
                     React.createElement("button", { type: "button", className: "settings-close", "aria-label": "Close settings", onClick: () => dialog.current.close() },
                         React.createElement("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", "aria-hidden": "true" },
                             React.createElement("path", { d: "M6 6l12 12M18 6 6 18" })))),
+                phone && React.createElement(AppUpdates, { config: config, app: menu?.app }),
                 React.createElement(FeedbackSettings, null),
                 phone && React.createElement(PhoneMenus, { config: config, state: menu }),
                 week?.guestServingVersion && React.createElement(VisitingGuests, { key: week.id, week: week }))));

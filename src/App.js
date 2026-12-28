@@ -17,17 +17,19 @@ function TableSettings({config,week}) {
   const phone=globalThis.ShireMobile;
   const [menu,setMenu]=useState(()=>phone?.state);
   useEffect(()=>phone?.subscribe(setMenu),[phone]);
-  const pending=menu?.pending;
+  const appPending=!!menu?.app?.release;
+  const pending=appPending||menu?.pending;
+  const notice=appPending?(menu.pending?'App and menu updates available':'App update available'):'A new menu is ready';
   function closePanels(e) {
     const sheet=e.currentTarget;
     for(const panel of sheet.querySelectorAll('details[open]'))panel.open=false;
   }
   return <>
     <button type="button" className="settings-trigger" aria-label="Settings" aria-haspopup="dialog"
-      aria-controls="table-settings" title={pending?'Settings · A new menu is ready':'Settings'}
+      aria-controls="table-settings" title={pending?'Settings · '+notice:'Settings'}
       aria-describedby={pending?'menu-ready':undefined} onClick={()=>{
         const sheet=dialog.current;
-        if(pending)sheet.querySelector('.phone-menus').open=true;
+        if(pending)sheet.querySelector(appPending?'.app-updates':'.phone-menus').open=true;
         sheet.showModal();
         sheet.scrollTop=0;
       }}>
@@ -35,7 +37,7 @@ function TableSettings({config,week}) {
         <path d="M19.55 10.26 21.90 10.61 21.90 13.39 19.55 13.74 18.57 16.11 19.99 18.02 18.02 19.99 16.11 18.57 13.74 19.55 13.39 21.90 10.61 21.90 10.26 19.55 7.89 18.57 5.98 19.99 4.01 18.02 5.43 16.11 4.45 13.74 2.10 13.39 2.10 10.61 4.45 10.26 5.43 7.89 4.01 5.98 5.98 4.01 7.89 5.43 10.26 4.45 10.61 2.10 13.39 2.10 13.74 4.45 16.11 5.43 18.02 4.01 19.99 5.98 18.57 7.89Z"/>
         <circle cx="12" cy="12" r="3.4"/>
       </svg>
-      {pending&&<span id="menu-ready" role="status">A new menu is ready</span>}
+      {pending&&<span id="menu-ready" role="status">{notice}</span>}
     </button>
     <dialog id="table-settings" className="table-settings" ref={dialog} aria-labelledby="settings-title"
       onClose={closePanels} onClick={e=>{if(e.target===e.currentTarget)dialog.current.close();}}>
@@ -48,6 +50,7 @@ function TableSettings({config,week}) {
             </svg>
           </button>
         </div>
+        {phone&&<AppUpdates config={config} app={menu?.app}/>}
         <FeedbackSettings/>
         {phone&&<PhoneMenus config={config} state={menu}/>}
         {week?.guestServingVersion&&<VisitingGuests key={week.id} week={week}/>}
