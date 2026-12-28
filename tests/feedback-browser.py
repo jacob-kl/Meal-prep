@@ -36,7 +36,7 @@ with sync_playwright() as p:
         page.get_by_text('Meal feedback · choose your name',exact=True).click()
         page.get_by_label('Who is rating?').select_option(name)
         page.get_by_label('Shared sync URL').fill('https://feedback.example')
-        page.get_by_label('Personal access code').fill(name.lower()+'-test')
+        page.get_by_label('Personal access code',exact=True).fill(name.lower()+'-test')
         page.get_by_role('button',name='Save settings').click()
         expect(page.get_by_text('Synced ·',exact=False).first).to_be_visible(timeout=10000)
     jake,laine=pages

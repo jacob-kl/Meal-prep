@@ -51,6 +51,21 @@ const open=async (worker,who)=>{
  assert.equal(d.querySelectorAll('.main-tabs button').length,6);
  assert.equal(d.querySelectorAll('.shire-footer svg').length,2);
  assert(!d.querySelector('input[type=url]'));
+ const field=d.getElementById('personal-access-code');
+ assert.equal(field.type,'password');
+ const panel=field.closest('details');
+ panel.open=true;
+ const show=()=>panel.querySelector('button[aria-label="Show personal access code"]').click();
+ show();
+ await assertLoaded(()=>field.type==='text','Access code did not reveal');
+ assert.equal(field.value,'fake-'+who.toLowerCase());
+ panel.querySelector('button[aria-label="Hide personal access code"]').click();
+ await assertLoaded(()=>field.type==='password','Access code did not hide');
+ show();
+ await assertLoaded(()=>field.type==='text','Access code did not reveal again');
+ panel.open=false;
+ await assertLoaded(()=>field.type==='password','Access code visible after closing panel');
+ assert.equal(field.value,'fake-'+who.toLowerCase());
  assert(!d.body.textContent.includes('Sharing unavailable'));
  async function tab(n) {
     d.querySelectorAll('.main-tabs button')[n].click();

@@ -44,8 +44,9 @@ function FeedbackProvider({children}){
 }
 function FeedbackSettings(){
   const fb=useContext(FeedbackContext);const T=getT(useDark());
-  const [person,setPerson]=useState(fb.config.person||'');const [url,setUrl]=useState(fb.config.url||'');const [code,setCode]=useState(fb.config.code||'');const [msg,setMsg]=useState('');
+  const [person,setPerson]=useState(fb.config.person||'');const [url,setUrl]=useState(fb.config.url||'');const [code,setCode]=useState(fb.config.code||'');const [msg,setMsg]=useState('');const [showCode,setShowCode]=useState(false);
   function apply(){try{
+    setShowCode(false);
     if(globalThis.ShireMobile){
       if(!person)throw Error('Choose a person.');
       fb.configure({person,url:code.trim()?globalThis.ShireMobile.api:'',code:code.trim()});
@@ -55,11 +56,26 @@ function FeedbackSettings(){
     if(url.trim()){const u=new URL(url.trim());if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Enter an HTTPS Worker URL without credentials or query.');}if((url.trim()&&!code.trim())||(!url.trim()&&code.trim()))throw Error('Enter both URL and access code, or leave both blank.');if(!person)throw Error('Choose a person.');fb.configure({person,url:url.trim().replace(/\/+$/,''),code:code.trim()});setMsg('Saved.');}catch(e){setMsg(e.message);}}
   const pending=fbPending(fb.local,fb.acks,fb.config.person).length;
   const style={width:'100%',boxSizing:'border-box',padding:8,margin:'5px 0 10px',background:T.card,color:T.text,border:`1px solid ${T.border}`,borderRadius:8};
-  return <details className="choice-card" style={{marginBottom:18}}><summary>Meal feedback · {fb.config.person||'choose your name'}{pending?' · '+pending+' unsynced':''}</summary>
+  return <details className="choice-card" style={{marginBottom:18}} onToggle={e=>{if(!e.currentTarget.open)setShowCode(false);}}><summary>Meal feedback · {fb.config.person||'choose your name'}{pending?' · '+pending+' unsynced':''}</summary>
     <p className="muted">Set your identity once on this phone. Ratings and optional notes are saved separately. Feedback syncs when connected; no GitHub credentials required.</p>
     <label>Who is rating?<select style={style} value={person} onChange={e=>setPerson(e.target.value)}><option value="">Select</option><option>Jake</option><option>Laine</option></select></label>
     {!globalThis.ShireMobile&&<label>Shared sync URL<input style={style} type="url" value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://…workers.dev"/></label>}
-    <label>Personal access code<input style={style} type="password" autoComplete="off" value={code} onChange={e=>setCode(e.target.value)}/></label>
+    <div>
+      <label htmlFor="personal-access-code">Personal access code</label>
+      <div style={{position:'relative',margin:'5px 0 10px'}}>
+        <input id="personal-access-code" style={{...style,margin:0,paddingRight:56,minHeight:44}} type={showCode?'text':'password'} autoComplete="off" autoCapitalize="none" spellCheck={false} value={code} onChange={e=>setCode(e.target.value)}/>
+        <button type="button" aria-label={showCode?'Hide personal access code':'Show personal access code'} title={showCode?'Hide access code':'Show access code'} onClick={()=>setShowCode(v=>!v)} style={{position:'absolute',right:2,top:'50%',transform:'translateY(-50%)',width:44,height:44,display:'grid',placeItems:'center',padding:4,border:0,borderRadius:8,background:'transparent',color:T.text,cursor:'pointer'}}>
+          <svg width="34" height="28" viewBox="0 0 36 30" fill="none" aria-hidden="true">
+            <path d="M3 15c3-3 3-7 7-9l-1 4 5-4 3 4 4-5 3 5 4-3c0 4 3 5 5 8-4 5-9 8-15 8S7 20 3 15Z" fill="#a83e21" stroke="#78321f" strokeWidth="1.2" strokeLinejoin="round"/>
+            <path d="M4.5 16Q18 4 31.5 16 18 27 4.5 16Z" fill="#f4b34c" stroke="#d76d2b" strokeWidth="1.3"/>
+            <path d="M8 16Q18 8 28 16 18 23 8 16Z" fill="#ffd78a"/>
+            <path d="M18 9c-3 4-3 10 0 14 3-4 3-10 0-14Z" fill="#381d19"/>
+            {showCode&&<path d="M5 27 31 3" stroke={T.card} strokeWidth="5" strokeLinecap="round"/>}
+            {showCode&&<path d="M5 27 31 3" stroke={T.text} strokeWidth="2.5" strokeLinecap="round"/>}
+          </svg>
+        </button>
+      </div>
+    </div>
     <div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button className="shire-button" onClick={apply}>Save settings</button><button className="shire-button" onClick={fb.sync}>Sync now</button><button className="shire-button" onClick={()=>fbDownload({schema_version:1,export_type:'meal_feedback',feedback:[...Object.values(fbRead('jl_feedback_v1')),...Object.values(fb.local)],legacy_ratings:fbRead('jl_ratings')},'meal-feedback-'+new Date().toISOString().slice(0,10)+'.json')}>Export feedback</button></div>
     <p role="status" className="muted">{msg} {fb.status}</p><p className="muted">Notes may become public in the GitHub repository. The access code is stored on this device only; do not share it or commit it.</p>
   </details>;
