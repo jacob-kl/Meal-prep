@@ -9,6 +9,15 @@ from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 remote={}; unavailable=False
 
+def open_feedback(page):
+    page.get_by_role('button',name='Settings',exact=True).click()
+    page.locator('#table-settings summary',has_text='Meal feedback').click()
+
+def sync_feedback(page):
+    open_feedback(page)
+    page.get_by_role('button',name='Sync now',exact=True).click()
+    page.get_by_role('button',name='Close settings').click()
+
 def route_handler(route):
     req=route.request
     if unavailable:
@@ -33,12 +42,13 @@ with sync_playwright() as p:
         page.on('pageerror',lambda e: print('PAGE ERROR:',e))
         page.route('https://feedback.example/**',route_handler)
         page.goto(f'http://127.0.0.1:{server.server_port}/offline.html')
-        page.get_by_text('Meal feedback · choose your name',exact=True).click()
+        open_feedback(page)
         page.get_by_label('Who is rating?').select_option(name)
         page.get_by_label('Shared sync URL').fill('https://feedback.example')
         page.get_by_label('Personal access code',exact=True).fill(name.lower()+'-test')
         page.get_by_role('button',name='Save settings').click()
         expect(page.get_by_text('Synced ·',exact=False).first).to_be_visible(timeout=10000)
+        page.get_by_role('button',name='Close settings').click()
     jake,laine=pages
     unavailable=True
     jake.get_by_role('slider',name='Meal rating').first.focus();jake.keyboard.press('Home')
@@ -47,14 +57,14 @@ with sync_playwright() as p:
     expect(jake.get_by_text('Saved locally · pending sync').first).to_be_visible()
     jake.reload();expect(jake.get_by_text('Saved locally · pending sync').first).to_be_visible()
     unavailable=False
-    jake.get_by_text('Meal feedback · Jake',exact=False).first.click();jake.get_by_role('button',name='Sync now').click()
+    sync_feedback(jake)
     expect(jake.get_by_text('Synced',exact=True).first).to_be_visible(timeout=10000)
     laine.get_by_role('slider',name='Meal rating').first.focus();laine.keyboard.press('End')
     laine.get_by_text('Add notes (optional)',exact=True).first.click();laine.get_by_label('Meal feedback notes').first.fill('Loved it')
     laine.get_by_role('button',name='Save feedback',exact=False).first.click()
     expect(laine.get_by_text('Synced',exact=True).first).to_be_visible(timeout=10000)
     assert len(remote)==2 and {r['rating'] for r in remote.values()}=={0,10}
-    jake.get_by_role('button',name='Sync now').click()
+    sync_feedback(jake)
     expect(jake.get_by_text('Laine: 10/10 · Loved it',exact=True).first).to_be_visible(timeout=10000)
     browser.close()
 server.shutdown()

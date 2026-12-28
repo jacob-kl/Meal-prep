@@ -23,7 +23,7 @@ function FeedbackProvider({children}){
 }
 function FeedbackSettings(){
  const fb=useContext(FeedbackContext);
- return <details className="choice-card" style={{marginBottom:18}}><summary>Meal feedback · {fb.config.person||'choose your name'}</summary>
+ return <details className="choice-card" name="table-option"><summary>Meal feedback <span>{fb.config.person||'Choose your name'}</span></summary>
  <p className="muted">Choose your name to try ratings and cooking notes. Refresh to start over. No changes are sent to the shared planner.</p>
  <div className="button-row">{['Jake','Laine'].map(p=><button key={p} className={'shire-button'+(fb.config.person===p?' selected':'')} onClick={()=>fb.configure({person:p})}>{p}</button>)}</div></details>;
 }

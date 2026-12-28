@@ -55,7 +55,7 @@ On December 12, 2026, an authenticated read with the existing export credential 
 
 ## Phone setup
 
-1. On each phone, open [Meal Prep on GitHub Pages](https://jacob-kl.github.io/Meal-prep/) and expand **Meal feedback**.
+1. On each phone, open [Meal Prep on GitHub Pages](https://jacob-kl.github.io/Meal-prep/) and open **Settings → Meal feedback** using the gear beside the theme button.
 2. Select Jake on Jake's phone and Laine on Laine's. Enter the same Worker base URL above, without `/feedback`.
 3. Retrieve the corresponding current personal code privately from the desktop keyring. Enter it on that phone, replacing any previous code. Never use the export code on a phone.
 4. Save settings and confirm **Synced**. Have each person save feedback for the same meal, then use **Sync now** on both phones and verify both ratings and notes.

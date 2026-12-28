@@ -19,6 +19,9 @@ const open=async (worker,who)=>{
  v.on("jsdomError",e=>{errors.push(e.message);console.error('DOM error',e.message.slice(0,220))});
  const {window:w}=new JSDOM(read('index.html'),{url:'https://appassets.androidplatform.net/index.html',runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:v});
  const d=w.document;
+ // jsdom lacks the native modal methods. Chromium tests cover focus and dismissal.
+ w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
+ w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');this.dispatchEvent(new w.Event('close'));};
  Object.assign(w,{indexedDB,Request,Response,Headers,TextEncoder,TextDecoder,AbortSignal,Blob,matchMedia:()=>({matches:false}),fetch:async url=>{assert.equal(url,'menu.json');return new Response(read(url));}});
  Object.defineProperty(w.crypto,'subtle',{value:crypto.subtle});
  if(who)w.localStorage.setItem('jl_feedback_config_v2',JSON.stringify({person:who,url:"https://shire-meal-feedback.jacob-kl.workers.dev",code:'fake-'+who.toLowerCase()}));
@@ -39,6 +42,10 @@ const open=async (worker,who)=>{
  w.eval(read('boot.js'));
  w.dispatchEvent(new w.MessageEvent('message',{data:'shire-android',ports:[port]}));
  await assertLoaded(()=>d.querySelector('footer'),'No footer. '+d.body.textContent.slice(0,200));
+ const settings=d.getElementById('table-settings');
+ assert(settings&&!settings.open);
+ assert.equal(settings.querySelectorAll('.settings-body > details').length,3);
+ assert(settings.querySelector('.phone-menus')&&settings.querySelector('.visit-panel'));
  if(!who) {
     assert.equal(requests.length,0);
     assert.equal(d.querySelectorAll('.supper-tabs button').length,6);
@@ -51,7 +58,9 @@ const open=async (worker,who)=>{
  assert.equal(d.querySelectorAll('.main-tabs button').length,6);
  assert.equal(d.querySelectorAll('.shire-footer svg').length,2);
  assert(!d.querySelector('input[type=url]'));
- const field=d.getElementById('personal-access-code');
+ d.querySelector('.settings-trigger').click();
+ assert(settings.open);
+ const field=settings.querySelector('#personal-access-code');
  assert.equal(field.type,'password');
  const panel=field.closest('details');
  panel.open=true;
@@ -63,8 +72,9 @@ const open=async (worker,who)=>{
  await assertLoaded(()=>field.type==='password','Access code did not hide');
  show();
  await assertLoaded(()=>field.type==='text','Access code did not reveal again');
- panel.open=false;
- await assertLoaded(()=>field.type==='password','Access code visible after closing panel');
+ settings.querySelector('.settings-close').click();
+ assert(!settings.open);
+ await assertLoaded(()=>!panel.open&&field.type==='password','Access code visible after closing settings');
  assert.equal(field.value,'fake-'+who.toLowerCase());
  assert(!d.body.textContent.includes('Sharing unavailable'));
  async function tab(n) {
@@ -113,6 +123,11 @@ const open=async (worker,who)=>{
  first.w.confirm=()=>true;
  await p.importMenu(new Blob([JSON.stringify(pack)]));
  assert.equal(p.state.pending,true);
+ await assertLoaded(()=>first.d.querySelector('#menu-ready'),'Menu update missing from Settings');
+ assert(!first.d.querySelector('#table-settings').open);
+ first.d.querySelector('.settings-trigger').click();
+ assert(first.d.querySelector('#table-settings[open] .phone-menus[open]'));
+ assert.equal(first.d.querySelector('.phone-menus button').textContent,'Open updated menu');
  console.log('Invalid file rejected, valid file stored and staged without interrupting the page');
  first.w.close();other.w.close();
  const restarted=await open(worker,null);

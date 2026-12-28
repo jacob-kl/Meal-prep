@@ -112,7 +112,7 @@ function useSharedServings(config) {
     write({id:visit.id,start:range.start,end:range.end,count:range.count,restore,
       cutoff:keep&&!restore&&range.count>0?visit.cutoff:stamp,updated_at:new Date(stamp).toISOString(),pending:true});
   }
-  return {rows,change,schedule,sync,status:connected?status:'Guest counts are local. Connect both devices in Meal feedback to share them.'};
+  return {rows,change,schedule,sync,status:connected?status:'Guest counts are local. Connect both devices in Settings → Meal feedback to share them.'};
 }
 function ServingControl({meal}){
   const svc=useContext(ServingContext);
@@ -218,8 +218,8 @@ function VisitingGuests({week}){
   const svc=useContext(ServingContext);
   const visit=week.visit;
   if(!svc||!visit)return null;
-  return <details className="choice-card visit-panel">
-    <summary>Visiting guests <span>· {visitSummary(visit)}</span></summary>
+  return <details className="choice-card visit-panel" name="table-option">
+    <summary>Visiting guests <span>{visitSummary(visit)}</span></summary>
     <VisitForm key={visit.id+visit.version} visit={visit} svc={svc}/>
     <ServingStatus week={week}/>
   </details>;

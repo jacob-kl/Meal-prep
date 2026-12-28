@@ -11,6 +11,51 @@ function FooterArt({viewBox}) {
   );
 }
 
+// Keep the dialog mounted so menu checks run while the settings are closed.
+function TableSettings({config,week}) {
+  const dialog=useRef(null);
+  const phone=globalThis.ShireMobile;
+  const [menu,setMenu]=useState(()=>phone?.state);
+  useEffect(()=>phone?.subscribe(setMenu),[phone]);
+  const pending=menu?.pending;
+  function closePanels(e) {
+    const sheet=e.currentTarget;
+    for(const panel of sheet.querySelectorAll('details[open]'))panel.open=false;
+  }
+  return <>
+    <button type="button" className="settings-trigger" aria-label="Settings" aria-haspopup="dialog"
+      aria-controls="table-settings" title={pending?'Settings · A new menu is ready':'Settings'}
+      aria-describedby={pending?'menu-ready':undefined} onClick={()=>{
+        const sheet=dialog.current;
+        if(pending)sheet.querySelector('.phone-menus').open=true;
+        sheet.showModal();
+        sheet.scrollTop=0;
+      }}>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+        <path d="M19.55 10.26 21.90 10.61 21.90 13.39 19.55 13.74 18.57 16.11 19.99 18.02 18.02 19.99 16.11 18.57 13.74 19.55 13.39 21.90 10.61 21.90 10.26 19.55 7.89 18.57 5.98 19.99 4.01 18.02 5.43 16.11 4.45 13.74 2.10 13.39 2.10 10.61 4.45 10.26 5.43 7.89 4.01 5.98 5.98 4.01 7.89 5.43 10.26 4.45 10.61 2.10 13.39 2.10 13.74 4.45 16.11 5.43 18.02 4.01 19.99 5.98 18.57 7.89Z"/>
+        <circle cx="12" cy="12" r="3.4"/>
+      </svg>
+      {pending&&<span id="menu-ready" role="status">A new menu is ready</span>}
+    </button>
+    <dialog id="table-settings" className="table-settings" ref={dialog} aria-labelledby="settings-title"
+      onClose={closePanels} onClick={e=>{if(e.target===e.currentTarget)dialog.current.close();}}>
+      <div className="settings-body">
+        <div className="settings-top">
+          <h2 id="settings-title">Settings</h2>
+          <button type="button" className="settings-close" aria-label="Close settings" onClick={()=>dialog.current.close()}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </div>
+        <FeedbackSettings/>
+        {phone&&<PhoneMenus config={config} state={menu}/>}
+        {week?.guestServingVersion&&<VisitingGuests key={week.id} week={week}/>}
+      </div>
+    </dialog>
+  </>;
+}
+
 function App() {
   const [dark,setDark]=useState(()=>{try{const s=localStorage.getItem(DARK_KEY);if(s!=null)return s==="true";}catch{}return window.matchMedia("(prefers-color-scheme: dark)").matches;});
   const T = getT(dark);
@@ -73,7 +118,7 @@ function App() {
  
           {/* Header */}
           <div style={{marginBottom:24,borderBottom:`1px solid ${T.divider}`,paddingBottom:24}}>
-            <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",flexWrap:"wrap",gap:12}}>
+            <div className="table-header">
               <div>
                 <div style={{fontSize:10,letterSpacing:"0.2em",textTransform:"uppercase",color:T.textLight,marginBottom:8,fontFamily:"'DM Mono',monospace"}}>A week at the Shire table</div>
                 <h1 style={{fontFamily:"'Lora',serif",fontSize:"clamp(2rem,6vw,3.2rem)",fontWeight:400,lineHeight:1.1,color:T.text}}>
@@ -81,14 +126,14 @@ function App() {
                 </h1>
                 {currentWeek&&<div style={{fontSize:11,color:T.textLight,fontFamily:"'DM Mono',monospace",textTransform:"uppercase",letterSpacing:"0.1em",marginTop:10}}>{currentWeek.guestServingVersion ? 'Week of '+new Date(currentWeek.dayDates[0]+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : currentWeek.label}</div>}
               </div>
-              <DarkToggle dark={dark} setDark={setDark}/>
+              <div className="header-tools">
+                <DarkToggle dark={dark} setDark={setDark}/>
+                <TableSettings config={feedback.config} week={currentWeek}/>
+              </div>
             </div>
           </div>
  
           <WaterTracker/>
-          <FeedbackSettings/>
-          {globalThis.ShireMobile&&<PhoneMenus config={feedback.config}/>}
-          {currentWeek?.guestServingVersion&&<VisitingGuests key={currentWeek.id} week={currentWeek}/>}
  
           {/* Nav */}
           <div className="main-tabs" style={{display:"flex",gap:3,background:T.tag,border:`1px solid ${T.border}`,borderRadius:14,padding:4,marginBottom:28,overflowX:"auto"}}>

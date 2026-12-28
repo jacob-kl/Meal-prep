@@ -4,7 +4,7 @@
 
 Open **Invite a hobbit** on any unbooked meal and choose an extra count. Ticking the box alone has no effect. A booked meal already shows its selector. Return to None to tuck it away. Use schedule reverses an individual override. For two diners, a 2-to-1 split reads **Jake 2/3 · Laine 1/3**. Simple whole percentages such as 60% and 40% remain. The day controls and the dinner and dessert overrides remain independent.
 
-Choose a name in **Meal feedback** and tap the star by a recipe. Stars belong to each person independently of ratings. Recipe Book has a filter for each cook. A repeat dish with the same normalized name keeps its star across weeks. Select a filter again to clear it.
+Choose a name in **Settings → Meal feedback** and tap the star by a recipe. Stars belong to each person independently of ratings. Recipe Book has a filter for each cook. A repeat dish with the same normalized name keeps its star across weeks. Select a filter again to clear it.
 
 ## Shopping and stock
 
@@ -16,7 +16,7 @@ Choose a name in **Meal feedback** and tap the star by a recipe. Stars belong to
 
 ## Shared grocery runs
 
-Choose your own name in Meal feedback on each phone. Use the same Worker and separate access codes. Each ingredient has an independent record. A check saves the quantity covered at that moment, including known stock. Both cooks see purchases, corrections, extra items and removals. Extra items with the same normalized name share a row. They stay outside the price estimate. **Hide checked** is a local viewing preference. When you are both shopping, the status line shows the latest sync and pending count.
+Choose your own name in **Settings → Meal feedback** on each phone. Use the same Worker and separate access codes. Each ingredient has an independent record. A check saves the quantity covered at that moment, including known stock. Both cooks see purchases, corrections, extra items and removals. Extra items with the same normalized name share a row. They stay outside the price estimate. **Hide checked** is a local viewing preference. When you are both shopping, the status line shows the latest sync and pending count.
 
 The app sends edits immediately, checks for changes every eight seconds on the open Provisions tab and every 30 seconds elsewhere while visible, and refreshes on focus and reconnect. Use **Sync now** to refresh manually. With the page open, changes survive a lost connection via browser storage. Offline.html also works without loading the hosted page. Private browsing or blocked storage can prevent persistence.
 
@@ -36,7 +36,7 @@ Below Extra provisions, open **Grocery prices & spending**. The household amount
 
 Use **Swap ingredients** on a supported recipe. Review the ingredient quantities, weekly price effect, and planned protein before applying. The prospective note compares against the currently selected dish. After application the note compares against the original menu. **Restore original** removes this meal’s override. Each substitution uses the unscaled household recipe, matches the calories of each replaced ingredient to the nearest raw gram, preserves the household split and then scales guests. It recalculates recipe and daily nutrition, cooking steps, serving instructions, active meal-use tags and costs. A change cannot alter past menus or an approved PDF.
 
-Jake’s daily target defaults to 203 g. Choose Jake in Meal feedback, then edit the number under a swap or **Nourishment → Jake → Daily protein target**. The note uses the selected day’s full planned meals, including any other swaps. Shakes are separate. A partial day never receives a guessed deficit. A guest’s portion does not count toward either cook’s day.
+Jake’s daily target defaults to 203 g. Choose Jake in **Settings → Meal feedback**, then edit the number under a swap or **Nourishment → Jake → Daily protein target**. The note uses the selected day’s full planned meals, including any other swaps. Shakes are separate. A partial day never receives a guessed deficit. A guest’s portion does not count toward either cook’s day.
 
 For future menus assign a compatible swapStyle to a recipe only after checking ingredients, original method, equipment, timing, serving instructions and supporting pack estimates. The current methods are pepper, lemon, ginger, dijon, caper, poblano, thyme and grits. See src/Swaps.js for the exact recipes. The lemon method supports cod, salmon and ribeye with Parmesan almond topping and either broccoli or green beans. The Dijon method offers bone-in lamb shoulder chops for sirloin with either green beans or broccoli. Use raw bone-in weight for the calorie match and divide the carved meat by eye. The 1.5 lb pack allowance comes from the week 46 estimate. The thyme method supports both ground turkey and ground chicken. A new combination needs a specific tested cooking method, a matched nutrition key, and a pack estimate. Use the same IDs in daily meal records and recipe cards. Preserve the week’s budget for the original choices. Reuse a template only with the ingredients it calls for. When copying a dish into a future week update any dated prep references and test those changes.
 

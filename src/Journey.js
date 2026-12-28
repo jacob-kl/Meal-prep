@@ -108,7 +108,7 @@ function NextJourney({week}){
           {lines.map(line=><p key={line}>{line}</p>)}</div>:null;
       })}
       {home.person?<JourneyForm key={planKey(target.id,home.person)} target={target} home={home}/>:
-        <p className="muted">Choose your name in Meal feedback to add requests. Each cook has a separate form.</p>}
+        <p className="muted">Choose your name in Settings → Meal feedback to add requests. Each cook has a separate form.</p>}
       <p className="muted">Save requests for the selected Monday–Sunday menu. Split visits that cross Sunday between the two weeks. This week’s meals stay as they are.</p>
       <SharedListStatus home={home}/>
     </div>

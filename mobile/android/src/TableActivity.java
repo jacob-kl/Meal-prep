@@ -174,7 +174,7 @@ public final class TableActivity extends Activity {
     }
 
     private void back(){
-        page.evaluateJavascript("(()=>{const b=document.querySelector('dialog[open] .cook-top button');"+
+        page.evaluateJavascript("(()=>{const b=document.querySelector('dialog[open] .settings-close,dialog[open] .cook-top button');"+
             "if(b){b.click();return true}if(scrollY>100){scrollTo(0,0);return true}return false})()",
             result->{if(!"true".equals(result))moveTaskToBack(true);});
     }

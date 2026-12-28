@@ -28,7 +28,7 @@ function MealRating({ mealKey, mealName }) {
   const onMove  = e => { if(!dragging) return; e.preventDefault(); setPending(valFromE(e)); };
   const onEnd   = () => setDragging(false);
   const commit=()=>{
-    if(!enabled){setError('Choose your name in Meal feedback settings first.');return;}
+    if(!enabled){setError('Choose your name in Settings → Meal feedback first.');return;}
     if(draft===null&&!notes.trim()){setError('Enter a rating or note first.');return;}
     try{fb.save({id:identity,week,meal_key:mealKey,meal:mealName||mealKey,rater:person,rating:draft,notes:notes.trim(),tags:[],source:'App feedback',updated_at:new Date().toISOString()});setPending(null);setNote(null);setError('');clearTimeout(timerRef.current);setShowSaved(true);timerRef.current=setTimeout(()=>setShowSaved(false),2200);}catch(e){setError('Not saved: '+e.message);}
   };
@@ -62,7 +62,7 @@ function MealRating({ mealKey, mealName }) {
         <span style={{fontSize:9,color:T.textLight,fontFamily:"monospace"}}>0</span>
         <span style={{fontSize:9,color:T.textLight,fontFamily:"monospace"}}>10</span>
       </div>
-      {!enabled&&<p className="muted">Choose your name in Meal feedback settings to rate.</p>}
+      {!enabled&&<p className="muted">Choose your name in Settings → Meal feedback to rate.</p>}
       {historical.map(r=><div key={r.id} style={{fontSize:11,color:T.textMid,marginBottom:4}}>{r.rater||'Historical (rater unknown)'}: {r.rating==null?'note only':r.rating+'/10'}{r.notes?' · '+r.notes:''}</div>)}
       {!existing&&Number.isInteger(legacy)&&legacy>=0&&legacy<=10&&<div style={{fontSize:11,color:T.textMid}}>Previous device rating: {legacy}/10 (week/rater unverified). {enabled&&<button className="quiet-button" onClick={()=>setPending(legacy)}>Use as my rating</button>}</div>}
       {enabled&&<details style={{marginTop:8,color:T.textMid}}><summary style={{cursor:'pointer',fontSize:12}}>{notes?'Notes (saved or edited)':'Add notes (optional)'}</summary><textarea aria-label="Meal feedback notes" rows={3} maxLength={4000} value={notes} onChange={e=>setNote(e.target.value)} placeholder="Flavor, portion, reheating, texture, or what to change…" style={{width:'100%',boxSizing:'border-box',padding:8,marginTop:8,background:T.card,color:T.text,border:`1px solid ${T.border}`,borderRadius:8,font:'inherit'}}/></details>}

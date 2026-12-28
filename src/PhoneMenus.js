@@ -1,9 +1,7 @@
 // This panel is mounted only in the installed phone app.
-function PhoneMenus({config}) {
+function PhoneMenus({config,state}) {
   const phone = globalThis.ShireMobile;
-  const [state,setState] = useState(phone.state);
   const file = useRef(null);
-  useEffect(()=>phone.subscribe(setState),[phone]);
   useEffect(()=>{
     const check = () => {
       if (!document.hidden && config.code && config.person) phone.check(config);
@@ -21,8 +19,8 @@ function PhoneMenus({config}) {
     e.target.value='';
     if(selection)await phone.importMenu(selection);
   }
-  return <details className="choice-card" style={{marginBottom:18}} open={state.pending||undefined}>
-    <summary>{state.pending?'A new menu is ready':'Menus on this phone'} · {state.week}</summary>
+  return <details className="choice-card phone-menus" name="table-option">
+    <summary>Menus on this phone <span>{state.pending?'A new menu is ready · ':''}{state.week}</span></summary>
     <p role="status" className="muted">{state.message}</p>
     {!config.code&&<p className="muted">Choose your name and enter your personal code in Meal feedback to share groceries and check for menus.</p>}
     <div className="button-row">

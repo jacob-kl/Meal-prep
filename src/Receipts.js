@@ -43,7 +43,7 @@ function ReceiptImage({blob}) {
   return url?<div className="receipt-image"><img src={url} alt="Receipt for review"/></div>:null;
 }
 async function receiptRequest(config,week,method='GET',id='',body) {
-  if(isReview||!config.url?.startsWith('https://')||!config.code||!config.person)throw Error('Connect in Meal feedback first.');
+  if(isReview||!config.url?.startsWith('https://')||!config.code||!config.person)throw Error('Connect in Settings → Meal feedback first.');
   const route=config.url.replace(/\/+$/,'')+'/receipts/'+week+(id?'/'+id:'');
   const headers={Authorization:'Bearer '+config.code,'X-Shire-Cook':config.person};
   if(body)headers['Content-Type']='image/jpeg';
@@ -84,7 +84,7 @@ function ReceiptInbox({week,config}) {
       setReady(data.ready===true);
       setList(data.receipts);
       setNote(data.ready?'':'Private receipt review hasn’t been set up yet.');
-    }catch{setReady(false);setNote('Couldn’t reach the private inbox. Check Meal feedback or retry.');}
+    }catch{setReady(false);setNote('Couldn’t reach the private inbox. Check Settings → Meal feedback or retry.');}
     finally{setBusy(false);}
   }
   useEffect(()=>{setReady(false);setList([]);setView(null);refresh();},[config,week]);
@@ -139,7 +139,7 @@ function ReceiptInbox({week,config}) {
     <p className="muted">{isReview?'Preview only. Photos stay on this device and disappear when you close this panel.':
       'Jake, Laine and the meal planner can review sent photos for 14 days. Sending a photo won’t change your pantry or prices.'}</p>
     <p className="muted">Cover payment details, loyalty IDs and barcodes. For long receipts, take overlapping photos and include the final total.</p>
-    {!connected&&!isReview&&<p className="muted">Connect your name and access code in Meal feedback to send photos.</p>}
+    {!connected&&!isReview&&<p className="muted">Connect your name and access code in Settings → Meal feedback to send photos.</p>}
     <input hidden type="file" ref={camera} capture="environment" accept="image/*" onChange={choose}/>
     <input hidden type="file" ref={file} accept="image/*" onChange={choose}/>
     <div className="button-row">

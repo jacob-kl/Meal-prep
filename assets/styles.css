@@ -298,3 +298,64 @@ dialog.cooking-room {position:fixed;inset:0;max-width:none;max-height:none;width
   .cook-main {gap:12px}
   .cook-footer small {font-size:12px}
 }
+
+/* Keep the week and theme visible, with one place for household settings. */
+.table-header {display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.table-header>div:first-child {min-width:0}
+.header-tools {display:flex;align-items:center;gap:6px;flex-shrink:0}
+.header-tools>button:first-child {min-height:40px}
+.settings-trigger,.settings-close {
+  display:grid;place-items:center;flex:none;width:44px;height:44px;
+  border:0;border-radius:50%;color:var(--forest);background:transparent;
+}
+.settings-trigger {position:relative}
+.settings-trigger:hover,.settings-close:hover {background:var(--soft)}
+#menu-ready {
+  position:absolute;top:5px;right:5px;width:10px;height:10px;overflow:hidden;
+  color:transparent;background:var(--gold);border-radius:50%;box-shadow:0 0 0 2px var(--paper)
+}
+body:has(.table-settings[open]) {overflow:hidden}
+dialog.table-settings {
+  position:fixed;inset:0;margin:auto;padding:0;width:min(540px,calc(100% - 32px));
+  max-width:100%;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 16px 60px #12261d33;scroll-padding-top:78px;
+}
+.table-settings::backdrop {background:rgba(17,33,23,.45)}
+.settings-body {padding:0 24px max(10px,env(safe-area-inset-bottom))}
+.settings-top {
+  position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:14px 0 12px;background:var(--paper);border-bottom:1px solid var(--line)
+}
+.settings-top .settings-close {margin-right:-9px}
+.settings-top h2 {font-size:1.7rem}
+.settings-body>.choice-card {margin:0;border:0;border-radius:0;padding:0;overflow-wrap:anywhere}
+.settings-body>.choice-card+.choice-card {border-top:1px solid var(--line)}
+.settings-body>.choice-card[open] {padding-bottom:16px}
+.settings-body>.choice-card>summary {
+  position:relative;padding:17px 30px 17px 0;list-style:none;line-height:1.4;
+  color:var(--forest);font-size:16px;font-weight:600;margin:0;
+}
+.settings-body>.choice-card>summary::-webkit-details-marker {display:none}
+.settings-body>.choice-card>summary span {display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:400}
+.settings-body>.choice-card>summary::after {
+  content:'';position:absolute;top:50%;right:8px;width:8px;height:8px;margin-top:-7px;
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)
+}
+.settings-body>.choice-card[open]>summary::after {transform:rotate(225deg);margin-top:-2px}
+.settings-body>.choice-card>summary+.muted {margin-top:0}
+.table-settings .visit-fields {grid-template-columns:1fr;gap:15px}
+.table-settings .visit-endpoint {grid-template-columns:minmax(0,1fr) minmax(105px,40%);gap:12px}
+.table-settings .visit-count {display:flex;align-items:center;gap:12px}
+.table-settings .visit-count select {width:105px;margin:0}
+.table-settings .shire-button,.table-settings select {min-height:44px}
+.table-settings .button-row {margin-bottom:0}
+@media(max-width:540px){
+  dialog.table-settings {width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;border-width:1px 0 0}
+  .settings-body {padding-inline:20px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .header-tools {margin:-7px -6px 0 0;gap:2px}
+}
+@media(max-width:360px){
+  .header-tools>button:first-child {width:44px;min-height:44px;justify-content:center;padding:0!important}
+  .header-tools>button:first-child span:last-child {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

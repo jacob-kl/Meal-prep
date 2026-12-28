@@ -245,7 +245,7 @@ function ProteinSetting(){
   const home=useContext(HouseholdContext);
   const value=proteinTarget(home.rows);
   const [input,set]=useState(null);
-  if(home.person!=='Jake')return <p className="muted">Jake’s protein target · {value} g. Choose Jake in Meal feedback to edit it.</p>;
+  if(home.person!=='Jake')return <p className="muted">Jake’s protein target · {value} g. Choose Jake in Settings → Meal feedback to edit it.</p>;
   return <form className="field-row protein-setting" onSubmit={e=>{
     e.preventDefault();home.save({kind:'protein',id:'protein/Jake',name:'Daily protein',person:'Jake',grams:Number(input)});set(null);
   }}><label>Jake’s daily protein <input type="number" min={1} max={500} required value={input??value} onChange={e=>set(e.target.value)}/> g</label>

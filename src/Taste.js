@@ -15,7 +15,7 @@ function KitchenLog({meal,home,close}){
     reheat:record?.reheat||'',minutes:record?.minutes??'',notes:record?.notes||''}));
   const field=(key,value)=>edit({...data,[key]:value});
   const save=f=>{home.save(cookingRecord(w,meal,p,f));close();};
-  if(!p)return <div className="table-form">Choose Jake or Laine in Meal feedback first.</div>;
+  if(!p)return <div className="table-form">Choose Jake or Laine in Settings → Meal feedback first.</div>;
   return <form className="table-form" onSubmit={e=>{e.preventDefault();save(data);}}>
     <strong>{p} · What we made</strong>
     {meal.swap?.selected&&<p>The substitution is included automatically. Original dish · {meal.swap.original}</p>}

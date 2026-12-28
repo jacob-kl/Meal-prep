@@ -17545,12 +17545,13 @@ function FeedbackSettings() {
     }
     const pending = fbPending(fb.local, fb.acks, fb.config.person).length;
     const style = { width: '100%', boxSizing: 'border-box', padding: 8, margin: '5px 0 10px', background: T.card, color: T.text, border: `1px solid ${T.border}`, borderRadius: 8 };
-    return React.createElement("details", { className: "choice-card", style: { marginBottom: 18 }, onToggle: e => { if (!e.currentTarget.open)
+    return React.createElement("details", { className: "choice-card", name: "table-option", onToggle: e => { if (!e.currentTarget.open)
             setShowCode(false); } },
         React.createElement("summary", null,
-            "Meal feedback \u00B7 ",
-            fb.config.person || 'choose your name',
-            pending ? ' · ' + pending + ' unsynced' : ''),
+            "Meal feedback ",
+            React.createElement("span", null,
+                fb.config.person || 'Choose your name',
+                pending ? ' · ' + pending + ' unsynced' : '')),
         React.createElement("p", { className: "muted" }, "Set your identity once on this phone. Ratings and optional notes are saved separately. Feedback syncs when connected; no GitHub credentials required."),
         React.createElement("label", null,
             "Who is rating?",
@@ -17972,7 +17973,7 @@ function useSharedServings(config) {
         write({ id: visit.id, start: range.start, end: range.end, count: range.count, restore,
             cutoff: keep && !restore && range.count > 0 ? visit.cutoff : stamp, updated_at: new Date(stamp).toISOString(), pending: true });
     }
-    return { rows, change, schedule, sync, status: connected ? status : 'Guest counts are local. Connect both devices in Meal feedback to share them.' };
+    return { rows, change, schedule, sync, status: connected ? status : 'Guest counts are local. Connect both devices in Settings → Meal feedback to share them.' };
 }
 function ServingControl({ meal }) {
     const svc = useContext(ServingContext);
@@ -18084,12 +18085,10 @@ function VisitingGuests({ week }) {
     const visit = week.visit;
     if (!svc || !visit)
         return null;
-    return React.createElement("details", { className: "choice-card visit-panel" },
+    return React.createElement("details", { className: "choice-card visit-panel", name: "table-option" },
         React.createElement("summary", null,
             "Visiting guests ",
-            React.createElement("span", null,
-                "\u00B7 ",
-                visitSummary(visit))),
+            React.createElement("span", null, visitSummary(visit))),
         React.createElement(VisitForm, { key: visit.id + visit.version, visit: visit, svc: svc }),
         React.createElement(ServingStatus, { week: week }));
 }
@@ -18233,7 +18232,7 @@ function Favorite({ name }) {
     const [hint, show] = useState(false);
     const { person, rows } = home;
     const id = favoriteId(person, name), on = !!rows[id]?.starred;
-    const label = person ? (on ? 'Remove from ' : 'Add to ') + person + '’s favorites' : 'Choose your name in Meal feedback to save favorites';
+    const label = person ? (on ? 'Remove from ' : 'Add to ') + person + '’s favorites' : 'Choose your name in Settings → Meal feedback to save favorites';
     return React.createElement(React.Fragment, null,
         React.createElement("button", { className: "favorite-star", type: "button", "aria-label": label + ' · ' + name, title: label, "aria-pressed": on, onClick: () => {
                 if (!person) {
@@ -18508,7 +18507,7 @@ function NextJourney({ week }) {
                     lines.map(line => React.createElement("p", { key: line }, line))) : null;
             }),
             home.person ? React.createElement(JourneyForm, { key: planKey(target.id, home.person), target: target, home: home }) :
-                React.createElement("p", { className: "muted" }, "Choose your name in Meal feedback to add requests. Each cook has a separate form."),
+                React.createElement("p", { className: "muted" }, "Choose your name in Settings \u2192 Meal feedback to add requests. Each cook has a separate form."),
             React.createElement("p", { className: "muted" }, "Save requests for the selected Monday\u2013Sunday menu. Split visits that cross Sunday between the two weeks. This week\u2019s meals stay as they are."),
             React.createElement(SharedListStatus, { home: home })));
 }
@@ -19046,7 +19045,7 @@ function ProteinSetting() {
         return React.createElement("p", { className: "muted" },
             "Jake\u2019s protein target \u00B7 ",
             value,
-            " g. Choose Jake in Meal feedback to edit it.");
+            " g. Choose Jake in Settings \u2192 Meal feedback to edit it.");
     return React.createElement("form", { className: "field-row protein-setting", onSubmit: e => {
             e.preventDefault();
             home.save({ kind: 'protein', id: 'protein/Jake', name: 'Daily protein', person: 'Jake', grams: Number(input) });
@@ -19552,7 +19551,7 @@ function KitchenLog({ meal, home, close }) {
     const field = (key, value) => edit({ ...data, [key]: value });
     const save = f => { home.save(cookingRecord(w, meal, p, f)); close(); };
     if (!p)
-        return React.createElement("div", { className: "table-form" }, "Choose Jake or Laine in Meal feedback first.");
+        return React.createElement("div", { className: "table-form" }, "Choose Jake or Laine in Settings \u2192 Meal feedback first.");
     return React.createElement("form", { className: "table-form", onSubmit: e => { e.preventDefault(); save(data); } },
         React.createElement("strong", null,
             p,
@@ -20060,7 +20059,7 @@ function ReceiptImage({ blob }) {
 }
 async function receiptRequest(config, week, method = 'GET', id = '', body) {
     if (isReview || !config.url?.startsWith('https://') || !config.code || !config.person)
-        throw Error('Connect in Meal feedback first.');
+        throw Error('Connect in Settings → Meal feedback first.');
     const route = config.url.replace(/\/+$/, '') + '/receipts/' + week + (id ? '/' + id : '');
     const headers = { Authorization: 'Bearer ' + config.code, 'X-Shire-Cook': config.person };
     if (body)
@@ -20109,7 +20108,7 @@ function ReceiptInbox({ week, config }) {
         }
         catch {
             setReady(false);
-            setNote('Couldn’t reach the private inbox. Check Meal feedback or retry.');
+            setNote('Couldn’t reach the private inbox. Check Settings → Meal feedback or retry.');
         }
         finally {
             setBusy(false);
@@ -20205,7 +20204,7 @@ function ReceiptInbox({ week, config }) {
         React.createElement("p", { className: "muted" }, isReview ? 'Preview only. Photos stay on this device and disappear when you close this panel.' :
             'Jake, Laine and the meal planner can review sent photos for 14 days. Sending a photo won’t change your pantry or prices.'),
         React.createElement("p", { className: "muted" }, "Cover payment details, loyalty IDs and barcodes. For long receipts, take overlapping photos and include the final total."),
-        !connected && !isReview && React.createElement("p", { className: "muted" }, "Connect your name and access code in Meal feedback to send photos."),
+        !connected && !isReview && React.createElement("p", { className: "muted" }, "Connect your name and access code in Settings \u2192 Meal feedback to send photos."),
         React.createElement("input", { hidden: true, type: "file", ref: camera, capture: "environment", accept: "image/*", onChange: choose }),
         React.createElement("input", { hidden: true, type: "file", ref: file, accept: "image/*", onChange: choose }),
         React.createElement("div", { className: "button-row" },
@@ -20282,7 +20281,7 @@ function MealRating({ mealKey, mealName }) {
     const onEnd = () => setDragging(false);
     const commit = () => {
         if (!enabled) {
-            setError('Choose your name in Meal feedback settings first.');
+            setError('Choose your name in Settings → Meal feedback first.');
             return;
         }
         if (draft === null && !notes.trim()) {
@@ -20323,7 +20322,7 @@ function MealRating({ mealKey, mealName }) {
         React.createElement("div", { style: { display: "flex", justifyContent: "space-between", marginTop: 2, marginBottom: 10 } },
             React.createElement("span", { style: { fontSize: 9, color: T.textLight, fontFamily: "monospace" } }, "0"),
             React.createElement("span", { style: { fontSize: 9, color: T.textLight, fontFamily: "monospace" } }, "10")),
-        !enabled && React.createElement("p", { className: "muted" }, "Choose your name in Meal feedback settings to rate."),
+        !enabled && React.createElement("p", { className: "muted" }, "Choose your name in Settings \u2192 Meal feedback to rate."),
         historical.map(r => React.createElement("div", { key: r.id, style: { fontSize: 11, color: T.textMid, marginBottom: 4 } },
             r.rater || 'Historical (rater unknown)',
             ": ",
@@ -22209,11 +22208,9 @@ function DarkToggle({ dark, setDark }) {
 // ── App ───────────────────────────────────────────────────────────────
 ;
 // This panel is mounted only in the installed phone app.
-function PhoneMenus({ config }) {
+function PhoneMenus({ config, state }) {
     const phone = globalThis.ShireMobile;
-    const [state, setState] = useState(phone.state);
     const file = useRef(null);
-    useEffect(() => phone.subscribe(setState), [phone]);
     useEffect(() => {
         const check = () => {
             if (!document.hidden && config.code && config.person)
@@ -22233,11 +22230,12 @@ function PhoneMenus({ config }) {
         if (selection)
             await phone.importMenu(selection);
     }
-    return React.createElement("details", { className: "choice-card", style: { marginBottom: 18 }, open: state.pending || undefined },
+    return React.createElement("details", { className: "choice-card phone-menus", name: "table-option" },
         React.createElement("summary", null,
-            state.pending ? 'A new menu is ready' : 'Menus on this phone',
-            " \u00B7 ",
-            state.week),
+            "Menus on this phone ",
+            React.createElement("span", null,
+                state.pending ? 'A new menu is ready · ' : '',
+                state.week)),
         React.createElement("p", { role: "status", className: "muted" }, state.message),
         !config.code && React.createElement("p", { className: "muted" }, "Choose your name and enter your personal code in Meal feedback to share groceries and check for menus."),
         React.createElement("div", { className: "button-row" }, state.pending
@@ -22256,6 +22254,42 @@ function FooterArt({ viewBox }) {
         React.createElement("mask", { id: maskId },
             React.createElement("image", { href: SHIRE_FOOTER_ART, width: "725", height: "271", style: { filter: "invert(1)" } })),
         React.createElement("rect", { width: "725", height: "271", fill: "currentColor", mask: `url(#${maskId})` })));
+}
+// Keep the dialog mounted so menu checks run while the settings are closed.
+function TableSettings({ config, week }) {
+    const dialog = useRef(null);
+    const phone = globalThis.ShireMobile;
+    const [menu, setMenu] = useState(() => phone?.state);
+    useEffect(() => phone?.subscribe(setMenu), [phone]);
+    const pending = menu?.pending;
+    function closePanels(e) {
+        const sheet = e.currentTarget;
+        for (const panel of sheet.querySelectorAll('details[open]'))
+            panel.open = false;
+    }
+    return React.createElement(React.Fragment, null,
+        React.createElement("button", { type: "button", className: "settings-trigger", "aria-label": "Settings", "aria-haspopup": "dialog", "aria-controls": "table-settings", title: pending ? 'Settings · A new menu is ready' : 'Settings', "aria-describedby": pending ? 'menu-ready' : undefined, onClick: () => {
+                const sheet = dialog.current;
+                if (pending)
+                    sheet.querySelector('.phone-menus').open = true;
+                sheet.showModal();
+                sheet.scrollTop = 0;
+            } },
+            React.createElement("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinejoin: "round", "aria-hidden": "true" },
+                React.createElement("path", { d: "M19.55 10.26 21.90 10.61 21.90 13.39 19.55 13.74 18.57 16.11 19.99 18.02 18.02 19.99 16.11 18.57 13.74 19.55 13.39 21.90 10.61 21.90 10.26 19.55 7.89 18.57 5.98 19.99 4.01 18.02 5.43 16.11 4.45 13.74 2.10 13.39 2.10 10.61 4.45 10.26 5.43 7.89 4.01 5.98 5.98 4.01 7.89 5.43 10.26 4.45 10.61 2.10 13.39 2.10 13.74 4.45 16.11 5.43 18.02 4.01 19.99 5.98 18.57 7.89Z" }),
+                React.createElement("circle", { cx: "12", cy: "12", r: "3.4" })),
+            pending && React.createElement("span", { id: "menu-ready", role: "status" }, "A new menu is ready")),
+        React.createElement("dialog", { id: "table-settings", className: "table-settings", ref: dialog, "aria-labelledby": "settings-title", onClose: closePanels, onClick: e => { if (e.target === e.currentTarget)
+                dialog.current.close(); } },
+            React.createElement("div", { className: "settings-body" },
+                React.createElement("div", { className: "settings-top" },
+                    React.createElement("h2", { id: "settings-title" }, "Settings"),
+                    React.createElement("button", { type: "button", className: "settings-close", "aria-label": "Close settings", onClick: () => dialog.current.close() },
+                        React.createElement("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", "aria-hidden": "true" },
+                            React.createElement("path", { d: "M6 6l12 12M18 6 6 18" })))),
+                React.createElement(FeedbackSettings, null),
+                phone && React.createElement(PhoneMenus, { config: config, state: menu }),
+                week?.guestServingVersion && React.createElement(VisitingGuests, { key: week.id, week: week }))));
 }
 function App() {
     const [dark, setDark] = useState(() => { try {
@@ -22338,7 +22372,7 @@ function App() {
                             React.createElement("div", { className: "shire-app", style: { minHeight: "100vh", background: "transparent", color: T.text, padding: "40px 20px 80px", transition: "background 0.3s,color 0.3s" } },
                                 React.createElement("div", { style: { maxWidth: 860, margin: "0 auto" } },
                                     React.createElement("div", { style: { marginBottom: 24, borderBottom: `1px solid ${T.divider}`, paddingBottom: 24 } },
-                                        React.createElement("div", { style: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12 } },
+                                        React.createElement("div", { className: "table-header" },
                                             React.createElement("div", null,
                                                 React.createElement("div", { style: { fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: T.textLight, marginBottom: 8, fontFamily: "'DM Mono',monospace" } }, "A week at the Shire table"),
                                                 React.createElement("h1", { style: { fontFamily: "'Lora',serif", fontSize: "clamp(2rem,6vw,3.2rem)", fontWeight: 400, lineHeight: 1.1, color: T.text } },
@@ -22347,11 +22381,10 @@ function App() {
                                                     " ",
                                                     React.createElement("span", { style: { color: T.accent, fontStyle: "italic" } }, "Laine.")),
                                                 currentWeek && React.createElement("div", { style: { fontSize: 11, color: T.textLight, fontFamily: "'DM Mono',monospace", textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 10 } }, currentWeek.guestServingVersion ? 'Week of ' + new Date(currentWeek.dayDates[0] + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : currentWeek.label)),
-                                            React.createElement(DarkToggle, { dark: dark, setDark: setDark }))),
+                                            React.createElement("div", { className: "header-tools" },
+                                                React.createElement(DarkToggle, { dark: dark, setDark: setDark }),
+                                                React.createElement(TableSettings, { config: feedback.config, week: currentWeek })))),
                                     React.createElement(WaterTracker, null),
-                                    React.createElement(FeedbackSettings, null),
-                                    globalThis.ShireMobile && React.createElement(PhoneMenus, { config: feedback.config }),
-                                    currentWeek?.guestServingVersion && React.createElement(VisitingGuests, { key: currentWeek.id, week: currentWeek }),
                                     React.createElement("div", { className: "main-tabs", style: { display: "flex", gap: 3, background: T.tag, border: `1px solid ${T.border}`, borderRadius: 14, padding: 4, marginBottom: 28, overflowX: "auto" } }, MAIN_TABS.map((t, i) => (React.createElement("button", { key: t, onClick: () => setMainTab(i), style: { flexShrink: 0, padding: "9px 14px", background: mainTab === i ? T.card : "none", border: `1px solid ${mainTab === i ? T.border : "transparent"}`, borderRadius: 10, color: mainTab === i ? T.text : T.textLight, fontSize: 12, fontWeight: mainTab === i ? 500 : 400, transition: "all 0.15s", whiteSpace: "nowrap" } }, t)))),
                                     mainTab === 0 && currentWeek && React.createElement(WeekView, { week: currentWeek, nutritionDB: nutritionDB }),
                                     mainTab === 1 && currentWeek && React.createElement(ShoppingTab, { week: currentWeek }),
