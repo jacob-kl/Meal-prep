@@ -39,9 +39,11 @@ public final class TableActivity extends Activity {
     private ValueCallback<Uri[]> selection;
     private Uri shot;
     private String export;
+    private String openedTimer;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if(state==null)openedTimer=CookingTimers.opened(getIntent());
         CameraOutput.clear(this);
         FrameLayout frame=new FrameLayout(this);
         frame.setBackgroundColor(Color.rgb(32,61,44));
@@ -123,7 +125,10 @@ public final class TableActivity extends Activity {
             port.setWebMessageCallback(new WebMessagePort.WebMessageCallback(){
                 @Override public void onMessage(WebMessagePort source,WebMessage message) {
                     if(source!=port||message.getData()==null)return;
-                    work.execute(()->receive(source,message.getData()));
+                    String data=message.getData();
+                    // Timer starts and cancellations must stay in the order the user tapped them.
+                    if(data.length()<4096&&handleTimer(source,data))return;
+                    work.execute(()->receive(source,data));
                 }
             });
             v.postWebMessage(new WebMessage("shire-android",new WebMessagePort[]{pair[1]}),Uri.parse(ORIGIN));
@@ -131,6 +136,34 @@ public final class TableActivity extends Activity {
         @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon) {
             if(port!=null){port.close();port=null;}
         }
+    }
+
+    private boolean handleTimer(WebMessagePort channel,String data){
+        try{
+            JSONObject req=new JSONObject(data);
+            if(!"cookTimer".equals(req.optString("kind")))return false;
+            JSONObject reply;
+            try{reply=CookingTimers.command(this,req);}
+            catch(Exception ignored){reply=new JSONObject().put("status",0);}
+            if(openedTimer!=null&&"status".equals(req.optString("action"))){
+                reply.put("focus",openedTimer);
+                openedTimer=null;
+            }
+            channel.postMessage(new WebMessage(reply.put("id",req.getInt("id")).toString()));
+            return true;
+        }catch(org.json.JSONException ignored){return false;}
+    }
+    private void refreshTimers(){
+        if(port!=null)port.postMessage(new WebMessage("{\"kind\":\"timerRefresh\"}"));
+    }
+    @Override protected void onNewIntent(Intent intent){
+        super.onNewIntent(intent);
+        String token=CookingTimers.opened(intent);
+        if(token!=null){openedTimer=token;refreshTimers();}
+    }
+    @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){
+        super.onRequestPermissionsResult(request,permissions,results);
+        if(request==CookingTimers.PERMISSION)refreshTimers();
     }
 
     private void receive(WebMessagePort channel,String data) {
@@ -211,6 +244,7 @@ public final class TableActivity extends Activity {
     @Override protected void onResume(){
         super.onResume();
         page.onResume();
+        refreshTimers();
         if(port!=null)port.postMessage(new WebMessage("{\"kind\":\"appNetwork\"}"));
     }
     @Override protected void onPause(){page.onPause();super.onPause();}

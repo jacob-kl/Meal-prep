@@ -51,6 +51,7 @@ function TableSettings({config,week}) {
           </button>
         </div>
         {phone&&<AppUpdates config={config} app={menu?.app}/>}
+        {phone?.cookTimer&&<TimerSettings/>}
         <FeedbackSettings/>
         {phone&&<PhoneMenus config={config} state={menu}/>}
         {week?.guestServingVersion&&<VisitingGuests key={week.id} week={week}/>}
@@ -116,6 +117,7 @@ function App() {
     <NutCtx.Provider value={nutritionDB}>
     <ServingContext.Provider value={portions}>
     <HouseholdContext.Provider value={{...household,sourceWeeks,raw:sourceWeeks.find(w=>w.id===ACTIVE_WEEK_ID),current:currentWeek,portions:portions.rows,db:nutritionDB}}>
+      <KitchenProvider>
       <div className="shire-app" style={{minHeight:"100vh",background:"transparent",color:T.text,padding:"40px 20px 80px",transition:"background 0.3s,color 0.3s"}}>
         <div style={{maxWidth:860,margin:"0 auto"}}>
  
@@ -161,6 +163,7 @@ function App() {
           </footer>
         </div>
       </div>
+      </KitchenProvider>
     </HouseholdContext.Provider>
     </ServingContext.Provider>
     </NutCtx.Provider>

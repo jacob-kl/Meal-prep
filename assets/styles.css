@@ -400,3 +400,10 @@ dialog.table-settings {
   .water-title {font-size:10px;letter-spacing:.04em;gap:4px}
   .water-add {padding:0 12px}
 }
+
+/* Timer setup is tucked inside Settings and the relevant recipe step. */
+.timer-access small {display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.timer-access .button-row {align-items:center;margin:10px 0}
+.timer-access .quiet-button {min-height:44px;font-size:13px}
+.cook-footer .timer-access .shire-button {font-size:14px;min-height:44px}
+.cook-footer .timer-access .button-row {margin:6px 0 0}

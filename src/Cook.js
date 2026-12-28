@@ -41,31 +41,159 @@ function useKitchenScreen(){
   },[]);
   return lit;
 }
+const KitchenContext=createContext(null);
+const cookVersion=meal=>[meal.name,meal.yieldCount,...meal.steps].join('|');
+function timerToken(){
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function timerSnapshot(meal){
+  // Keep only the step information needed to return from an alert, never recipe photos.
+  const {name,yieldCount,steps,timing,serving}=meal;
+  return {name,yieldCount,steps,timing,serving,ingredients:meal.ingredients.map(({foodKey,item})=>({foodKey,item}))};
+}
+function validCookSave(old,meal){
+  return old?.version===cookVersion(meal)&&old.checked&&old.timers&&Number.isInteger(old.page)&&
+    old.page>=0&&old.page<=meal.steps.length+1;
+}
+function KitchenProvider({children}){
+  const phone=globalThis.ShireMobile;
+  const [active,setActive]=useState(null);
+  const [info,setInfo]=useState(null);
+  const memory=useRef(new Map());
+  const load=key=>memory.current.has(key)?memory.current.get(key):fbRead(key,null);
+  function write(key,data){
+    try{fbWrite(key,data);memory.current.delete(key);return true;}
+    catch{memory.current.set(key,data);return false;}
+  }
+  function focus(token){
+    if(!/^[a-f0-9]{32}$/.test(token))return;
+    const keys=new Set(memory.current.keys());
+    try{
+      for(let i=0;i<localStorage.length;i++){
+        const key=localStorage.key(i);
+        if(key?.startsWith('jl_cook_'))keys.add(key);
+      }
+    }catch{}
+    for(const key of keys){
+      const saved=load(key),meal=saved?.timerRecipe;
+      if(!meal||!Array.isArray(meal.steps)||!validCookSave(saved,meal))continue;
+      const t=Object.values(saved.timers).find(t=>t.token===token);
+      if(!t||!Number.isInteger(t.step)||t.step<1||t.step>meal.steps.length)continue;
+      document.querySelector('#table-settings[open]')?.close();
+      const state={...saved,page:t.step};
+      setActive({meal,key,state,volatile:!write(key,state)});
+      return;
+    }
+  }
+  const command=useCallback(async (action,data={})=>{
+    if(!phone?.cookTimer)return;
+    try{
+      const result=await phone.cookTimer(action,data);
+      setInfo(result);
+      if(result.focus)focus(result.focus);
+    }catch{setInfo({access:'error',armed:[]});}
+  },[phone]);
+  useEffect(()=>{
+    if(!phone?.cookTimer)return;
+    const refresh=()=>command('status');
+    refresh();
+    window.addEventListener('shire-timer-refresh',refresh);
+    return ()=>window.removeEventListener('shire-timer-refresh',refresh);
+  },[phone,command]);
+  function arm(t,meal){
+    command('start',{token:t.token,until:t.until,step:t.step,recipe:meal.name,label:t.label});
+  }
+  function open(key,meal){
+    const old=load(key);
+    const state=validCookSave(old,meal)?{...old,timers:{...old.timers}}:
+      {version:cookVersion(meal),checked:{},page:0,timers:{}};
+    // Upgrade still-running foreground timers the first time an older session is resumed.
+    let migrated=false;
+    if(phone?.cookTimer)for(const [id,t] of Object.entries(state.timers)){
+      if(!t.token&&t.until>Date.now()){
+        state.timers[id]={...t,token:timerToken()};
+        arm(state.timers[id],meal);
+        migrated=true;
+      }
+    }
+    if(migrated)state.timerRecipe=timerSnapshot(meal);
+    setActive({key,meal,state,volatile:migrated?!write(key,state):memory.current.has(key)});
+  }
+  function store(state){
+    const {key,meal}=active;
+    if(phone?.cookTimer){
+      const old=load(key);
+      if(old?.version&&old.version!==state.version){
+        for(const t of Object.values(old.timers||{}))if(t.token)command('cancel',{token:t.token});
+      }
+      if(Object.keys(state.timers).length)state.timerRecipe=state.timerRecipe||timerSnapshot(meal);
+      else delete state.timerRecipe;
+    }
+    setActive({...active,state,volatile:!write(key,state)});
+  }
+  return <KitchenContext.Provider value={{load,open,info,command,arm,native:!!phone?.cookTimer}}>
+    {children}
+    {active&&<CookingView key={active.key} meal={active.meal} state={active.state} save={store}
+      volatile={active.volatile} quit={()=>setActive(null)} finish={()=>{write(active.key,null);setActive(null);}}/>}
+  </KitchenContext.Provider>;
+}
+
 function CookButton({meal,week}){
   const key='jl_cook_'+week+'_'+meal.id;
-  const version=[meal.name,meal.yieldCount,...meal.steps].join('|');
-  return <CookSession key={key+version} meal={meal} storageKey={key} version={version}/>;
+  const {open,load}=useContext(KitchenContext);
+  return <button type="button" className="cook-open" onClick={()=>open(key,meal)}>
+    {validCookSave(load(key),meal)?'Resume cooking':'Cook'}
+  </button>;
 }
-function CookSession({meal,storageKey,version}){
-  const [open,show]=useState(false);
-  const [saved,save]=useState(()=>{const old=fbRead(storageKey);
-    return old.version===version&&old.checked&&old.timers&&Number.isInteger(old.page)&&old.page>=0&&old.page<=meal.steps.length+1?old:null;});
-  const [volatile,warn]=useState(false);
-  function store(data){
-    save(data);
-    try{fbWrite(storageKey,data);}catch{warn(true);}
-  }
-  return <>
-    <button type="button" className="cook-open" onClick={()=>show(true)}>{saved?'Resume cooking':'Cook'}</button>
-    {open&&<CookingView meal={meal} state={saved||{version,checked:{},page:0,timers:{}}}
-      save={store} volatile={volatile} quit={()=>show(false)} finish={()=>{store(null);show(false);}}/>}
-  </>;
+function TimerAccess({settings=false}){
+  const {info,command}=useContext(KitchenContext);
+  const [now,setNow]=useState(Date.now);
+  const testUntil=info?.testUntil||0;
+  useEffect(()=>{
+    if(!settings||!testUntil)return;
+    setNow(Date.now());
+    const tick=setInterval(()=>{
+      const t=Date.now();setNow(t);
+      if(t>=testUntil){clearInterval(tick);command('status');}
+    },250);
+    return ()=>clearInterval(tick);
+  },[settings,testUntil,command]);
+  const ready=info?.access==='ready';
+  const action={notifications:'Allow notifications',alarms:'Allow alarms & reminders',channel:'Turn on timer alerts',
+    ready:'Sound & vibration',error:'Retry'}[info?.access];
+  const message={notifications:'Allow notifications for alerts when your screen is locked.',
+    alarms:'Allow Alarms & reminders so Android can alert you on time.',
+    channel:'Cooking timer notifications are turned off.',error:'Couldn’t confirm background alerts.',
+    ready:info?.silent?'Timer notifications are set to silent.':'Android will alert you even with the screen locked.'}[info?.access];
+  const seconds=Math.max(0,Math.ceil((testUntil-now)/1000));
+  return <div className="timer-access">
+    <small>{message||'Checking timer access…'}{!settings&&!ready?' Keep Cook open for now.':''}</small>
+    <div className="button-row">
+      {settings&&ready&&(seconds?
+        <button className="shire-button" onClick={()=>command('cancel',{token:'test'})}>Cancel test · {seconds}s</button>:
+        <button className="shire-button selected" onClick={()=>command('test')}>Test in 10 seconds</button>)}
+      {action&&<button className={ready?'quiet-button':'shire-button'} onClick={()=>command(info.access==='error'?'status':'enable')}>{action}</button>}
+    </div>
+    {settings&&ready&&<small>{seconds?'Lock your screen now to try the alert.':'Start a test, then lock your phone. Sound follows your Android settings.'}</small>}
+  </div>;
+}
+function TimerSettings(){
+  const {info}=useContext(KitchenContext);
+  return <details className="choice-card timer-settings" name="table-option">
+    <summary>Cooking timers <span>{!info?'Checking…':info.access==='ready'?
+      info.silent?'Background alerts · silent':'Background alerts on':'Set up background alerts'}</span></summary>
+    <TimerAccess settings/>
+  </details>;
 }
 function CookingView({meal,state,save,quit,finish,volatile}){
+  const {native,info,command,arm}=useContext(KitchenContext);
   const modal=useRef(null),lit=useKitchenScreen();
   const [now,setNow]=useState(Date.now);
   const {page,checked,timers}=state;
   const end=meal.steps.length+1,step=meal.steps[page-1],running=Object.keys(timers).length>0;
+  const pending=Object.values(timers).filter(t=>t.until>now);
+  const needsSetup=native&&info?.access!=='ready'&&(pending.length>0||step&&recipeTimers(step).length>0);
+  const scheduled=native&&pending.length>0&&pending.every(t=>info?.armed?.includes(t.token));
   const change=patch=>save({...state,...patch});
   useEffect(()=>{
     const el=modal.current,overflow=document.body.style.overflow;
@@ -76,7 +204,13 @@ function CookingView({meal,state,save,quit,finish,volatile}){
   useEffect(()=>{if(running){const tick=setInterval(()=>setNow(Date.now()),400);return ()=>clearInterval(tick);}},[running]);
   function timer(id,t){
     const next={...timers};
-    if(t)next[id]=t;else delete next[id];
+    if(t){
+      if(native){t.token=timerToken();arm(t,meal);}
+      next[id]=t;
+    }else{
+      if(next[id]?.token)command('cancel',{token:next[id].token});
+      delete next[id];
+    }
     setNow(Date.now());change({timers:next});
   }
   return <dialog ref={modal} className="cooking-room" aria-label={'Cooking '+meal.name} onCancel={e=>{e.preventDefault();quit();}}>
@@ -114,7 +248,9 @@ function CookingView({meal,state,save,quit,finish,volatile}){
           <button className="shire-button selected" disabled={page===end&&running} onClick={()=>page===end?finish():change({page:page+1})}>
             {page===end?'Finish cooking':page===0?'Start cooking':page===end-1?'Serve':'Next step'}</button>
         </div>
-        <small>{lit?'Screen stays awake':'Screen follows your device settings'} · {running?'Keep this view open for timer alerts.':isReview?'Progress lasts until refresh.':'Progress saved on this device.'}</small>
+        {needsSetup?<TimerAccess/>:<small>{lit?'Screen stays awake':'Screen follows your device settings'} · {pending.length?
+          scheduled?info.silent?'Silent background alerts on.':'Background alerts on. You can close Cook.':
+          'Keep this view open for timer alerts.':isReview?'Progress lasts until refresh.':'Progress saved on this device.'}</small>}
         {page===end&&running&&<small>Dismiss or cancel timers to finish.</small>}
         {volatile&&<small>Storage unavailable. Keep this tab open.</small>}
       </div>

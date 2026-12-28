@@ -19420,36 +19420,187 @@ function useKitchenScreen() {
     }, []);
     return lit;
 }
-function CookButton({ meal, week }) {
-    const key = 'jl_cook_' + week + '_' + meal.id;
-    const version = [meal.name, meal.yieldCount, ...meal.steps].join('|');
-    return React.createElement(CookSession, { key: key + version, meal: meal, storageKey: key, version: version });
+const KitchenContext = createContext(null);
+const cookVersion = meal => [meal.name, meal.yieldCount, ...meal.steps].join('|');
+function timerToken() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
 }
-function CookSession({ meal, storageKey, version }) {
-    const [open, show] = useState(false);
-    const [saved, save] = useState(() => {
-        const old = fbRead(storageKey);
-        return old.version === version && old.checked && old.timers && Number.isInteger(old.page) && old.page >= 0 && old.page <= meal.steps.length + 1 ? old : null;
-    });
-    const [volatile, warn] = useState(false);
-    function store(data) {
-        save(data);
+function timerSnapshot(meal) {
+    // Keep only the step information needed to return from an alert, never recipe photos.
+    const { name, yieldCount, steps, timing, serving } = meal;
+    return { name, yieldCount, steps, timing, serving, ingredients: meal.ingredients.map(({ foodKey, item }) => ({ foodKey, item })) };
+}
+function validCookSave(old, meal) {
+    return old?.version === cookVersion(meal) && old.checked && old.timers && Number.isInteger(old.page) &&
+        old.page >= 0 && old.page <= meal.steps.length + 1;
+}
+function KitchenProvider({ children }) {
+    const phone = globalThis.ShireMobile;
+    const [active, setActive] = useState(null);
+    const [info, setInfo] = useState(null);
+    const memory = useRef(new Map());
+    const load = key => memory.current.has(key) ? memory.current.get(key) : fbRead(key, null);
+    function write(key, data) {
         try {
-            fbWrite(storageKey, data);
+            fbWrite(key, data);
+            memory.current.delete(key);
+            return true;
         }
         catch {
-            warn(true);
+            memory.current.set(key, data);
+            return false;
         }
     }
-    return React.createElement(React.Fragment, null,
-        React.createElement("button", { type: "button", className: "cook-open", onClick: () => show(true) }, saved ? 'Resume cooking' : 'Cook'),
-        open && React.createElement(CookingView, { meal: meal, state: saved || { version, checked: {}, page: 0, timers: {} }, save: store, volatile: volatile, quit: () => show(false), finish: () => { store(null); show(false); } }));
+    function focus(token) {
+        if (!/^[a-f0-9]{32}$/.test(token))
+            return;
+        const keys = new Set(memory.current.keys());
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key?.startsWith('jl_cook_'))
+                    keys.add(key);
+            }
+        }
+        catch { }
+        for (const key of keys) {
+            const saved = load(key), meal = saved?.timerRecipe;
+            if (!meal || !Array.isArray(meal.steps) || !validCookSave(saved, meal))
+                continue;
+            const t = Object.values(saved.timers).find(t => t.token === token);
+            if (!t || !Number.isInteger(t.step) || t.step < 1 || t.step > meal.steps.length)
+                continue;
+            document.querySelector('#table-settings[open]')?.close();
+            const state = { ...saved, page: t.step };
+            setActive({ meal, key, state, volatile: !write(key, state) });
+            return;
+        }
+    }
+    const command = useCallback(async (action, data = {}) => {
+        if (!phone?.cookTimer)
+            return;
+        try {
+            const result = await phone.cookTimer(action, data);
+            setInfo(result);
+            if (result.focus)
+                focus(result.focus);
+        }
+        catch {
+            setInfo({ access: 'error', armed: [] });
+        }
+    }, [phone]);
+    useEffect(() => {
+        if (!phone?.cookTimer)
+            return;
+        const refresh = () => command('status');
+        refresh();
+        window.addEventListener('shire-timer-refresh', refresh);
+        return () => window.removeEventListener('shire-timer-refresh', refresh);
+    }, [phone, command]);
+    function arm(t, meal) {
+        command('start', { token: t.token, until: t.until, step: t.step, recipe: meal.name, label: t.label });
+    }
+    function open(key, meal) {
+        const old = load(key);
+        const state = validCookSave(old, meal) ? { ...old, timers: { ...old.timers } } :
+            { version: cookVersion(meal), checked: {}, page: 0, timers: {} };
+        // Upgrade still-running foreground timers the first time an older session is resumed.
+        let migrated = false;
+        if (phone?.cookTimer)
+            for (const [id, t] of Object.entries(state.timers)) {
+                if (!t.token && t.until > Date.now()) {
+                    state.timers[id] = { ...t, token: timerToken() };
+                    arm(state.timers[id], meal);
+                    migrated = true;
+                }
+            }
+        if (migrated)
+            state.timerRecipe = timerSnapshot(meal);
+        setActive({ key, meal, state, volatile: migrated ? !write(key, state) : memory.current.has(key) });
+    }
+    function store(state) {
+        const { key, meal } = active;
+        if (phone?.cookTimer) {
+            const old = load(key);
+            if (old?.version && old.version !== state.version) {
+                for (const t of Object.values(old.timers || {}))
+                    if (t.token)
+                        command('cancel', { token: t.token });
+            }
+            if (Object.keys(state.timers).length)
+                state.timerRecipe = state.timerRecipe || timerSnapshot(meal);
+            else
+                delete state.timerRecipe;
+        }
+        setActive({ ...active, state, volatile: !write(key, state) });
+    }
+    return React.createElement(KitchenContext.Provider, { value: { load, open, info, command, arm, native: !!phone?.cookTimer } },
+        children,
+        active && React.createElement(CookingView, { key: active.key, meal: active.meal, state: active.state, save: store, volatile: active.volatile, quit: () => setActive(null), finish: () => { write(active.key, null); setActive(null); } }));
+}
+function CookButton({ meal, week }) {
+    const key = 'jl_cook_' + week + '_' + meal.id;
+    const { open, load } = useContext(KitchenContext);
+    return React.createElement("button", { type: "button", className: "cook-open", onClick: () => open(key, meal) }, validCookSave(load(key), meal) ? 'Resume cooking' : 'Cook');
+}
+function TimerAccess({ settings = false }) {
+    const { info, command } = useContext(KitchenContext);
+    const [now, setNow] = useState(Date.now);
+    const testUntil = info?.testUntil || 0;
+    useEffect(() => {
+        if (!settings || !testUntil)
+            return;
+        setNow(Date.now());
+        const tick = setInterval(() => {
+            const t = Date.now();
+            setNow(t);
+            if (t >= testUntil) {
+                clearInterval(tick);
+                command('status');
+            }
+        }, 250);
+        return () => clearInterval(tick);
+    }, [settings, testUntil, command]);
+    const ready = info?.access === 'ready';
+    const action = { notifications: 'Allow notifications', alarms: 'Allow alarms & reminders', channel: 'Turn on timer alerts',
+        ready: 'Sound & vibration', error: 'Retry' }[info?.access];
+    const message = { notifications: 'Allow notifications for alerts when your screen is locked.',
+        alarms: 'Allow Alarms & reminders so Android can alert you on time.',
+        channel: 'Cooking timer notifications are turned off.', error: 'Couldn’t confirm background alerts.',
+        ready: info?.silent ? 'Timer notifications are set to silent.' : 'Android will alert you even with the screen locked.' }[info?.access];
+    const seconds = Math.max(0, Math.ceil((testUntil - now) / 1000));
+    return React.createElement("div", { className: "timer-access" },
+        React.createElement("small", null,
+            message || 'Checking timer access…',
+            !settings && !ready ? ' Keep Cook open for now.' : ''),
+        React.createElement("div", { className: "button-row" },
+            settings && ready && (seconds ?
+                React.createElement("button", { className: "shire-button", onClick: () => command('cancel', { token: 'test' }) },
+                    "Cancel test \u00B7 ",
+                    seconds,
+                    "s") :
+                React.createElement("button", { className: "shire-button selected", onClick: () => command('test') }, "Test in 10 seconds")),
+            action && React.createElement("button", { className: ready ? 'quiet-button' : 'shire-button', onClick: () => command(info.access === 'error' ? 'status' : 'enable') }, action)),
+        settings && ready && React.createElement("small", null, seconds ? 'Lock your screen now to try the alert.' : 'Start a test, then lock your phone. Sound follows your Android settings.'));
+}
+function TimerSettings() {
+    const { info } = useContext(KitchenContext);
+    return React.createElement("details", { className: "choice-card timer-settings", name: "table-option" },
+        React.createElement("summary", null,
+            "Cooking timers ",
+            React.createElement("span", null, !info ? 'Checking…' : info.access === 'ready' ?
+                info.silent ? 'Background alerts · silent' : 'Background alerts on' : 'Set up background alerts')),
+        React.createElement(TimerAccess, { settings: true }));
 }
 function CookingView({ meal, state, save, quit, finish, volatile }) {
+    const { native, info, command, arm } = useContext(KitchenContext);
     const modal = useRef(null), lit = useKitchenScreen();
     const [now, setNow] = useState(Date.now);
     const { page, checked, timers } = state;
     const end = meal.steps.length + 1, step = meal.steps[page - 1], running = Object.keys(timers).length > 0;
+    const pending = Object.values(timers).filter(t => t.until > now);
+    const needsSetup = native && info?.access !== 'ready' && (pending.length > 0 || step && recipeTimers(step).length > 0);
+    const scheduled = native && pending.length > 0 && pending.every(t => info?.armed?.includes(t.token));
     const change = patch => save({ ...state, ...patch });
     useEffect(() => {
         const el = modal.current, overflow = document.body.style.overflow;
@@ -19464,10 +19615,18 @@ function CookingView({ meal, state, save, quit, finish, volatile }) {
     } }, [running]);
     function timer(id, t) {
         const next = { ...timers };
-        if (t)
+        if (t) {
+            if (native) {
+                t.token = timerToken();
+                arm(t, meal);
+            }
             next[id] = t;
-        else
+        }
+        else {
+            if (next[id]?.token)
+                command('cancel', { token: next[id].token });
             delete next[id];
+        }
         setNow(Date.now());
         change({ timers: next });
     }
@@ -19524,10 +19683,12 @@ function CookingView({ meal, state, save, quit, finish, volatile }) {
                 React.createElement("div", { className: "table-actions" },
                     page > 0 && React.createElement("button", { className: "shire-button", onClick: () => change({ page: page - 1 }) }, "Back"),
                     React.createElement("button", { className: "shire-button selected", disabled: page === end && running, onClick: () => page === end ? finish() : change({ page: page + 1 }) }, page === end ? 'Finish cooking' : page === 0 ? 'Start cooking' : page === end - 1 ? 'Serve' : 'Next step')),
-                React.createElement("small", null,
+                needsSetup ? React.createElement(TimerAccess, null) : React.createElement("small", null,
                     lit ? 'Screen stays awake' : 'Screen follows your device settings',
                     " \u00B7 ",
-                    running ? 'Keep this view open for timer alerts.' : isReview ? 'Progress lasts until refresh.' : 'Progress saved on this device.'),
+                    pending.length ?
+                        scheduled ? info.silent ? 'Silent background alerts on.' : 'Background alerts on. You can close Cook.' :
+                            'Keep this view open for timer alerts.' : isReview ? 'Progress lasts until refresh.' : 'Progress saved on this device.'),
                 page === end && running && React.createElement("small", null, "Dismiss or cancel timers to finish."),
                 volatile && React.createElement("small", null, "Storage unavailable. Keep this tab open."))));
 }
@@ -22353,6 +22514,7 @@ function TableSettings({ config, week }) {
                         React.createElement("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", "aria-hidden": "true" },
                             React.createElement("path", { d: "M6 6l12 12M18 6 6 18" })))),
                 phone && React.createElement(AppUpdates, { config: config, app: menu?.app }),
+                phone?.cookTimer && React.createElement(TimerSettings, null),
                 React.createElement(FeedbackSettings, null),
                 phone && React.createElement(PhoneMenus, { config: config, state: menu }),
                 week?.guestServingVersion && React.createElement(VisitingGuests, { key: week.id, week: week }))));
@@ -22435,33 +22597,34 @@ function App() {
                 React.createElement(NutCtx.Provider, { value: nutritionDB },
                     React.createElement(ServingContext.Provider, { value: portions },
                         React.createElement(HouseholdContext.Provider, { value: { ...household, sourceWeeks, raw: sourceWeeks.find(w => w.id === ACTIVE_WEEK_ID), current: currentWeek, portions: portions.rows, db: nutritionDB } },
-                            React.createElement("div", { className: "shire-app", style: { minHeight: "100vh", background: "transparent", color: T.text, padding: "40px 20px 80px", transition: "background 0.3s,color 0.3s" } },
-                                React.createElement("div", { style: { maxWidth: 860, margin: "0 auto" } },
-                                    React.createElement("div", { style: { marginBottom: 24, borderBottom: `1px solid ${T.divider}`, paddingBottom: 24 } },
-                                        React.createElement("div", { className: "table-header" },
-                                            React.createElement("div", null,
-                                                React.createElement("div", { style: { fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: T.textLight, marginBottom: 8, fontFamily: "'DM Mono',monospace" } }, "A week at the Shire table"),
-                                                React.createElement("h1", { style: { fontFamily: "'Lora',serif", fontSize: "clamp(2rem,6vw,3.2rem)", fontWeight: 400, lineHeight: 1.1, color: T.text } },
-                                                    "Jake ",
-                                                    React.createElement("span", { style: { color: T.gold } }, "&"),
-                                                    " ",
-                                                    React.createElement("span", { style: { color: T.accent, fontStyle: "italic" } }, "Laine.")),
-                                                currentWeek && React.createElement("div", { style: { fontSize: 11, color: T.textLight, fontFamily: "'DM Mono',monospace", textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 10 } }, currentWeek.guestServingVersion ? 'Week of ' + new Date(currentWeek.dayDates[0] + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : currentWeek.label)),
-                                            React.createElement("div", { className: "header-tools" },
-                                                React.createElement(DarkToggle, { dark: dark, setDark: setDark }),
-                                                React.createElement(TableSettings, { config: feedback.config, week: currentWeek })))),
-                                    React.createElement(WaterTracker, null),
-                                    React.createElement("div", { className: "main-tabs", style: { display: "flex", gap: 3, background: T.tag, border: `1px solid ${T.border}`, borderRadius: 14, padding: 4, marginBottom: 28, overflowX: "auto" } }, MAIN_TABS.map((t, i) => (React.createElement("button", { key: t, onClick: () => setMainTab(i), style: { flexShrink: 0, padding: "9px 14px", background: mainTab === i ? T.card : "none", border: `1px solid ${mainTab === i ? T.border : "transparent"}`, borderRadius: 10, color: mainTab === i ? T.text : T.textLight, fontSize: 12, fontWeight: mainTab === i ? 500 : 400, transition: "all 0.15s", whiteSpace: "nowrap" } }, t)))),
-                                    mainTab === 0 && currentWeek && React.createElement(WeekView, { week: currentWeek, nutritionDB: nutritionDB }),
-                                    mainTab === 1 && currentWeek && React.createElement(ShoppingTab, { week: currentWeek }),
-                                    mainTab === 2 && currentWeek && React.createElement(NutritionTab, { week: currentWeek, nutritionDB: nutritionDB }),
-                                    mainTab === 3 && React.createElement(RecipesTab, { allWeeks: allWeeks }),
-                                    mainTab === 4 && React.createElement(PantryTab, { allWeeks: allWeeks }),
-                                    mainTab === 5 && React.createElement(HistoryTab, { allWeeks: allWeeks, nutritionDB: nutritionDB }),
-                                    React.createElement("footer", { className: "shire-footer", style: { borderColor: T.divider } },
-                                        React.createElement(FooterArt, { viewBox: "460 33 240 204" }),
-                                        React.createElement("span", { style: { color: T.textLight } }, "May every road lead back to the Shire in time for supper."),
-                                        React.createElement(FooterArt, { viewBox: "36 20 240 204" })))))))))));
+                            React.createElement(KitchenProvider, null,
+                                React.createElement("div", { className: "shire-app", style: { minHeight: "100vh", background: "transparent", color: T.text, padding: "40px 20px 80px", transition: "background 0.3s,color 0.3s" } },
+                                    React.createElement("div", { style: { maxWidth: 860, margin: "0 auto" } },
+                                        React.createElement("div", { style: { marginBottom: 24, borderBottom: `1px solid ${T.divider}`, paddingBottom: 24 } },
+                                            React.createElement("div", { className: "table-header" },
+                                                React.createElement("div", null,
+                                                    React.createElement("div", { style: { fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: T.textLight, marginBottom: 8, fontFamily: "'DM Mono',monospace" } }, "A week at the Shire table"),
+                                                    React.createElement("h1", { style: { fontFamily: "'Lora',serif", fontSize: "clamp(2rem,6vw,3.2rem)", fontWeight: 400, lineHeight: 1.1, color: T.text } },
+                                                        "Jake ",
+                                                        React.createElement("span", { style: { color: T.gold } }, "&"),
+                                                        " ",
+                                                        React.createElement("span", { style: { color: T.accent, fontStyle: "italic" } }, "Laine.")),
+                                                    currentWeek && React.createElement("div", { style: { fontSize: 11, color: T.textLight, fontFamily: "'DM Mono',monospace", textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 10 } }, currentWeek.guestServingVersion ? 'Week of ' + new Date(currentWeek.dayDates[0] + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : currentWeek.label)),
+                                                React.createElement("div", { className: "header-tools" },
+                                                    React.createElement(DarkToggle, { dark: dark, setDark: setDark }),
+                                                    React.createElement(TableSettings, { config: feedback.config, week: currentWeek })))),
+                                        React.createElement(WaterTracker, null),
+                                        React.createElement("div", { className: "main-tabs", style: { display: "flex", gap: 3, background: T.tag, border: `1px solid ${T.border}`, borderRadius: 14, padding: 4, marginBottom: 28, overflowX: "auto" } }, MAIN_TABS.map((t, i) => (React.createElement("button", { key: t, onClick: () => setMainTab(i), style: { flexShrink: 0, padding: "9px 14px", background: mainTab === i ? T.card : "none", border: `1px solid ${mainTab === i ? T.border : "transparent"}`, borderRadius: 10, color: mainTab === i ? T.text : T.textLight, fontSize: 12, fontWeight: mainTab === i ? 500 : 400, transition: "all 0.15s", whiteSpace: "nowrap" } }, t)))),
+                                        mainTab === 0 && currentWeek && React.createElement(WeekView, { week: currentWeek, nutritionDB: nutritionDB }),
+                                        mainTab === 1 && currentWeek && React.createElement(ShoppingTab, { week: currentWeek }),
+                                        mainTab === 2 && currentWeek && React.createElement(NutritionTab, { week: currentWeek, nutritionDB: nutritionDB }),
+                                        mainTab === 3 && React.createElement(RecipesTab, { allWeeks: allWeeks }),
+                                        mainTab === 4 && React.createElement(PantryTab, { allWeeks: allWeeks }),
+                                        mainTab === 5 && React.createElement(HistoryTab, { allWeeks: allWeeks, nutritionDB: nutritionDB }),
+                                        React.createElement("footer", { className: "shire-footer", style: { borderColor: T.divider } },
+                                            React.createElement(FooterArt, { viewBox: "460 33 240 204" }),
+                                            React.createElement("span", { style: { color: T.textLight } }, "May every road lead back to the Shire in time for supper."),
+                                            React.createElement(FooterArt, { viewBox: "36 20 240 204" }))))))))))));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(FeedbackProvider, null,
     React.createElement(App, null)));

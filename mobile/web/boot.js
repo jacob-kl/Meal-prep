@@ -10,6 +10,10 @@
       const port=event.ports[0];
       port.onmessage=event=>{
         const reply=JSON.parse(event.data);
+        if(reply.kind==='timerRefresh'){
+          window.dispatchEvent(new Event('shire-timer-refresh'));
+          return;
+        }
         if(reply.kind==='appNetwork'){
           if(appConfig&&!document.hidden)checkApp(appConfig);
           return;
@@ -108,6 +112,7 @@
   const listeners=new Set();
   let current, lastCheck=0, identity;
   const phone=window.ShireMobile={api,request,exportFeedback,check,checkApp,importMenu,
+    cookTimer(action,data){return send({...data,kind:'cookTimer',action});},
     discardPhoto(){send({kind:'discardPhoto'}).catch(()=>{});},
     subscribe(fn){listeners.add(fn);fn(phone.state);return ()=>listeners.delete(fn);}};
   function update(patch) {
