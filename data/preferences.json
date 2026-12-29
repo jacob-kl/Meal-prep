@@ -938,6 +938,18 @@
       "tags": [],
       "source": "App feedback",
       "updated_at": "2026-12-26T18:45:33.800Z"
+    },
+    {
+      "id": "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+      "week": "2026-W53",
+      "meal_key": "dinner_Mon Dec 28 · Dinner_Crispy chicken thighs with roasted peppers & Parmesan cream",
+      "meal": "Crispy chicken thighs with roasted peppers & Parmesan cream",
+      "rater": "Jake",
+      "rating": 6,
+      "notes": "I really liked the sauce and peppers",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-29T06:01:04.286Z"
     }
   ],
   "receipts": [

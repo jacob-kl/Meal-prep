@@ -48951,6 +48951,12 @@
       "recipe_id": "2026-W52:w52-d4",
       "status": "matched_exact",
       "candidates": []
+    },
+    {
+      "record_id": "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+      "recipe_id": "2026-W53:2026-12-28-dinner",
+      "status": "matched_exact",
+      "candidates": []
     }
   ]
 }

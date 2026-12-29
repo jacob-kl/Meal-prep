@@ -148,10 +148,78 @@
   },
   "emerging_preferences": [
     {
+      "feature": "flavor:nutty",
+      "mean": 10,
+      "shrunk_mean": 8.562,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "flavor:vanilla",
+      "mean": 10,
+      "shrunk_mean": 8.562,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "ingredient:cocoa",
+      "mean": 10,
+      "shrunk_mean": 8.562,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "sweetener:monk_fruit",
+      "mean": 10,
+      "shrunk_mean": 8.562,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "temperature:chilled",
+      "mean": 10,
+      "shrunk_mean": 8.562,
+      "unique_meals": 2,
+      "record_ids": [
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "ingredient:green_beans",
+      "mean": 9.25,
+      "shrunk_mean": 8.548,
+      "unique_meals": 4,
+      "record_ids": [
+        "history-021",
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+        "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
+        "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
       "feature": "ingredient:heavy_cream",
-      "mean": 8.89,
-      "shrunk_mean": 8.669,
-      "unique_meals": 14,
+      "mean": 8.7,
+      "shrunk_mean": 8.522,
+      "unique_meals": 15,
       "record_ids": [
         "history-004",
         "history-021",
@@ -167,106 +235,15 @@
         "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake",
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-        "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
-      ],
-      "caution": "descriptive association; correlated characteristics, not causal"
-    },
-    {
-      "feature": "flavor:nutty",
-      "mean": 10,
-      "shrunk_mean": 8.602,
-      "unique_meals": 2,
-      "record_ids": [
-        "history-004",
-        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
-      ],
-      "caution": "descriptive association; correlated characteristics, not causal"
-    },
-    {
-      "feature": "flavor:vanilla",
-      "mean": 10,
-      "shrunk_mean": 8.602,
-      "unique_meals": 2,
-      "record_ids": [
-        "history-004",
-        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
-      ],
-      "caution": "descriptive association; correlated characteristics, not causal"
-    },
-    {
-      "feature": "ingredient:cocoa",
-      "mean": 10,
-      "shrunk_mean": 8.602,
-      "unique_meals": 2,
-      "record_ids": [
-        "history-004",
-        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
-      ],
-      "caution": "descriptive association; correlated characteristics, not causal"
-    },
-    {
-      "feature": "sweetener:monk_fruit",
-      "mean": 10,
-      "shrunk_mean": 8.602,
-      "unique_meals": 2,
-      "record_ids": [
-        "history-004",
-        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
-      ],
-      "caution": "descriptive association; correlated characteristics, not causal"
-    },
-    {
-      "feature": "temperature:chilled",
-      "mean": 10,
-      "shrunk_mean": 8.602,
-      "unique_meals": 2,
-      "record_ids": [
-        "history-004",
-        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
-      ],
-      "caution": "descriptive association; correlated characteristics, not causal"
-    },
-    {
-      "feature": "ingredient:green_beans",
-      "mean": 9.25,
-      "shrunk_mean": 8.579,
-      "unique_meals": 4,
-      "record_ids": [
-        "history-021",
-        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
-        "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-        "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
-      ],
-      "caution": "descriptive association; correlated characteristics, not causal"
-    },
-    {
-      "feature": "intended_texture:creamy",
-      "mean": 9.33,
-      "shrunk_mean": 8.527,
-      "unique_meals": 3,
-      "record_ids": [
-        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
-        "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
-        "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
-      ],
-      "caution": "descriptive association; correlated characteristics, not causal"
-    },
-    {
-      "feature": "technique:chill",
-      "mean": 9.33,
-      "shrunk_mean": 8.527,
-      "unique_meals": 3,
-      "record_ids": [
-        "history-003",
-        "history-004",
-        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+        "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
+        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
       ],
       "caution": "descriptive association; correlated characteristics, not causal"
     },
     {
       "feature": "ingredient:cream_cheese",
       "mean": 8.92,
-      "shrunk_mean": 8.519,
+      "shrunk_mean": 8.494,
       "unique_meals": 6,
       "record_ids": [
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
@@ -280,9 +257,33 @@
       "caution": "descriptive association; correlated characteristics, not causal"
     },
     {
+      "feature": "intended_texture:creamy",
+      "mean": 9.33,
+      "shrunk_mean": 8.491,
+      "unique_meals": 3,
+      "record_ids": [
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+        "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
+        "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "technique:chill",
+      "mean": 9.33,
+      "shrunk_mean": 8.491,
+      "unique_meals": 3,
+      "record_ids": [
+        "history-003",
+        "history-004",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
       "feature": "ingredient:broth",
       "mean": 8.72,
-      "shrunk_mean": 8.48,
+      "shrunk_mean": 8.459,
       "unique_meals": 9,
       "record_ids": [
         "history-002",
@@ -301,7 +302,7 @@
     {
       "feature": "flavor:dijon",
       "mean": 8.83,
-      "shrunk_mean": 8.474,
+      "shrunk_mean": 8.448,
       "unique_meals": 6,
       "record_ids": [
         "history-002",
@@ -316,7 +317,7 @@
     {
       "feature": "flavor:chocolate",
       "mean": 9,
-      "shrunk_mean": 8.402,
+      "shrunk_mean": 8.366,
       "unique_meals": 3,
       "record_ids": [
         "history-004",
@@ -328,7 +329,7 @@
     {
       "feature": "style:cream_sauce",
       "mean": 9,
-      "shrunk_mean": 8.402,
+      "shrunk_mean": 8.366,
       "unique_meals": 3,
       "record_ids": [
         "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
@@ -340,7 +341,7 @@
     {
       "feature": "style:soup",
       "mean": 9.25,
-      "shrunk_mean": 8.388,
+      "shrunk_mean": 8.347,
       "unique_meals": 2,
       "record_ids": [
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
@@ -350,23 +351,9 @@
       "caution": "descriptive association; correlated characteristics, not causal"
     },
     {
-      "feature": "intended_texture:coats_spoon",
-      "mean": 8.6,
-      "shrunk_mean": 8.321,
-      "unique_meals": 5,
-      "record_ids": [
-        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
-        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
-        "meal:2026-W51:dinner_Saturday%20%C2%B7%20December%2019_Coconut%20curry%20chicken%20with%20seared%20bok%20choy:Jake",
-        "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
-        "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
-      ],
-      "caution": "descriptive association; correlated characteristics, not causal"
-    },
-    {
       "feature": "technique:blend",
       "mean": 8.5,
-      "shrunk_mean": 8.31,
+      "shrunk_mean": 8.286,
       "unique_meals": 7,
       "record_ids": [
         "history-004",
@@ -384,7 +371,7 @@
     {
       "feature": "technique:reduce",
       "mean": 8.44,
-      "shrunk_mean": 8.301,
+      "shrunk_mean": 8.281,
       "unique_meals": 9,
       "record_ids": [
         "history-001",
@@ -402,7 +389,7 @@
     {
       "feature": "ingredient:butter",
       "mean": 8.29,
-      "shrunk_mean": 8.238,
+      "shrunk_mean": 8.226,
       "unique_meals": 19,
       "record_ids": [
         "history-002",
@@ -432,7 +419,7 @@
     {
       "feature": "cut:pork_loin",
       "mean": 8.4,
-      "shrunk_mean": 8.221,
+      "shrunk_mean": 8.193,
       "unique_meals": 5,
       "record_ids": [
         "history-002",
@@ -441,6 +428,25 @@
         "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Laine",
         "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
+      ],
+      "caution": "descriptive association; correlated characteristics, not causal"
+    },
+    {
+      "feature": "intended_texture:tender",
+      "mean": 8.22,
+      "shrunk_mean": 8.138,
+      "unique_meals": 9,
+      "record_ids": [
+        "history-021",
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
+        "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
+        "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
+        "meal:2026-W50:dinner_Thursday%20%C2%B7%20December%2010_Pork%20medallions%2C%20Dijon%20cream%20%26%20browned%20cabbage:Jake",
+        "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Jake",
+        "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine",
+        "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake",
+        "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
       "caution": "descriptive association; correlated characteristics, not causal"
     }
@@ -1022,9 +1028,9 @@
     }
   ],
   "data_quality_warnings": {
-    "raw_records": 48,
-    "eligible_ratings": 38,
-    "unique_rated_meals": 35,
+    "raw_records": 49,
+    "eligible_ratings": 39,
+    "unique_rated_meals": 36,
     "excluded_overlapping_rating_ids": [
       "history-015",
       "history-016",
@@ -1034,7 +1040,7 @@
       "history-020"
     ],
     "join_status_counts": {
-      "matched_exact": 35,
+      "matched_exact": 36,
       "unmatched": 12,
       "matched_alias": 1
     },
