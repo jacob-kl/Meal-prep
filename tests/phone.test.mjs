@@ -77,7 +77,7 @@ test('Android app and shared client agree on service, launch origin and file typ
   const manifest=read('mobile/android/AndroidManifest.xml');
   assert.deepEqual([...manifest.matchAll(/<uses-permission android:name="([^"]+)"/g)].map(m=>m[1]),['android.permission.INTERNET',
     'android.permission.ACCESS_NETWORK_STATE','android.permission.REQUEST_INSTALL_PACKAGES',
-    'android.permission.POST_NOTIFICATIONS','android.permission.SCHEDULE_EXACT_ALARM','android.permission.VIBRATE']);
+    'android.permission.POST_NOTIFICATIONS','android.permission.SCHEDULE_EXACT_ALARM','android.permission.VIBRATE','android.permission.SYSTEM_ALERT_WINDOW']);
   assert.match(manifest,/android:name="\.CookingTimers" android:exported="false"/);
   assert.match(boot,/kind:'cookTimer'/);
   assert.match(manifest,/android:allowBackup="false"/);

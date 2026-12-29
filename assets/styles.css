@@ -407,3 +407,7 @@ dialog.table-settings {
 .timer-access .quiet-button {min-height:44px;font-size:13px}
 .cook-footer .timer-access .shire-button {font-size:14px;min-height:44px}
 .cook-footer .timer-access .button-row {margin:6px 0 0}
+.float-settings {margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.float-settings b {display:block;font-size:15px;color:var(--forest);margin-bottom:6px}
+.float-settings .button-row {margin-bottom:0}
+.float-settings .quiet-button,.cook-footer .float-shortcut {min-height:44px;font-size:13px;padding-left:0}

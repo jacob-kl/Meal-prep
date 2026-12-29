@@ -18,7 +18,7 @@ public final class CookingTimers extends BroadcastReceiver {
     private static final String FIRE="com.jacobkl.shiretable.home.COOK_TIMER";
     private static final int FLAGS=PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE;
 
-    private static SharedPreferences timers(Context c){
+    static SharedPreferences timers(Context c){
         return c.getSharedPreferences("cooking-alarms",Context.MODE_PRIVATE);
     }
     private static NotificationManager notifications(Context c){return c.getSystemService(NotificationManager.class);}
@@ -104,6 +104,7 @@ public final class CookingTimers extends BroadcastReceiver {
         String gate=access(c);
         JSONArray armed=new JSONArray();
         long now=System.currentTimeMillis(),testUntil=0;
+        boolean running=false;
         for(Map.Entry<String,?> item:timers(c).getAll().entrySet()){
             String token=item.getKey();
             long until;
@@ -114,6 +115,7 @@ public final class CookingTimers extends BroadcastReceiver {
                 if(now-until>300000)cancel(c,token);
                 continue;
             }
+            running=true;
             if(!"ready".equals(gate))continue;
             try{
                 alarms(c).setAlarmClock(new AlarmManager.AlarmClockInfo(until,show(c,token)),alarm(c,token,until,FLAGS));
@@ -125,7 +127,7 @@ public final class CookingTimers extends BroadcastReceiver {
         NotificationChannel channel=notifications(c).getNotificationChannel(CHANNEL);
         return new JSONObject().put("status",200).put("access",gate).put("armed",armed)
             .put("silent",channel.getImportance()<NotificationManager.IMPORTANCE_DEFAULT||channel.getSound()==null)
-            .put("testUntil",testUntil);
+            .put("testUntil",testUntil).put("floating",FloatingTimer.status(c,running));
     }
 
     static JSONObject command(Activity a,JSONObject request) throws JSONException {
@@ -135,10 +137,16 @@ public final class CookingTimers extends BroadcastReceiver {
         switch(action){
             case "status": break;
             case "enable": setup(a,access(a));break;
-            case "start": remember(a,token,request);break;
+            case "floatEnable": FloatingTimer.enable(a);break;
+            case "floatDisable": FloatingTimer.disable(a);break;
+            case "start":
+                remember(a,token,request);
+                FloatingTimer.started(a);
+                break;
             case "test":
                 if(!"ready".equals(access(a)))return reconcile(a);
                 cancel(a,TEST);
+                FloatingTimer.started(a);
                 timers(a).edit().putString(TEST,new JSONObject().put("until",System.currentTimeMillis()+10000).toString()).apply();
                 break;
             case "cancel":
@@ -152,6 +160,7 @@ public final class CookingTimers extends BroadcastReceiver {
             cancel(a,TEST);
             if("ready".equals(result.optString("access")))result.put("access","error");
         }
+        if(!"status".equals(action))FloatingTimer.changed(a);
         return result;
     }
 

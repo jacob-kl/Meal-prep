@@ -25,18 +25,22 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
 
     page.route(ORIGIN + "**", route)
     page.goto(ORIGIN + "index.html")
-    state = {"access": "notifications", "armed": {}, "focus": None, "testUntil": 0}
+    state = {"floating": "off", "access": "notifications", "armed": {}, "focus": None, "testUntil": 0}
     messages = []
 
     def native(msg):
         if msg["kind"] == "appInfo":
-            return {"status": 200, "versionCode": 7, "versionName": "1.0.7", "network": "offline"}
+            return {"status": 200, "versionCode": 8, "versionName": "1.0.8", "network": "offline"}
         assert msg["kind"] == "cookTimer"
         assert "auth" not in msg
         messages.append(msg)
         action = msg["action"]
         if action == "enable":
             state["access"] = {"notifications": "alarms", "alarms": "ready"}[state["access"]]
+        elif action == "floatEnable":
+            state["floating"] = "permission" if state["floating"] == "off" else "on"
+        elif action == "floatDisable":
+            state["floating"] = "off"
         elif action == "start":
             assert re.fullmatch("[a-f0-9]{32}",msg["token"])
             state["armed"][msg["token"]] = msg
@@ -51,7 +55,7 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
             assert action == "status"
         focus = state["focus"]
         state["focus"] = None
-        return {"status": 200, "access": state["access"], "focus": focus, "testUntil": state["testUntil"],
+        return {"status": 200, "floating": state["floating"], "access": state["access"], "focus": focus, "testUntil": state["testUntil"],
                 "armed": list(state["armed"]) if state["access"] == "ready" else []}
 
     page.expose_function("deviceCommand", native)
@@ -78,7 +82,13 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
     assert all(m["action"] == "status" for m in messages)
     tap("Allow notifications")
     tap("Allow alarms & reminders")
+    tap("Float over other apps")
+    expect(page.locator(".float-settings")).to_contain_text("select The Shire Table")
+    state["floating"] = "on"
+    page.evaluate("refreshTimers()")
+    expect(page.locator(".float-settings")).to_contain_text("Floating timer · On")
     tap("Test in 10 seconds")
+    expect(page.locator(".timer-settings")).to_contain_text("Switch apps now")
     page.get_by_role("button", name=re.compile("Cancel test")).tap()
     expect(page.locator(".timer-settings")).to_contain_text("Test in 10 seconds")
     tap("Close settings")
@@ -93,11 +103,26 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
     first, second = state["armed"]
     assert state["armed"][first]["step"] == 1 and state["armed"][second]["step"] == 1
     assert state["armed"][second]["label"] == "Check at 6 minutes"
+    # Android's × hides the display, then returning to the app refreshes its status.
+    deadlines = [t["until"] for t in state["armed"].values()]
+    state["floating"] = "hidden"
+    page.evaluate("refreshTimers()")
+    tap("Show floating timer")
+    expect(page.locator(".float-shortcut")).to_have_count(0)
+    assert state["floating"] == "on"
+    assert [t["until"] for t in state["armed"].values()] == deadlines
+    expect(page.locator(".cook-clock")).to_have_count(2)
     tap("Cancel")
     expect(page.locator(".cook-clock")).to_have_count(1)
     tap("Next step")
     tap("Save & close")
     assert list(state["armed"]) == [second]
+    tap("Settings")
+    page.locator(".timer-settings summary").tap()
+    tap("Turn off floating timer")
+    expect(page.locator(".float-settings")).to_contain_text("Float over other apps")
+    assert list(state["armed"]) == [second]
+    tap("Close settings")
     # Recreate the WebView after the app was closed. Simulate tapping Android's alert.
     state["focus"] = second
     state["armed"].clear()
@@ -145,4 +170,4 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
     expect(page.locator(".cook-footer")).to_contain_text("Keep this view open")
     assert not errors, errors
     browser.close()
-print("Timer permissions, test alert, simultaneous timers, cancel, warm and cold notification return, progress and offline fallback passed.")
+print("Timer permissions, floating display settings, hide and restore, test alert, simultaneous timers, cancel, warm and cold notification return, progress and offline fallback passed.")

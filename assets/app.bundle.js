@@ -19581,7 +19581,32 @@ function TimerAccess({ settings = false }) {
                     "s") :
                 React.createElement("button", { className: "shire-button selected", onClick: () => command('test') }, "Test in 10 seconds")),
             action && React.createElement("button", { className: ready ? 'quiet-button' : 'shire-button', onClick: () => command(info.access === 'error' ? 'status' : 'enable') }, action)),
-        settings && ready && React.createElement("small", null, seconds ? 'Lock your screen now to try the alert.' : 'Start a test, then lock your phone. Sound follows your Android settings.'));
+        settings && ready && React.createElement("small", null, info.floating === 'on' ?
+            seconds ? 'Switch apps now to see the floating timer.' : 'Start a test, then switch apps to try the floating timer.' :
+            seconds ? 'Lock your screen now to try the alert.' : 'Start a test, then lock your phone. Sound follows your Android settings.'));
+}
+function FloatingTimerControl({ settings = false }) {
+    const { info, command } = useContext(KitchenContext);
+    const status = info?.floating;
+    if (!status || (!settings && status === 'on'))
+        return null;
+    const label = { off: 'Float over other apps', hidden: 'Show floating timer', permission: 'Allow display over apps',
+        error: 'Retry floating timer' }[status];
+    const note = { off: 'See the countdown when you switch apps. Android will ask for permission to appear on top.',
+        permission: 'In Android settings, select The Shire Table and allow it to appear on top.',
+        on: 'Drag to move. Tap the time to switch timers. Tap × to hide it without stopping the countdown.',
+        hidden: 'Hidden for now. Your timers are still running. The display returns when you start a new timer.',
+        error: 'Couldn’t open the floating timer. Check “Appear on top” for The Shire Table in Android settings.' }[status];
+    if (!settings)
+        return React.createElement("button", { type: "button", className: "quiet-button float-shortcut", onClick: () => command('floatEnable') }, label);
+    return React.createElement("div", { className: "timer-access float-settings" },
+        React.createElement("b", null,
+            "Floating timer",
+            status === 'on' ? ' · On' : ''),
+        React.createElement("small", null, note),
+        React.createElement("div", { className: "button-row" },
+            label && React.createElement("button", { type: "button", className: "shire-button", onClick: () => command('floatEnable') }, label),
+            status !== 'off' && React.createElement("button", { type: "button", className: "quiet-button", onClick: () => command('floatDisable') }, "Turn off floating timer")));
 }
 function TimerSettings() {
     const { info } = useContext(KitchenContext);
@@ -19590,7 +19615,8 @@ function TimerSettings() {
             "Cooking timers ",
             React.createElement("span", null, !info ? 'Checking…' : info.access === 'ready' ?
                 info.silent ? 'Background alerts · silent' : 'Background alerts on' : 'Set up background alerts')),
-        React.createElement(TimerAccess, { settings: true }));
+        React.createElement(TimerAccess, { settings: true }),
+        React.createElement(FloatingTimerControl, { settings: true }));
 }
 function CookingView({ meal, state, save, quit, finish, volatile }) {
     const { native, info, command, arm } = useContext(KitchenContext);
@@ -19687,8 +19713,10 @@ function CookingView({ meal, state, save, quit, finish, volatile }) {
                     lit ? 'Screen stays awake' : 'Screen follows your device settings',
                     " \u00B7 ",
                     pending.length ?
-                        scheduled ? info.silent ? 'Silent background alerts on.' : 'Background alerts on. You can close Cook.' :
+                        scheduled ? (info.silent ? 'Silent background alerts on.' : 'Background alerts on.') +
+                            (info.floating === 'on' ? ' Switch apps to see the timer.' : ' You can close Cook.') :
                             'Keep this view open for timer alerts.' : isReview ? 'Progress lasts until refresh.' : 'Progress saved on this device.'),
+                native && pending.length > 0 && React.createElement(FloatingTimerControl, null),
                 page === end && running && React.createElement("small", null, "Dismiss or cancel timers to finish."),
                 volatile && React.createElement("small", null, "Storage unavailable. Keep this tab open."))));
 }

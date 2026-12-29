@@ -9,7 +9,7 @@ bt="$sdk/build-tools/36.0.0"
 platform="$sdk/platforms/android-36/android.jar"
 keys="${SHIRE_SIGNING_DIR:-$HOME/Documents/ChatGPT/meal prep/.shire-signing}"
 out="$root/mobile/out"
-version="${VERSION_CODE:-7}"
+version="${VERSION_CODE:-8}"
 [[ "$version" =~ ^[1-9][0-9]{0,8}$ ]] || { echo "Set VERSION_CODE to a positive integer."; exit 2; }
 [[ -x "$bt/aapt2" && -f "$platform" ]] || { echo 'Set ANDROID_HOME to an SDK with platform 36 and build-tools 36.0.0.'; exit 2; }
 [[ "$keys" = /* && "$keys" != "$root"* ]] || { echo 'Keep the signing directory outside the repository.'; exit 2; }

@@ -241,6 +241,14 @@ public final class TableActivity extends Activity {
             result->{if(!"true".equals(result))moveTaskToBack(true);});
     }
     @Override public void onBackPressed(){back();}
+    @Override protected void onStart(){
+        super.onStart();
+        FloatingTimer.returned();
+    }
+    @Override protected void onStop(){
+        super.onStop();
+        if(!isChangingConfigurations())FloatingTimer.left(this);
+    }
     @Override protected void onResume(){
         super.onResume();
         page.onResume();

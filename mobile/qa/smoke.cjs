@@ -12,7 +12,7 @@ const assertLoaded=async (test,message)=>{
 const db=new DatabaseSync(':memory:');
 db.exec(fs.readFileSync('sync/schema.sql','utf8'));
 const DB={prepare(sql){return {bind(...args){return this.proxy(args)},proxy(args){const st=db.prepare(sql);return {run(){return st.run(...args)},all(){return {results:st.all(...args)}},first(){return st.get(...args)}}},all(){return this.proxy([]).all()},run(){return this.proxy([]).run()}}}};
-const installed=Number(process.env.VERSION_CODE||7);
+const installed=Number(process.env.VERSION_CODE||8);
 const release={versionCode:installed,versionName:'1.0.'+installed,bytes:4000000,sha256:'a'.repeat(64),packageName:'com.jacobkl.shiretable.home'};
 const env={JAKE_CODE:'fake-jake',LAINE_CODE:'fake-laine',DB,HOUSEHOLD_REVIEW_CODE:'fake-review',
  MENUS:{fetch:async req=>new URL(req.url).pathname==='/android-release.json'?Response.json(release):
@@ -34,7 +34,7 @@ const open=async (worker,who)=>{
  const port={postMessage:async payload=>{
    const msg=JSON.parse(payload);
    const reply=values=>port.onmessage({data:JSON.stringify({id:msg.id,status:200,...values})});
-   if(msg.kind==='cookTimer')return reply({access:'ready',armed:[],testUntil:0});
+   if(msg.kind==='cookTimer')return reply({access:'ready',armed:[],testUntil:0,floating:'off'});
    if(msg.kind==='appInfo')return reply({versionCode:installed,versionName:'1.0.'+installed,network:device.network,cached:device.cached});
    if(msg.kind==='appDownload'){
      assert.equal(msg.auth,'Bearer fake-'+who.toLowerCase());
