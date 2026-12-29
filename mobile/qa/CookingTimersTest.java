@@ -112,6 +112,53 @@ public class CookingTimersTest {
         v.dispatchTouchEvent(event);
         event.recycle();
     }
+    private Intent tapCountdown(FloatingTimer pill){
+        View handle=pill.getChildAt(0);
+        touch(handle,MotionEvent.ACTION_DOWN,48,23);
+        touch(handle,MotionEvent.ACTION_MOVE,49,24);
+        touch(handle,MotionEvent.ACTION_UP,49,24);
+        Intent opened=shadowOf(a).getNextStartedActivity();
+        assertNotNull("Tap must reopen the app",opened);
+        assertEquals(TableActivity.class.getName(),opened.getComponent().getClassName());
+        int flags=Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_ACTIVITY_CLEAR_TOP;
+        assertEquals(flags,opened.getFlags()&flags);
+        assertNull("A tap must open only one activity",shadowOf(a).getNextStartedActivity());
+        return opened;
+    }
+    @Test public void tapOpensSelectedStepWithoutChangingAlarms() throws Exception{
+        ShadowSettings.setCanDrawOverlays(true);
+        send("floatEnable","",0);
+        send("start",one,120);
+        FloatingTimer.left(a);
+        assertEquals(View.GONE,bubble().getChildAt(2).getVisibility());
+        Intent first=tapCountdown(bubble());
+        assertEquals(one,CookingTimers.opened(first));
+        assertEquals(shadowOf(alarms.peekNextScheduledAlarm().getAlarmClockInfo()
+            .getShowIntent()).getSavedIntent().getData(),first.getData());
+        FloatingTimer.returned();
+        assertNull(bubble());
+        send("start",two,240);
+        java.util.Map<String,?> records=CookingTimers.timers(a).getAll();
+        FloatingTimer.left(a);
+        assertEquals(View.VISIBLE,bubble().getChildAt(2).getVisibility());
+        bubble().getChildAt(2).performClick();
+        assertEquals(two,CookingTimers.opened(tapCountdown(bubble())));
+        FloatingTimer.returned();
+        assertNull(bubble());
+        assertEquals(records,CookingTimers.timers(a).getAll());
+        assertEquals(2,alarms.getScheduledAlarms().size());
+        FloatingTimer.left(a);
+        assertNotNull("Opening is not dismissal",bubble());
+    }
+    @Test public void tapOnTestTimerOpensAppWithoutRequestingARecipe() throws Exception{
+        ShadowSettings.setCanDrawOverlays(true);
+        send("floatEnable","",0);
+        long deadline=send("test","",0).getLong("testUntil");
+        FloatingTimer.left(a);
+        assertNull(CookingTimers.opened(tapCountdown(bubble())));
+        FloatingTimer.returned();
+        assertEquals(deadline,send("status","",0).getLong("testUntil"));
+    }
     @Test public void overlayNeedsSeparateOptIn() throws Exception{
         ShadowSettings.setCanDrawOverlays(false);
         assertEquals("off",send("start",one,300).getString("floating"));
@@ -152,7 +199,7 @@ public class CookingTimersTest {
         assertEquals(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,params.type);
         assertTrue((params.flags&WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)!=0);
         View handle=pill.getChildAt(0);
-        assertTrue(handle.getContentDescription().toString().contains("1/2"));
+        assertTrue(pill.getChildAt(2).getContentDescription().toString().contains("Timer 1 of 2"));
         pill.tick(deadline-300000);
         assertTrue(handle.getContentDescription().toString().contains("05:00"));
         int originalX=params.x;
@@ -162,11 +209,14 @@ public class CookingTimersTest {
         int movedX=params.x,movedY=params.y;
         assertTrue(movedX>=0&&movedX<originalX);
         assertTrue(movedY>0);
-        assertTrue(handle.getContentDescription().toString().contains("1/2"));
-        handle.performClick();
-        assertTrue(handle.getContentDescription().toString().contains("2/2"));
+        assertTrue(pill.getChildAt(2).getContentDescription().toString().contains("Timer 1 of 2"));
+        assertNull("Dragging must not launch an activity",shadowOf(a).getNextStartedActivity());
         pill.getChildAt(2).performClick();
+        assertTrue(pill.getChildAt(2).getContentDescription().toString().contains("Timer 2 of 2"));
+        assertNull("Cycling must not launch an activity",shadowOf(a).getNextStartedActivity());
+        pill.getChildAt(4).performClick();
         assertNull(bubble());
+        assertNull("Closing must not launch an activity",shadowOf(a).getNextStartedActivity());
         FloatingTimer.returned();
         assertEquals("hidden",send("status","",0).getString("floating"));
         FloatingTimer.left(a);
@@ -194,7 +244,7 @@ public class CookingTimersTest {
         send("test","",0);
         FloatingTimer.left(a);
         assertTrue(bubble().getChildAt(0).getContentDescription().toString().contains("Test timer"));
-        bubble().getChildAt(2).performClick();
+        bubble().getChildAt(4).performClick();
         FloatingTimer.returned();
         assertTrue(send("status","",0).getLong("testUntil")>0);
         send("start",two,120);
@@ -219,7 +269,8 @@ public class CookingTimersTest {
         assertTrue(clock.getChildAt(0).getContentDescription().toString().contains("00:01"));
         clock.tick(first);
         assertNotNull(bubble());
-        assertFalse(clock.getChildAt(0).getContentDescription().toString().contains("/2"));
+        assertEquals(View.GONE,clock.getChildAt(2).getVisibility());
+        assertEquals(two,CookingTimers.opened(tapCountdown(clock)));
         clock.tick(first+300000);
         assertNull(bubble());
         assertEquals(2,alarms.getScheduledAlarms().size());
@@ -237,7 +288,7 @@ public class CookingTimersTest {
         assertNotNull(pill);
         int w=pill.getLayoutParams().width,h=pill.getLayoutParams().height;
         for(int index=0;index<2;index++){
-            if(index>0)pill.getChildAt(0).performClick();
+            if(index>0)pill.getChildAt(2).performClick();
             pill.measure(View.MeasureSpec.makeMeasureSpec(w,View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(h,View.MeasureSpec.EXACTLY));
             pill.layout(0,0,w,h);

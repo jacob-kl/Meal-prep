@@ -11,9 +11,9 @@ This household package is for Jake and Laine. Keep it private. The APK contains 
 
 The package targets Android 16 and supports Android 9 or later with an up-to-date Android System WebView. It opens local React assets through an app-only HTTPS origin. It makes no request to GitHub Pages. Android handles the camera, document picker, JSON export and HTTPS requests to the existing household Worker. Network requests require the household code. The app does not request camera or broad storage permissions. The system camera receives a temporary output URI. A camera file is cleared after the image loads, on cancellation, or when the activity restarts.
 
-## Test the upgrade to 1.0.8
+## Test the upgrade to 1.0.9
 
-On a connected 1.0.7 phone, note the water total. After publishing the signed release, open **Settings → App updates → Check for app updates**. Check for 1.0.8 and the download size. Choose **Use mobile data this time** on cellular or let the download start on unmetered Wi-Fi. Tap **Install update** and confirm in Android. Keep the existing installation and its data in place. Confirm **Installed 1.0.8** and the same water total if it is still the same local day. Try the other network type on the second phone.
+On a connected 1.0.8 phone, note the water total. After publishing the signed release, open **Settings → App updates → Check for app updates**. Check for 1.0.9 and the download size. Choose **Use mobile data this time** on cellular or let the download start on unmetered Wi-Fi. Tap **Install update** and confirm in Android. Keep the existing installation and its data in place. Confirm **Installed 1.0.9** and the same water total if it is still the same local day. Try the other network type on the second phone.
 
 ## Cooking timers
 
@@ -29,7 +29,8 @@ Timers stay on the device where you start them. They work offline. Android can d
 The floating timer is optional and starts off. On each phone, open **Settings → Cooking timers → Float over other apps**. If Android displays a list of apps, choose **The Shire Table**, allow **Appear on top** or **Display over other apps**, and return. You can also enable it while a recipe timer is counting down. The permission is separate from notifications and alarms. The app uses it only for this small timer window.
 
 - Start **Test in 10 seconds** and switch apps. Drag the time to move the display. Its position is saved on this device. Tap **×** and verify the alert still arrives at the original deadline.
-- With several timers running, the soonest one appears first. Tap the time to cycle through them. The display switches to the next active timer when one finishes and disappears after the last one.
+- Tap the countdown to return to its recipe step, even if you used **Save & close**. The countdown continues from its original deadline. Tapping the test timer opens the app without choosing a recipe.
+- With several timers running, the soonest one appears first. Tap the count (for example, **1/2 ›**) to cycle through them, then tap the countdown to open the selected step. The display switches to the next active timer when one finishes and disappears after the last one.
 - Returning to The Shire Table puts the display away until you switch apps again. After **×**, tap **Show floating timer** in Cook or Settings, then switch apps. Starting a new timer also restores the display. **Turn off floating timer** in Settings disables it for future timers. Only **Cancel** in Cook stops a recipe timer.
 - The display uses active deadlines on this phone. Android or another app may hide overlays on protected screens. If Android closes the process, the display may disappear. Return to the app and switch away again. Scheduled alerts are independent of this display.
 
@@ -47,8 +48,8 @@ Install the signed 1.0.5 build manually over the existing version on each phone.
 Build on Fedora with the original signing setup. The normal build stays local. For a private release use the versioned installer’s `--publish` step or the equivalent commands below. Use the correct APK and version code for that release. The publisher needs Python 3.11+, the Android SDK, Node and an authenticated Wrangler session with access to the existing Worker. It uses an installed Wrangler or fetches a pinned version via npx.
 
 ```sh
-python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 8
-python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 8 --publish
+python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 9
+python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 9 --publish
 ```
 
 The first command checks the production signer and performs a Wrangler dry run. The second also deploys. The publisher stages a temporary copy of the existing private `sync/wrangler.toml` and Worker with exactly four assets. It adds the protected assets block to the temporary config if absent. The existing Worker name, D1 binding and secrets must be in place. No signing key or phone code is uploaded. Only a matching household code and cook may read `/app/latest` and `/app/<sha256>`. Direct asset paths must return 404 and unauthenticated update requests must return 401. After deployment verify both phones can check and confirm the current version.
@@ -85,11 +86,11 @@ The command creates a menu pack and a small revision file under the ignored `syn
 
 The phone and website use the same application source under `src/`. The mobile boot code supplies the active week, offline photos, nutrition, grocery guide and a platform-specific transport. The existing browser and offline builds remain available. A future iOS client can reuse the planner and menu format with a separate native host.
 
-The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.8 has code 8. Increase the code for each subsequent release.
+The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.9 has code 9. Increase the code for each subsequent release.
 
 ```sh
 npm install --no-package-lock
-VERSION_CODE=8 npm run android
+VERSION_CODE=9 npm run android
 npm test
 npm run test:python
 npm install --prefix mobile/qa --no-package-lock --ignore-scripts

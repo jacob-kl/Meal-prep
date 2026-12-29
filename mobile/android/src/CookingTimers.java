@@ -67,10 +67,12 @@ public final class CookingTimers extends BroadcastReceiver {
         String token=data==null?null:data.getLastPathSegment();
         return token!=null&&token.matches("[a-f0-9]{32}")&&address(token).equals(data)?token:null;
     }
-    private static PendingIntent show(Context c,String token){
-        Intent i=new Intent(c,TableActivity.class).setData(address(token))
+    static Intent openIntent(Context c,String token){
+        return new Intent(c,TableActivity.class).setData(address(token))
             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        return PendingIntent.getActivity(c,0,i,FLAGS);
+    }
+    private static PendingIntent show(Context c,String token){
+        return PendingIntent.getActivity(c,0,openIntent(c,token),FLAGS);
     }
     private static PendingIntent alarm(Context c,String token,long until,int flags){
         Intent i=new Intent(c,CookingTimers.class).setAction(FIRE).setData(address(token))

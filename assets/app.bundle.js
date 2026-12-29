@@ -19594,7 +19594,7 @@ function FloatingTimerControl({ settings = false }) {
         error: 'Retry floating timer' }[status];
     const note = { off: 'See the countdown when you switch apps. Android will ask for permission to appear on top.',
         permission: 'In Android settings, select The Shire Table and allow it to appear on top.',
-        on: 'Drag to move. Tap the time to switch timers. Tap × to hide it without stopping the countdown.',
+        on: 'Tap the time to return to the app. Drag to move. Tap the timer count to switch timers or × to hide them. Timers keep running.',
         hidden: 'Hidden for now. Your timers are still running. The display returns when you start a new timer.',
         error: 'Couldn’t open the floating timer. Check “Appear on top” for The Shire Table in Android settings.' }[status];
     if (!settings)

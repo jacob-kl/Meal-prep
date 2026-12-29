@@ -30,7 +30,7 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
 
     def native(msg):
         if msg["kind"] == "appInfo":
-            return {"status": 200, "versionCode": 8, "versionName": "1.0.8", "network": "offline"}
+            return {"status": 200, "versionCode": 9, "versionName": "1.0.9", "network": "offline"}
         assert msg["kind"] == "cookTimer"
         assert "auth" not in msg
         messages.append(msg)
@@ -87,6 +87,7 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
     state["floating"] = "on"
     page.evaluate("refreshTimers()")
     expect(page.locator(".float-settings")).to_contain_text("Floating timer · On")
+    expect(page.locator(".float-settings")).to_contain_text("Tap the time to return to the app")
     tap("Test in 10 seconds")
     expect(page.locator(".timer-settings")).to_contain_text("Switch apps now")
     page.get_by_role("button", name=re.compile("Cancel test")).tap()
@@ -117,6 +118,16 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
     tap("Next step")
     tap("Save & close")
     assert list(state["armed"]) == [second]
+    # Tapping a still-running clock should return to its step even after Save & close.
+    state["focus"] = second
+    page.evaluate("refreshTimers()")
+    expect(page.locator(".cooking-room")).to_be_visible()
+    expect(page.locator(".cook-main h3")).to_contain_text("Step 1 of")
+    expect(page.locator(".cook-clock")).to_contain_text("Check at 6 minutes")
+    expect(page.locator('.cook-clock [role="timer"]')).to_be_visible()
+    assert state["armed"][second]["until"] == deadlines[1]
+    assert len([m for m in messages if m["action"] == "start"]) == 2
+    tap("Save & close")
     tap("Settings")
     page.locator(".timer-settings summary").tap()
     tap("Turn off floating timer")
@@ -170,4 +181,4 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
     expect(page.locator(".cook-footer")).to_contain_text("Keep this view open")
     assert not errors, errors
     browser.close()
-print("Timer permissions, floating display settings, hide and restore, test alert, simultaneous timers, cancel, warm and cold notification return, progress and offline fallback passed.")
+print("Timer permissions, floating timer return, hide and restore, test alert, simultaneous timers, cancel, warm and cold notification return, progress and offline fallback passed.")

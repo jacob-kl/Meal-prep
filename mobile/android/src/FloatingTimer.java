@@ -70,7 +70,7 @@ final class FloatingTimer extends LinearLayout implements Runnable {
                     long until=row.getLong("until");
                     if(until<=System.currentTimeMillis())continue;
                     String title="test".equals(entry.getKey())?"Test timer":"Step "+row.getInt("step");
-                    rows.add(new Row(until,title));
+                    rows.add(new Row(entry.getKey(),until,title));
                 }catch(JSONException ignored){/* Ignore incomplete records. */}
             }
             if(rows.isEmpty())return;
@@ -101,14 +101,15 @@ final class FloatingTimer extends LinearLayout implements Runnable {
 
     private static final class Row {
         final long until;
-        final String title;
-        Row(long until,String title){this.until=until;this.title=title;}
+        final String token,title;
+        Row(String token,long until,String title){this.token=token;this.until=until;this.title=title;}
     }
     private final List<Row> rows;
     private Row selected;
     private final WindowManager windows;
     private final WindowManager.LayoutParams params;
-    private final TextView label,clock;
+    private final TextView label,clock,next;
+    private final View nextDivider;
     private final LinearLayout handle;
     private int left,top,right,bottom;
     private int originX,originY;
@@ -126,12 +127,30 @@ final class FloatingTimer extends LinearLayout implements Runnable {
         t.setGravity(Gravity.CENTER);
         return t;
     }
+    private View divider(){
+        View line=new View(getContext());
+        line.setBackgroundColor(0x55e1c589);
+        addView(line,new LayoutParams(dp(1),dp(27)));
+        return line;
+    }
+    private int windowWidth(){return dp(rows.size()>1?217:168);}
+    private void openTimer(){
+        if(visible!=this)return;
+        Context c=getContext();
+        // Open the same step as the alarm notification. onStart removes this
+        // window once Android actually brings the activity to the foreground.
+        try{
+            c.startActivity(CookingTimers.openIntent(c,selected.token).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        }catch(ActivityNotFoundException|SecurityException blocked){
+            Toast.makeText(c,"Open The Shire Table to return to your timer.",Toast.LENGTH_SHORT).show();
+        }
+    }
     private FloatingTimer(Context c,List<Row> rows){
         super(c);
         this.rows=rows;
         selected=rows.get(0);
         windows=c.getSystemService(WindowManager.class);
-        params=new WindowManager.LayoutParams(dp(168),dp(58),TYPE_APPLICATION_OVERLAY,
+        params=new WindowManager.LayoutParams(windowWidth(),dp(58),TYPE_APPLICATION_OVERLAY,
             FLAG_NOT_FOCUSABLE|FLAG_NOT_TOUCH_MODAL,PixelFormat.TRANSLUCENT);
         params.setTitle("The Shire Table cooking timer");
         params.gravity=Gravity.LEFT|Gravity.TOP;
@@ -167,16 +186,18 @@ final class FloatingTimer extends LinearLayout implements Runnable {
         content.addView(clock,new LayoutParams(-1,-2));
         handle.addView(content,new LayoutParams(0,-1,1));
         handle.setOnTouchListener(this::drag);
-        handle.setOnClickListener(v->{
+        handle.setOnClickListener(v->openTimer());
+        addView(handle,new LayoutParams(0,-1,1));
+        divider();
+        next=text(14,0xffeed5a2);
+        next.setOnClickListener(v->{
             if(rows.size()>1){
                 selected=rows.get((rows.indexOf(selected)+1)%rows.size());
                 run();
             }
         });
-        addView(handle,new LayoutParams(0,-1,1));
-        View divider=new View(c);
-        divider.setBackgroundColor(0x55e1c589);
-        addView(divider,new LayoutParams(dp(1),dp(27)));
+        addView(next,new LayoutParams(dp(48),-1));
+        nextDivider=divider();
         TextView close=text(27,0xfffffcf3);
         close.setText("×");
         close.setPadding(0,0,dp(5),0);
@@ -192,16 +213,28 @@ final class FloatingTimer extends LinearLayout implements Runnable {
         rows.removeIf(row->row.until<=now);
         if(rows.isEmpty()||!Settings.canDrawOverlays(getContext())){detach();return;}
         if(!rows.contains(selected))selected=rows.get(0);
+        int visibility=rows.size()>1?VISIBLE:GONE;
+        next.setVisibility(visibility);
+        nextDivider.setVisibility(visibility);
+        if(params.width!=windowWidth()){
+            params.width=windowWidth();
+            place();
+            move();
+            if(visible!=this)return;
+        }
         String title=selected.title;
-        if(rows.size()>1)title+=" · "+(rows.indexOf(selected)+1)+"/"+rows.size();
+        if(rows.size()>1){
+            int index=rows.indexOf(selected)+1;
+            next.setText(index+"/"+rows.size()+" ›");
+            next.setContentDescription("Timer "+index+" of "+rows.size()+". Show next timer.");
+        }
         long seconds=(selected.until-now+999)/1000;
         String time=seconds<3600?String.format(Locale.US,"%02d:%02d",seconds/60,seconds%60):
             String.format(Locale.US,"%d:%02d:%02d",seconds/3600,seconds/60%60,seconds%60);
         label.setText(title);
         clock.setTextSize(TypedValue.COMPLEX_UNIT_DIP,seconds>=3600?17:22);
         clock.setText(time);
-        handle.setContentDescription(title+", "+time+" remaining. Drag to move."+
-            (rows.size()>1?" Tap for next timer.":""));
+        handle.setContentDescription(title+", "+time+" remaining. Tap to open The Shire Table. Drag to move.");
         long delay=selected.until-now-(seconds-1)*1000;
         postDelayed(this,Math.max(16,Math.min(delay,rows.get(0).until-now)));
     }
