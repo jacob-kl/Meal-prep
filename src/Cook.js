@@ -48,8 +48,8 @@ function timerToken(){
 }
 function timerSnapshot(meal){
   // Keep only the step information needed to return from an alert, never recipe photos.
-  const {name,yieldCount,steps,timing,serving}=meal;
-  return {name,yieldCount,steps,timing,serving,ingredients:meal.ingredients.map(({foodKey,item})=>({foodKey,item}))};
+  const {name,yieldCount,steps,timing,serving,methodName,parallel}=meal;
+  return {name,yieldCount,steps,timing,serving,methodName,parallel,ingredients:meal.ingredients.map(({foodKey,item})=>({foodKey,item}))};
 }
 function validCookSave(old,meal){
   return old?.version===cookVersion(meal)&&old.checked&&old.timers&&Number.isInteger(old.page)&&
@@ -59,11 +59,26 @@ function KitchenProvider({children}){
   const phone=globalThis.ShireMobile;
   const [active,setActive]=useState(null);
   const [info,setInfo]=useState(null);
+  const [,refreshMethods]=useState(0);
   const memory=useRef(new Map());
   const load=key=>memory.current.has(key)?memory.current.get(key):fbRead(key,null);
   function write(key,data){
     try{fbWrite(key,data);memory.current.delete(key);return true;}
     catch{memory.current.set(key,data);return false;}
+  }
+  function chooseMethod(meal,choice){
+    const key=meal.cookKey,old=load(key);
+    if(Object.keys(old?.timers||{}).length)return;
+    const next=mealWithMethod(meal,choice);
+    if(next.methodId===meal.methodId&&next.parallel===meal.parallel)return;
+    const persisted=write(meal.methodKey,choice);
+    if(active?.key===key||validCookSave(old,meal)){
+      const checked=active?.key===key?active.state.checked:old.checked;
+      const state={checked,timers:{},version:cookVersion(next),page:0};
+      const saved=write(key,state);
+      if(active?.key===key)setActive({key,meal:next,state,volatile:!saved||!persisted});
+    }
+    refreshMethods(n=>n+1);
   }
   function focus(token){
     if(!/^[a-f0-9]{32}$/.test(token))return;
@@ -105,6 +120,9 @@ function KitchenProvider({children}){
   }
   function open(key,meal){
     const old=load(key);
+    // Never replace a running session after a recipe swap or a guest-count change.
+    if(Object.keys(old?.timers||{}).length&&!validCookSave(old,meal)&&old.timerRecipe&&validCookSave(old,old.timerRecipe))
+      meal=old.timerRecipe;
     const state=validCookSave(old,meal)?{...old,timers:{...old.timers}}:
       {version:cookVersion(meal),checked:{},page:0,timers:{}};
     // Upgrade still-running foreground timers the first time an older session is resumed.
@@ -131,7 +149,7 @@ function KitchenProvider({children}){
     }
     setActive({...active,state,volatile:!write(key,state)});
   }
-  return <KitchenContext.Provider value={{load,open,info,command,arm,native:!!phone?.cookTimer}}>
+  return <KitchenContext.Provider value={{load,open,chooseMethod,info,command,arm,native:!!phone?.cookTimer}}>
     {children}
     {active&&<CookingView key={active.key} meal={active.meal} state={active.state} save={store}
       volatile={active.volatile} quit={()=>setActive(null)} finish={()=>{write(active.key,null);setActive(null);}}/>}
@@ -139,10 +157,10 @@ function KitchenProvider({children}){
 }
 
 function CookButton({meal,week}){
-  const key='jl_cook_'+week+'_'+meal.id;
+  const key=meal.cookKey||'jl_cook_'+week+'_'+meal.id;
   const {open,load}=useContext(KitchenContext);
   return <button type="button" className="cook-open" onClick={()=>open(key,meal)}>
-    {validCookSave(load(key),meal)?'Resume cooking':'Cook'}
+    {validCookSave(load(key),meal)||Object.keys(load(key)?.timers||{}).length?'Resume cooking':'Cook'}
   </button>;
 }
 function TimerAccess({settings=false}){
@@ -243,6 +261,8 @@ function CookingView({meal,state,save,quit,finish,volatile}){
       <div className="cook-top"><span className="shire-eyebrow">At the hearth · {meal.yieldCount} portions</span>
         <button className="quiet-button" onClick={quit}>Save & close</button></div>
       <h2>{meal.name}</h2>
+      {page===0&&meal.methods?<CookingMethodPicker meal={meal} inCook/>:
+        meal.methodName&&<span className="cook-device">{meal.methodName}{meal.parallel?' · Two zones':''}</span>}
       <div className="cook-progress">{Array.from({length:end+1},(_,i)=><span key={i} className={i<=page?'filled':''}/>)}</div>
       {Object.entries(timers).map(([id,t])=>{
         const seconds=Math.max(0,Math.ceil((t.until-now)/1000));
@@ -251,7 +271,7 @@ function CookingView({meal,state,save,quit,finish,volatile}){
           <button className="quiet-button" onClick={()=>timer(id,null)}>{seconds?'Cancel':'Dismiss'}</button></div>;
       })}
       {page===0?<><h3>Gather your ingredients</h3>
-        {meal.timing?.advancePrep&&<p className="table-outlook">{meal.timing.advancePrep}</p>}
+        {!meal.methods&&meal.timing?.advancePrep&&<p className="table-outlook">{meal.timing.advancePrep}</p>}
         {meal.ingredients.map((i,n)=><label className="cook-check" key={n}>
           <input type="checkbox" checked={!!checked[n]} onChange={()=>change({checked:{...checked,[n]:!checked[n]}})}/>
           <span>{i.item}</span></label>)}</>:page===end?<><h3>Time to serve</h3>

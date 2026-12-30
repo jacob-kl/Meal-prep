@@ -51,6 +51,7 @@ function scaleForTable(recipe, guests, singleContainer=false) {
     }
   } else if(guests && !steps.includes(serving.instructions) && !recipe.batchDays) steps.push(serving.instructions);
   return {...recipe,ingredients,steps,serving,guests,yieldCount:size,
+    ...(p.devices?{methodVariables:values}:{}),
     ...(recipe.batchDays ? {batchDays:size,originalBatch:recipe} : {})};
 }
 function servingCartItem(row,q) {

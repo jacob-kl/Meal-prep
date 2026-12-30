@@ -1,10 +1,14 @@
 # Jake & Laine — meal flavor feedback
 
-Updated December 4, 2026.
+Updated December 30, 2026.
 
 ## Menu planning rule
 
 Positive feedback is a flavor-profile update, not permission to repeat the same dish the following week. Plan variety and new desserts unless a repeat is specifically requested.
+
+## December 29 dinner — Parmesan almond cod
+
+Jake loved the Parmesan almond cod with lemon butter and green beans. He used an air fryer for both parts of the meal and timed them to finish together. He recalls about 15 minutes for the beans and 12 minutes for the fish at 400°F. He thought the cod could have used longer. Treat those times as estimates and check the thickest part of each fillet for 145°F. Keep the crisp topping and lemon butter in mind for future menus. No numerical rating was given.
 
 ## December 4 dinner and dessert — loved
 

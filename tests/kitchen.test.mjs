@@ -8,7 +8,7 @@ const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const guide=createRequire(import.meta.url)('../scripts/market-data.cjs')();
 const ctx={React:{createContext:()=>({})},createContext:()=>({}),TABLE_GUIDE:guide,localStorage:{getItem:()=>null}};
 vm.createContext(ctx);
-for(const f of ['Preferences','servings','mealChoices','Household','shoppingEstimate','ShoppingSync','Journey','Market','Swaps','Calendar','Cook','Taste','Budget']){
+for(const f of ['Preferences','servings','mealChoices','Household','shoppingEstimate','ShoppingSync','Journey','Market','Swaps','Calendar','CookingMethods','Cook','Taste','Budget']){
   vm.runInContext(ts.transpile(read('src/'+f+'.js'),{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2020},f+'.jsx'),ctx);
 }
 const raw=JSON.parse(read('weeks/2026-W53/week.json')),db=JSON.parse(read('data/nutrition.json'));
@@ -175,4 +175,68 @@ test('Provisions offers budget comparisons in the regular planner without a prev
   const summary=panel.children.find(n=>n.type==='summary');
   assert.match(JSON.stringify(summary),/Try a grocery budget/);
   assert.doesNotMatch(JSON.stringify(summary),/Preview/);
+});
+
+test('equipment choices preserve the original and all shopping, portion and nutrition data across swaps',()=>{
+  const supported=[...raw.dinners,raw.weekendMeals.find(m=>m.id==='2027-01-02-lunch')];
+  for(const source of supported){
+    for(const swap of [null,...ctx.swapChoices(source)]){
+      const recipe=swap?ctx.substituteMeal(source,swap,db):source;
+      for(const guests of [0,2,12]){
+        const meal=ctx.scaleForTable(recipe,guests),snapshot=JSON.stringify(meal);
+        const methods=ctx.recipeMethods(meal);
+        assert.equal(methods[0]?.steps,meal.steps,recipe.name);
+        assert.equal(methods[0].timing,meal.timing);
+        assert(methods.some(m=>m.id==='air'),recipe.name);
+        for(const {id,parallel} of methods.slice(1)){
+          for(const zones of parallel?[true,false]:[false]){
+            const choice=ctx.mealWithMethod({...meal,methods},{id,parallel:zones});
+            assert.notDeepEqual(choice.steps,meal.steps);
+            assert(choice.timing.totalMinutes>=choice.timing.workingMinutes);
+            assert.equal(choice.timing.advancePrep,meal.timing.advancePrep);
+            assert.doesNotMatch(choice.steps.join(' '),/undefined|NaN|[{}]|\boven\b|\bbroil\b/i);
+            for(const key of ['ingredients','serving','jake','laine','foodQuantities','yieldCount'])assert.equal(choice[key],meal[key]);
+          }
+        }
+        assert.equal(JSON.stringify(meal),snapshot);
+      }
+    }
+  }
+  assert.equal(ctx.recipeMethods(ctx.scaleForTable({...tue,id:'unknown'},0)).length,0);
+  assert.equal(ctx.recipeMethods({unplanned:true}).length,0);
+  reconcile(base);
+});
+test('a moved cod recipe uses its new guest count and the right vegetable, fish and recheck timers',()=>{
+  const dinner=home(edit({},tue.id,'move',fri.id)).current.dinners[4];
+  const methods=ctx.recipeMethods(dinner),meal={...dinner,methods};
+  const single=ctx.mealWithMethod(meal,{id:'air'}),dual=ctx.mealWithMethod(meal,{id:'air',parallel:true});
+  assert.equal(dual.yieldCount,4);
+  near(dinner.ingredients.find(i=>i.foodKey==='cod').displayQuantity,1050);
+  assert.match(dual.steps[0],/1050 g thawed cod/);
+  assert.equal(dual.timing.totalMinutes,26);
+  assert.equal(single.timing.totalMinutes,39);
+  assert.equal(ctx.recipeTimers(dual.steps[2])[0].seconds,600);
+  for(const step of [dual.steps[3],single.steps[2]]){
+    assert.match(step,/400°F.*12–16 minutes.*145°F/);
+    assert.deepEqual(Array.from(ctx.recipeTimers(step),t=>t.seconds),[720,120]);
+  }
+  assert.equal(ctx.mealWithMethod(meal,{id:'unknown'}).steps,dinner.steps);
+  assert.equal(ctx.mealWithMethod(meal,{id:'pan',parallel:true}).parallel,false);
+  assert.equal(ctx.timerSnapshot(dual).parallel,true);
+  assert.equal(ctx.timerSnapshot(dual).methodName,'Air fryer');
+  const version=vm.runInContext('cookVersion',ctx);
+  assert.equal(version(ctx.timerSnapshot(dual)),version(dual));
+  assert.notEqual(version(single),version(dual));
+});
+test('downloaded recipes can opt into scaled methods while malformed and unmatched variants stay hidden',()=>{
+  const option={id:'air',label:'Air fryer',detail:'Cook the cod separately.',method:['Pat {cod} g cod dry.'],workingMinutes:12,totalMinutes:25};
+  const config={original:'Oven',options:[option,option,{...option,id:'grill',label:'Grill',method:['Use {missing} g.']}]};
+  const recipe={...tue,id:'future',guestPlan:{...tue.guestPlan,devices:{base:config}}};
+  const methods=ctx.recipeMethods(ctx.scaleForTable(recipe,0));
+  assert.equal(methods.length,2);
+  assert.equal(methods[1].steps[0],'Pat 450 g cod dry.');
+  assert.equal(ctx.recipeMethods(ctx.scaleForTable({...recipe,swap:{selected:'salmon'}},0)).length,0);
+  assert.equal(ctx.recipeMethods(ctx.scaleForTable(recipe,3))[1].steps[0],'Pat 1350 g cod dry.');
+  config.options=[{...option,workingMinutes:35},null];
+  assert.equal(ctx.recipeMethods(ctx.scaleForTable(recipe,0)).length,0);
 });

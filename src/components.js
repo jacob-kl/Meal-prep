@@ -404,7 +404,15 @@ function ServingSection({serving}) {
   );
 }
 
-function DinnerCard({dinner,week,readOnlyPlan=false}) {
+function DinnerCard(props) {
+  const source=props.dinner;
+  // Archived Recipe Book entries predate the active week's serving projection.
+  const archived=!props.week?.id&&source.guestPlan&&!source.yieldCount&&!source.unplanned;
+  const dinner=archived?scaleForTable(source,0):source;
+  const methods=dinner.guestPlan&&dinner.yieldCount?recipeMethods(dinner):[];
+  return methods.length>1?<MethodDinnerCard {...props} dinner={dinner} readOnlyPlan={archived||props.readOnlyPlan} methods={methods}/>:<DinnerView {...props}/>;
+}
+function DinnerView({dinner,week,readOnlyPlan=false}) {
   const dark = useDark();
   const T = getT(dark);
   const [showIng,setShowIng]=useState(false);
@@ -419,6 +427,7 @@ function DinnerCard({dinner,week,readOnlyPlan=false}) {
         <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:6}}><Favorite name={dinner.name}/>{dinner.name}</div>
       </MealHeading>
       {dinner.movedFrom&&<p className="muted">Moved from {dinner.movedFrom}</p>}
+      {dinner.methods&&<CookingMethodPicker meal={dinner}/>}
       <RecipeTiming recipe={dinner}/>
       {!readOnlyPlan&&dinner.guestPlan&&<ServingControl meal={dinner}/>}
       {!readOnlyPlan&&dinner.swap&&<SwapPanel meal={dinner}/>}
@@ -441,6 +450,7 @@ function DinnerCard({dinner,week,readOnlyPlan=false}) {
         {(hasGroupedSteps||Boolean(dinner.steps?.length))&&<button onClick={()=>setShowSteps(!showSteps)} aria-expanded={showSteps} style={{background:showSteps?T.accentSoft:T.tag,border:`1px solid ${T.tagBorder}`,borderRadius:20,padding:"4px 12px",fontSize:11,color:T.textMid}}>{showSteps?"▲":"▼"} Steps</button>}
       </div>
       {!readOnlyPlan&&dinner.guestPlan&&<TableTools meal={dinner} calendar/>}
+      {!week?.id&&dinner.methods&&<div className="table-actions"><CookButton meal={dinner} week={dinner.guestPlan.key.split('/')[0]}/></div>}
       {showIng&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>{dinner.yieldCount ? "Ingredients for "+dinner.yieldCount : dinner.serving ? "Ingredients for two" : "Ingredients"}</SectionLabel><IngList ingredients={dinner.ingredients} combined={Boolean(dinner.serving)}/></div>}
       {showSteps&&<div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.divider}`}}><SectionLabel>Method</SectionLabel>
         {hasGroupedSteps?<GroupedSteps sections={dinner.stepSections}/>:<Steps items={dinner.steps}/>}

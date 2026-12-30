@@ -80,6 +80,7 @@ Use one command as appropriate. The first collects favorites, requests and confi
 
 - **Change of plans** trades shared meals of the same kind within this week. Dates keep their visitors and dessert. Change dinner and dessert together by checking the dessert option when dining out, using leftovers or skipping. Moving into a canceled slot sends the cancellation to the other date. Restore a recipe to resume cooking it. Reset weekly schedule restores all calendar entries while preserving guest counts and ingredient substitutions.
 - In Jake’s lunch card, select the workday before marking an exception. The packed batch shrinks and the rest of his day stays intact. The final cancellation leaves a restore control. Partial days show listed nutrition and stay outside full-day averages. Confirm any extra purchased ingredients under Pantry as usual. No purchase is inferred from entering a leftovers note.
+- Choose the **cooking method** on a supported card or the ingredient screen in Cook. The original stays available. Changes update the steps, timers and time estimates and preserve ingredient checks. Each phone remembers its own choice for each recipe and ingredient swap. Dismiss or cancel active timers before changing methods. If you need more than one batch, allow extra time.
 - **Cook** uses the selected quantities and instructions. Check ingredients, advance through steps, start visual timers and split the finished dish by eye. For a time range, the timer prompts at the lower bound. On Android, set up **Settings → Cooking timers** and try the 10-second test. Once Cook confirms background alerts, **Save & close** leaves the timer running. Tap the notification to return to that step. Enable **Float over other apps** for a movable countdown while using another app. Tap the time to return to the recipe step. Tap the count to switch timers. Tap **×** to hide the display and **Show floating timer** to restore it. Neither action stops the timer. In a browser or when background alerts are unavailable, keep Cook open for the visual alert. Screen wake depends on browser and permission support. Save and close resumes the same recipe and yield on this device. Finish clears progress.
 - **What we made** saves a cook’s actual choice, optional notes, repeat vote, reheating experience and elapsed minutes independently of the numerical rating. Use Past Journeys to see notes and recover the selected recipe and servings. Free text never changes ingredients or nutrition. Calendar changes use one shared row per week. Each cook has a separate private record per recipe per week. Both travel through the existing household service. Update the Worker before releasing the app. No additional database migration beyond the household table is required.
 - **Recipe Book → Recipe suggestions** uses the keto menus from 2026-W44 onward. Stars, named ratings, repeat votes and common ingredients or methods inform the ranking. A recent menu appearance lowers the score for six weeks. The shared recommendations exclude explicit no votes and strong dislikes. Similarity is a suggestion only. A rating for a modified version should be interpreted with the saved notes. Future planners can read the calendar and cooking notes from the private household export.
@@ -93,3 +94,30 @@ The budget target and comparison are local to the open panel. Applying an option
 ## Isolated review
 
 After building, run `node scripts/preview.cjs /tmp/Shire-Kitchen-Preview.html` with a fresh output path. The preview embeds the menus, selected rating fields and application. It omits photos, personal connection settings and the raw receipt archive. Refresh clears edits.
+
+## Cooking methods for future menus
+
+Use the recipe’s existing `guestPlan.method` and `timing` for its default method. For a new shared recipe with a practical alternative, add an optional `guestPlan.devices` object. Its `base` entry describes the original ingredients. A substitution can have its own entry keyed by the exact swap ID. Missing entries leave the corresponding recipe as written. Each entry has an `original` label and an `options` array. This example shows the format for green beans.
+
+```json
+{
+  "base": {
+    "original": "Oven",
+    "options": [
+      {
+        "id": "air",
+        "label": "Air fryer",
+        "detail": "Use a single layer and cook in batches if needed.",
+        "workingMinutes": 5,
+        "totalMinutes": 15,
+        "method": [
+          "Trim and dry {beans} g green beans. Toss with the olive oil.",
+          "Air fry at 380°F for 7–9 minutes, shaking halfway. Check for tender beans with browned edges."
+        ]
+      }
+    ]
+  }
+}
+```
+
+Use unique lowercase IDs. Supply complete numbered steps as separate strings, using the same quantity placeholders as the main method. Include all components and specify which ones need another appliance. An option with ID `air` may also have a `parallel` object containing its own detail, workingMinutes, totalMinutes and method for two zones. Write single-basket steps in the parent option. Continue to use the same advance prep, ingredients and serving split. For existing matching recipes the app also supports the reviewed templates in src/CookingMethods.js. Test every method with the actual ingredients, swaps, durations, doneness cues and guest counts. Never estimate a new method by multiplying the oven time by a constant.

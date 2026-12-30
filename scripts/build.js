@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '..');
-const files = ['theme','recipePhotos','mealChoices','Preferences','servings','ServingControls','Household','ShoppingSync','Journey','Market','Swaps','Calendar','TableTools','Cook','Taste','Budget','Receipts','components','shoppingEstimate','tabs/ShoppingTab','tabs/NutritionTab','ShireWeek','WeekView','tabs/RecipesTab','tabs/PantryTab','tabs/HistoryTab','PhoneMenus','App'];
+const files = ['theme','recipePhotos','mealChoices','Preferences','servings','ServingControls','Household','ShoppingSync','Journey','Market','Swaps','Calendar','TableTools','CookingMethods','Cook','Taste','Budget','Receipts','components','shoppingEstimate','tabs/ShoppingTab','tabs/NutritionTab','ShireWeek','WeekView','tabs/RecipesTab','tabs/PantryTab','tabs/HistoryTab','PhoneMenus','App'];
 // Keep the footer artwork with the app, including in standalone previews.
 const footerArt = 'data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/shire-walk.webp'),'base64');
 const source = 'const TABLE_GUIDE=globalThis.MEAL_PLAN_DATA?.guide||'+JSON.stringify(require('./market-data.cjs')())+';\n'+

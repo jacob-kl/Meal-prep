@@ -411,3 +411,20 @@ dialog.table-settings {
 .float-settings b {display:block;font-size:15px;color:var(--forest);margin-bottom:6px}
 .float-settings .button-row {margin-bottom:0}
 .float-settings .quiet-button,.cook-footer .float-shortcut {min-height:44px;font-size:13px;padding-left:0}
+
+/* Keep the cooking method beside its times, and out of unsupported recipes. */
+.method-picker {margin:12px 0 8px;color:var(--ink)}
+.method-switch,.method-baskets {display:flex;align-items:stretch;gap:4px;flex-wrap:wrap}
+.method-switch {border:1px solid var(--line);background:var(--soft);padding:4px;border-radius:17px}
+.method-switch button,.method-baskets button {border:1px solid transparent;border-radius:13px;min-height:44px;padding:6px 10px;color:var(--forest);font-weight:500;line-height:1.25;cursor:pointer}
+.method-switch button {flex:1 1 auto;background:transparent;font-size:14px}
+.method-switch button[aria-pressed=true] {background:var(--forest);color:var(--paper)}
+.method-baskets {align-items:center;font-size:13px;margin-top:5px}
+.method-baskets span {flex:1 1 auto;color:var(--muted)}
+.method-baskets button {font-size:13px;background:transparent}
+.method-baskets button[aria-pressed=true] {border-color:var(--gold);background:var(--soft);font-weight:600}
+.method-picker button:disabled {cursor:default;opacity:.72}
+.method-picker small {display:block;line-height:1.45;color:var(--muted);font-size:13px;margin-top:6px}
+.method-picker small:empty {display:none}
+.cook-main .method-picker,.cook-main .method-picker .recipe-timing {margin-bottom:0}
+.cook-device {font-size:14px;color:var(--forest);font-weight:600}

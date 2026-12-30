@@ -30,7 +30,7 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
 
     def native(msg):
         if msg["kind"] == "appInfo":
-            return {"status": 200, "versionCode": 9, "versionName": "1.0.9", "network": "offline"}
+            return {"status": 200, "versionCode": 10, "versionName": "1.0.10", "network": "offline"}
         assert msg["kind"] == "cookTimer"
         assert "auth" not in msg
         messages.append(msg)
@@ -180,5 +180,62 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
     page.get_by_role("button",name=re.compile("Start timer")).first.tap()
     expect(page.locator(".cook-footer")).to_contain_text("Keep this view open")
     assert not errors, errors
+    # Switch Tuesday's cod to two zones. Start the timer from the matching step.
+    page.clock.fast_forward(86400000)
+    page.goto(ORIGIN + "index.html")
+    connect()
+    picker = page.locator(".method-picker").first
+    expect(picker.get_by_role("button", name="Oven")).to_have_attribute("aria-pressed", "true")
+    tap("Air fryer")
+    tap("Two zones")
+    tap("Cook")
+    room = page.locator(".cooking-room")
+    expect(room).to_contain_text("Total 26 min")
+    page.locator(".cook-check input").first.check()
+    tap("Start cooking")
+    for _ in range(3):
+        tap("Next step")
+    expect(room).to_contain_text("12–16 minutes")
+    expect(room).to_contain_text("145°F")
+    tap("Start timer · Check at 12 minutes")
+    expect(page.locator(".cook-footer")).to_contain_text("Background alerts on")
+    token, = state["armed"]
+    fish = state["armed"][token]
+    assert 715000 < fish["until"] - fish["testNow"] <= 720000
+    tap("Save & close")
+    expect(picker.get_by_role("button", name="Oven")).to_be_disabled()
+    state["focus"] = token
+    page.reload()
+    connect()
+    expect(room).to_contain_text("Air fryer · Two zones")
+    expect(room).to_contain_text("Step 4 of 5")
+    tap("Cancel")
+    tap("Start timer · 2 minutes")
+    expect(page.locator(".cook-footer")).to_contain_text("Background alerts on")
+    extra, = state["armed"].values()
+    assert 115000 < extra["until"] - extra["testNow"] <= 120000
+    tap("Cancel")
+    tap("Save & close")
+    tap("Oven")
+    tap("Resume cooking")
+    expect(page.locator(".cook-check input").first).to_be_checked()
+    room.get_by_role("button", name="Stovetop", exact=True).tap()
+    tap("Start cooking")
+    expect(room).to_contain_text("Toast over medium-low heat")
+    tap("Save & close")
+    page.reload()
+    connect()
+    expect(picker.get_by_role("button", name="Stovetop")).to_have_attribute("aria-pressed", "true")
+    tap("Recipe Book")
+    page.get_by_placeholder("Search recipes or ingredients…").fill("Parmesan almond cod")
+    expect(picker.get_by_role("button", name="Stovetop")).to_have_attribute("aria-pressed", "true")
+    tap("Air fryer")
+    tap("One basket")
+    tap("Resume cooking")
+    expect(room).to_contain_text("Total 39 min")
+    expect(page.locator(".cook-check input").first).to_be_checked()
+    tap("Start cooking")
+    expect(room).to_contain_text("10–15 minutes")
+    assert not errors, errors
     browser.close()
-print("Timer permissions, floating timer return, hide and restore, test alert, simultaneous timers, cancel, warm and cold notification return, progress and offline fallback passed.")
+print("Timer permissions, floating timer return, hide and restore, test alert, simultaneous timers, cancel, warm and cold notification return, progress, offline fallback, equipment changes, recheck and Recipe Book passed.")
