@@ -950,6 +950,18 @@
       "tags": [],
       "source": "App feedback",
       "updated_at": "2026-12-29T06:01:04.286Z"
+    },
+    {
+      "id": "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake",
+      "week": "2026-W53",
+      "meal_key": "dinner_Tue Dec 29 · Dinner_Parmesan almond cod with lemon butter & roasted beans",
+      "meal": "Parmesan almond cod with lemon butter & roasted beans",
+      "rater": "Jake",
+      "rating": 10,
+      "notes": "",
+      "tags": [],
+      "source": "App feedback",
+      "updated_at": "2026-12-30T22:02:19.609Z"
     }
   ],
   "receipts": [

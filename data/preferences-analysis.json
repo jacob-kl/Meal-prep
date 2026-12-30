@@ -2,11 +2,11 @@
   "schema_version": 1,
   "method": "recipe-joined culinary rules; household feature means weight unique meals equally; shrinkage lambda=5; descriptive only",
   "rating_summary": {
-    "n": 39,
-    "mean": 7.9,
+    "n": 40,
+    "mean": 7.95,
     "min": 2,
     "max": 10,
-    "sd": 2.15
+    "sd": 2.148
   },
   "by_week": {
     "2026-W47": {
@@ -45,20 +45,20 @@
       "sd": 3.209
     },
     "2026-W53": {
-      "n": 1,
-      "mean": 6,
+      "n": 2,
+      "mean": 8,
       "min": 6,
-      "max": 6,
-      "sd": null
+      "max": 10,
+      "sd": 2.828
     }
   },
   "by_rater": {
     "Jake": {
-      "n": 20,
-      "mean": 8.05,
+      "n": 21,
+      "mean": 8.14,
       "min": 2,
       "max": 10,
-      "sd": 2.038
+      "sd": 2.032
     },
     "Laine": {
       "n": 5,
@@ -92,18 +92,18 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.562,
+      "shrunk_mean": 8.6,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "category:dinner": {
-      "n": 18,
-      "mean": 7.22,
+      "n": 19,
+      "mean": 7.37,
       "min": 2,
       "max": 10,
-      "sd": 1.865,
-      "unique_meals": 18,
-      "rating_records": 20,
+      "sd": 1.921,
+      "unique_meals": 19,
+      "rating_records": 21,
       "raters": [
         "Jake",
         "Laine",
@@ -129,9 +129,10 @@
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake",
         "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 7.388,
+      "shrunk_mean": 7.508,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -157,7 +158,7 @@
         "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.403,
+      "shrunk_mean": 8.428,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -175,7 +176,7 @@
       "record_ids": [
         "history-001"
       ],
-      "shrunk_mean": 7.822,
+      "shrunk_mean": 7.867,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -193,7 +194,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
       ],
-      "shrunk_mean": 7.655,
+      "shrunk_mean": 7.7,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -220,7 +221,7 @@
         "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
         "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
       ],
-      "shrunk_mean": 7.661,
+      "shrunk_mean": 7.684,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -246,7 +247,7 @@
         "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine",
         "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake"
       ],
-      "shrunk_mean": 7.221,
+      "shrunk_mean": 7.246,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -271,7 +272,7 @@
         "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.193,
+      "shrunk_mean": 8.22,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -289,7 +290,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.155,
+      "shrunk_mean": 8.2,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -310,18 +311,18 @@
         "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.366,
+      "shrunk_mean": 8.4,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "flavor:citrus": {
-      "n": 5,
-      "mean": 6.4,
+      "n": 6,
+      "mean": 7,
       "min": 2,
       "max": 10,
-      "sd": 2.881,
-      "unique_meals": 5,
-      "rating_records": 5,
+      "sd": 2.966,
+      "unique_meals": 6,
+      "rating_records": 6,
       "raters": [
         "Jake"
       ],
@@ -330,9 +331,10 @@
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
         "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
-        "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
+        "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 7.193,
+      "shrunk_mean": 7.473,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -362,7 +364,7 @@
         "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 7.316,
+      "shrunk_mean": 7.336,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -386,7 +388,7 @@
         "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.448,
+      "shrunk_mean": 8.473,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -404,7 +406,7 @@
       "record_ids": [
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.155,
+      "shrunk_mean": 8.2,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -443,27 +445,28 @@
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
         "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
       ],
-      "shrunk_mean": 7.627,
+      "shrunk_mean": 7.639,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
     "flavor:nutty": {
-      "n": 2,
+      "n": 3,
       "mean": 10,
       "min": 10,
       "max": 10,
       "sd": 0.0,
-      "unique_meals": 2,
-      "rating_records": 2,
+      "unique_meals": 3,
+      "rating_records": 3,
       "raters": [
         "Jake",
         "unspecified"
       ],
       "record_ids": [
         "history-004",
-        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 8.562,
+      "shrunk_mean": 8.775,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -497,7 +500,7 @@
         "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 7.691,
+      "shrunk_mean": 7.706,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -525,7 +528,7 @@
         "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 7.786,
+      "shrunk_mean": 7.809,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -543,7 +546,7 @@
       "record_ids": [
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.155,
+      "shrunk_mean": 8.2,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -563,25 +566,26 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.562,
+      "shrunk_mean": 8.6,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "ingredient:almond": {
-      "n": 1,
+      "n": 2,
       "mean": 10,
       "min": 10,
       "max": 10,
-      "sd": null,
-      "unique_meals": 1,
-      "rating_records": 1,
+      "sd": 0.0,
+      "unique_meals": 2,
+      "rating_records": 2,
       "raters": [
         "Jake"
       ],
       "record_ids": [
-        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+        "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.6,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -599,7 +603,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake"
       ],
-      "shrunk_mean": 7.822,
+      "shrunk_mean": 7.867,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -620,7 +624,7 @@
         "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 7.847,
+      "shrunk_mean": 7.886,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -641,7 +645,7 @@
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
-      "shrunk_mean": 7.866,
+      "shrunk_mean": 7.9,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -670,18 +674,18 @@
         "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
-      "shrunk_mean": 8.459,
+      "shrunk_mean": 8.479,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
     "ingredient:butter": {
-      "n": 19,
-      "mean": 8.29,
+      "n": 20,
+      "mean": 8.38,
       "min": 6,
       "max": 10,
-      "sd": 1.284,
-      "unique_meals": 19,
-      "rating_records": 21,
+      "sd": 1.307,
+      "unique_meals": 20,
+      "rating_records": 22,
       "raters": [
         "Jake",
         "Laine",
@@ -708,9 +712,10 @@
         "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake",
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-        "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
+        "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 8.226,
+      "shrunk_mean": 8.308,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -734,7 +739,7 @@
         "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Laine",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.103,
+      "shrunk_mean": 8.134,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -758,7 +763,7 @@
         "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
-      "shrunk_mean": 7.943,
+      "shrunk_mean": 7.97,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -783,7 +788,7 @@
         "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
-      "shrunk_mean": 7.843,
+      "shrunk_mean": 7.87,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -803,7 +808,7 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.562,
+      "shrunk_mean": 8.6,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -821,7 +826,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -846,18 +851,18 @@
         "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.494,
+      "shrunk_mean": 8.518,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
     "ingredient:garlic": {
-      "n": 16,
-      "mean": 7.69,
+      "n": 17,
+      "mean": 7.82,
       "min": 2,
       "max": 10,
-      "sd": 2.089,
-      "unique_meals": 16,
-      "rating_records": 16,
+      "sd": 2.099,
+      "unique_meals": 17,
+      "rating_records": 17,
       "raters": [
         "Jake",
         "Laine",
@@ -879,20 +884,21 @@
         "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
-        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 7.759,
+      "shrunk_mean": 7.873,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
     "ingredient:green_beans": {
-      "n": 4,
-      "mean": 9.25,
+      "n": 5,
+      "mean": 9.4,
       "min": 9,
       "max": 10,
-      "sd": 0.5,
-      "unique_meals": 4,
-      "rating_records": 4,
+      "sd": 0.548,
+      "unique_meals": 5,
+      "rating_records": 5,
       "raters": [
         "Jake",
         "unspecified"
@@ -901,11 +907,12 @@
         "history-021",
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-        "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
+        "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 8.548,
+      "shrunk_mean": 8.72,
       "missing_feature_status": "not extracted or absent; absence not inferred",
-      "evidence": "limited"
+      "evidence": "descriptive"
     },
     "ingredient:heavy_cream": {
       "n": 15,
@@ -938,7 +945,7 @@
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
         "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
       ],
-      "shrunk_mean": 8.522,
+      "shrunk_mean": 8.535,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -960,18 +967,18 @@
         "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Jake",
         "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Laine"
       ],
-      "shrunk_mean": 7.704,
+      "shrunk_mean": 7.743,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "ingredient:parmesan": {
-      "n": 6,
-      "mean": 7.83,
+      "n": 7,
+      "mean": 8.14,
       "min": 6,
       "max": 10,
-      "sd": 1.722,
-      "unique_meals": 6,
-      "rating_records": 6,
+      "sd": 1.773,
+      "unique_meals": 7,
+      "rating_records": 7,
       "raters": [
         "Jake",
         "Laine",
@@ -983,9 +990,10 @@
         "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
         "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 7.903,
+      "shrunk_mean": 8.1,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1003,7 +1011,7 @@
       "record_ids": [
         "history-004"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1024,7 +1032,7 @@
         "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
         "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake"
       ],
-      "shrunk_mean": 7.116,
+      "shrunk_mean": 7.15,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1047,7 +1055,7 @@
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
         "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
       ],
-      "shrunk_mean": 8.085,
+      "shrunk_mean": 8.109,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1068,18 +1076,18 @@
         "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
       ],
-      "shrunk_mean": 8.491,
+      "shrunk_mean": 8.525,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
     "intended_texture:crispy": {
-      "n": 5,
-      "mean": 7.8,
+      "n": 6,
+      "mean": 8.17,
       "min": 6,
-      "max": 9,
-      "sd": 1.643,
-      "unique_meals": 5,
-      "rating_records": 6,
+      "max": 10,
+      "sd": 1.722,
+      "unique_meals": 6,
+      "rating_records": 7,
       "raters": [
         "Jake",
         "Laine"
@@ -1090,9 +1098,10 @@
         "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine",
         "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
-        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 7.893,
+      "shrunk_mean": 8.109,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1115,7 +1124,7 @@
         "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Laine",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.116,
+      "shrunk_mean": 8.15,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1144,7 +1153,7 @@
         "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
-      "shrunk_mean": 8.138,
+      "shrunk_mean": 8.157,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1162,7 +1171,7 @@
       "record_ids": [
         "history-013"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1180,7 +1189,7 @@
       "record_ids": [
         "history-014"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1198,7 +1207,7 @@
       "record_ids": [
         "history-014"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1216,7 +1225,7 @@
       "record_ids": [
         "history-009"
       ],
-      "shrunk_mean": 7.822,
+      "shrunk_mean": 7.867,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1234,7 +1243,7 @@
       "record_ids": [
         "history-012"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1252,7 +1261,7 @@
       "record_ids": [
         "history-014"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1270,7 +1279,7 @@
       "record_ids": [
         "history-009"
       ],
-      "shrunk_mean": 7.822,
+      "shrunk_mean": 7.867,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1288,7 +1297,7 @@
       "record_ids": [
         "history-011"
       ],
-      "shrunk_mean": 7.488,
+      "shrunk_mean": 7.534,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1306,7 +1315,7 @@
       "record_ids": [
         "history-008"
       ],
-      "shrunk_mean": 7.988,
+      "shrunk_mean": 8.034,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1324,7 +1333,7 @@
       "record_ids": [
         "history-005"
       ],
-      "shrunk_mean": 8.155,
+      "shrunk_mean": 8.2,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1342,7 +1351,7 @@
       "record_ids": [
         "history-012"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1360,7 +1369,7 @@
       "record_ids": [
         "history-007"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1378,7 +1387,7 @@
       "record_ids": [
         "history-010"
       ],
-      "shrunk_mean": 7.822,
+      "shrunk_mean": 7.867,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1396,7 +1405,7 @@
       "record_ids": [
         "history-012"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1414,7 +1423,7 @@
       "record_ids": [
         "history-013"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1432,7 +1441,7 @@
       "record_ids": [
         "history-005"
       ],
-      "shrunk_mean": 8.155,
+      "shrunk_mean": 8.2,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1452,7 +1461,7 @@
         "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
-      "shrunk_mean": 7.991,
+      "shrunk_mean": 8.025,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1479,7 +1488,7 @@
         "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
         "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
       ],
-      "shrunk_mean": 7.661,
+      "shrunk_mean": 7.684,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1508,27 +1517,28 @@
         "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 8.036,
+      "shrunk_mean": 8.059,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
     "protein:seafood": {
-      "n": 3,
-      "mean": 8.33,
+      "n": 4,
+      "mean": 8.75,
       "min": 7,
       "max": 10,
-      "sd": 1.528,
-      "unique_meals": 3,
-      "rating_records": 3,
+      "sd": 1.5,
+      "unique_meals": 4,
+      "rating_records": 4,
       "raters": [
         "Jake"
       ],
       "record_ids": [
         "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
         "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
-        "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
+        "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 8.116,
+      "shrunk_mean": 8.356,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1552,7 +1562,7 @@
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
         "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake"
       ],
-      "shrunk_mean": 7.093,
+      "shrunk_mean": 7.12,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1570,7 +1580,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1590,7 +1600,7 @@
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
-      "shrunk_mean": 8.366,
+      "shrunk_mean": 8.4,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1608,7 +1618,7 @@
       "record_ids": [
         "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
       ],
-      "shrunk_mean": 7.655,
+      "shrunk_mean": 7.7,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1626,7 +1636,7 @@
       "record_ids": [
         "history-004"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1645,7 +1655,7 @@
         "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
-      "shrunk_mean": 8.133,
+      "shrunk_mean": 8.172,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1666,7 +1676,7 @@
         "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
         "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine"
       ],
-      "shrunk_mean": 8.347,
+      "shrunk_mean": 8.386,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1687,7 +1697,7 @@
         "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
         "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine"
       ],
-      "shrunk_mean": 8.062,
+      "shrunk_mean": 8.1,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1707,7 +1717,7 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.562,
+      "shrunk_mean": 8.6,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1727,7 +1737,7 @@
         "history-001",
         "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake"
       ],
-      "shrunk_mean": 7.704,
+      "shrunk_mean": 7.743,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1755,7 +1765,7 @@
         "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
         "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine"
       ],
-      "shrunk_mean": 8.286,
+      "shrunk_mean": 8.309,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1776,7 +1786,7 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.491,
+      "shrunk_mean": 8.525,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1804,18 +1814,18 @@
         "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
-      "shrunk_mean": 8.281,
+      "shrunk_mean": 8.3,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
     "technique:roast": {
-      "n": 14,
-      "mean": 7.61,
+      "n": 15,
+      "mean": 7.77,
       "min": 2,
       "max": 10,
-      "sd": 2.002,
-      "unique_meals": 14,
-      "rating_records": 15,
+      "sd": 2.025,
+      "unique_meals": 15,
+      "rating_records": 16,
       "raters": [
         "Jake",
         "Laine",
@@ -1836,9 +1846,10 @@
         "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
-        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+        "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+        "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
       ],
-      "shrunk_mean": 7.707,
+      "shrunk_mean": 7.835,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1873,7 +1884,7 @@
         "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
         "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
       ],
-      "shrunk_mean": 7.628,
+      "shrunk_mean": 7.642,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1896,7 +1907,7 @@
         "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
         "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
       ],
-      "shrunk_mean": 8.093,
+      "shrunk_mean": 8.12,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "descriptive"
     },
@@ -1914,7 +1925,7 @@
       "record_ids": [
         "history-004"
       ],
-      "shrunk_mean": 8.322,
+      "shrunk_mean": 8.367,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     },
@@ -1934,13 +1945,13 @@
         "history-004",
         "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
       ],
-      "shrunk_mean": 8.562,
+      "shrunk_mean": 8.6,
       "missing_feature_status": "not extracted or absent; absence not inferred",
       "evidence": "limited"
     }
   },
   "note_sentiment_counts": {
-    "missing": 28,
+    "missing": 29,
     "mixed": 4,
     "positive": 11,
     "negative": 4,
@@ -4214,6 +4225,41 @@
       "analysis_eligible": true,
       "rating_eligible": true,
       "exclusion_reason": null
+    },
+    {
+      "id": "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake",
+      "meal": "Parmesan almond cod with lemon butter & roasted beans",
+      "week": "2026-W53",
+      "rater": "Jake",
+      "rating": 10,
+      "recipe_id": "2026-W53:2026-12-29-dinner",
+      "match_status": "matched_exact",
+      "meal_group": "2026-W53:2026-12-29-dinner",
+      "tags": [
+        "category:dinner",
+        "flavor:citrus",
+        "flavor:nutty",
+        "ingredient:almond",
+        "ingredient:butter",
+        "ingredient:garlic",
+        "ingredient:green_beans",
+        "ingredient:parmesan",
+        "intended_texture:crispy",
+        "protein:seafood",
+        "technique:roast"
+      ],
+      "sentiment": {
+        "label": "missing",
+        "score": null,
+        "evidence": [],
+        "aspects": {},
+        "observations": [],
+        "modifications": []
+      },
+      "raw_notes": "",
+      "analysis_eligible": true,
+      "rating_eligible": true,
+      "exclusion_reason": null
     }
   ],
   "budget_analysis": [
@@ -4311,25 +4357,25 @@
   "planning_rules_unchanged": true,
   "analysis_version": 2,
   "raw_rating_summary": {
-    "n": 45,
-    "mean": 7.96,
+    "n": 46,
+    "mean": 8,
     "min": 2,
     "max": 10
   },
   "household": {
     "rating_summary": {
-      "n": 39,
-      "mean": 7.9,
+      "n": 40,
+      "mean": 7.95,
       "min": 2,
       "max": 10,
-      "sd": 2.15
+      "sd": 2.148
     },
     "meal_summary": {
-      "n": 36,
-      "mean": 7.99,
+      "n": 37,
+      "mean": 8.04,
       "min": 2,
       "max": 10,
-      "sd": 1.799
+      "sd": 1.804
     },
     "feature_stats": {
       "category:dessert": {
@@ -4348,18 +4394,18 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.562,
+        "shrunk_mean": 8.6,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "category:dinner": {
-        "n": 18,
-        "mean": 7.22,
+        "n": 19,
+        "mean": 7.37,
         "min": 2,
         "max": 10,
-        "sd": 1.865,
-        "unique_meals": 18,
-        "rating_records": 20,
+        "sd": 1.921,
+        "unique_meals": 19,
+        "rating_records": 21,
         "raters": [
           "Jake",
           "Laine",
@@ -4385,9 +4431,10 @@
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake",
           "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
           "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-          "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+          "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 7.388,
+        "shrunk_mean": 7.508,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4413,7 +4460,7 @@
           "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.403,
+        "shrunk_mean": 8.428,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4431,7 +4478,7 @@
         "record_ids": [
           "history-001"
         ],
-        "shrunk_mean": 7.822,
+        "shrunk_mean": 7.867,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4449,7 +4496,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
         ],
-        "shrunk_mean": 7.655,
+        "shrunk_mean": 7.7,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4476,7 +4523,7 @@
           "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
           "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
         ],
-        "shrunk_mean": 7.661,
+        "shrunk_mean": 7.684,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4502,7 +4549,7 @@
           "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine",
           "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake"
         ],
-        "shrunk_mean": 7.221,
+        "shrunk_mean": 7.246,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4527,7 +4574,7 @@
           "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.193,
+        "shrunk_mean": 8.22,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4545,7 +4592,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.155,
+        "shrunk_mean": 8.2,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4566,18 +4613,18 @@
           "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.366,
+        "shrunk_mean": 8.4,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "flavor:citrus": {
-        "n": 5,
-        "mean": 6.4,
+        "n": 6,
+        "mean": 7,
         "min": 2,
         "max": 10,
-        "sd": 2.881,
-        "unique_meals": 5,
-        "rating_records": 5,
+        "sd": 2.966,
+        "unique_meals": 6,
+        "rating_records": 6,
         "raters": [
           "Jake"
         ],
@@ -4586,9 +4633,10 @@
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
           "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
-          "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
+          "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 7.193,
+        "shrunk_mean": 7.473,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4618,7 +4666,7 @@
           "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 7.316,
+        "shrunk_mean": 7.336,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4642,7 +4690,7 @@
           "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
           "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.448,
+        "shrunk_mean": 8.473,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4660,7 +4708,7 @@
         "record_ids": [
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.155,
+        "shrunk_mean": 8.2,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4699,27 +4747,28 @@
           "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
           "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
         ],
-        "shrunk_mean": 7.627,
+        "shrunk_mean": 7.639,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
       "flavor:nutty": {
-        "n": 2,
+        "n": 3,
         "mean": 10,
         "min": 10,
         "max": 10,
         "sd": 0.0,
-        "unique_meals": 2,
-        "rating_records": 2,
+        "unique_meals": 3,
+        "rating_records": 3,
         "raters": [
           "Jake",
           "unspecified"
         ],
         "record_ids": [
           "history-004",
-          "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+          "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 8.562,
+        "shrunk_mean": 8.775,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4753,7 +4802,7 @@
           "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 7.691,
+        "shrunk_mean": 7.706,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4781,7 +4830,7 @@
           "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 7.786,
+        "shrunk_mean": 7.809,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4799,7 +4848,7 @@
         "record_ids": [
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.155,
+        "shrunk_mean": 8.2,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4819,25 +4868,26 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.562,
+        "shrunk_mean": 8.6,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "ingredient:almond": {
-        "n": 1,
+        "n": 2,
         "mean": 10,
         "min": 10,
         "max": 10,
-        "sd": null,
-        "unique_meals": 1,
-        "rating_records": 1,
+        "sd": 0.0,
+        "unique_meals": 2,
+        "rating_records": 2,
         "raters": [
           "Jake"
         ],
         "record_ids": [
-          "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+          "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.6,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4855,7 +4905,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake"
         ],
-        "shrunk_mean": 7.822,
+        "shrunk_mean": 7.867,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4876,7 +4926,7 @@
           "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 7.847,
+        "shrunk_mean": 7.886,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4897,7 +4947,7 @@
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
         ],
-        "shrunk_mean": 7.866,
+        "shrunk_mean": 7.9,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -4926,18 +4976,18 @@
           "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
         ],
-        "shrunk_mean": 8.459,
+        "shrunk_mean": 8.479,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
       "ingredient:butter": {
-        "n": 19,
-        "mean": 8.29,
+        "n": 20,
+        "mean": 8.38,
         "min": 6,
         "max": 10,
-        "sd": 1.284,
-        "unique_meals": 19,
-        "rating_records": 21,
+        "sd": 1.307,
+        "unique_meals": 20,
+        "rating_records": 22,
         "raters": [
           "Jake",
           "Laine",
@@ -4964,9 +5014,10 @@
           "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake",
           "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-          "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
+          "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 8.226,
+        "shrunk_mean": 8.308,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -4990,7 +5041,7 @@
           "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Laine",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.103,
+        "shrunk_mean": 8.134,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5014,7 +5065,7 @@
           "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
         ],
-        "shrunk_mean": 7.943,
+        "shrunk_mean": 7.97,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -5039,7 +5090,7 @@
           "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
         ],
-        "shrunk_mean": 7.843,
+        "shrunk_mean": 7.87,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -5059,7 +5110,7 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.562,
+        "shrunk_mean": 8.6,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5077,7 +5128,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5102,18 +5153,18 @@
           "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.494,
+        "shrunk_mean": 8.518,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
       "ingredient:garlic": {
-        "n": 16,
-        "mean": 7.69,
+        "n": 17,
+        "mean": 7.82,
         "min": 2,
         "max": 10,
-        "sd": 2.089,
-        "unique_meals": 16,
-        "rating_records": 16,
+        "sd": 2.099,
+        "unique_meals": 17,
+        "rating_records": 17,
         "raters": [
           "Jake",
           "Laine",
@@ -5135,20 +5186,21 @@
           "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
           "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
-          "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+          "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 7.759,
+        "shrunk_mean": 7.873,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
       "ingredient:green_beans": {
-        "n": 4,
-        "mean": 9.25,
+        "n": 5,
+        "mean": 9.4,
         "min": 9,
         "max": 10,
-        "sd": 0.5,
-        "unique_meals": 4,
-        "rating_records": 4,
+        "sd": 0.548,
+        "unique_meals": 5,
+        "rating_records": 5,
         "raters": [
           "Jake",
           "unspecified"
@@ -5157,11 +5209,12 @@
           "history-021",
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
           "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-          "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
+          "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 8.548,
+        "shrunk_mean": 8.72,
         "missing_feature_status": "not extracted or absent; absence not inferred",
-        "evidence": "limited"
+        "evidence": "descriptive"
       },
       "ingredient:heavy_cream": {
         "n": 15,
@@ -5194,7 +5247,7 @@
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
           "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
         ],
-        "shrunk_mean": 8.522,
+        "shrunk_mean": 8.535,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -5216,18 +5269,18 @@
           "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Jake",
           "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Laine"
         ],
-        "shrunk_mean": 7.704,
+        "shrunk_mean": 7.743,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "ingredient:parmesan": {
-        "n": 6,
-        "mean": 7.83,
+        "n": 7,
+        "mean": 8.14,
         "min": 6,
         "max": 10,
-        "sd": 1.722,
-        "unique_meals": 6,
-        "rating_records": 6,
+        "sd": 1.773,
+        "unique_meals": 7,
+        "rating_records": 7,
         "raters": [
           "Jake",
           "Laine",
@@ -5239,9 +5292,10 @@
           "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
           "meal:2026-W50:dinner_Sunday%20%C2%B7%20Lunch_Roasted%20pepper%2C%20chicken%20%26%20Parmesan%20cream%20soup:Laine",
           "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-          "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+          "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 7.903,
+        "shrunk_mean": 8.1,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -5259,7 +5313,7 @@
         "record_ids": [
           "history-004"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5280,7 +5334,7 @@
           "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
           "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake"
         ],
-        "shrunk_mean": 7.116,
+        "shrunk_mean": 7.15,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5303,7 +5357,7 @@
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
           "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
         ],
-        "shrunk_mean": 8.085,
+        "shrunk_mean": 8.109,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -5324,18 +5378,18 @@
           "meal:2026-W50:dinner_Saturday%20%C2%B7%20Lunch_Creamy%20broccoli-cheddar%20%26%20ground%20turkey:Laine",
           "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
         ],
-        "shrunk_mean": 8.491,
+        "shrunk_mean": 8.525,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
       "intended_texture:crispy": {
-        "n": 5,
-        "mean": 7.8,
+        "n": 6,
+        "mean": 8.17,
         "min": 6,
-        "max": 9,
-        "sd": 1.643,
-        "unique_meals": 5,
-        "rating_records": 6,
+        "max": 10,
+        "sd": 1.722,
+        "unique_meals": 6,
+        "rating_records": 7,
         "raters": [
           "Jake",
           "Laine"
@@ -5346,9 +5400,10 @@
           "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Laine",
           "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
-          "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+          "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 7.893,
+        "shrunk_mean": 8.109,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -5371,7 +5426,7 @@
           "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Laine",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.116,
+        "shrunk_mean": 8.15,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5400,7 +5455,7 @@
           "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
         ],
-        "shrunk_mean": 8.138,
+        "shrunk_mean": 8.157,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -5418,7 +5473,7 @@
         "record_ids": [
           "history-013"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5436,7 +5491,7 @@
         "record_ids": [
           "history-014"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5454,7 +5509,7 @@
         "record_ids": [
           "history-014"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5472,7 +5527,7 @@
         "record_ids": [
           "history-009"
         ],
-        "shrunk_mean": 7.822,
+        "shrunk_mean": 7.867,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5490,7 +5545,7 @@
         "record_ids": [
           "history-012"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5508,7 +5563,7 @@
         "record_ids": [
           "history-014"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5526,7 +5581,7 @@
         "record_ids": [
           "history-009"
         ],
-        "shrunk_mean": 7.822,
+        "shrunk_mean": 7.867,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5544,7 +5599,7 @@
         "record_ids": [
           "history-011"
         ],
-        "shrunk_mean": 7.488,
+        "shrunk_mean": 7.534,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5562,7 +5617,7 @@
         "record_ids": [
           "history-008"
         ],
-        "shrunk_mean": 7.988,
+        "shrunk_mean": 8.034,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5580,7 +5635,7 @@
         "record_ids": [
           "history-005"
         ],
-        "shrunk_mean": 8.155,
+        "shrunk_mean": 8.2,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5598,7 +5653,7 @@
         "record_ids": [
           "history-012"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5616,7 +5671,7 @@
         "record_ids": [
           "history-007"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5634,7 +5689,7 @@
         "record_ids": [
           "history-010"
         ],
-        "shrunk_mean": 7.822,
+        "shrunk_mean": 7.867,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5652,7 +5707,7 @@
         "record_ids": [
           "history-012"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5670,7 +5725,7 @@
         "record_ids": [
           "history-013"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5688,7 +5743,7 @@
         "record_ids": [
           "history-005"
         ],
-        "shrunk_mean": 8.155,
+        "shrunk_mean": 8.2,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5708,7 +5763,7 @@
           "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
         ],
-        "shrunk_mean": 7.991,
+        "shrunk_mean": 8.025,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5735,7 +5790,7 @@
           "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
           "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
         ],
-        "shrunk_mean": 7.661,
+        "shrunk_mean": 7.684,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -5764,27 +5819,28 @@
           "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 8.036,
+        "shrunk_mean": 8.059,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
       "protein:seafood": {
-        "n": 3,
-        "mean": 8.33,
+        "n": 4,
+        "mean": 8.75,
         "min": 7,
         "max": 10,
-        "sd": 1.528,
-        "unique_meals": 3,
-        "rating_records": 3,
+        "sd": 1.5,
+        "unique_meals": 4,
+        "rating_records": 4,
         "raters": [
           "Jake"
         ],
         "record_ids": [
           "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
           "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
-          "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
+          "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 8.116,
+        "shrunk_mean": 8.356,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5808,7 +5864,7 @@
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
           "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake"
         ],
-        "shrunk_mean": 7.093,
+        "shrunk_mean": 7.12,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -5826,7 +5882,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5846,7 +5902,7 @@
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
         ],
-        "shrunk_mean": 8.366,
+        "shrunk_mean": 8.4,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5864,7 +5920,7 @@
         "record_ids": [
           "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
         ],
-        "shrunk_mean": 7.655,
+        "shrunk_mean": 7.7,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5882,7 +5938,7 @@
         "record_ids": [
           "history-004"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5901,7 +5957,7 @@
           "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
         ],
-        "shrunk_mean": 8.133,
+        "shrunk_mean": 8.172,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5922,7 +5978,7 @@
           "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
           "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine"
         ],
-        "shrunk_mean": 8.347,
+        "shrunk_mean": 8.386,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5943,7 +5999,7 @@
           "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
           "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine"
         ],
-        "shrunk_mean": 8.062,
+        "shrunk_mean": 8.1,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5963,7 +6019,7 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.562,
+        "shrunk_mean": 8.6,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -5983,7 +6039,7 @@
           "history-001",
           "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake"
         ],
-        "shrunk_mean": 7.704,
+        "shrunk_mean": 7.743,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -6011,7 +6067,7 @@
           "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
           "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Laine"
         ],
-        "shrunk_mean": 8.286,
+        "shrunk_mean": 8.309,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -6032,7 +6088,7 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.491,
+        "shrunk_mean": 8.525,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -6060,18 +6116,18 @@
           "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
         ],
-        "shrunk_mean": 8.281,
+        "shrunk_mean": 8.3,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
       "technique:roast": {
-        "n": 14,
-        "mean": 7.61,
+        "n": 15,
+        "mean": 7.77,
         "min": 2,
         "max": 10,
-        "sd": 2.002,
-        "unique_meals": 14,
-        "rating_records": 15,
+        "sd": 2.025,
+        "unique_meals": 15,
+        "rating_records": 16,
         "raters": [
           "Jake",
           "Laine",
@@ -6092,9 +6148,10 @@
           "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
           "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
-          "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+          "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+          "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
         ],
-        "shrunk_mean": 7.707,
+        "shrunk_mean": 7.835,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -6129,7 +6186,7 @@
           "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
           "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
         ],
-        "shrunk_mean": 7.628,
+        "shrunk_mean": 7.642,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -6152,7 +6209,7 @@
           "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
           "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
         ],
-        "shrunk_mean": 8.093,
+        "shrunk_mean": 8.12,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "descriptive"
       },
@@ -6170,7 +6227,7 @@
         "record_ids": [
           "history-004"
         ],
-        "shrunk_mean": 8.322,
+        "shrunk_mean": 8.367,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       },
@@ -6190,7 +6247,7 @@
           "history-004",
           "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
         ],
-        "shrunk_mean": 8.562,
+        "shrunk_mean": 8.6,
         "missing_feature_status": "not extracted or absent; absence not inferred",
         "evidence": "limited"
       }
@@ -6199,18 +6256,18 @@
   "individual": {
     "Jake": {
       "rating_summary": {
-        "n": 20,
-        "mean": 8.05,
+        "n": 21,
+        "mean": 8.14,
         "min": 2,
         "max": 10,
-        "sd": 2.038
+        "sd": 2.032
       },
       "meal_summary": {
-        "n": 20,
-        "mean": 8.05,
+        "n": 21,
+        "mean": 8.14,
         "min": 2,
         "max": 10,
-        "sd": 2.038
+        "sd": 2.032
       },
       "feature_stats": {
         "category:dessert": {
@@ -6227,18 +6284,18 @@
           "record_ids": [
             "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
         "category:dinner": {
-          "n": 15,
-          "mean": 7.6,
+          "n": 16,
+          "mean": 7.75,
           "min": 2,
           "max": 10,
-          "sd": 2.131,
-          "unique_meals": 15,
-          "rating_records": 15,
+          "sd": 2.145,
+          "unique_meals": 16,
+          "rating_records": 16,
           "raters": [
             "Jake"
           ],
@@ -6257,9 +6314,10 @@
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake",
             "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
             "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-            "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+            "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 7.713,
+          "shrunk_mean": 7.844,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -6279,7 +6337,7 @@
             "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.406,
+          "shrunk_mean": 8.464,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6297,7 +6355,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
           ],
-          "shrunk_mean": 7.708,
+          "shrunk_mean": 7.786,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6319,7 +6377,7 @@
             "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
             "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
           ],
-          "shrunk_mean": 7.725,
+          "shrunk_mean": 7.771,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -6339,7 +6397,7 @@
             "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
             "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake"
           ],
-          "shrunk_mean": 7.281,
+          "shrunk_mean": 7.339,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6360,7 +6418,7 @@
             "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.583,
+          "shrunk_mean": 8.635,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6378,7 +6436,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake"
           ],
-          "shrunk_mean": 8.208,
+          "shrunk_mean": 8.286,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6397,18 +6455,18 @@
             "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
             "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
           ],
-          "shrunk_mean": 8.179,
+          "shrunk_mean": 8.245,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
         "flavor:citrus": {
-          "n": 5,
-          "mean": 6.4,
+          "n": 6,
+          "mean": 7,
           "min": 2,
           "max": 10,
-          "sd": 2.881,
-          "unique_meals": 5,
-          "rating_records": 5,
+          "sd": 2.966,
+          "unique_meals": 6,
+          "rating_records": 6,
           "raters": [
             "Jake"
           ],
@@ -6417,9 +6475,10 @@
             "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
             "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
             "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
-            "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
+            "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 7.225,
+          "shrunk_mean": 7.519,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -6442,7 +6501,7 @@
             "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 7.75,
+          "shrunk_mean": 7.792,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -6463,7 +6522,7 @@
             "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
             "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
           ],
-          "shrunk_mean": 8.583,
+          "shrunk_mean": 8.635,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6481,7 +6540,7 @@
           "record_ids": [
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.208,
+          "shrunk_mean": 8.286,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6511,25 +6570,26 @@
             "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
             "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
           ],
-          "shrunk_mean": 7.847,
+          "shrunk_mean": 7.873,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
         "flavor:nutty": {
-          "n": 1,
+          "n": 2,
           "mean": 10,
           "min": 10,
           "max": 10,
-          "sd": null,
-          "unique_meals": 1,
-          "rating_records": 1,
+          "sd": 0.0,
+          "unique_meals": 2,
+          "rating_records": 2,
           "raters": [
             "Jake"
           ],
           "record_ids": [
-            "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+            "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.673,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6553,7 +6613,7 @@
             "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 7.854,
+          "shrunk_mean": 7.893,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -6575,7 +6635,7 @@
             "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.025,
+          "shrunk_mean": 8.071,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -6593,7 +6653,7 @@
           "record_ids": [
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.208,
+          "shrunk_mean": 8.286,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6611,25 +6671,26 @@
           "record_ids": [
             "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
         "ingredient:almond": {
-          "n": 1,
+          "n": 2,
           "mean": 10,
           "min": 10,
           "max": 10,
-          "sd": null,
-          "unique_meals": 1,
-          "rating_records": 1,
+          "sd": 0.0,
+          "unique_meals": 2,
+          "rating_records": 2,
           "raters": [
             "Jake"
           ],
           "record_ids": [
-            "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
+            "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.673,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6647,7 +6708,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake"
           ],
-          "shrunk_mean": 7.875,
+          "shrunk_mean": 7.952,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6666,7 +6727,7 @@
             "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.464,
+          "shrunk_mean": 8.531,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6685,7 +6746,7 @@
             "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
           ],
-          "shrunk_mean": 7.893,
+          "shrunk_mean": 7.959,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6707,18 +6768,18 @@
             "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
           ],
-          "shrunk_mean": 8.525,
+          "shrunk_mean": 8.571,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
         "ingredient:butter": {
-          "n": 15,
-          "mean": 8.53,
+          "n": 16,
+          "mean": 8.62,
           "min": 6,
           "max": 10,
-          "sd": 1.356,
-          "unique_meals": 15,
-          "rating_records": 15,
+          "sd": 1.36,
+          "unique_meals": 16,
+          "rating_records": 16,
           "raters": [
             "Jake"
           ],
@@ -6737,9 +6798,10 @@
             "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake",
             "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-            "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
+            "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 8.412,
+          "shrunk_mean": 8.51,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -6759,7 +6821,7 @@
             "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.531,
+          "shrunk_mean": 8.589,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6780,7 +6842,7 @@
             "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
           ],
-          "shrunk_mean": 7.917,
+          "shrunk_mean": 7.968,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6800,7 +6862,7 @@
             "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
           ],
-          "shrunk_mean": 8.031,
+          "shrunk_mean": 8.089,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6818,7 +6880,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6836,7 +6898,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6857,18 +6919,18 @@
             "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.583,
+          "shrunk_mean": 8.635,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
         "ingredient:garlic": {
-          "n": 13,
-          "mean": 7.38,
+          "n": 14,
+          "mean": 7.57,
           "min": 2,
           "max": 10,
-          "sd": 2.181,
-          "unique_meals": 13,
-          "rating_records": 13,
+          "sd": 2.209,
+          "unique_meals": 14,
+          "rating_records": 14,
           "raters": [
             "Jake"
           ],
@@ -6885,29 +6947,31 @@
             "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
             "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
-            "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+            "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 7.569,
+          "shrunk_mean": 7.722,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
         "ingredient:green_beans": {
-          "n": 3,
-          "mean": 9.33,
+          "n": 4,
+          "mean": 9.5,
           "min": 9,
           "max": 10,
           "sd": 0.577,
-          "unique_meals": 3,
-          "rating_records": 3,
+          "unique_meals": 4,
+          "rating_records": 4,
           "raters": [
             "Jake"
           ],
           "record_ids": [
             "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
             "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-            "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
+            "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 8.531,
+          "shrunk_mean": 8.746,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -6935,7 +6999,7 @@
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
             "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
           ],
-          "shrunk_mean": 8.453,
+          "shrunk_mean": 8.482,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -6953,18 +7017,18 @@
           "record_ids": [
             "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.208,
+          "shrunk_mean": 8.286,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
         "ingredient:parmesan": {
-          "n": 4,
-          "mean": 7.5,
+          "n": 5,
+          "mean": 8,
           "min": 6,
           "max": 10,
-          "sd": 1.732,
-          "unique_meals": 4,
-          "rating_records": 4,
+          "sd": 1.871,
+          "unique_meals": 5,
+          "rating_records": 5,
           "raters": [
             "Jake"
           ],
@@ -6972,11 +7036,12 @@
             "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
             "meal:2026-W50:dinner_Monday%20%C2%B7%20December%207_Lemon-Parmesan%20chicken%20%26%20roasted%20broccoli:Jake",
             "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
-            "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+            "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 7.806,
+          "shrunk_mean": 8.071,
           "missing_feature_status": "not extracted or absent; absence not inferred",
-          "evidence": "limited"
+          "evidence": "descriptive"
         },
         "ingredient:zucchini": {
           "n": 2,
@@ -6993,7 +7058,7 @@
             "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
             "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake"
           ],
-          "shrunk_mean": 7.179,
+          "shrunk_mean": 7.245,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7016,7 +7081,7 @@
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
             "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
           ],
-          "shrunk_mean": 8.114,
+          "shrunk_mean": 8.156,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -7035,18 +7100,18 @@
             "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake",
             "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
           ],
-          "shrunk_mean": 8.607,
+          "shrunk_mean": 8.673,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
         "intended_texture:crispy": {
-          "n": 5,
-          "mean": 8.6,
+          "n": 6,
+          "mean": 8.83,
           "min": 6,
           "max": 10,
-          "sd": 1.517,
-          "unique_meals": 5,
-          "rating_records": 5,
+          "sd": 1.472,
+          "unique_meals": 6,
+          "rating_records": 6,
           "raters": [
             "Jake"
           ],
@@ -7055,9 +7120,10 @@
             "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Jake",
             "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
-            "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+            "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 8.325,
+          "shrunk_mean": 8.519,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -7076,7 +7142,7 @@
             "meal:2026-W51:dinner_Tuesday%20%C2%B7%20December%2015_Ginger-sesame%20pork%20lettuce%20boats%20with%20warm%20cabbage:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.321,
+          "shrunk_mean": 8.388,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7099,7 +7165,7 @@
             "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
           ],
-          "shrunk_mean": 8.295,
+          "shrunk_mean": 8.338,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -7117,7 +7183,7 @@
           "record_ids": [
             "history-012"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7135,7 +7201,7 @@
           "record_ids": [
             "history-012"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7153,7 +7219,7 @@
           "record_ids": [
             "history-012"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7173,7 +7239,7 @@
             "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
           ],
-          "shrunk_mean": 8.031,
+          "shrunk_mean": 8.089,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7195,7 +7261,7 @@
             "meal:2026-W51:lunch_Jake_French%20onion%20chicken%20bowls%20with%20Swiss:Jake",
             "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
           ],
-          "shrunk_mean": 7.725,
+          "shrunk_mean": 7.771,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -7218,27 +7284,28 @@
             "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.841,
+          "shrunk_mean": 8.883,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
         "protein:seafood": {
-          "n": 3,
-          "mean": 8.33,
+          "n": 4,
+          "mean": 8.75,
           "min": 7,
           "max": 10,
-          "sd": 1.528,
-          "unique_meals": 3,
-          "rating_records": 3,
+          "sd": 1.5,
+          "unique_meals": 4,
+          "rating_records": 4,
           "raters": [
             "Jake"
           ],
           "record_ids": [
             "meal:2026-W50:dinner_Friday%20%C2%B7%20December%2011_Garlic-butter%20shrimp%2C%20Parmesan%20mash%20%26%20asparagus:Jake",
             "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
-            "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake"
+            "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 8.156,
+          "shrunk_mean": 8.413,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7257,7 +7324,7 @@
             "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake",
             "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake"
           ],
-          "shrunk_mean": 6.893,
+          "shrunk_mean": 6.959,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7275,7 +7342,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7295,7 +7362,7 @@
             "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
           ],
-          "shrunk_mean": 8.406,
+          "shrunk_mean": 8.464,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7313,7 +7380,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Tuesday%20%C2%B7%20December%208_Mild%20turkey%20fajita%20bowls%20%26%20citrus%20crema:Jake"
           ],
-          "shrunk_mean": 7.708,
+          "shrunk_mean": 7.786,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7332,7 +7399,7 @@
             "meal:2026-W50:dinner_Wednesday%20%C2%B7%20December%209_Ribeye%2C%20beef-cream%20pan%20sauce%20%26%20garlic%20green%20beans:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
           ],
-          "shrunk_mean": 8.179,
+          "shrunk_mean": 8.245,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7350,7 +7417,7 @@
           "record_ids": [
             "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7368,7 +7435,7 @@
           "record_ids": [
             "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7386,7 +7453,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7404,7 +7471,7 @@
           "record_ids": [
             "meal:2026-W51:dinner_Thursday%20%C2%B7%20December%2017_Parsley-garlic%20chuck%20tender%20with%20roasted%20radishes:Jake"
           ],
-          "shrunk_mean": 7.875,
+          "shrunk_mean": 7.952,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7425,7 +7492,7 @@
             "meal:2026-W51:dinner_Monday%20%C2%B7%20December%2014_Bacon%20%26%20onion%20skillet%20chicken%20with%20buttery%20kale:Jake",
             "meal:2026-W51:dinner_Saturday%20%C2%B7%20Lunch_Roasted%20cauliflower%20%26%20pork%20chowder:Jake"
           ],
-          "shrunk_mean": 8.583,
+          "shrunk_mean": 8.635,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7443,7 +7510,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7466,18 +7533,18 @@
             "meal:2026-W52:dinner_Monday%20%C2%B7%20December%2021_Smoked-paprika%20pork%20loin%2C%20crispy%20kale%20%26%20velvet%20cream:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
           ],
-          "shrunk_mean": 8.295,
+          "shrunk_mean": 8.338,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
         "technique:roast": {
-          "n": 11,
-          "mean": 7.55,
+          "n": 12,
+          "mean": 7.75,
           "min": 2,
           "max": 10,
-          "sd": 2.252,
-          "unique_meals": 11,
-          "rating_records": 11,
+          "sd": 2.261,
+          "unique_meals": 12,
+          "rating_records": 12,
           "raters": [
             "Jake"
           ],
@@ -7492,9 +7559,10 @@
             "meal:2026-W52:dinner_Tuesday%20%C2%B7%20December%2022_Oregano%20turkey%20kofta%2C%20roasted%20zucchini%20%26%20lemon-feta%20crema:Jake",
             "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake",
-            "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake"
+            "meal:2026-W53:dinner_Mon%20Dec%2028%20%C2%B7%20Dinner_Crispy%20chicken%20thighs%20with%20roasted%20peppers%20%26%20Parmesan%20cream:Jake",
+            "meal:2026-W53:dinner_Tue%20Dec%2029%20%C2%B7%20Dinner_Parmesan%20almond%20cod%20with%20lemon%20butter%20%26%20roasted%20beans:Jake"
           ],
-          "shrunk_mean": 7.703,
+          "shrunk_mean": 7.866,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -7524,7 +7592,7 @@
             "meal:2026-W52:dinner_Wednesday%20%C2%B7%20December%2023_Golden%20cod%20with%20lemon-caper%20cream%20%26%20roasted%20green%20beans:Jake",
             "meal:2026-W52:lunch_Jake_Hatch%20chile%20pork%20bowls%20with%20crispy%20bacon%20%26%20roasted%20cabbage:Jake"
           ],
-          "shrunk_mean": 8.014,
+          "shrunk_mean": 8.04,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "descriptive"
         },
@@ -7545,7 +7613,7 @@
             "meal:2026-W51:dinner_Wednesday%20%C2%B7%20December%2016_Dill-mustard%20salmon%20with%20golden%20zucchini:Jake",
             "meal:2026-W52:dinner_Thursday%20%C2%B7%20December%2024_Christmas%20Eve%20sirloin%2C%20parsley%20pan%20cream%20%26%20cheddar%20cauliflower%20mash:Jake"
           ],
-          "shrunk_mean": 8.028,
+          "shrunk_mean": 8.079,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         },
@@ -7563,7 +7631,7 @@
           "record_ids": [
             "meal:2026-W50:dinner_Friday%20%C2%B7%20Dessert_Chocolate-almond%20cheesecake%20pots:Jake"
           ],
-          "shrunk_mean": 8.375,
+          "shrunk_mean": 8.452,
           "missing_feature_status": "not extracted or absent; absence not inferred",
           "evidence": "limited"
         }
@@ -8278,9 +8346,9 @@
     ]
   },
   "data_quality": {
-    "raw_records": 49,
-    "eligible_ratings": 39,
-    "unique_rated_meals": 36,
+    "raw_records": 50,
+    "eligible_ratings": 40,
+    "unique_rated_meals": 37,
     "excluded_overlapping_rating_ids": [
       "history-015",
       "history-016",
@@ -8290,7 +8358,7 @@
       "history-020"
     ],
     "join_status_counts": {
-      "matched_exact": 36,
+      "matched_exact": 37,
       "unmatched": 12,
       "matched_alias": 1
     },
