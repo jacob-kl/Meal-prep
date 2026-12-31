@@ -111,3 +111,43 @@ test('A guardian controls child portions and access, teens have scoped preferenc
  await call('/family',token,undefined,401);
  await call('/family',t.token,undefined,401);
 });
+
+test('Only pending PINs explain a missing independent teen. Access is still checked on the server.',async()=>{
+ const {env,invoke}=fixture();
+ const send=async(path,key,body,status=200)=>{
+   const r=await invoke(path,key,body);assert.equal(r.status,status,path);return r.json();
+ };
+ const people=[{name:'Alex',role:'parent'},{name:'Jo',role:'parent'},{name:'Sam',role:'teen',age:16,login:true},
+   {name:'Lou',role:'child',age:7},{name:'Pat',role:'infant'}];
+ const cred={surname:'Spruce',key:'SP1234'};
+ const create=async(key,ms)=>send('/manage/homes',env.SHIRE_ADMIN,{...cred,key,members:ms});
+ const start=(key=cred.key)=>send('/access',null,{...cred,key});
+ const {home}=await create(cred.key,people);
+ const first=await start();
+ assert.equal(first.teenPinRequired,true);
+ assert.deepEqual(first.members.map(m=>m.id),['m1','m2']);
+ assert.equal(JSON.stringify(first).includes('Sam'),false);
+ await send('/profile',first.token,{member:'m3'},400);
+ const enroll=async(a,member)=>{
+   const account=await send('/profile',a.token,{member});
+   await send('/pin',account.token,{pin:'4321'});
+ };
+ await enroll(first,'m1');
+ const second=await start();assert.equal(second.teenPinRequired,true);
+ await enroll(second,'m2');
+ const ready=await start();
+ assert.ok(!ready.teenPinRequired);
+ assert.deepEqual(ready.members.map(m=>m.id),['m1','m2','m3']);
+ await send('/profile',ready.token,{member:'m3'});
+ await send('/manage/'+home+'/reset-pin/m1',env.SHIRE_ADMIN,{confirm:'m1'});
+ assert.equal((await start()).teenPinRequired,true);
+ await create('SP1235',[people[0],people[2]]);
+ const solo=await start('SP1235');
+ assert.ok(!solo.member&&solo.teenPinRequired);
+ assert.deepEqual(solo.members.map(m=>m.id),['m1']);
+ await create('SP1236',[people[0],{...people[2],login:false}]);
+ const managed=await start('SP1236');
+ assert.ok(!managed.teenPinRequired&&managed.member==='m1');
+ await create('SP1237',people.slice(0,2));
+ assert.ok(!(await start('SP1237')).teenPinRequired);
+});

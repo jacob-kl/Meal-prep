@@ -109,6 +109,37 @@ try:
         });""")
         phone.goto(PHONE+'index.html')
         capture(phone,'login')
+        # Check the notice before the first PIN, between PINs and after both are saved.
+        def sample_request(path, data, token=None):
+            result=service(dict(path=path,method='POST',body=json.dumps(data),
+                                auth='Bearer '+token if token else ''))
+            assert result['status']==200,path
+            return json.loads(result['body'])
+        creds={'surname':'Willow','key':'TW1234'}
+        sample_request('/manage/homes',{**creds,'members':[
+            {'name':'Sky','role':'parent'}, {'name':'Jo','role':'parent'},
+            {'name':'Kay','role':'teen','age':15,'login':True},
+            {'name':'Lou','role':'child','age':6}, {'name':'Rey','role':'infant'}]},'fake-admin'*6)
+        for count in range(3):
+            phone.locator('#surname').fill(creds['surname'])
+            phone.locator('#key').fill(creds['key'])
+            visit(phone,'Sign in')
+            phone.locator('#members').wait_for()
+            hint=phone.locator('.teen-pin-help')
+            if count<2:
+                expect(hint).to_contain_text('All parents must set up a PIN before teen sign-in is available.')
+                expect(hint).to_contain_text('Settings → Set my PIN')
+                expect(phone.locator('#members')).not_to_contain_text('Kay')
+                capture(phone,'parents-'+str(count))
+                pending=sample_request('/access',creds)
+                signed=sample_request('/profile',dict(member='m'+str(count+1)),pending['token'])
+                sample_request('/pin',dict(pin='3478'),signed['token'])
+            else:
+                expect(hint).to_have_count(0)
+                expect(phone.locator('#members')).to_contain_text('Kay')
+                capture(phone,'parents-2')
+            phone.locator('#another').click()
+            phone.locator('#login').wait_for()
         def login(key,pin=False):
             phone.locator('#surname').fill('rivera')
             phone.locator('#key').fill(key)

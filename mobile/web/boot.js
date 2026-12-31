@@ -421,6 +421,17 @@
     const heading=document.createElement('p');
     heading.textContent='Who’s cooking in the '+info.surname+' household?';
     by('members').appendChild(heading);
+    if(info.teenPinRequired===true){
+      const hint=document.createElement('aside');
+      hint.className='teen-pin-help';
+      hint.setAttribute('role','status');
+      const title=document.createElement('strong');
+      title.textContent='All parents must set up a PIN before teen sign-in is available.';
+      const steps=document.createElement('span');
+      steps.textContent='Each parent can sign in and go to Settings → Set my PIN.';
+      hint.append(title,steps);
+      by('members').appendChild(hint);
+    }
     const pass=document.createElement('input');
     pass.type='password';pass.inputMode='numeric';pass.autocomplete='off';pass.maxLength=8;
     pass.placeholder='Member PIN';pass.setAttribute('aria-label','Member PIN');

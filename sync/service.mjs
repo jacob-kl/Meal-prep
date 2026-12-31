@@ -267,8 +267,12 @@ export async function serviceRoute(req,env,path,reply,helpers){
     if(!row)return denied();
     const info=view(row);
     const all=await roster(env,info),allowed=all.filter(F.login);
-    info.members=allowed.length===1&&!allowed[0].pin?all:allowed;
-    const next=await issue(env,{...info,generation:row.generation},allowed.length===1&&!allowed[0].pin?allowed[0].id:'');
+    // A blocked teen stays off the picker. Pass only the reason, never a hidden profile.
+    const needsParentPin=all.some(m=>m.role==='teen'&&m.login&&m.locked);
+    const direct=!needsParentPin&&allowed.length===1&&!allowed[0].pin;
+    info.members=direct?all:allowed;
+    const next=await issue(env,{...info,generation:row.generation},direct?allowed[0].id:'');
+    if(next&&needsParentPin)next.teenPinRequired=true;
     return next?reply(next):denied();
   }
   const s=await session(req,env);
