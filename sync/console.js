@@ -1,4 +1,4 @@
-import {showProfileEditor} from '/profiles.js';
+import {showProfileEditor,macroText} from '/profiles.js';
 const $=id=>document.getElementById(id);
 let token='',homes=[],selected=null,review=null,preview=null,active=0;
 let urls=[];
@@ -88,6 +88,7 @@ async function refresh(){
     const p=review.profiles.find(p=>p.member===member.id);
     const box=add($('people'),'details','');
     add(box,'summary',member.name+' · '+p.diet+' · '+p.calories+' kcal'+(member.pin?' · PIN set':''));
+    add(box,'p',macroText(p));
     const editor=add(box,'div','');
     showProfileEditor(editor,p,async(values,version)=>{
       if(active)throw Error('Wait for the current action to finish.');
@@ -189,6 +190,7 @@ function show(){
   for(const p of review.profiles){
     const name=review.members.find(m=>m.id===p.member).name;
     add(dest,'strong',name+' · '+p.diet+' · '+p.calories+' kcal · '+(p.allergies?'Allergies · '+p.allergies:p.allergyStatus==='none'?'No known allergies':'Allergies not reviewed')).className='alert';
+    add(dest,'p',macroText(p));
     if(p.notes)add(dest,'p',p.notes);
     if(p.dislikes)add(dest,'p','Dislikes · '+p.dislikes);
   }

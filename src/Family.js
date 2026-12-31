@@ -187,21 +187,45 @@ function FamilyWeek({week,tab}){
     <div className="family-days">{week.dates.map(d=><button key={d} aria-pressed={d===date} aria-label={familyLabel(d)} onClick={()=>setDate(d)}>
       {familyLabel(d).slice(0,2)}<b>{Number(d.slice(-2))}</b></button>)}</div>
     {!dishes.length&&<p className="choice-card">No meals scheduled for {familyLabel(date)}.</p>}
-    {tab==='Meals'?cards(dishes):<div className="choice-card"><h3>{memberName(home.person)} · {familyLabel(date)}</h3>
-      {dishes.map(m=>{const v=m.portions[home.person];return <section key={m.id}><h4>{m.name}</h4>
-        <p>{v?.serving||m.serve}</p>{v&&<p>{[v.calories!=null?v.calories+' kcal':'',...['protein','carbs','fat','fiber'].filter(k=>v[k]!=null).map(k=>v[k]+' g '+k)].filter(Boolean).join(' · ')}</p>}</section>;})}
-      {dishes.length>0&&dishes.every(m=>m.portions[home.person]?.calories!=null)&&<b>Planned meals · {Math.round(dishes.reduce((n,m)=>n+m.portions[home.person].calories,0))} kcal</b>}
-    </div>}
+    {tab==='Meals'?cards(dishes):<FamilyNutrition dishes={dishes} date={date} home={home}/>}
   </>;
+}
+function FamilyNutrition({dishes,date,home}){
+  const net=home.targets?.carbBasis==='net';
+  const basis=net?'net':'total';
+  const format=n=>Number(n.toFixed(1));
+  const portions=dishes.map(m=>m.portions[home.person]);
+  const carbs=p=>portionCarbs(p,basis);
+  function lines(p){
+    if(!p)return '';
+    const amount=carbs(p);
+    return [p.calories!=null?p.calories+' kcal':'',p.protein!=null?p.protein+' g protein':'',
+      amount!=null?format(amount)+' g '+basis+' carbs':net&&p.carbs!=null?'Net carbs unavailable':'',
+      net&&p.carbs!=null?p.carbs+' g total carbs':'',p.fat!=null?p.fat+' g fat':'',
+      p.fiber!=null?p.fiber+' g fiber':''].filter(Boolean).join(' · ');
+  }
+  function sum(get,unit){
+    const values=portions.map(get);
+    return values.every(Number.isFinite)?format(values.reduce((a,b)=>a+b,0))+' '+unit:'';
+  }
+  const totals=[sum(p=>p?.calories,'kcal'),sum(p=>p?.protein,'g protein'),
+    sum(carbs,'g '+basis+' carbs'),sum(p=>p?.fat,'g fat'),sum(p=>p?.fiber,'g fiber')].filter(Boolean);
+  return <div className="choice-card"><h3>{memberName(home.person)} · {familyLabel(date)}</h3>
+    {dishes.map((m,i)=><section key={m.id}><h4>{m.name}</h4>
+      <p>{portions[i]?.serving||m.serve}</p><p>{lines(portions[i])}</p></section>)}
+    {!!dishes.length&&!!totals.length&&<p><b>Planned meals · {totals.join(' · ')}</b></p>}
+    {net&&portions.some(p=>carbs(p)==null)&&<small>Net carbs need both total carbs and fiber for each meal. The daily net total is unavailable.</small>}
+  </div>;
 }
 function FamilyApp(){
   const phone=globalThis.ShireMobile,account=phone.account;
   const [dark,setDark]=useState(()=>fbRead(DARK_KEY,window.matchMedia('(prefers-color-scheme: dark)').matches));
   const [tab,setTab]=useState('Meals');
   const fb=useContext(FeedbackContext),home=useHousehold(fb.config,tab==='Provisions');
+  const targets=useMemberTargets(fb.config);
   const menu=useFamilyMenu(fb.config),week=menu.week;
   useEffect(()=>{document.body.className=dark?'dark':'light';},[dark]);
-  return <DarkCtx.Provider value={dark}><HouseholdContext.Provider value={home}><KitchenProvider>
+  return <DarkCtx.Provider value={dark}><HouseholdContext.Provider value={{...home,targets}}><KitchenProvider>
     <main className="shire-app family-app">
       <div className="table-header"><div><div className="shire-eyebrow">The Shire Table · {memberName(home.person)}</div>
         <h1>{account.surname} <i>household</i></h1></div><div className="header-tools">
@@ -235,7 +259,6 @@ function MemberPreferences({config}){
       if(!r.ok)throw Error(r.status===409?'Profile changed elsewhere. Close and reopen to review.':'Reconnect and try again.');
       const saved=await r.json();
       if(!closed){
-        fbWrite('member-targets',saved);
         window.dispatchEvent(new CustomEvent('targets-changed',{detail:saved}));
       }
       return saved;
@@ -249,17 +272,48 @@ function MemberPreferences({config}){
   return <details className="choice-card" name="table-option" onToggle={e=>{if(e.target===e.currentTarget)setOpen(e.currentTarget.open);}}>
     <summary>Diet, macros &amp; food preferences</summary><div ref={el}/></details>;
 }
-function MemberTargets(){
-  const {config}=useContext(FeedbackContext);
-  const [data,set]=useState(()=>fbRead('member-targets',null));
+// Scope cached targets to the signed-in member. Original menus share a storage
+// area, so never use the global key from 1.0.11 to populate a member card.
+function useMemberTargets(config){
+  const account=globalThis.ShireMobile?.account;
+  const key=account?.original?'st.home.'+account.home+'.'+account.member+':targets-v2':'targets-v2';
+  const [data,set]=useState(()=>account?fbRead(key,null):null);
   useEffect(()=>{
-    const updated=e=>set(e.detail);
+    if(!account||!config?.code)return;
+    let closed=false;
+    function accept(profile){
+      if(closed||profile?.member!==account.member||!Array.isArray(profile.grams))return;
+      const {member,version,diet,calories,grams,carbBasis='total',fiber,allergies}=profile;
+      const next={member,version,diet,calories,grams,carbBasis,fiber,allergies};
+      set(old=>old?.version>version?old:next);
+      try{
+        if((fbRead(key,null)?.version??-1)<=version)fbWrite(key,next);
+      }catch{}
+    }
+    const updated=e=>accept(e.detail);
+    const refresh=async()=>{
+      if(document.hidden)return;
+      try{
+        const response=await fetch(config.url+'/preferences',{headers:{Authorization:'Bearer '+config.code},cache:'no-store'});
+        if(response.ok)accept(await response.json());
+      }catch{}
+    };
     window.addEventListener('targets-changed',updated);
-    fetch(config.url+'/preferences',{headers:{Authorization:'Bearer '+config.code}}).then(r=>r.ok?r.json():null).then(value=>{
-      if(value){set(value);fbWrite('member-targets',value);}
-    }).catch(()=>{});
-    return ()=>window.removeEventListener('targets-changed',updated);
-  },[config]);
-  return data?<aside className="choice-card"><div className="shire-eyebrow">Daily target · {data.diet}</div><p>{data.calories} kcal · {data.grams[0]} g protein · {data.grams[1]} g carbs · {data.grams[2]} g fat</p>
+    window.addEventListener('online',refresh);
+    document.addEventListener('visibilitychange',refresh);
+    refresh();
+    return ()=>{
+      closed=true;
+      window.removeEventListener('targets-changed',updated);
+      window.removeEventListener('online',refresh);
+      document.removeEventListener('visibilitychange',refresh);
+    };
+  },[config,account,key]);
+  return data;
+}
+function MemberTargets(){
+  const {targets:data}=useContext(HouseholdContext);
+  return data?<aside className="choice-card member-targets"><div className="shire-eyebrow">Daily target · {data.diet}</div>
+    <p>{data.calories} kcal · {macroText(data)}</p>
     {data.allergies&&<p><strong>Food allergies</strong> · {data.allergies}. Verify meals and labels before cooking.</p>}</aside>:null;
 }

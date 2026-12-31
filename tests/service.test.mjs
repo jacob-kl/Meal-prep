@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fixture} from './service-fixture.mjs';
-import {profileDefaults,cleanProfile,maintenance,grams} from '../sync/profiles.mjs';
+import {profileDefaults,cleanProfile,maintenance,grams,macroEnergy,macroText,portionCarbs} from '../sync/profiles.mjs';
 const admin='fake-admin'.repeat(6);
 const plan={id:'2026-W53',prep:[],groceries:[{id:'g1',name:'Apples',amount:'2'}],meals:[{
  id:'salad',name:'Apple salad',date:'2026-12-30',slot:'Lunch',servings:2,ingredients:['2 apples'],
@@ -117,4 +117,83 @@ test('the same member selection token cannot be exchanged twice',async()=>{
  const {token}=await start('ONCE22');
  const results=await Promise.all(['m1','m2'].map(member=>invoke('/profile',token,{member})));
  assert.deepEqual(results.map(r=>r.status).sort(),[200,401]);
+});
+
+test('only the linked original household restores its archived preferences, once',async()=>{
+ const {call,create,sign,db,invoke}=setup();
+ const original=await create('ORIG01',{original:true});
+ const customer=await create('DUP001',{members:['Jake','Laine']});
+ const j=await sign('ORIG01','Jake'),l=await sign('ORIG01','Laine');
+ const review='/manage/'+original.home+'/review';
+ const [a,b]=await Promise.all([call('/preferences',j),call(review,admin)]);
+ assert.equal(a.calories,2030);assert.equal(a.version,1);
+ assert.deepEqual(a.grams,[203,20,126]);assert.deepEqual(a.split,[40,4,56]);assert.equal(a.fiber,12);
+ assert.equal(a.carbBasis,'net');assert.equal(a.allergyStatus,'unknown');assert.match(a.notes,/shakes/);
+ const other=await call('/preferences',l);
+ assert.deepEqual(other,b.profiles[1]);
+ assert.deepEqual(other.grams,[103,20,97]);assert.equal(other.calories,1363);assert.equal(other.fiber,14);
+ assert.deepEqual(other.split,[30,6,64]);assert.match(other.likes,/Cauliflower/);
+ assert.equal(db.prepare('SELECT count(*) n FROM service_profiles').get().n,2);
+ const jane=await sign('DUP001');
+ const unrelated=await call('/preferences',jane);
+ assert.equal(unrelated.calories,2000);assert.equal(unrelated.carbBasis,'total');
+ assert(!('previousPlan' in unrelated));
+ const customerReview=await call('/manage/'+customer.home+'/review',admin);
+ assert(!JSON.stringify(customerReview).includes('Cauliflower mash'));
+ assert(!JSON.stringify(customerReview).includes('2030'));
+ assert(!(await (await invoke('/profiles.js')).text()).includes('Cauliflower mash'));
+ await call('/preferences',j,{values:{...a,grams:[188.5,25,102],carbBasis:'total',allergies:'Walnuts',allergyStatus:'listed'},version:1});
+ const reread=(await call(review,admin)).profiles[0];
+ assert.equal(reread.version,2);assert.equal(reread.allergies,'Walnuts');assert.equal(reread.carbBasis,'total');
+ assert.deepEqual(reread.grams,[188.5,25,102]);assert.deepEqual(reread.previousPlan.grams,[203,20,126]);
+ const {macroMode,carbBasis,fiber,...legacy}=a;
+ await call('/preferences',j,{version:2,values:legacy},409);
+ assert.deepEqual((await call('/preferences',j)).grams,[188.5,25,102]);
+});
+test('a saved 1.0.11 profile, including an explicit skip, is preserved on migration',async()=>{
+ const {call,create,sign,db}=setup();
+ const h=await create('ORIG02',{original:true});
+ const {macroMode,carbBasis,fiber,...old}=profileDefaults();
+ old.allergyStatus='listed';old.allergies='Milk';old.notes='Saved manually';old.grams=[100,250,67];
+ const payload=JSON.stringify(old);
+ db.prepare('INSERT INTO service_profiles VALUES (?, ?, ?, ?, ?)').run(h.home,'Jake',3,payload,Date.now());
+ const j=await sign('ORIG02','Jake');
+ const a=await call('/preferences',j);
+ assert.equal(a.allergies,'Milk');assert.equal(a.notes,'Saved manually');
+ assert.equal(a.version,3);assert.equal(a.calories,2000);assert.equal(a.carbBasis,'total');
+ assert.deepEqual(a.previousPlan.grams,[203,20,126]);
+ assert.equal(db.prepare('SELECT payload FROM service_profiles WHERE home=? AND member=?').get(h.home,'Jake').payload,payload);
+ const saved=await call('/preferences',j,{values:{...old,notes:'Legacy edit'},version:3});
+ assert.equal(saved.notes,'Legacy edit');assert.equal(saved.carbBasis,'total');
+});
+test('exact gram goals are independent of calorie rounding and net carbs require measured fiber',()=>{
+ const p={...profileDefaults(),macroMode:'grams',carbBasis:'net',grams:[103,20,97],calories:1363,mode:'manual'};
+ const clean=cleanProfile(p);
+ assert.deepEqual(clean.grams,[103,20,97]);assert.equal(macroEnergy(clean.grams),1365);
+ assert.deepEqual(clean.split,[30,6,64]);
+ assert.deepEqual(cleanProfile({...p,calories:1500}).grams,clean.grams);
+ assert.match(macroText(clean),/20 g net carbs/);
+ assert.equal(portionCarbs({carbs:17.6,fiber:4.1},'net'),13.5);
+ assert.equal(portionCarbs({carbs:17.6,fiber:4.1},'total'),17.6);
+ assert.equal(portionCarbs({carbs:20},'net'),null);assert.equal(portionCarbs({carbs:20,fiber:0},'net'),20);
+ assert.equal(portionCarbs({carbs:1,fiber:3},'net'),null);
+ for(const values of [[0,20,97],[103,20,-1],[103,null,97],[103,20,NaN],[103,20,97.22],[103,20],[]])
+   assert.throws(()=>cleanProfile({...p,grams:values}));
+ for(const extra of [{macroMode:'weigh'},{carbBasis:'unknown'},{fiber:-1},{grams:['1',20,97]}])
+   assert.throws(()=>cleanProfile({...p,...extra}));
+ assert.deepEqual(cleanProfile({...p,macroMode:'percent',split:[30,6,64]}).grams,[102,20,97]);
+});
+
+test('a manually saved swap protein target is honored only during the initial import',async()=>{
+ const {call,create,sign,db}=setup();
+ await create('LEGACY',{original:true});
+ const j=await sign('LEGACY','Jake');
+ const write=n=>db.prepare('INSERT OR REPLACE INTO household VALUES(?,?,?)')
+   .run('protein/Jake',new Date().toISOString(),JSON.stringify({grams:n}));
+ write(209);
+ const imported=await call('/preferences',j);
+ assert.deepEqual(imported.grams,[209,20,126]);
+ assert.equal(imported.previousPlan.grams[0],203);
+ write(190);
+ assert.deepEqual((await call('/preferences',j)).grams,[209,20,126]);
 });

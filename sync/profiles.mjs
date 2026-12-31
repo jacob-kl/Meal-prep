@@ -6,7 +6,7 @@ export const splits={
   'High protein':[30,40,30],'Low carb':[25,25,50],Custom:[20,50,30]
 };
 export function profileDefaults(){
-  return {diet:'Standard',calories:2000,split:[20,50,30],mode:'default',likes:'',dislikes:'',allergies:'',allergyStatus:'unknown',notes:''};
+  return {diet:'Standard',calories:2000,macroMode:'percent',carbBasis:'total',fiber:null,split:[20,50,30],mode:'default',likes:'',dislikes:'',allergies:'',allergyStatus:'unknown',notes:''};
 }
 export function grams(kcal,split){
   return split.map((p,i)=>Math.round(kcal*p/(i===2?900:400)));
@@ -19,15 +19,56 @@ export function maintenance({age,sex,kg,cm,activity}){
   if(result<1200||result>9000)throw Error('Check measurements or enter a professional target.');
   return result;
 }
+// Grams remain authoritative in exact mode. Rounded percentages are for display
+// and older clients only. Distribute rounding so the three shares sum to 100.
+export function macroEnergy(values){
+  return Math.round((4*values[0]+4*values[1]+9*values[2])*10)/10;
+}
+export function macroSplit(values){
+  const kcal=macroEnergy(values);
+  const shares=values.map((g,i)=>g*(i===2?9:4)*100/kcal);
+  const result=shares.map(Math.floor);
+  const order=[0,1,2].sort((a,b)=>(shares[b]-result[b])-(shares[a]-result[a]));
+  const remaining=100-result.reduce((a,b)=>a+b,0);
+  for(let i=0;i<remaining;i++)result[order[i]]++;
+  return result;
+}
+export function macroText(profile){
+  const [protein,carbs,fat]=profile.grams;
+  return protein+' g protein · '+carbs+' g '+(profile.carbBasis==='net'?'net':'total')+' carbs · '+fat+' g fat'+
+    (profile.fiber==null?'':' · '+profile.fiber+' g fiber');
+}
+export function portionCarbs(portion,basis){
+  const total=portion?.carbs;
+  if(!Number.isFinite(total))return null;
+  if(basis!=='net')return total;
+  // A missing fiber measurement is different from a recorded zero.
+  if(!Number.isFinite(portion.fiber)||portion.fiber>total)return null;
+  return Math.round((total-portion.fiber)*1000)/1000;
+}
+const validGrams=n=>Number.isFinite(n)&&n>=0&&n<=2500&&Math.round(n*10)/10===n;
 export function cleanProfile(v){
   const check=(ok,msg)=>{if(!ok)throw Error(msg);};
   check(typeof v?.diet==='string'&&Object.hasOwn(splits,v.diet),'Choose a diet.');
   check(['default','manual','estimated'].includes(v.mode),'Choose how to set your calories.');
   check(Number.isInteger(v.calories)&&v.calories>=1200&&v.calories<=9000,'Check your calorie target (1,200–9,000).');
   check(v.mode!=='default'||v.calories===2000,'Default calories must be 2,000.');
-  check(Array.isArray(v.split)&&v.split.length===3&&v.split.every(n=>Number.isInteger(n)&&n>=0&&n<=100)&&
-    v.split[0]>0&&v.split[2]>0&&v.split.reduce((a,b)=>a+b,0)===100,'Set whole percentages totaling 100, including some protein and fat.');
-  const p={diet:v.diet,mode:v.mode,calories:v.calories,split:v.split,grams:grams(v.calories,v.split)};
+  const {macroMode='percent',carbBasis='total',fiber=null}=v;
+  check(['percent','grams'].includes(macroMode),'Choose grams or percentages.');
+  check(['net','total'].includes(carbBasis),'Choose total or net carbs.');
+  check(fiber===null||validGrams(fiber),'Enter fiber in grams, with up to one decimal place.');
+  const p={diet:v.diet,mode:v.mode,calories:v.calories,macroMode,carbBasis,fiber};
+  if(macroMode==='grams'){
+    check(Array.isArray(v.grams)&&v.grams.length===3&&v.grams.every(validGrams)&&
+      v.grams[0]>0&&v.grams[2]>0,'Enter all three gram targets with up to one decimal place. Protein and fat must be positive.');
+    p.grams=[...v.grams];
+    p.split=macroSplit(p.grams);
+  }else{
+    check(Array.isArray(v.split)&&v.split.length===3&&v.split.every(n=>Number.isInteger(n)&&n>=0&&n<=100)&&
+      v.split[0]>0&&v.split[2]>0&&v.split.reduce((a,b)=>a+b,0)===100,'Set whole percentages totaling 100, including some protein and fat.');
+    p.split=[...v.split];
+    p.grams=grams(v.calories,p.split);
+  }
   for(const k of ['likes','dislikes','allergies','notes']){
     check(typeof v[k]==='string'&&v[k].length<=1000,'Use up to 1,000 characters per field.');
     p[k]=v[k].trim();
@@ -64,12 +105,22 @@ export function showProfileEditor(root,initial,save){
         <small>Uses Mifflin–St Jeor with an approximate activity multiplier. Only the result is saved.</small>
       </div>
       <label>Daily calories<input type="number" name="calories" inputmode="numeric"></label>
-      <small>2,000 kcal is a general reference. Choose a diet to load an example split, then edit the percentages as needed.</small>
-      <div class="pair"><label>Protein %<input type="number" name="protein" inputmode="numeric"></label>
-        <label>Carbs %<input type="number" name="carbs" inputmode="numeric"></label>
-        <label>Fat %<input type="number" name="fat" inputmode="numeric"></label></div>
+      <small>2,000 kcal is a general reference. Diet presets suggest a split in percentage mode. Exact grams stay fixed when calories change.</small>
+      <label>Macro targets<select name="macroMode">
+        <option value="percent">Percentages</option><option value="grams">Exact grams</option>
+      </select></label>
+      <label>Count carbohydrates as<select name="carbBasis">
+        <option value="total">Total carbs</option><option value="net">Net carbs</option>
+      </select></label>
+      <div class="pair macro-inputs">
+        <label><span>Protein</span><input type="number" name="protein"></label>
+        <label><span>Carbs</span><input type="number" name="carbs"></label>
+        <label><span>Fat</span><input type="number" name="fat"></label>
+      </div>
+      <label>Fiber target (g, optional)<input type="number" step="0.1" min="0" inputmode="decimal" name="fiber" placeholder="No target"></label>
       <output aria-live="polite"></output>
-      <small>Carbs are total carbohydrates. Diet labels guide recipe choices. The calculator does not verify ingredients, sodium limits or suitability.</small>
+      <small class="carb-note"></small>
+      <small>Diet labels guide recipe choices. The calculator does not verify ingredients, sodium limits or suitability.</small>
     </details>
     <details><summary>Food preferences &amp; allergies</summary>
       <label>Foods I like<textarea name="likes" maxlength="1000"></textarea></label>
@@ -88,42 +139,120 @@ export function showProfileEditor(root,initial,save){
   const names=['protein','carbs','fat'],notice=t=>{msg.textContent=t;};
   for(const diet of Object.keys(splits))get('diet').add(new Option(diet,diet));
   let estimated=initial.mode==='estimated'?initial.calories:null,version=initial.version;
-  for(const k of ['diet','mode','calories','likes','dislikes','allergies','allergyStatus','notes'])get(k).value=initial[k];
-  const setSplit=arr=>names.forEach((n,i)=>get(n).value=arr[i]);
-  setSplit(initial.split);
+  let currentMode,previous=null;
+  const values=()=>names.map(n=>get(n).valueAsNumber);
+  function setMacros(mode,arr){
+    currentMode=mode;
+    get('macroMode').value=mode;
+    const exact=mode==='grams';
+    names.forEach((name,i)=>{
+      const input=get(name);
+      input.step=exact?'0.1':'1';
+      input.inputMode=exact?'decimal':'numeric';
+      input.min='0';input.max=exact?'2500':'100';
+      input.parentElement.querySelector('span').textContent=['Protein','Carbs','Fat'][i]+(exact?' (g)':' %');
+      input.value=Number.isFinite(arr[i])?arr[i]:'';
+    });
+  }
   function read(){
     const p=profileDefaults();
-    for(const k of ['diet','mode','likes','dislikes','allergies','allergyStatus','notes'])p[k]=get(k).value;
-    p.calories=Number(get('calories').value);
-    p.split=names.map(n=>get(n).valueAsNumber);
+    for(const k of ['diet','mode','likes','dislikes','allergies','allergyStatus','notes','carbBasis'])p[k]=get(k).value;
+    p.calories=get('calories').valueAsNumber;
+    p.macroMode=currentMode;
+    p.fiber=get('fiber').value===''?null:get('fiber').valueAsNumber;
+    p[currentMode==='grams'?'grams':'split']=values();
     return p;
   }
+  const output=form.querySelector('output');
   function summary(){
-    const p=read();
-    const total=p.split.reduce((a,b)=>a+b,0);
-    const [protein,carbs,fat]=grams(p.calories,p.split);
-    form.querySelector('output').textContent=total===100&&p.calories>0?
-      protein+' g protein · '+carbs+' g carbs · '+fat+' g fat':'Split total · '+(total||0)+'% of 100%';
+    const net=get('carbBasis').value==='net';
+    form.querySelector('.carb-note').textContent=net?
+      'Net carbs are total carbs minus the fiber in the food. Changing this setting keeps your target number.':'Total carbs include fiber. Changing this setting keeps your target number.';
+    const v=read();
+    if(currentMode==='percent'&&v.split.reduce((a,b)=>a+b,0)!==100){
+      output.textContent='Split total · '+v.split.reduce((n,v)=>n+(v||0),0)+'% of 100%';return;
+    }
+    try{
+      const p=cleanProfile(v);
+      output.textContent=macroText(p);
+      if(currentMode==='grams'){
+        const [protein,carbs,fat]=p.split;
+        const energy=macroEnergy(p.grams),diff=Math.round((energy-p.calories)*10)/10;
+        const label=document.createElement('small');
+        label.textContent='Approx. '+protein+'% protein · '+carbs+'% carbs · '+fat+'% fat';
+        const note=document.createElement('small');
+        note.textContent='Estimated from macros · '+energy+' kcal'+(diff?' ('+Math.abs(diff)+' '+(diff>0?'above':'below')+' your target)':'')+'.'+(net?' Fiber energy is excluded.':'');
+        output.append(label,note);
+      }
+    }catch(e){output.textContent=e.message;}
   }
-  const update=()=>{
+  function update(){
     const mode=get('mode').value;
     form.querySelector('.estimate').hidden=mode!=='estimated';
     get('calories').readOnly=mode!=='manual';
     if(mode==='default')get('calories').value='2000';
     if(mode==='estimated')get('calories').value=estimated||'';
     summary();
-  };
-  update();
+  }
+  function loadTargets(p){
+    const mode=p.macroMode||'percent';
+    for(const k of ['diet','mode','calories'])get(k).value=p[k];
+    get('fiber').value=p.fiber??'';
+    get('carbBasis').value=p.carbBasis||'total';
+    estimated=p.mode==='estimated'?p.calories:null;
+    previous=null;
+    setMacros(mode,mode==='grams'?p.grams:p.split);
+    update();
+  }
+  for(const k of ['likes','dislikes','allergies','allergyStatus','notes'])get(k).value=initial[k];
+  loadTargets(initial);
+  if(initial.previousPlan){
+    const restore=document.createElement('details'),title=document.createElement('summary'),desc=document.createElement('small');
+    title.textContent='Previous keto plan';
+    const p=initial.previousPlan;
+    desc.textContent=p.calories+' kcal · '+macroText(p)+'. Review changes and select Save profile to apply.';
+    restore.append(title,desc);
+    function action(label,fn){
+      const button=document.createElement('button');
+      button.type='button';button.className='shire-button';button.textContent=label;
+      button.onclick=()=>{fn();summary();notice('Review your changes, then save your profile.');};
+      restore.append(button);
+    }
+    action('Use previous targets',()=>loadTargets(p));
+    action('Fill empty food preferences',()=>{
+      for(const key of ['likes','dislikes','notes'])if(!get(key).value.trim())get(key).value=p[key];
+    });
+    form.insertBefore(restore,form.querySelector('[type=submit]'));
+  }
   form.oninput=e=>{
     notice('');
     if(['age','sex','weight','height','activity','units'].includes(e.target.name)){
       estimated=null;get('calories').value='';
     }
+    if(names.includes(e.target.name)||['calories','mode','diet','age','sex','weight','height','activity','units'].includes(e.target.name))previous=null;
     if(e.target.name==='allergies'&&e.target.value.trim())get('allergyStatus').value='listed';
     summary();
   };
   get('mode').onchange=update;
-  get('diet').onchange=()=>{if(get('diet').value!=='Custom')setSplit(splits[get('diet').value]);summary();};
+  get('macroMode').onchange=()=>{
+    const next=get('macroMode').value;
+    if(next===currentMode)return;
+    const before=values();
+    // Keep the unrounded inputs when toggling back without making any edits.
+    let converted=previous;
+    if(!converted){
+      try{
+        const p=cleanProfile({...read(),likes:'',dislikes:'',allergies:'',allergyStatus:'unknown',notes:''});
+        converted=next==='grams'?p.grams:p.split;
+      }catch{converted=[];}
+    }
+    previous=before;
+    setMacros(next,converted);summary();
+  };
+  get('diet').onchange=()=>{
+    if(currentMode==='percent'&&get('diet').value!=='Custom')setMacros('percent',splits[get('diet').value]);
+    summary();
+  };
   get('units').onchange=()=>{
     const us=get('units').value==='us';
     for(const k of ['weight','height'])get(k).value='';

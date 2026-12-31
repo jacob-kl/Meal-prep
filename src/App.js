@@ -68,6 +68,7 @@ function App() {
   const [mainTab,setMainTab]=useState(0);
   const [sourceWeeks,setAllWeeks]=useState([]);
   const feedback=useContext(FeedbackContext);
+  const targets=useMemberTargets(feedback.config);
   const portions=useSharedServings(feedback.config);
   const household=useHousehold(feedback.config,mainTab===1);
   const [loading,setLoading]=useState(true);
@@ -118,7 +119,7 @@ function App() {
     <SubsCtx.Provider value={{subs,setSub}}>
     <NutCtx.Provider value={nutritionDB}>
     <ServingContext.Provider value={portions}>
-    <HouseholdContext.Provider value={{...household,sourceWeeks,raw:sourceWeeks.find(w=>w.id===ACTIVE_WEEK_ID),current:currentWeek,portions:portions.rows,db:nutritionDB}}>
+    <HouseholdContext.Provider value={{...household,targets,sourceWeeks,raw:sourceWeeks.find(w=>w.id===ACTIVE_WEEK_ID),current:currentWeek,portions:portions.rows,db:nutritionDB}}>
       <KitchenProvider>
       <div className="shire-app" style={{minHeight:"100vh",background:"transparent",color:T.text,padding:"40px 20px 80px",transition:"background 0.3s,color 0.3s"}}>
         <div style={{maxWidth:860,margin:"0 auto"}}>

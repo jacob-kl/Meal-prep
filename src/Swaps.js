@@ -228,7 +228,9 @@ function dayProtein(week,meal,person='jake'){
 }
 function SwapNote({meal,week,home,prospective=false}){
   const source=findPlate(prospective?home.current:home.raw,meal.id);
-  const day=dayProtein(week,meal),target=proteinTarget(home.rows);
+  const active=home.targets?.member==='Jake'?home.targets:null;
+  const day=dayProtein(week,meal),target=active?.grams[0]??proteinTarget(home.rows);
+  const totalCarbs=active?.carbBasis==='total',carbs=totalCarbs?day.totalCarbs:day.carbs;
   const gap=target-day.protein;
   const diff=meal.jake.protein-source.jake.protein;
   const dayName=week.plannedDays[week.dayDates.indexOf(meal.date)];
@@ -238,13 +240,16 @@ function SwapNote({meal,week,home,prospective=false}){
     <p>{day.complete?<>{prospective?'This would put you ':'You’re '}{Math.abs(gap)<.05?'at your protein target':
       Number(Math.abs(gap).toFixed(1))+' g '+(gap>0?'under':'over')+' your '+target+' g protein target'} for {dayName}. {Number(day.protein.toFixed(1))} g planned before shakes.</>:
       <>Partial day · {Number(day.protein.toFixed(1))} g protein listed. Unplanned food and shakes are excluded.</>}</p>
-    {day.carbs>20&&<p>Check net carbs · {day.carbs.toFixed(1)} g in the listed meals.</p>}
+    {carbs>(active?.grams[1]??20)&&<p>Check {totalCarbs?'total':'net'} carbs · {carbs.toFixed(1)} g in the listed meals.</p>}
   </div>;
 }
 function ProteinSetting(){
   const home=useContext(HouseholdContext);
   const value=proteinTarget(home.rows);
   const [input,set]=useState(null);
+  if(globalThis.ShireMobile?.account?.original)return <p className="muted">
+    {home.targets?.member==='Jake'?<>Jake’s daily protein target · {home.targets.grams[0]} g. Edit in Settings → Diet, macros &amp; food preferences.</>:
+      'Open Jake’s profile to view or edit his targets in Settings.'}</p>;
   if(home.person!=='Jake')return <p className="muted">Jake’s protein target · {value} g. Choose Jake in Settings → Meal feedback to edit it.</p>;
   return <form className="field-row protein-setting" onSubmit={e=>{
     e.preventDefault();home.save({kind:'protein',id:'protein/Jake',name:'Daily protein',person:'Jake',grams:Number(input)});set(null);

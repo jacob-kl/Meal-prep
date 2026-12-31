@@ -77,20 +77,66 @@ async function issue(env,row,member,previous='',pin=''){
   if(!(result.meta?.changes??result.changes))return null;
   return {token,expires,member,original:!!row.original,home:row.home,surname:row.surname,members:row.members};
 }
-async function profiles(env,home,members){
-  const {results}=await query(env,'SELECT member,version,payload FROM service_profiles WHERE home=?',home).all();
+// Server only. Nothing from the personal household belongs in /profiles.js,
+// the APK, or any response delivered to a customer with matching names.
+function previousPlan(member){
+  const base={...profileDefaults(),mode:'manual',macroMode:'grams',carbBasis:'net',diet:'Keto'};
+  // The last complete pair of daily goals in the original archive (2026-W48).
+  // The later calorie allowances described portions of days, not revised macros.
+  if(member==='Jake')return cleanProfile({...base,calories:2030,grams:[203,20,126],fiber:12,
+    likes:'Chicken thighs for reheating, broccoli, green chile, Parmesan almond cod, thick sauces and monk fruit.',
+    dislikes:'Farro, stevia, spinach in make-ahead lunches and cauliflower in packed work lunches.',
+    notes:'Plan 1,750–1,850 kcal of food, with shakes and extra snacks separate. Leave 750 kcal for Thursday team lunch. Keep dinner cauliflower. Use almond milk for shakes.'});
+  if(member==='Laine')return cleanProfile({...base,calories:1363,grams:[103,20,97],fiber:14,
+    likes:'Cauliflower mash, cabbage, 4% cottage cheese, Greek yogurt and almond-flour waffles.',
+    dislikes:'Raw onion, eggplant, okra, lentils, farro, pancakes and slimy textures.',
+    notes:'Avoid cinnamon. Prefer ground meats for daytime mini-meals. Five smaller meals on workdays. Three shared meals on weekends and Fridays off with room for snacks.'});
+  throw Error('Unknown original member');
+}
+async function profiles(env,home,members,original=false){
+  const read=async()=> (await query(env,'SELECT member,version,payload FROM service_profiles WHERE home=?',home).all()).results;
+  let rows=await read();
+  if(original){
+    const missing=members.filter(m=>!rows.some(row=>row.member===m.id));
+    if(missing.length){
+      // Safe on concurrent first sign-ins. Never overwrite a saved profile,
+      // including an intentionally saved 2,000 kcal default or allergy entry.
+      // The older swap panel allowed a separate, manually edited protein goal.
+      const old=missing.some(m=>m.id==='Jake')?
+        await query(env,'SELECT payload FROM household WHERE id=?','protein/Jake').first():null;
+      let protein;
+      try{protein=old&&JSON.parse(old.payload).grams;}catch{}
+      const inserts=missing.map(m=>{
+        const profile=previousPlan(m.id);
+        if(m.id==='Jake'&&Number.isInteger(protein)&&protein>=1&&protein<=500)profile.grams[0]=protein;
+        return query(env,`INSERT OR IGNORE INTO service_profiles
+          (home,member,version,payload,updated) SELECT home,?,1,?,? FROM service_homes WHERE home=? AND original=1`,
+          m.id,JSON.stringify(cleanProfile(profile)),Date.now(),home);
+      });
+      await env.DB.batch(inserts);
+      rows=await read();
+    }
+  }
   return members.map(m=>{
-    const row=results.find(r=>r.member===m.id);
-    return {member:m.id,version:row?.version||0,...(row?JSON.parse(row.payload):cleanProfile(profileDefaults()))};
+    const row=rows.find(r=>r.member===m.id);
+    const saved=cleanProfile(row?JSON.parse(row.payload):profileDefaults());
+    return {member:m.id,version:row?.version||0,...saved,...(original?{previousPlan:previousPlan(m.id)}:{})};
   });
 }
-async function preferences(req,env,home,member,reply,json){
-  if(req.method==='GET')return reply((await profiles(env,home,[{id:member}]))[0]);
-  if(req.method!=='POST')return reply({error:'Incorrect method'},405);
+async function preferences(req,env,home,member,reply,json,original=false){
+  if(!['GET','POST'].includes(req.method))return reply({error:'Incorrect method'},405);
+  const [current]=await profiles(env,home,[{id:member}],original);
+  if(req.method==='GET')return reply(current);
   const body=await json(24000);
   let value;
+  if(!Number.isSafeInteger(body?.version)||body.version<0)return reply({error:'Invalid profile version'},400);
+  if(body.version!==current.version)return reply({error:'Profile changed elsewhere. Reopen it to review before saving.'},409);
+  // 1.0.11 can only write whole percentages and total carbs. Do not allow an
+  // old editor to silently reinterpret a new target when editing food notes.
+  if((current.macroMode==='grams'||current.carbBasis==='net'||current.fiber!=null)&&
+    !['macroMode','carbBasis','fiber'].every(key=>Object.hasOwn(body.values||{},key)))
+    return reply({error:'Update the app before editing these targets.'},409);
   try{value=cleanProfile(body?.values);}catch(err){return reply({error:err.message},400);}
-  if(!Number.isSafeInteger(body.version)||body.version<0)return reply({error:'Invalid profile version'},400);
   const result=await query(env,`INSERT INTO service_profiles (home,member,version,payload,updated)
     VALUES (?,?,1,?,?) ON CONFLICT(home,member) DO UPDATE SET version=service_profiles.version+1,
     payload=excluded.payload,updated=excluded.updated WHERE service_profiles.version=? RETURNING version`,
@@ -154,7 +200,7 @@ export async function serviceRoute(req,env,path,reply,helpers){
   }
   if(path==='/session'&&method==='GET')
     return reply({home:s.home,original:s.original,surname:s.surname,member:s.member,members:await roster(env,s),expires:s.expires});
-  if(path==='/preferences')return preferences(req,env,s.home,s.member,reply,json);
+  if(path==='/preferences')return preferences(req,env,s.home,s.member,reply,json,s.original);
   if(s.original)return denied();
   if(path==='/weeks'&&method==='GET'){
     const {results}=await query(env,'SELECT week,revision,published FROM service_weeks WHERE home=? ORDER BY week DESC',s.home).all();
@@ -212,8 +258,8 @@ async function manage(req,env,path,reply,json,{photoRequest,headers}){
     await savePin(env,home,week,'');
     return reply({reset:true});
   }
-  if(action==='preferences'&&members.some(m=>m.id===week))return preferences(req,env,id,week,reply,json);
-  if(home.original&&action==='review'&&method==='GET')return reply({...view(home),members:await roster(env,view(home)),profiles:await profiles(env,id,members),weeks:[],photos:[],records:[]});
+  if(action==='preferences'&&members.some(m=>m.id===week))return preferences(req,env,id,week,reply,json,!!home.original);
+  if(home.original&&action==='review'&&method==='GET')return reply({...view(home),members:await roster(env,view(home)),profiles:await profiles(env,id,members,true),weeks:[],photos:[],records:[]});
   if(home.original)return bad('Use your original planning workflow for the existing menu.');
   if(action==='review'&&method==='GET'){
     const {results}=await query(env,'SELECT week,published,revision FROM service_weeks WHERE home=? ORDER BY week DESC',id).all();
@@ -284,6 +330,7 @@ export function validateWeek(input,members){
         check(Number.isFinite(v[tag])&&v[tag]>=0&&v[tag]<=50000,'Check nutrition values.');
         part[tag]=v[tag];
       }
+      if(part.fiber!=null&&part.carbs!=null)check(part.fiber<=part.carbs,'Portion carbs must include fiber.');
       portions[key]=part;
     }
     check(m.ingredients?.length,'List ingredients for every meal before publishing.');

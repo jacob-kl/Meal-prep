@@ -163,7 +163,8 @@ function ShireWeekView({week}) {
   </div>;
 }
 function ShireNutrition({week}) {
-  const [person,setPerson] = useState('laine');
+  const household=useContext(HouseholdContext);
+  const [person,setPerson] = useState(globalThis.ShireMobile?.account?.member==='Jake'?'jake':'laine');
   const [sample,setSample] = useState(false);
   const {picks} = useWeekPicks(week);
   const rows=week.plannedDays.map((_,i)=>nutritionForWeekDay(week,person,i,picks,sample));
@@ -175,6 +176,7 @@ function ShireNutrition({week}) {
   const average=Object.fromEntries(Object.entries(total).map(([k,v])=>[k,typeof v==='number'?v/Math.max(1,countedRows.length):v]));
   return <section><ShireHeading eyebrow="Nourishment" title="What’s on the table.">Net carbs and approximate food totals from the listed portions. {week.unplannedDays?.length?"Christmas Day is unplanned and excluded from averages.":week.unplannedSupperDays?.length?"Friday includes breakfast and lunch only; party food is not estimated. Averages include only listed food and the Thursday allowance.":""}</ShireHeading>
     <div className="button-row">{['jake','laine'].map(p=><button key={p} className={'shire-button'+(person===p?' selected':'')} onClick={()=>setPerson(p)}>{p==='jake'?'Jake 🍆':'Laine 🍑'}</button>)}</div>
+    {household.targets?.member?.toLowerCase()===person&&<MemberTargets/>}
     {person==='laine'&&week.laineChoices.length>0&&<div className="button-row"><button className={'shire-button'+(!sample?' selected':'')} onClick={()=>setSample(false)}>Selected meals</button><button className={'shire-button'+(sample?' selected':'')} onClick={()=>setSample(true)}>Sample rotation</button></div>}
     <ShireNote>{week.guestServingVersion||week.unplannedDays?.length?week.nutritionNote:person==='jake'?'Planned food: 1,750–1,850 calories on planned days, excluding shakes. Thursday includes a 750-calorie team-lunch allowance; its protein and other macros are unknown, so those values show the known minimum.':sample?'The current sample rotation includes three meals on each weekend day, leaving snack room. Weekday picks can be reordered within their slots.':complete?'All weekday mini-meals are selected. Weekend totals include only Breakfast, Luncheon and Supper.':'Some weekday mini-meals are not selected. The table shows only selected meals and the fixed supper; incomplete days are marked.'}</ShireNote>
     <div className="table-scroll"><table className="shire-table"><thead><tr><th>Day</th><th>kcal</th><th>Protein</th><th>Net carbs</th><th>Total carbs</th><th>Fat</th><th>Status</th></tr></thead><tbody>{rows.map((r,i)=><tr key={i}><th>{r.day}</th>{['cal','protein','carbs','totalCarbs','fat'].map(k=><td key={k}>{r.unplanned?'—':<>{r.total.macrosPartial&&k!=='cal'?'≥':''}{Number(r.total[k]).toFixed(k==='cal'?0:1)}</>}</td>)}<td>{r.unplanned?'Unplanned':r.omitted?.length?r.omitted.join(' · '):r.leftoversExcluded?'Supper only · leftovers excluded':r.unplannedSupper?'Party food not included':r.calorieAllowance?'Includes lunch allowance':r.complete?(person==='laine'&&week.laineSharedDays.includes(i)?`${r.meals.length} meals`:'Planned'):`${r.missingChoices} mini-meals missing`}</td></tr>)}</tbody><tfoot><tr><th>{hasLeftovers?'Full days only':complete&&!week.unplannedSupperDays?.length?'Daily average':'Listed average'}</th>{['cal','protein','carbs','totalCarbs','fat'].map(k=><td key={k}>{average.macrosPartial&&k!=='cal'?'≥':''}{countedRows.length?average[k].toFixed(k==='cal'?0:1):'—'}</td>)}<td>{complete?`${countedRows.length} days`:'Partial'}</td></tr></tfoot></table></div>

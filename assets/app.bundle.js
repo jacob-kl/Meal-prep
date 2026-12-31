@@ -19005,7 +19005,9 @@ function dayProtein(week, meal, person = 'jake') {
 }
 function SwapNote({ meal, week, home, prospective = false }) {
     const source = findPlate(prospective ? home.current : home.raw, meal.id);
-    const day = dayProtein(week, meal), target = proteinTarget(home.rows);
+    const active = home.targets?.member === 'Jake' ? home.targets : null;
+    const day = dayProtein(week, meal), target = active?.grams[0] ?? proteinTarget(home.rows);
+    const totalCarbs = active?.carbBasis === 'total', carbs = totalCarbs ? day.totalCarbs : day.carbs;
     const gap = target - day.protein;
     const diff = meal.jake.protein - source.jake.protein;
     const dayName = week.plannedDays[week.dayDates.indexOf(meal.date)];
@@ -19033,15 +19035,23 @@ function SwapNote({ meal, week, home, prospective = false }) {
                 "Partial day \u00B7 ",
                 Number(day.protein.toFixed(1)),
                 " g protein listed. Unplanned food and shakes are excluded.")),
-        day.carbs > 20 && React.createElement("p", null,
-            "Check net carbs \u00B7 ",
-            day.carbs.toFixed(1),
+        carbs > (active?.grams[1] ?? 20) && React.createElement("p", null,
+            "Check ",
+            totalCarbs ? 'total' : 'net',
+            " carbs \u00B7 ",
+            carbs.toFixed(1),
             " g in the listed meals."));
 }
 function ProteinSetting() {
     const home = useContext(HouseholdContext);
     const value = proteinTarget(home.rows);
     const [input, set] = useState(null);
+    if (globalThis.ShireMobile?.account?.original)
+        return React.createElement("p", { className: "muted" }, home.targets?.member === 'Jake' ? React.createElement(React.Fragment, null,
+            "Jake\u2019s daily protein target \u00B7 ",
+            home.targets.grams[0],
+            " g. Edit in Settings \u2192 Diet, macros & food preferences.") :
+            'Open Jake’s profile to view or edit his targets in Settings.');
     if (home.person !== 'Jake')
         return React.createElement("p", { className: "muted" },
             "Jake\u2019s protein target \u00B7 ",
@@ -21889,7 +21899,8 @@ function ShireWeekView({ week }) {
             React.createElement(ShireNote, null, "All meat amounts are raw. Ground chicken and turkey: 165\u00B0F. Ground pork and beef: 160\u00B0F. Whole pork: 145\u00B0F and 3 minutes\u2019 rest. Fish: 145\u00B0F. Reheated meals: 165\u00B0F.")));
 }
 function ShireNutrition({ week }) {
-    const [person, setPerson] = useState('laine');
+    const household = useContext(HouseholdContext);
+    const [person, setPerson] = useState(globalThis.ShireMobile?.account?.member === 'Jake' ? 'jake' : 'laine');
     const [sample, setSample] = useState(false);
     const { picks } = useWeekPicks(week);
     const rows = week.plannedDays.map((_, i) => nutritionForWeekDay(week, person, i, picks, sample));
@@ -21904,6 +21915,7 @@ function ShireNutrition({ week }) {
             "Net carbs and approximate food totals from the listed portions. ",
             week.unplannedDays?.length ? "Christmas Day is unplanned and excluded from averages." : week.unplannedSupperDays?.length ? "Friday includes breakfast and lunch only; party food is not estimated. Averages include only listed food and the Thursday allowance." : ""),
         React.createElement("div", { className: "button-row" }, ['jake', 'laine'].map(p => React.createElement("button", { key: p, className: 'shire-button' + (person === p ? ' selected' : ''), onClick: () => setPerson(p) }, p === 'jake' ? 'Jake 🍆' : 'Laine 🍑'))),
+        household.targets?.member?.toLowerCase() === person && React.createElement(MemberTargets, null),
         person === 'laine' && week.laineChoices.length > 0 && React.createElement("div", { className: "button-row" },
             React.createElement("button", { className: 'shire-button' + (!sample ? ' selected' : ''), onClick: () => setSample(false) }, "Selected meals"),
             React.createElement("button", { className: 'shire-button' + (sample ? ' selected' : ''), onClick: () => setSample(true) }, "Sample rotation")),
@@ -23033,32 +23045,54 @@ function FamilyWeek({ week, tab }) {
             "No meals scheduled for ",
             familyLabel(date),
             "."),
-        tab === 'Meals' ? cards(dishes) : React.createElement("div", { className: "choice-card" },
-            React.createElement("h3", null,
-                memberName(home.person),
-                " \u00B7 ",
-                familyLabel(date)),
-            dishes.map(m => {
-                const v = m.portions[home.person];
-                return React.createElement("section", { key: m.id },
-                    React.createElement("h4", null, m.name),
-                    React.createElement("p", null, v?.serving || m.serve),
-                    v && React.createElement("p", null, [v.calories != null ? v.calories + ' kcal' : '', ...['protein', 'carbs', 'fat', 'fiber'].filter(k => v[k] != null).map(k => v[k] + ' g ' + k)].filter(Boolean).join(' · ')));
-            }),
-            dishes.length > 0 && dishes.every(m => m.portions[home.person]?.calories != null) && React.createElement("b", null,
+        tab === 'Meals' ? cards(dishes) : React.createElement(FamilyNutrition, { dishes: dishes, date: date, home: home }));
+}
+function FamilyNutrition({ dishes, date, home }) {
+    const net = home.targets?.carbBasis === 'net';
+    const basis = net ? 'net' : 'total';
+    const format = n => Number(n.toFixed(1));
+    const portions = dishes.map(m => m.portions[home.person]);
+    const carbs = p => portionCarbs(p, basis);
+    function lines(p) {
+        if (!p)
+            return '';
+        const amount = carbs(p);
+        return [p.calories != null ? p.calories + ' kcal' : '', p.protein != null ? p.protein + ' g protein' : '',
+            amount != null ? format(amount) + ' g ' + basis + ' carbs' : net && p.carbs != null ? 'Net carbs unavailable' : '',
+            net && p.carbs != null ? p.carbs + ' g total carbs' : '', p.fat != null ? p.fat + ' g fat' : '',
+            p.fiber != null ? p.fiber + ' g fiber' : ''].filter(Boolean).join(' · ');
+    }
+    function sum(get, unit) {
+        const values = portions.map(get);
+        return values.every(Number.isFinite) ? format(values.reduce((a, b) => a + b, 0)) + ' ' + unit : '';
+    }
+    const totals = [sum(p => p?.calories, 'kcal'), sum(p => p?.protein, 'g protein'),
+        sum(carbs, 'g ' + basis + ' carbs'), sum(p => p?.fat, 'g fat'), sum(p => p?.fiber, 'g fiber')].filter(Boolean);
+    return React.createElement("div", { className: "choice-card" },
+        React.createElement("h3", null,
+            memberName(home.person),
+            " \u00B7 ",
+            familyLabel(date)),
+        dishes.map((m, i) => React.createElement("section", { key: m.id },
+            React.createElement("h4", null, m.name),
+            React.createElement("p", null, portions[i]?.serving || m.serve),
+            React.createElement("p", null, lines(portions[i])))),
+        !!dishes.length && !!totals.length && React.createElement("p", null,
+            React.createElement("b", null,
                 "Planned meals \u00B7 ",
-                Math.round(dishes.reduce((n, m) => n + m.portions[home.person].calories, 0)),
-                " kcal")));
+                totals.join(' · '))),
+        net && portions.some(p => carbs(p) == null) && React.createElement("small", null, "Net carbs need both total carbs and fiber for each meal. The daily net total is unavailable."));
 }
 function FamilyApp() {
     const phone = globalThis.ShireMobile, account = phone.account;
     const [dark, setDark] = useState(() => fbRead(DARK_KEY, window.matchMedia('(prefers-color-scheme: dark)').matches));
     const [tab, setTab] = useState('Meals');
     const fb = useContext(FeedbackContext), home = useHousehold(fb.config, tab === 'Provisions');
+    const targets = useMemberTargets(fb.config);
     const menu = useFamilyMenu(fb.config), week = menu.week;
     useEffect(() => { document.body.className = dark ? 'dark' : 'light'; }, [dark]);
     return React.createElement(DarkCtx.Provider, { value: dark },
-        React.createElement(HouseholdContext.Provider, { value: home },
+        React.createElement(HouseholdContext.Provider, { value: { ...home, targets } },
             React.createElement(KitchenProvider, null,
                 React.createElement("main", { className: "shire-app family-app" },
                     React.createElement("div", { className: "table-header" },
@@ -23105,7 +23139,6 @@ function MemberPreferences({ config }) {
                 throw Error(r.status === 409 ? 'Profile changed elsewhere. Close and reopen to review.' : 'Reconnect and try again.');
             const saved = await r.json();
             if (!closed) {
-                fbWrite('member-targets', saved);
                 window.dispatchEvent(new CustomEvent('targets-changed', { detail: saved }));
             }
             return saved;
@@ -23123,33 +23156,62 @@ function MemberPreferences({ config }) {
         React.createElement("summary", null, "Diet, macros & food preferences"),
         React.createElement("div", { ref: el }));
 }
-function MemberTargets() {
-    const { config } = useContext(FeedbackContext);
-    const [data, set] = useState(() => fbRead('member-targets', null));
+// Scope cached targets to the signed-in member. Original menus share a storage
+// area, so never use the global key from 1.0.11 to populate a member card.
+function useMemberTargets(config) {
+    const account = globalThis.ShireMobile?.account;
+    const key = account?.original ? 'st.home.' + account.home + '.' + account.member + ':targets-v2' : 'targets-v2';
+    const [data, set] = useState(() => account ? fbRead(key, null) : null);
     useEffect(() => {
-        const updated = e => set(e.detail);
-        window.addEventListener('targets-changed', updated);
-        fetch(config.url + '/preferences', { headers: { Authorization: 'Bearer ' + config.code } }).then(r => r.ok ? r.json() : null).then(value => {
-            if (value) {
-                set(value);
-                fbWrite('member-targets', value);
+        if (!account || !config?.code)
+            return;
+        let closed = false;
+        function accept(profile) {
+            if (closed || profile?.member !== account.member || !Array.isArray(profile.grams))
+                return;
+            const { member, version, diet, calories, grams, carbBasis = 'total', fiber, allergies } = profile;
+            const next = { member, version, diet, calories, grams, carbBasis, fiber, allergies };
+            set(old => old?.version > version ? old : next);
+            try {
+                if ((fbRead(key, null)?.version ?? -1) <= version)
+                    fbWrite(key, next);
             }
-        }).catch(() => { });
-        return () => window.removeEventListener('targets-changed', updated);
-    }, [config]);
-    return data ? React.createElement("aside", { className: "choice-card" },
+            catch { }
+        }
+        const updated = e => accept(e.detail);
+        const refresh = async () => {
+            if (document.hidden)
+                return;
+            try {
+                const response = await fetch(config.url + '/preferences', { headers: { Authorization: 'Bearer ' + config.code }, cache: 'no-store' });
+                if (response.ok)
+                    accept(await response.json());
+            }
+            catch { }
+        };
+        window.addEventListener('targets-changed', updated);
+        window.addEventListener('online', refresh);
+        document.addEventListener('visibilitychange', refresh);
+        refresh();
+        return () => {
+            closed = true;
+            window.removeEventListener('targets-changed', updated);
+            window.removeEventListener('online', refresh);
+            document.removeEventListener('visibilitychange', refresh);
+        };
+    }, [config, account, key]);
+    return data;
+}
+function MemberTargets() {
+    const { targets: data } = useContext(HouseholdContext);
+    return data ? React.createElement("aside", { className: "choice-card member-targets" },
         React.createElement("div", { className: "shire-eyebrow" },
             "Daily target \u00B7 ",
             data.diet),
         React.createElement("p", null,
             data.calories,
             " kcal \u00B7 ",
-            data.grams[0],
-            " g protein \u00B7 ",
-            data.grams[1],
-            " g carbs \u00B7 ",
-            data.grams[2],
-            " g fat"),
+            macroText(data)),
         data.allergies && React.createElement("p", null,
             React.createElement("strong", null, "Food allergies"),
             " \u00B7 ",
@@ -23218,6 +23280,7 @@ function App() {
     const [mainTab, setMainTab] = useState(0);
     const [sourceWeeks, setAllWeeks] = useState([]);
     const feedback = useContext(FeedbackContext);
+    const targets = useMemberTargets(feedback.config);
     const portions = useSharedServings(feedback.config);
     const household = useHousehold(feedback.config, mainTab === 1);
     const [loading, setLoading] = useState(true);
@@ -23284,7 +23347,7 @@ function App() {
             React.createElement(SubsCtx.Provider, { value: { subs, setSub } },
                 React.createElement(NutCtx.Provider, { value: nutritionDB },
                     React.createElement(ServingContext.Provider, { value: portions },
-                        React.createElement(HouseholdContext.Provider, { value: { ...household, sourceWeeks, raw: sourceWeeks.find(w => w.id === ACTIVE_WEEK_ID), current: currentWeek, portions: portions.rows, db: nutritionDB } },
+                        React.createElement(HouseholdContext.Provider, { value: { ...household, targets, sourceWeeks, raw: sourceWeeks.find(w => w.id === ACTIVE_WEEK_ID), current: currentWeek, portions: portions.rows, db: nutritionDB } },
                             React.createElement(KitchenProvider, null,
                                 React.createElement("div", { className: "shire-app", style: { minHeight: "100vh", background: "transparent", color: T.text, padding: "40px 20px 80px", transition: "background 0.3s,color 0.3s" } },
                                     React.createElement("div", { style: { maxWidth: 860, margin: "0 auto" } },

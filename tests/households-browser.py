@@ -27,6 +27,7 @@ def capture(page, name):
 try:
     with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
         assert 'assets/menu.json' not in apk.namelist()
+        assert b'Cauliflower mash, cabbage' not in apk.read('assets/assets/app.bundle.js')
         assert b'Parmesan almond cod with lemon butter' not in apk.read('assets/assets/app.bundle.js')
         browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
         errors=[]
@@ -63,7 +64,7 @@ try:
         expect(admin.locator('#people')).to_contain_text('Tree nuts')
         week={'id':'2026-W53','meals':[{'id':'salad','date':'2026-12-30','slot':'Lunch','servings':2,
            'name':'Apple salad','ingredients':['2 apples'],'methods':[{'id':'original','label':'No cook','steps':['Wash and slice.'],
-              'totalMinutes':10,'workingMinutes':10}],'serve':'One bowl each.','portions':{'m1':{'serving':'One bowl','calories':90}}}],
+              'totalMinutes':10,'workingMinutes':10}],'serve':'One bowl each.','portions':{'m1':{'serving':'One bowl','calories':90,'carbs':21.5,'fiber':4.5}}}],
            'groceries':[{'id':'a','name':'Apples','amount':'2'}]}
         admin.locator('#upload').set_input_files({'name':'week.json','mimeType':'application/json','buffer':json.dumps(week).encode()})
         expect(admin.locator('#preview')).to_contain_text('Apple salad')
@@ -93,7 +94,7 @@ try:
             if msg['kind']=='cookTimer':
                 return dict(status=200,access='ready',floating='off',armed=[],testUntil=0)
             if msg['kind']=='appInfo':
-                return dict(status=200,versionCode=11,versionName='1.0.11',network='offline')
+                return dict(status=200,versionCode=12,versionName='1.0.12',network='offline')
             assert msg['kind']=='sync'
             if offline:
                 return dict(status=0)
@@ -148,6 +149,18 @@ try:
         capture(phone,'macros')
         form.locator('[name=mode]').select_option('manual')
         form.locator('[name=calories]').fill('2150')
+        expect(form.locator('[name=carbBasis]')).to_have_value('total')
+        form.locator('[name=macroMode]').select_option('grams')
+        form.locator('[name=carbBasis]').select_option('net')
+        for key,value in [('protein','132.5'),('carbs','35'),('fat','110'),('fiber','24')]:
+            form.locator('[name='+key+']').fill(value)
+        expect(form.locator('output')).to_contain_text('132.5 g protein · 35 g net carbs · 110 g fat')
+        form.locator('[name=macroMode]').select_option('percent')
+        form.locator('[name=macroMode]').select_option('grams')
+        expect(form.locator('[name=protein]')).to_have_value('132.5')
+        form.locator('[name=diet]').select_option('Keto')
+        expect(form.locator('[name=carbs]')).to_have_value('35')
+        expect(form).not_to_contain_text('Previous keto plan')
         visit(form,'Save profile')
         expect(form).to_contain_text('Profile saved')
         phone.get_by_text('Set my PIN',exact=True).click()
@@ -168,6 +181,10 @@ try:
         expect(phone.locator('.family-groceries')).to_contain_text('1 of 1 checked')
         visit(admin,'Refresh')
         expect(admin.locator('#people')).to_contain_text('2150')
+        expect(admin.locator('#people')).to_contain_text('132.5 g protein · 35 g net carbs')
+        visit(phone,'Nourishment')
+        expect(phone.locator('.member-targets')).to_contain_text('35 g net carbs')
+        expect(phone.locator('body')).to_contain_text('17 g net carbs · 21.5 g total carbs')
         expect(admin.locator('#review')).to_contain_text('Apple salad')
         offline=True
         phone.reload()
@@ -190,6 +207,22 @@ try:
         admin.locator('#original').check()
         visit(admin,'Create household')
         expect(admin.locator('#owner')).to_be_visible()
+        expect(admin.locator('#people')).to_contain_text('203 g protein · 20 g net carbs · 126 g fat')
+        expect(admin.locator('#people')).to_contain_text('103 g protein · 20 g net carbs · 97 g fat')
+        laine=admin.locator('#people > details').nth(1)
+        laine.locator('summary').first.click()
+        expect(laine.locator('[name=calories]')).to_have_value('1363')
+        expect(laine.locator('[name=protein]')).to_have_value('103')
+        expect(laine.locator('[name=carbBasis]')).to_have_value('net')
+        laine.locator('[name=carbBasis]').select_option('total')
+        laine.get_by_text('Food preferences & allergies',exact=True).click()
+        laine.locator('[name=allergies]').fill('Test only')
+        laine.get_by_text('Previous keto plan',exact=True).click()
+        visit(laine,'Use previous targets')
+        expect(laine.locator('[name=carbBasis]')).to_have_value('net')
+        expect(laine.locator('[name=allergies]')).to_have_value('Test only')
+        visit(laine,'Save profile')
+        expect(admin.locator('#people')).to_contain_text('Test only')
         phone.locator('#surname').fill('Owner')
         phone.locator('#key').fill('OWNER1')
         visit(phone,'Sign in')
@@ -197,6 +230,25 @@ try:
         phone.locator('.settings-trigger').wait_for(timeout=15000)
         expect(phone.locator('body')).to_contain_text('Laine')
         expect(phone.locator('body')).not_to_contain_text('Apple salad')
+        visit(phone,'Nourishment')
+        expect(phone.locator('.member-targets')).to_contain_text('2030 kcal · 203 g protein · 20 g net carbs')
+        visit(phone,'Settings')
+        phone.get_by_text('Diet, macros & food preferences',exact=True).click()
+        expect(form.locator('[name=protein]')).to_have_value('203')
+        expect(form.locator('[name=carbBasis]')).to_have_value('net')
+        form.locator('[name=carbBasis]').scroll_into_view_if_needed()
+        capture(phone,'restored')
+        form.locator('[name=carbs]').fill('24.5')
+        form.locator('[name=carbBasis]').select_option('total')
+        visit(form,'Save profile')
+        expect(form).to_contain_text('Profile saved')
+        phone.locator('.settings-close').click()
+        expect(phone.locator('.member-targets')).to_contain_text('24.5 g total carbs')
+        expect(phone.locator('.member-targets')).not_to_contain_text('Test only')
+        phone.reload()
+        phone.locator('.settings-trigger').wait_for(timeout=15000)
+        visit(phone,'Nourishment')
+        expect(phone.locator('.member-targets')).to_contain_text('24.5 g total carbs')
         assert not errors,errors
         browser.close()
         print('Planner, profiles, same-surname separation, menu publication, feedback, groceries, PIN and logout passed.')

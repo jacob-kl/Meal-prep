@@ -331,6 +331,7 @@
     closing=true;
     const active=account||provisional;
     localStorage.removeItem(accountKey);localStorage.removeItem(oldKey);
+    localStorage.removeItem('member-targets');
     document.querySelectorAll('dialog[open]').forEach(d=>d.close());
     document.body.textContent='Signing out…';
     for(const key of Object.keys(localStorage)){

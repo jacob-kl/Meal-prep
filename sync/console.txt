@@ -24,6 +24,9 @@ hr{border:0;border-top:1px solid #ded9c8;margin:20px 0}#preview{background:#f4f6
 @media(max-width:760px){#dashboard{grid-template-columns:1fr;gap:0}main{padding:0 12px}article,section,aside{padding:16px}}
 .pair{display:flex;gap:12px}.pair label{min-width:0;flex:1}.profile-fields output{display:block;font-weight:bold;margin:15px 0}
 #profiles details{border-top:1px solid #ded9c8;padding:8px 0}#profiles strong,#preview strong.alert{display:block;color:#81391f;padding:8px 0}
+.profile-fields output{padding:12px 14px;background:#edf2e5;border-radius:10px;color:#264831}
+.profile-fields output small{font-weight:400;line-height:1.35;margin:6px 0 0}
+.profile-fields button{margin:4px 6px 4px 0}
 </style><script src="/manage.js" type="module"></script></head><body>
 <header><div><small>Meal planner</small><b>The Shire Table</b></div><button hidden id="out">Log out</button></header>
 <main><div id="status" role="status"></div>
@@ -57,7 +60,7 @@ hr{border:0;border-top:1px solid #ded9c8;margin:20px 0}#preview{background:#f4f6
 <div class="actions"><button id="template">Start from template</button><button id="download">Download draft</button></div>
 <label>Load household menu JSON<input id="upload" type="file" accept=".json,application/json"></label>
 <details id="editor"><summary>Edit menu JSON</summary>
-<p>Use stable meal and grocery IDs when revising the week. Match the portion IDs to the members above.</p>
+<p>Use stable meal and grocery IDs when revising the week. Match the portion IDs to the members above. Enter total carbs and fiber in grams so the app can calculate net carbs.</p>
 <textarea id="draft" spellcheck="false" aria-label="Menu draft"></textarea></details>
 <button id="previewButton">Preview menu</button>
 <div id="preview" hidden></div>

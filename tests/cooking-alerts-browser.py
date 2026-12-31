@@ -36,7 +36,7 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
                 return {"status": 200, "type": "application/json", "body": (ROOT / "sync/menu-assets/menu.json").read_text()}
             return {"status": 503, "type": "application/json", "body": "{}"}
         if msg["kind"] == "appInfo":
-            return {"status": 200, "versionCode": 11, "versionName": "1.0.11", "network": "offline"}
+            return {"status": 200, "versionCode": 12, "versionName": "1.0.12", "network": "offline"}
         assert msg["kind"] == "cookTimer"
         assert "auth" not in msg
         messages.append(msg)
