@@ -192,7 +192,8 @@ async function refresh(){
   $('people').replaceChildren();
   for(const member of review.members){
     const p=review.profiles.find(p=>p.member===member.id);
-    const box=add($('people'),'details','');
+    const row=add($('people'),'div','');row.className='profile-row';
+    const box=add(row,'details','');
     add(box,'summary',F.minor(member)?member.name+' · '+F.label(member):member.name+' · '+p.diet+' · '+p.calories+' kcal'+(member.pin?' · PIN set':''));
     if(!F.minor(member))add(box,'p',macroText(p));
     const editor=add(box,'div','');
@@ -208,6 +209,27 @@ async function refresh(){
     };
     if(F.minor(member))showFamilyEditor(editor,member,p,save);
     else showProfileEditor(editor,p,save,F,!selected.original);
+    // Link to the member's existing editor so there is only one schedule and save path.
+    const calendar=editor.querySelector('.meal-schedule');
+    if(calendar){
+      const jump=add(row,'button','Meal schedule');
+      jump.type='button';jump.className='schedule-link';
+      jump.setAttribute('aria-label','Meal schedule for '+member.name);
+      calendar.id='schedule-'+member.id;
+      jump.setAttribute('aria-controls',calendar.id);
+      const heading=calendar.querySelector('summary');
+      add(heading,'span',' · '+member.name);
+      jump.onclick=()=>{
+        if(active)return;
+        const wasOpen=box.open;
+        box.open=calendar.open=true;
+        if(!wasOpen)for(const panel of editor.querySelectorAll('form > details')){
+          if(panel!==calendar)panel.open=false;
+        }
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:'start'});
+      };
+    }
     if(!F.minor(member))box.ontoggle=()=>{
       if(!box.open)for(const name of ['age','sex','height','weight','activity'])editor.querySelector('[name='+name+']').value='';
     };
@@ -215,7 +237,7 @@ async function refresh(){
       if(!confirm('Remove the PIN for '+member.name+'? They will need to sign in and choose a new PIN.'))return;
       await request(selected.home+'/reset-pin/'+member.id,{confirm:member.id});await refresh();
     });
-    add($('people'),'strong',member.name+' · '+(p.allergies?'Allergies · '+p.allergies:p.allergyStatus==='none'?'No known allergies':'Allergies not reviewed'));
+    add(row,'strong',member.name+' · '+(p.allergies?'Allergies · '+p.allergies:p.allergyStatus==='none'?'No known allergies':'Allergies not reviewed'));
   }
   $('review').replaceChildren();$('published').replaceChildren();
   for(const w of review.weeks){

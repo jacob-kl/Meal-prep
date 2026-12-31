@@ -2,6 +2,10 @@
 
 Last verified December 12, 2026. **The Worker is live. Jake has synced feedback. GitHub Actions imports and analysis are verified.** Update this file with every infrastructure change, including the date, verification results and outstanding work. Record secret names only.
 
+## December 31, 2026 · Planner schedule shortcuts
+
+The live planner's public files matched the Android 1.0.16 release. Its existing schedule editor was verified against a local household in Firefox. Local dashboard changes add direct links to that editor for each diner. Firefox and Chromium tests covered adult weekday prep, a date exception, child options, a roster-only infant and persisted schedules. Publication is pending. The Android package, customer menu data and database schema are unchanged.
+
 ## December 31, 2026 · Android 1.0.16 and planner
 
 Prepared locally. The existing profile payload stores adult schedules. The household service returns shared attendance separately from private adult targets and notes. The existing menu format supports optional measured prep recipes. No new secrets or database migrations are required. Local tests covered a three-container schedule, two adults, a dated override, a simulated Android update, meal preview fallback and the protected review flow. The Worker passed a Wrangler dry run with a local test configuration. Production publication and physical device checks remain with the operator.

@@ -37,7 +37,7 @@ The first command verifies a clean checkout and builds with your original Androi
 
 ## Adult meal schedules in 1.0.16
 
-Update everyone’s phone before changing a schedule. On the computer open **Member profiles → name → Meal schedule**. Each adult can also edit their own schedule in **Settings → Diet, macros & food preferences → Meal schedule**. Household members can see attendance and prep assignments. Adult measurements, targets and personal notes stay out of the shared schedule. Existing adults default to Home for any slot where the menu already includes a portion.
+Update everyone’s phone before changing a schedule. On the computer, choose **Meal schedule** beside a name in **Member profiles**. This opens the same calendar as expanding the profile, closing **Diet & macros** and opening **Meal schedule**. Choose **Save profile** when finished. Children under two stay off the meal schedule. Each adult can also edit their own schedule in **Settings → Diet, macros & food preferences → Meal schedule**. Household members can see attendance and prep assignments. Adult measurements, targets and personal notes stay out of the shared schedule. Existing adults default to Home for any slot where the menu already includes a portion.
 
 - **Home** includes this person in the shared meal. **Pack to go** includes the same portion and marks it for packing.
 - **Meal prep** replaces that person’s shared portion with one container from a dedicated weekly batch. **Away**, **Skip**, **School provides** and **Daycare provides** leave out both.
