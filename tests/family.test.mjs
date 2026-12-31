@@ -151,3 +151,44 @@ test('Only pending PINs explain a missing independent teen. Access is still chec
  await create('SP1237',people.slice(0,2));
  assert.ok(!(await start('SP1237')).teenPinRequired);
 });
+
+test('Each ingredient accounts for the diners attending, including legacy equal splits and optional foods',()=>{
+  const {review,raw,plan}=example(),meal=raw.meals[0];
+  const resolve=()=>F.resolve(plan(),review).meals[0].plating;
+  const row=key=>resolve().rows.find(r=>r.key===key);
+  assert.deepEqual(row('chicken').shares.map(r=>r.n),[262.5,262.5,100,60]);
+  assert.deepEqual(row('rice').shares.map(r=>r.n),[0,0,40,24]);
+  assert.deepEqual(row('soy').shares.map(r=>r.n),[11,11,0,0]);
+  const split=Object.fromEntries(Object.entries(meal.base).map(([k,v])=>[k,v/2]));
+  meal.portions.m1.items={...split,chicken:300};
+  assert.throws(plan,/every adult/);
+  meal.portions.m2.items={...split,chicken:250};
+  assert.throws(plan,/add up/);
+  meal.portions.m2.items.chicken=225;
+  assert.deepEqual(row('chicken').shares.map(r=>r.n),[300,225,100,60]);
+  review.profiles[2].retry=true;
+  review.records=[{kind:'portion',id:F.recId('portion',raw.id,meal.id,'m3'),child:'m3',style:'backup',size:150,
+    recipeKey:meal.recipeKey,offer:true,food:'carrot'}];
+  assert.deepEqual(row('carrot').shares.map(r=>r.n),[0,0,10,0]);
+  assert.deepEqual(row('chicken').shares.map(r=>r.n),[300,225,150,60]);
+  assert.deepEqual(row('cabbage').shares.map(r=>r.n),[122.5,122.5,0,20]);
+  assert.ok(!resolve().guide.includes('carrot'));
+  for(const r of resolve().rows){
+    assert.ok(Math.abs(r.shares.reduce((n,x)=>n+x.percent,0)-100)<1e-6);
+    assert.equal(r.shares.reduce((n,x)=>n+x.n,0),r.total);
+  }
+  review.profiles[3].days[0][4]='away';
+  assert.ok(!row('chicken').shares.some(r=>r.id==='m4'));
+});
+test('US shopping labels preserve the source quantity, avoid density guesses and show small shortfalls',()=>{
+  const show=(n,unit)=>F.shoppingAmount(n,{unit});
+  assert.equal(show(2640,'g'),'5.82 lb · 2640 g');
+  assert.equal(show(1,'kg'),'2.2 lb · 1 kg');
+  assert.equal(show(1880,'mL'),'63.57 fl oz · 1880 mL');
+  assert.equal(show(1,'L'),'33.81 fl oz · 1 L');
+  assert.equal(show(1,'g'),'<0.01 lb · 1 g');
+  assert.equal(show(1.5,'tsp'),'1.5 tsp');
+  assert.equal(show(2,'cans'),'2 cans');
+  assert.equal(F.shoppingAmount(1050,{unit:'g',buyAs:{unit:'eggs',grams:50}}),'21 eggs · 2.31 lb · 1050 g');
+  assert.equal(F.shoppingAmount(483,{unit:'g',buyAs:{unit:'fl oz',grams:28}}),'≈ 17.25 fl oz · 483 g');
+});

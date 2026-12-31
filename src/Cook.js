@@ -42,14 +42,14 @@ function useKitchenScreen(){
   return lit;
 }
 const KitchenContext=createContext(null);
-const cookVersion=meal=>[meal.name,meal.yieldCount,...meal.steps].join('|');
+const cookVersion=meal=>[meal.name,meal.yieldCount,...meal.steps,...(meal.plating?[JSON.stringify(meal.plating)]:[])].join('|');
 function timerToken(){
   return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 }
 function timerSnapshot(meal){
   // Keep only the step information needed to return from an alert, never recipe photos.
   const {name,yieldCount,steps,timing,serving,methodName,parallel}=meal;
-  return {name,yieldCount,steps,timing,serving,methodName,parallel,ingredients:meal.ingredients.map(({foodKey,item})=>({foodKey,item}))};
+  return {name,yieldCount,steps,timing,serving,methodName,parallel,...(meal.plating?{plating:meal.plating}:{}),ingredients:meal.ingredients.map(({foodKey,item})=>({foodKey,item}))};
 }
 function validCookSave(old,meal){
   return old?.version===cookVersion(meal)&&old.checked&&old.timers&&Number.isInteger(old.page)&&
@@ -234,6 +234,7 @@ function CookingView({meal,state,save,quit,finish,volatile}){
   const [now,setNow]=useState(Date.now);
   const {page,checked,timers}=state;
   const end=meal.steps.length+1,step=meal.steps[page-1],running=Object.keys(timers).length>0;
+  const prep=meal.plating?.prep[page-1-meal.plating.offset];
   const pending=Object.values(timers).filter(t=>t.until>now);
   const needsSetup=native&&info?.access!=='ready'&&(pending.length>0||step&&recipeTimers(step).length>0);
   const scheduled=native&&pending.length>0&&pending.every(t=>info?.armed?.includes(t.token));
@@ -272,12 +273,17 @@ function CookingView({meal,state,save,quit,finish,volatile}){
       })}
       {page===0?<><h3>Gather your ingredients</h3>
         {!meal.methods&&meal.timing?.advancePrep&&<p className="table-outlook">{meal.timing.advancePrep}</p>}
+        {meal.plating&&<details><summary>Serve by eye</summary><ServingGuide plating={meal.plating}/></details>}
         {meal.ingredients.map((i,n)=><label className="cook-check" key={n}>
           <input type="checkbox" checked={!!checked[n]} onChange={()=>change({checked:{...checked,[n]:!checked[n]}})}/>
           <span>{i.item}</span></label>)}</>:page===end?<><h3>Time to serve</h3>
-          <p className="cook-instruction">{meal.serving?.comparison||meal.serving?.shares||'Divide into '+meal.yieldCount+' equal portions.'}</p>
-          <p>{meal.serving?.instructions}</p></>:<>
-        <h3>Step {page} of {end-1}</h3><p className="cook-instruction">{step}</p>
+          {meal.plating?<><ServingGuide plating={meal.plating}/><ServingLines text={meal.serving.instructions}/>
+            <details><summary>All ingredients</summary><FamilyIngredients meal={meal}/></details></>:
+            <><p className="cook-instruction">{meal.serving?.comparison||meal.serving?.shares||'Divide into '+meal.yieldCount+' equal portions.'}</p>
+            <p>{meal.serving?.instructions}</p></>}</>:<>
+        <h3>Step {page} of {end-1}{prep?' · Plan ahead':''}</h3>
+        {prep?<ServingPrep plating={meal.plating} part={prep}/>:
+          meal.plating?<div className="cook-instruction"><ServingLines text={step}/></div>:<p className="cook-instruction">{step}</p>}
         <div className="table-actions">{recipeTimers(step).map((t,n)=>{
           const id=page+'_'+n;
           return <button className="shire-button" key={id} disabled={!!timers[id]} onClick={()=>timer(id,{until:Date.now()+t.seconds*1000,step:page,label:t.label})}>
@@ -285,7 +291,8 @@ function CookingView({meal,state,save,quit,finish,volatile}){
         })}</div>
         {ingredientsAtStep(meal,step).length>0&&<div className="table-outlook"><b>In this step · recipe totals</b>
           {ingredientsAtStep(meal,step).map(i=><p key={i.foodKey}>{i.item}</p>)}</div>}
-        <details><summary>All ingredients</summary>{meal.ingredients.map((i,n)=><p key={n}>{i.item}</p>)}</details>
+        {meal.plating&&<details key={'guide'+page}><summary>Serve by eye</summary><ServingGuide plating={meal.plating}/></details>}
+        <details key={'foods'+page}><summary>All ingredients</summary><FamilyIngredients meal={meal}/></details>
       </>}
       <div className="cook-footer">
         <div className="table-actions">

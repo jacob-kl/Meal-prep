@@ -132,17 +132,17 @@ function FamilyRecipe({recipe,week}){
   return <article className="choice-card family-meal">
     <div className="shire-eyebrow">{recipe.slot} · {recipe.servings} {recipe.servings===1?'portion':'portions'}</div>
     <h3><Favorite name={recipe.name}/>{recipe.name}</h3>
-    {recipe.recipeKey==='ginger-chicken'&&<img alt="Ginger chicken, cabbage and rice" src={FAMILY_SUPPER} className="family-photo"/>}
     {methods.length===1?<small>{methods[0].label}{methods[0].detail?' · '+methods[0].detail:''}</small>:<CookingMethodPicker meal={meal}/>}
     <RecipeTiming recipe={meal}/>
-    {serving&&<p><strong>{memberName(person)}</strong> · {serving}</p>}
+    {meal.plating?<details className="serving-toggle"><summary>Serve by eye</summary>
+      <ServingGuide plating={meal.plating}/><ServingLines text={recipe.serve}/>
+    </details>:serving&&<p><strong>{memberName(person)}</strong> · {serving}</p>}
     {!!recipe.parts?.length&&<details className="family-plates"><summary>Family portions &amp; feedback · {recipe.parts.length}</summary>
       {recipe.parts.map(part=><FamilyPlate key={part.id} part={part} meal={recipe} week={week}/>)}
     </details>}
     <div className="table-actions"><CookButton meal={meal} week={week}/></div>
-    <details><summary>Ingredients</summary><ul>{recipe.ingredients.map((v,i)=><li key={i}>{v}</li>)}</ul></details>
-    <details><summary>Steps &amp; serving</summary><ol>{meal.steps.map((v,i)=><li key={i}>{v}</li>)}</ol><p>{recipe.serve}</p>
-      {Object.entries(recipe.portions).map(([id,p])=><p key={id}><b>{memberName(id)}</b> · {p.serving}</p>)}</details>
+    <details className="family-ingredients"><summary>Ingredients</summary><FamilyIngredients meal={meal}/></details>
+    <details><summary>Steps &amp; serving</summary><FamilyDirections meal={meal}/></details>
     <details><summary>Rate this meal</summary><MealRating mealKey={recipe.id} mealName={recipe.name}/></details>
   </article>;
 }
@@ -165,7 +165,8 @@ function FamilyShopping({week}){
     {groups.map(group=><section key={group}><h4>{group}</h4>
       {week.groceries.filter(g=>g.group===group&&(!hide||!mark(g))).map(g=><label key={g.id}>
         <input type="checkbox" checked={mark(g)} onChange={()=>home.save({kind:'buy',id:prefix+g.id,name:g.name,mark:week.family&&!mark(g)?{unit:g.unit,covered:g.required}:!mark(g)})}/>
-        <span>{g.name}<small>{g.amount}{week.family&&!mark(g)&&covered(g)>0&&" · Still need "+FamilyPlan.format(g.required-covered(g),g)}</small></span></label>)}</section>)}
+        <span>{g.name}<small>{week.family?FamilyPlan.shoppingAmount(g.required,g):g.amount}</small>
+          {week.family&&!mark(g)&&covered(g)>0&&<small className="serving-needed">Still need {FamilyPlan.shoppingAmount(g.required-covered(g),g)}</small>}</span></label>)}</section>)}
     <h4>Extras</h4>
     {extras.filter(r=>!hide||!r.done).map(r=><div className="button-row" key={r.id}><label><input type="checkbox" checked={r.done} onChange={()=>home.save({...r,done:!r.done})}/>{r.name}</label>
       <button className="quiet-button" onClick={()=>home.save({...r,removed:true})}>Remove</button></div>)}
@@ -177,6 +178,7 @@ function FamilyWeek({week,tab}){
   const home=useContext(HouseholdContext);
   const [date,setDate]=useState(()=>week.dates.includes(familyDate())?familyDate():week.meals[0]?.date||week.dates[0]);
   const [filter,setFilter]=useState('');
+  const [expanded,expand]=useState({});
   const dishes=week.meals.filter(m=>m.date===date);
   const cards=items=>items.map(m=><FamilyRecipe key={m.id} recipe={m} week={week.id}/>);
   const favorites=week.meals.filter(m=>home.rows[favoriteId(home.person,m.name)]?.starred);
@@ -187,7 +189,17 @@ function FamilyWeek({week,tab}){
   if(tab==='Recipe Book')return <><input className="family-search" placeholder="Search this week’s recipes" value={filter} onChange={e=>setFilter(e.target.value)}/>
     {favorites.length>0&&!filter&&<><h3>Your favorites</h3>{cards(favorites)}<h3>All recipes</h3></>}
     {cards(week.meals.filter(m=>m.name.toLowerCase().includes(filter.trim().toLowerCase())))}</>;
-  if(tab==='The week')return week.dates.map(d=><section key={d}><h3>{familyLabel(d)}</h3>{cards(week.meals.filter(m=>m.date===d))}</section>);
+  if(tab==='The week')return week.dates.map(d=>{
+    const items=week.meals.filter(m=>m.date===d),open=!!expanded[d];
+    return <section key={d} className="family-day">
+      <button type="button" aria-expanded={open} aria-controls={'day-'+d}
+        onClick={()=>expand(old=>({...old,[d]:!old[d]}))}>
+        <span>{familyLabel(d)}{d===familyDate()?' · Today':''}</span>
+        <small>{items.length===1?'1 meal':items.length+' meals'}</small>
+      </button>
+      <div id={'day-'+d} hidden={!open}>{open&&(items.length?cards(items):<p>No meals scheduled.</p>)}</div>
+    </section>;
+  });
   return <>
     <div className="family-days">{week.dates.map(d=><button key={d} aria-pressed={d===date} aria-label={familyLabel(d)} onClick={()=>setDate(d)}>
       {familyLabel(d).slice(0,2)}<b>{Number(d.slice(-2))}</b></button>)}</div>

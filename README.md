@@ -1,6 +1,6 @@
 # The Shire Table
 
-Open [offline.html](offline.html) directly, or run `npm start` from the repository root to serve [index.html](index.html) at http://127.0.0.1:8000. Keep the assets and week folders alongside the HTML files for backgrounds and photos.
+Open [offline.html](offline.html) directly, or run `npm start` from the repository root to serve [index.html](index.html) at http://127.0.0.1:8000. Keep the assets and week folders alongside the HTML files for backgrounds and live data.
 
 See [The Shire Table for Android](docs/ANDROID.md) for private installation, weekly menu delivery and signed app updates.
 
@@ -73,11 +73,9 @@ See [grocery prices](docs/GROCERY-PRICES.md), [shared feedback](docs/PREFERENCES
 
 Use [data/recipe-book.json](data/recipe-book.json) for unscheduled, no-cook snacks. Enter full-batch gram weights, matching nutrition keys and the number of equal portions. The build calculates portion weight and macros from the package labels in [data/nutrition.json](data/nutrition.json). These cards are searchable in Recipe Book and can be starred. They add nothing to the shopping list or daily nutrition until explicitly planned. The phone menu pack includes the saved recipes.
 
-## Recipe photos
+## Text-only recipes
 
-Check [the shared library](assets/recipes/) before creating a thumbnail. Repeated dish names inherit an existing photo automatically, including Laine’s choices. For a renamed dish with the same appearance, add an alias in [recipePhotos.js](src/recipePhotos.js) or reference the existing file directly. An explicit photo takes priority.
-
-Save new square WebP thumbnails once in `assets/recipes/` under descriptive names. Set the recipe's `photo` field to an object such as `{"src":"assets/recipes/vanilla-pecan-yogurt.webp","alt":"Serving suggestion for vanilla-pecan yogurt"}`. Keep assets and historical weeks with the offline page. The AI-generated photos illustrate serving ideas. Follow the written recipes for ingredients and portions.
+Leave food photos out of every new menu. The hosted site and app ignore old thumbnails. Phone and offline builds omit them. Existing artwork and the private receipt review workflow remain available.
 
 ### Extra servings
 

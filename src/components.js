@@ -320,23 +320,6 @@ function RecipeTiming({recipe}) {
   );
 }
 
-function MealHeading({photo,children}) {
-  if (!photo) return <>{children}</>;
-  const tile=photo.tile;
-  const tiled=Number.isInteger(tile);
-  return (
-    <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:10}}>
-      <div style={{position:"relative",flexShrink:0,width:"clamp(76px, 20vw, 118px)",aspectRatio:"1",overflow:"hidden",borderRadius:10}}>
-        <img src={globalThis.MEAL_PLAN_DATA?.photos?.[photo.src] || photo.src} alt={photo.alt} loading="lazy" decoding="async" style={{
-          display:"block",position:"absolute",width:tiled?"200%":"100%",height:tiled?"200%":"100%",
-          left:tiled&&tile%2?"-100%":0,top:tiled&&tile>=2?"-100%":0,objectFit:"cover",maxWidth:"none"
-        }}/>
-      </div>
-      <div style={{minWidth:0}}>{children}</div>
-    </div>
-  );
-}
- 
 function extraRecipeEntries(week) {
   const choices = (week.laineChoices || []).flatMap(slot => slot.options.map(option => [option.recipeCategory || "Snack", option]));
   const weekend = (week.weekendMeals || []).map(meal => [meal.recipeCategory || "Lunch", meal]);
@@ -361,10 +344,10 @@ function MealCard({meal,personLabel,personColor,forceOpen}) {
   const accentColor = personColor||T.accent;
   return (
     <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}>
-      <MealHeading photo={meal.photo}>
+      <>
         {(meal.day||meal.days)&&<div style={{fontSize:10,color:accentColor,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{meal.day||meal.days}{personLabel?` · ${personLabel}`:""}</div>}
         <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}><Favorite name={meal.name}/>{meal.name}</div>
-      </MealHeading>
+      </>
       <RecipeTiming recipe={meal}/>
       {meal.guestPlan&&<ServingControl meal={meal}/>}
       {meal.macros&&<MacroRow macros={meal.macros}/>}
@@ -422,10 +405,10 @@ function DinnerView({dinner,week,readOnlyPlan=false}) {
   if(dinner.unplanned)return <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}><div style={{fontSize:10,color:T.textLight}}>{dinner.day}</div><h3>{dinner.name}</h3><p>{dinner.note}</p>{!readOnlyPlan&&dinner.slotId&&<><p className="muted">In place of {dinner.heldName}</p><TableTools meal={dinner} calendar/></>}</div>;
   return (
     <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}>
-      <MealHeading photo={dinner.photo}>
+      <>
         <div style={{fontSize:10,color:T.textLight,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{dinner.day}</div>
         <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:6}}><Favorite name={dinner.name}/>{dinner.name}</div>
-      </MealHeading>
+      </>
       {dinner.movedFrom&&<p className="muted">Moved from {dinner.movedFrom}</p>}
       {dinner.methods&&<CookingMethodPicker meal={dinner}/>}
       <RecipeTiming recipe={dinner}/>
@@ -520,10 +503,10 @@ function LunchSection({lunch,label,labelColor,personColor}) {
   const sSteps=(lunch.steps||[]).map(s=>scaleText(s,days,base).replace(batchCountPattern,(_,unit)=>days+" "+unit+(days!==1?"s":"")).replace(new RegExp("all "+base,"g"),"all "+days));
   return (
     <div style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:"18px 20px",marginBottom:12}}>
-      <MealHeading photo={lunch.photo}>
+      <>
         <div style={{fontSize:10,color:labelColor,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:4}}>{label} · Batch Prep</div>
         <div style={{fontSize:16,fontWeight:500,color:T.text,fontFamily:"'Lora',serif",marginBottom:4}}><Favorite name={lunch.name}/>{lunch.name}</div>
-      </MealHeading>
+      </>
       <RecipeTiming recipe={lunch}/>
       {lunch.note&&<div style={{fontSize:12,color:T.textLight,lineHeight:1.65,marginBottom:8,fontStyle:"italic"}}>{lunch.note}</div>}
       <MacroRow macros={lunch.macros}/>

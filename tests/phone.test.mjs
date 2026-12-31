@@ -23,17 +23,17 @@ function service(){
   return {call,reads,env};
 }
 
-test('phone release carries the approved active week, nutrition and local photos without raw feedback or receipts',()=>{
+test('phone release carries the approved active week, nutrition and no food photos, raw feedback or receipts',()=>{
   const {menu,revision}=menuPack;
   const current=read('src/theme.js').match(/const CURRENT_WEEK_ID = "([^"]+)"/)[1];
   assert.equal(menu.active,current);
   assert.equal(menu.weeks.at(-1).id,current);
-  assert.deepEqual(menu.weeks.at(-1),JSON.parse(read('weeks/'+current+'/week.json')));
+  assert.deepEqual(menu.weeks.at(-1),JSON.parse(read('weeks/'+current+'/week.json'),(k,v)=>k==='photo'?undefined:v));
   assert.deepEqual(menu.nutrition,JSON.parse(read('data/nutrition.json')));
   assert.deepEqual(Object.keys(menu).sort(),['active','guide','nutrition','photos','recipeBook','schema','weeks']);
   assert.equal(createHash('sha256').update(JSON.stringify(menu)).digest('hex'),revision);
-  assert.ok(Object.values(menu.photos).length>0);
-  for(const url of Object.values(menu.photos))assert.match(url,/^data:image\/webp;base64,UklGR/);
+  assert.deepEqual(menu.photos,{});
+  assert.doesNotMatch(JSON.stringify(menu),/data:image|"photo":|assets\/recipes\//);
   assert.ok(menu.weeks.every((w,i)=>!i||menu.weeks[i-1].id<w.id));
   assert.ok(!JSON.stringify(menu).includes('private_receipts'));
 });

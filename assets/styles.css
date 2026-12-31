@@ -484,7 +484,6 @@ dialog.table-settings {
 .member-targets p {line-height:1.55;margin:9px 0 0}
 
 /* Child controls use the same palette as the rest of the table. */
-.family-photo {width:100%;height:clamp(150px,39vw,285px);object-fit:cover;display:block;border-radius:16px;margin:12px 0}
 .family-plates,.young-profiles details {margin:12px 0}
 .child-plate {margin:12px 0;background:var(--soft);padding:clamp(12px,3vw,20px);border-radius:16px;overflow-wrap:anywhere}
 .plate-title,.plate-amount {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -502,3 +501,58 @@ dialog.table-settings {
 .family-advice {background:var(--paper);padding:13px;border-radius:12px;margin:14px 0}
 .child-plate button:disabled {opacity:.5}
 .child-plate .shire-button[aria-pressed=true]{background:var(--forest);color:var(--paper)}
+
+/* The household week, ingredient allocations and hands-free serving guide. */
+.family-day {margin-bottom:10px}
+.family-day>button {width:100%;display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;color:var(--ink);min-height:58px;padding:12px 16px;text-align:left}
+.family-day>button span {flex:1;font:500 21px/1.25 Georgia,serif}
+.family-day>button small {margin:0;color:var(--forest);font-weight:500}
+.family-day>button::after,.serving-ingredients details>summary::after {content:"";display:block;flex:none;width:7px;height:7px;border:solid var(--forest);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:-4px 3px 0 6px}
+.family-day>button[aria-expanded=true] {background:var(--soft);border-color:var(--forest)}
+.family-day>button[aria-expanded=true]::after,.serving-ingredients details[open]>summary::after {transform:rotate(225deg);margin-top:4px}
+.family-day>div:not([hidden]) {padding:10px 0 2px}
+.family-groceries .serving-needed {color:var(--forest);font-weight:600}
+.serving-guide,.serving-prep {padding:15px;border-radius:15px;background:var(--soft);color:var(--ink);line-height:1.45;overflow-wrap:anywhere;margin:8px 0}
+.serving-prep h4 {display:block;font:500 22px/1.25 Georgia,serif;margin:0 0 8px;color:var(--forest)}
+.serving-guide p,.serving-lines {margin:4px 0 10px;line-height:1.45}
+.serving-lines>div+div {margin-top:7px}
+.serving-guide small,.serving-prep small,.serving-ingredients small {display:block;color:var(--muted);line-height:1.45;margin:9px 0 0;font-size:13px}
+.serving-steps>li {padding-left:4px;margin:14px 0}
+.serving-ingredients .serving-food {border-top:1px solid var(--line);padding:0;margin:6px 0}
+.serving-ingredients .serving-food>summary {display:flex;align-items:center;gap:9px;cursor:pointer;min-height:46px;padding:8px 0;list-style:none;font-weight:500;line-height:1.35;color:var(--ink)}
+.serving-food>summary::-webkit-details-marker {display:none}
+.serving-food summary span {flex:1;overflow-wrap:anywhere}
+.serving-food summary b {font-variant-numeric:tabular-nums;font-weight:600;color:var(--forest)}
+.serving-food .serving-list {background:var(--soft);border-radius:12px;padding:8px 11px;margin-bottom:10px}
+.serving-row,.serving-prep-foods>div {display:flex;align-items:center;gap:10px;min-height:34px;font-size:15px;font-weight:400;line-height:1.35;font-variant-numeric:tabular-nums;padding:5px 0}
+.serving-row>span:first-child {flex:1;min-width:0;overflow-wrap:anywhere}
+.serving-meter {flex:1.35;border-radius:8px;background:var(--line);height:7px}
+.serving-meter span {display:block;background:var(--forest);border-radius:8px;height:100%}
+.serving-number {min-width:5em;text-align:right;font-weight:500}
+.serving-percent {min-width:3em;text-align:right;color:var(--muted)}
+.serving-prep-foods {border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
+.serving-prep-foods>div span:first-child {flex:1}
+.serving-prep-foods>div span:last-child {width:5em;text-align:right;color:var(--muted)}
+.serving-prep-foods>div b {color:var(--forest);font-weight:600}
+.cook-main summary {min-height:44px;padding:9px 0;font-weight:550;color:var(--forest);cursor:pointer}
+.cook-main .serving-prep {margin:0}
+.cook-main .serving-prep .serving-lines {font:400 18px/1.45 Georgia,serif}
+.cook-main .serving-prep h4 {font-size:24px}
+.cook-main .cook-instruction .serving-lines {font-size:clamp(20px,4vw,28px);margin:0}
+.cook-main .cook-instruction .serving-lines>div+div {margin-top:15px}
+@media(max-width:370px){
+  .serving-food .serving-meter {display:none}
+  .serving-row,.serving-prep-foods>div {font-size:14px;gap:6px}
+}
+
+.serving-guide label {display:block;font-size:14px;font-weight:550;color:var(--forest)}
+.serving-guide label select {display:block;width:100%;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px 12px;margin:5px 0 8px;min-height:44px;font-size:16px}
+.serving-guide p {font-size:14px;line-height:1.5}
+.plate-serving {display:flex;align-items:center;justify-content:center;gap:12px 24px;flex-wrap:wrap;margin:12px 0}
+.plate-pie {width:min(224px,90%);height:auto;flex:none;filter:drop-shadow(0 3px 3px #3329151a)}
+.plate-key {flex:1 1 190px;min-width:0}
+.plate-key>div {display:flex;align-items:center;gap:9px;font-size:15px;font-weight:450;min-height:31px;padding:4px 0}
+.plate-key>div+div {border-top:1px solid var(--line)}
+.plate-key i {flex:none;height:12px;width:12px;border-radius:50%;border:1px solid #ffffff75}
+.plate-key b {font-weight:600;color:var(--forest);margin-left:auto;text-align:right;flex:none}
+.plate-key span {overflow-wrap:anywhere}

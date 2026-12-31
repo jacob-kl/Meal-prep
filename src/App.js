@@ -89,7 +89,7 @@ function App() {
   useEffect(()=>{
     if(window.MEAL_PLAN_DATA){
       setNutritionDB(window.MEAL_PLAN_DATA.nutrition);
-      setAllWeeks(reuseRecipePhotos(window.MEAL_PLAN_DATA.weeks));
+      setAllWeeks(window.MEAL_PLAN_DATA.weeks);
       setLoading(false);
       return;
     }
@@ -102,7 +102,7 @@ function App() {
           if (!res.ok) {if(optional&&res.status===404)return null;throw new Error("Could not load " + path);}
           return{...await res.json(),id,label};
         }));
-        setAllWeeks(reuseRecipePhotos(results.filter(Boolean)));
+        setAllWeeks(results.filter(Boolean));
       }catch(e){setError(e.message);}
       finally{setLoading(false);}
     })();

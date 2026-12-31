@@ -21,22 +21,16 @@ test('hosted and offline pages resolve styles, backgrounds and live data', () =>
   }
 });
 
-test('recurring meals reuse photos across weeks without replacing explicit photos', () => {
-  const reuse = require('node:vm').runInNewContext(read('src/recipePhotos.js') + '\nreuseRecipePhotos');
-  const weeks = JSON.parse(read('offline.html').split('window.MEAL_PLAN_DATA=')[1].split(';</script>')[0]).weeks;
-  const repeated = {name:' Vanilla-Pecan  Yogurt '};
-  const custom = {name:'Vanilla-pecan yogurt', photo:{src:'custom.webp'}};
-  const unrelated = {name:'Raspberry yogurt'};
-  reuse([{dinners:[repeated, unrelated, custom]}, ...weeks]);
-  assert.equal(repeated.photo.src, 'assets/recipes/vanilla-pecan-yogurt.webp');
-  assert.equal(custom.photo.src, 'custom.webp');
-  assert.equal(unrelated.photo, undefined);
-  const choices = id => weeks.find(w=>w.id===id).laineChoices.flatMap(g=>g.options);
-  const earlier = choices('2026-W51').filter(m=>m.photo);
-  for (const name of ['Cheddar & pork bites', 'Pecan yogurt cream', 'Creamed cottage & almond crunch', 'Creamy Oikos with pecans']) {
-    assert.ok(earlier.some(m=>m.name===name), name);
+test('meal cards stay text-only even when an older menu references a thumbnail', () => {
+  const offline=read('offline.html');
+  const weeks=JSON.parse(offline.split('window.MEAL_PLAN_DATA=')[1].split(';</script>')[0]).weeks;
+  assert.ok(weeks.length);
+  assert.doesNotMatch(JSON.stringify(weeks),/"photo":|assets\/recipes\//);
+  for (const file of ['src/components.js','src/ShireWeek.js','src/Family.js']) {
+    assert.doesNotMatch(read(file), /<img|FAMILY_SUPPER|MealHeading/);
   }
-  assert.equal(earlier.find(m=>m.name==='Pecan yogurt cream').photo.src, repeated.photo.src);
+  assert.doesNotMatch(read('scripts/build.js'), /family-supper|recipePhotos/);
+  assert.match(read('src/Receipts.js'), /<img/);
 });
 
 test('recipe images are stored only once', () => {

@@ -17156,7 +17156,6 @@ const TABLE_GUIDE = globalThis.MEAL_PLAN_DATA?.guide || { "trips": [{ "week": "2
 const fetch = (...args) => globalThis.ShireMobile ? globalThis.ShireMobile.request(...args) : globalThis.fetch(...args);
 const BOOK_RECIPES = globalThis.MEAL_PLAN_DATA?.recipeBook || [{ "id": "oikos-cheesecake-yogurt", "name": "Cheesecake Greek yogurt cups", "recipeCategory": "Snack", "yieldCount": 5, "timing": { "workingMinutes": 3, "totalMinutes": 13 }, "ingredients": [{ "foodKey": "oikosproplain", "nutritionKey": "Oikos Pro plain yogurt (25 g protein per 170 g)", "item": "Oikos Pro plain Greek yogurt — 1 full 32 oz tub (907 g)", "quantity": 907, "unit": "g" }, { "foodKey": "cheesecakepudding", "nutritionKey": "Jell-O Zero Sugar Cheesecake instant pudding mix (dry)", "item": "Jell-O Zero Sugar Cheesecake instant pudding mix — 1 dry packet (28 g)", "quantity": 28, "unit": "g" }], "note": "The sugar-free pudding mix adds 4 g of carbs per portion. Use the dry mix straight from the packet and skip the milk.", "steps": ["Empty the whole tub into a mixing bowl. Stir the yogurt until smooth.", "Sprinkle in the dry cheesecake pudding mix a little at a time, whisking as you go. Scrape the sides and bottom to work out any lumps.", "Divide into five equal cups and refrigerate for 10 minutes to thicken. Keep chilled."], "portionGrams": 187, "macros": { "cal": 190.72941176470584, "protein": 26.67647058823529, "fat": 3.734705882352941, "totalCarbs": 10.40235294117647, "fiber": 0, "netCarbs": true, "carbs": 10.40235294117647 }, "macrosNote": "Per portion · about 187 g · makes 5" }];
 const SHIRE_FOOTER_ART = "data:image/webp;base64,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";
-const FAMILY_SUPPER = "";
 const { useState, useEffect, useContext, createContext, useCallback, useRef, useMemo } = React;
 // ── Config ────────────────────────────────────────────────────────────
 const WEEK_REGISTRY = [
@@ -17269,41 +17268,6 @@ const SUBMIT_BTNS = [
     "🦐 Reel it in", "🥗 Toss & save", "🫙 Jar that rating",
     "🌿 Fresh take — saved", "🍳 Plate it", "🧄 Lock it in", "🥂 Done — saved",
 ];
-;
-// Only group dishes that look alike. Slot IDs can refer to different foods each week.
-const photoAliases = new Map([
-    ['cheddar & pork bites', 'pork breakfast bites & cheese'],
-    ['pecan yogurt cream', 'vanilla-pecan yogurt'],
-    ['creamy oikos with pecans', 'vanilla-pecan yogurt'],
-    ['creamed cottage & almond crunch', 'cottage cheese & almond plate'],
-]);
-function photoKey(name) {
-    const key = name.trim().toLowerCase().replace(/\s+/g, ' ');
-    return photoAliases.get(key) || key;
-}
-// Index all recipes first so week order doesn't affect missing-photo lookups.
-function reuseRecipePhotos(weeks) {
-    const recipes = weeks.flatMap(w => [
-        ...(w.dinners || []),
-        ...(w.dinners || []).flatMap(d => d.desserts || []),
-        ...(w.weekendMeals || []),
-        ...(w.laineChoices || []).flatMap(group => group.options),
-        w.jakeLunch, ...(w.jakePlannedExtras || []), ...(w.extras || []),
-    ]).filter(meal => typeof meal?.name === 'string' && meal.name.trim());
-    const photos = new Map();
-    for (const meal of recipes) {
-        if (meal.photo?.src)
-            photos.set(photoKey(meal.name), meal.photo);
-    }
-    for (const meal of recipes) {
-        if (meal.photo)
-            continue;
-        const photo = photos.get(photoKey(meal.name));
-        if (photo)
-            meal.photo = { ...photo, alt: 'Serving suggestion for ' + meal.name };
-    }
-    return weeks;
-}
 ;
 // Week-scoped choices. Pure helpers are shared with the regression tests.
 function normalizeWeekPicks(week, raw) {
@@ -19630,14 +19594,14 @@ function useKitchenScreen() {
     return lit;
 }
 const KitchenContext = createContext(null);
-const cookVersion = meal => [meal.name, meal.yieldCount, ...meal.steps].join('|');
+const cookVersion = meal => [meal.name, meal.yieldCount, ...meal.steps, ...(meal.plating ? [JSON.stringify(meal.plating)] : [])].join('|');
 function timerToken() {
     return Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
 }
 function timerSnapshot(meal) {
     // Keep only the step information needed to return from an alert, never recipe photos.
     const { name, yieldCount, steps, timing, serving, methodName, parallel } = meal;
-    return { name, yieldCount, steps, timing, serving, methodName, parallel, ingredients: meal.ingredients.map(({ foodKey, item }) => ({ foodKey, item })) };
+    return { name, yieldCount, steps, timing, serving, methodName, parallel, ...(meal.plating ? { plating: meal.plating } : {}), ingredients: meal.ingredients.map(({ foodKey, item }) => ({ foodKey, item })) };
 }
 function validCookSave(old, meal) {
     return old?.version === cookVersion(meal) && old.checked && old.timers && Number.isInteger(old.page) &&
@@ -19854,6 +19818,7 @@ function CookingView({ meal, state, save, quit, finish, volatile }) {
     const [now, setNow] = useState(Date.now);
     const { page, checked, timers } = state;
     const end = meal.steps.length + 1, step = meal.steps[page - 1], running = Object.keys(timers).length > 0;
+    const prep = meal.plating?.prep[page - 1 - meal.plating.offset];
     const pending = Object.values(timers).filter(t => t.until > now);
     const needsSetup = native && info?.access !== 'ready' && (pending.length > 0 || step && recipeTimers(step).length > 0);
     const scheduled = native && pending.length > 0 && pending.every(t => info?.armed?.includes(t.token));
@@ -19914,18 +19879,31 @@ function CookingView({ meal, state, save, quit, finish, volatile }) {
             page === 0 ? React.createElement(React.Fragment, null,
                 React.createElement("h3", null, "Gather your ingredients"),
                 !meal.methods && meal.timing?.advancePrep && React.createElement("p", { className: "table-outlook" }, meal.timing.advancePrep),
+                meal.plating && React.createElement("details", null,
+                    React.createElement("summary", null, "Serve by eye"),
+                    React.createElement(ServingGuide, { plating: meal.plating })),
                 meal.ingredients.map((i, n) => React.createElement("label", { className: "cook-check", key: n },
                     React.createElement("input", { type: "checkbox", checked: !!checked[n], onChange: () => change({ checked: { ...checked, [n]: !checked[n] } }) }),
                     React.createElement("span", null, i.item)))) : page === end ? React.createElement(React.Fragment, null,
                 React.createElement("h3", null, "Time to serve"),
-                React.createElement("p", { className: "cook-instruction" }, meal.serving?.comparison || meal.serving?.shares || 'Divide into ' + meal.yieldCount + ' equal portions.'),
-                React.createElement("p", null, meal.serving?.instructions)) : React.createElement(React.Fragment, null,
+                meal.plating ? React.createElement(React.Fragment, null,
+                    React.createElement(ServingGuide, { plating: meal.plating }),
+                    React.createElement(ServingLines, { text: meal.serving.instructions }),
+                    React.createElement("details", null,
+                        React.createElement("summary", null, "All ingredients"),
+                        React.createElement(FamilyIngredients, { meal: meal }))) :
+                    React.createElement(React.Fragment, null,
+                        React.createElement("p", { className: "cook-instruction" }, meal.serving?.comparison || meal.serving?.shares || 'Divide into ' + meal.yieldCount + ' equal portions.'),
+                        React.createElement("p", null, meal.serving?.instructions))) : React.createElement(React.Fragment, null,
                 React.createElement("h3", null,
                     "Step ",
                     page,
                     " of ",
-                    end - 1),
-                React.createElement("p", { className: "cook-instruction" }, step),
+                    end - 1,
+                    prep ? ' · Plan ahead' : ''),
+                prep ? React.createElement(ServingPrep, { plating: meal.plating, part: prep }) :
+                    meal.plating ? React.createElement("div", { className: "cook-instruction" },
+                        React.createElement(ServingLines, { text: step })) : React.createElement("p", { className: "cook-instruction" }, step),
                 React.createElement("div", { className: "table-actions" }, recipeTimers(step).map((t, n) => {
                     const id = page + '_' + n;
                     return React.createElement("button", { className: "shire-button", key: id, disabled: !!timers[id], onClick: () => timer(id, { until: Date.now() + t.seconds * 1000, step: page, label: t.label }) },
@@ -19936,9 +19914,12 @@ function CookingView({ meal, state, save, quit, finish, volatile }) {
                 ingredientsAtStep(meal, step).length > 0 && React.createElement("div", { className: "table-outlook" },
                     React.createElement("b", null, "In this step \u00B7 recipe totals"),
                     ingredientsAtStep(meal, step).map(i => React.createElement("p", { key: i.foodKey }, i.item))),
-                React.createElement("details", null,
+                meal.plating && React.createElement("details", { key: 'guide' + page },
+                    React.createElement("summary", null, "Serve by eye"),
+                    React.createElement(ServingGuide, { plating: meal.plating })),
+                React.createElement("details", { key: 'foods' + page },
                     React.createElement("summary", null, "All ingredients"),
-                    meal.ingredients.map((i, n) => React.createElement("p", { key: n }, i.item)))),
+                    React.createElement(FamilyIngredients, { meal: meal }))),
             React.createElement("div", { className: "cook-footer" },
                 React.createElement("div", { className: "table-actions" },
                     page > 0 && React.createElement("button", { className: "shire-button", onClick: () => change({ page: page - 1 }) }, "Back"),
@@ -20990,19 +20971,6 @@ function RecipeTiming({ recipe }) {
             " \u00B7 ",
             advancePrep)));
 }
-function MealHeading({ photo, children }) {
-    if (!photo)
-        return React.createElement(React.Fragment, null, children);
-    const tile = photo.tile;
-    const tiled = Number.isInteger(tile);
-    return (React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 12, marginBottom: 10 } },
-        React.createElement("div", { style: { position: "relative", flexShrink: 0, width: "clamp(76px, 20vw, 118px)", aspectRatio: "1", overflow: "hidden", borderRadius: 10 } },
-            React.createElement("img", { src: globalThis.MEAL_PLAN_DATA?.photos?.[photo.src] || photo.src, alt: photo.alt, loading: "lazy", decoding: "async", style: {
-                    display: "block", position: "absolute", width: tiled ? "200%" : "100%", height: tiled ? "200%" : "100%",
-                    left: tiled && tile % 2 ? "-100%" : 0, top: tiled && tile >= 2 ? "-100%" : 0, objectFit: "cover", maxWidth: "none"
-                } })),
-        React.createElement("div", { style: { minWidth: 0 } }, children)));
-}
 function extraRecipeEntries(week) {
     const choices = (week.laineChoices || []).flatMap(slot => slot.options.map(option => [option.recipeCategory || "Snack", option]));
     const weekend = (week.weekendMeals || []).map(meal => [meal.recipeCategory || "Lunch", meal]);
@@ -21025,7 +20993,7 @@ function MealCard({ meal, personLabel, personColor, forceOpen }) {
     const mealKey = (meal.day || meal.days || "") + "_" + (personLabel || "") + "_" + (meal.name || "");
     const accentColor = personColor || T.accent;
     return (React.createElement("div", { style: { background: T.card, border: `1px solid ${T.border}`, borderRadius: 16, padding: "18px 20px", marginBottom: 12 } },
-        React.createElement(MealHeading, { photo: meal.photo },
+        React.createElement(React.Fragment, null,
             (meal.day || meal.days) && React.createElement("div", { style: { fontSize: 10, color: accentColor, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 } },
                 meal.day || meal.days,
                 personLabel ? ` · ${personLabel}` : ""),
@@ -21099,7 +21067,7 @@ function DinnerView({ dinner, week, readOnlyPlan = false }) {
                     dinner.heldName),
                 React.createElement(TableTools, { meal: dinner, calendar: true })));
     return (React.createElement("div", { style: { background: T.card, border: `1px solid ${T.border}`, borderRadius: 16, padding: "18px 20px", marginBottom: 12 } },
-        React.createElement(MealHeading, { photo: dinner.photo },
+        React.createElement(React.Fragment, null,
             React.createElement("div", { style: { fontSize: 10, color: T.textLight, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 } }, dinner.day),
             React.createElement("div", { style: { fontSize: 16, fontWeight: 500, color: T.text, fontFamily: "'Lora',serif", marginBottom: 6 } },
                 React.createElement(Favorite, { name: dinner.name }),
@@ -21221,7 +21189,7 @@ function LunchSection({ lunch, label, labelColor, personColor }) {
     const sIngs = (lunch.ingredients || []).map(i => ({ ...i, item: scaleText(i.item || "", days, base) }));
     const sSteps = (lunch.steps || []).map(s => scaleText(s, days, base).replace(batchCountPattern, (_, unit) => days + " " + unit + (days !== 1 ? "s" : "")).replace(new RegExp("all " + base, "g"), "all " + days));
     return (React.createElement("div", { style: { background: T.card, border: `1px solid ${T.border}`, borderRadius: 16, padding: "18px 20px", marginBottom: 12 } },
-        React.createElement(MealHeading, { photo: lunch.photo },
+        React.createElement(React.Fragment, null,
             React.createElement("div", { style: { fontSize: 10, color: labelColor, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 } },
                 label,
                 " \u00B7 Batch Prep"),
@@ -21650,7 +21618,7 @@ function ShireRecipeDetails({ meal }) {
 }
 function ChoiceCard({ meal, slot, selected, onChoose }) {
     return React.createElement("article", { className: 'choice-card' + (selected ? ' selected' : ''), "data-choice": meal.id },
-        React.createElement(MealHeading, { photo: meal.photo },
+        React.createElement(React.Fragment, null,
             React.createElement("div", { className: "choice-heading", style: { flexWrap: "wrap" } },
                 React.createElement("div", null,
                     React.createElement("span", { className: "shire-eyebrow" }, meal.id),
@@ -21733,10 +21701,9 @@ function ShireLunch({ lunch }) {
     const [previewOne, setPreviewOne] = useState(false);
     const meal = lunch.originalBatch && previewOne ? scaleForTable(lunch.originalBatch, 0, true) : lunch.guestPlan ? lunch : { ...lunch, ingredients: scaledLunchIngredients(lunch, count), steps: scaledLunchSteps(lunch, count) };
     return React.createElement("article", { className: "choice-card" },
-        React.createElement(MealHeading, { photo: lunch.photo },
-            React.createElement("h3", null,
-                React.createElement(Favorite, { name: lunch.name }),
-                lunch.name)),
+        React.createElement("h3", null,
+            React.createElement(Favorite, { name: lunch.name }),
+            lunch.name),
         React.createElement(RecipeTiming, { recipe: lunch }),
         React.createElement("p", { className: "muted" }, lunch.note),
         React.createElement(MacroRow, { macros: lunch.macros }),
@@ -22746,6 +22713,132 @@ function AppUpdates({ config, app = {} }) {
             'App updates download automatically on unmetered Wi-Fi. You choose when to install.'));
 }
 ;
+// A meal's resolved ingredient rows are shared by the card, Cook and timers.
+function ServingLines({ text }) {
+    return React.createElement("div", { className: "serving-lines" }, text.split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean)
+        .map((line, i) => React.createElement("div", { key: i }, line)));
+}
+function ShareList({ row }) {
+    return React.createElement("div", { className: "serving-list" }, row.shares.map(s => React.createElement("div", { className: "serving-row", key: s.id },
+        React.createElement("span", null,
+            s.name,
+            s.packed ? ' · Pack' : ''),
+        React.createElement("span", { className: "serving-meter", "aria-hidden": "true" },
+            React.createElement("span", { style: { width: (s.ratio * 100) + '%' } })),
+        React.createElement("span", { className: "serving-number" }, s.amount),
+        React.createElement("span", { className: "serving-percent" }, s.n ? (s.percent < .5 ? '<1' : Math.round(s.percent)) + '%' : '—'))));
+}
+function FamilyIngredients({ meal }) {
+    if (!meal.plating)
+        return React.createElement("ul", null, meal.ingredients.map((v, i) => React.createElement("li", { key: i }, v.item)));
+    return React.createElement("div", { className: "serving-ingredients" },
+        React.createElement("small", null, "Tap an ingredient for each person\u2019s share. Amounts are for prep. Percentages are rounded."),
+        meal.plating.rows.map(row => React.createElement("details", { key: row.key, className: "serving-food" },
+            React.createElement("summary", null,
+                React.createElement("span", null, row.name),
+                React.createElement("b", null, row.amount)),
+            React.createElement(ShareList, { row: row }))));
+}
+// Stable colors per diner, including when an ingredient skips a plate.
+// The chart and its accessible key use the same selected ingredient.
+const platePalette = ['#38624f', '#b06247', '#3c7380', '#c59338', '#816080', '#55704a', '#974f5c', '#495e85'];
+function plateColor(i) { return platePalette[i] || 'hsl(' + ((i * 137.5) % 360) + ' 32% 37%)'; }
+function PlatePie({ row, byEye }) {
+    let start = -Math.PI / 2;
+    const slices = row.shares.map((s, i) => {
+        const from = start, span = s.percent * Math.PI / 50;
+        start += span;
+        return { ...s, i, from, to: start, span, angle: from + span / 2, color: plateColor(i) };
+    }).filter(s => s.n);
+    const point = a => [102 * Math.cos(a), 102 * Math.sin(a)].join(' ');
+    const description = slices.map(s => s.name + ' ' + (byEye ? s.scoop : s.amount)).join(', ');
+    return React.createElement("div", { className: "plate-serving" },
+        React.createElement("svg", { className: "plate-pie", viewBox: "-119 -119 238 238", role: "img", "aria-label": row.name + ' · ' + description },
+            React.createElement("circle", { r: "116", fill: "#fffaf0", stroke: "#b79b66", strokeWidth: "1.4" }),
+            React.createElement("circle", { r: "110", fill: "none", stroke: "#d0b780", strokeWidth: "1.2" }),
+            slices.map(s => slices.length === 1 ? React.createElement("circle", { key: s.id, r: "102", fill: s.color }) :
+                React.createElement("path", { key: s.id, d: 'M0 0 L' + point(s.from) + ' A102 102 0 ' + (s.span > Math.PI ? 1 : 0) + ' 1 ' + point(s.to) + ' Z', fill: s.color, stroke: "#fffaf0", strokeWidth: "3", strokeLinejoin: "round" })),
+            slices.map(s => {
+                if (s.percent < 5)
+                    return null;
+                const r = slices.length === 1 ? 0 : s.percent < 12 ? 68 : 60;
+                const x = r * Math.cos(s.angle), y = r * Math.sin(s.angle);
+                // Keep text inside the rim and clear of both neighboring slices.
+                // A very long name can always be read in full in the color key.
+                const room = Math.min(96 - Math.abs(y), Math.sqrt(96 ** 2 - (Math.abs(y) + 9) ** 2) - Math.abs(x));
+                const arc = r ? Math.min(1, Math.sin(Math.min(Math.PI, s.span) / 2)) * r : 94;
+                const width = Math.min(2 * room, 2 * (arc - 4));
+                const length = Array.from(s.name).length;
+                const short = length * 7 > width;
+                const label = short ? Array.from(s.name)[0] : s.name;
+                return React.createElement("text", { key: s.id, x: x, y: y + 4.6, textAnchor: "middle", fill: s.i === 3 ? '#292210' : '#fffdf7', fontSize: short || length * 8 < width ? 14 : 12, fontWeight: "600" }, label);
+            })),
+        React.createElement("div", { className: "plate-key" }, slices.map(s => React.createElement("div", { key: s.id },
+            React.createElement("i", { "aria-hidden": "true", style: { background: s.color } }),
+            React.createElement("span", null,
+                s.name,
+                s.packed ? ' · Pack' : ''),
+            React.createElement("b", null, byEye ? s.scoop : s.amount)))));
+}
+function ServingGuide({ plating }) {
+    const { guide, rows } = plating;
+    const [picked, pick] = useState('');
+    const foods = guide.map(id => rows.find(r => r.key === id));
+    const selected = rows.find(r => r.key === picked);
+    const row = selected || foods[0] || rows[0], byEye = !!foods.length && !selected;
+    return React.createElement("div", { className: "serving-guide" },
+        React.createElement("label", null,
+            "How to divide it",
+            React.createElement("select", { value: byEye ? '' : row.key, "aria-label": "Food to divide", onChange: e => pick(e.target.value) },
+                !!foods.length && React.createElement("option", { value: "" }, "Shared portions"),
+                rows.map(r => React.createElement("option", { key: r.key, value: r.key }, r.name)))),
+        byEye && React.createElement("p", null, foods.map(r => r.name).join(' · ')),
+        React.createElement(PlatePie, { row: row, byEye: byEye }),
+        React.createElement("small", null,
+            byEye ? 'Repeat these scoops for each food listed above. Pick an ingredient to see its own split.' :
+                'Amounts are for prep. Use the slices to divide this food after cooking.',
+            " Shares are approximate."),
+        plating.offset > 0 && React.createElement("small", null, "Follow the separate prep instructions. Use dedicated utensils for protected plates."));
+}
+function ServingPrep({ plating, part }) {
+    return React.createElement("div", { className: "serving-prep" },
+        React.createElement("h4", null,
+            part.name,
+            part.pack ? ' · Pack to go' : ''),
+        React.createElement(ServingLines, { text: part.text }),
+        React.createElement("div", { className: "serving-prep-foods" }, plating.rows.map(row => {
+            const s = row.shares.find(v => v.id === part.id);
+            if (!s?.n)
+                return null;
+            return React.createElement("div", { key: row.key },
+                React.createElement("span", null, row.name),
+                React.createElement("b", null,
+                    s.percent < .5 ? '<1' : Math.round(s.percent),
+                    "%"),
+                React.createElement("span", null, s.amount));
+        })),
+        React.createElement("small", null, "Approximate share of each food \u00B7 Prep weights for reference"));
+}
+function FamilyDirections({ meal }) {
+    const { plating: p, steps } = meal;
+    if (!p)
+        return React.createElement(React.Fragment, null,
+            React.createElement("ol", null, steps.map((v, i) => React.createElement("li", { key: i }, v))),
+            React.createElement("p", null, meal.serve),
+            Object.entries(meal.portions).map(([id, portion]) => React.createElement("p", { key: id },
+                React.createElement("b", null, memberName(id)),
+                " \u00B7 ",
+                portion.serving)));
+    return React.createElement(React.Fragment, null,
+        !!p.offset && React.createElement("div", { className: "table-outlook" },
+            React.createElement("b", null, "Separate preparation"),
+            React.createElement(ServingLines, { text: steps[0] })),
+        p.prep.map(part => React.createElement(ServingPrep, { key: part.id, plating: p, part: part })),
+        React.createElement("ol", { className: "serving-steps" }, steps.slice(p.offset + p.prep.length).map((text, i) => React.createElement("li", { key: i },
+            React.createElement(ServingLines, { text: text })))),
+        React.createElement(ServingLines, { text: meal.serve }));
+}
+;
 // Only used for customer families. Use the current member’s scoped cache.
 function useFamilyPlates(config, enabled) {
     const [state, setState] = useState(() => enabled ? fbRead('family-v1', null) : null);
@@ -22957,7 +23050,7 @@ function FamilyRating({ part, save, canEdit, meal, family }) {
                         " \u00B7 ",
                         F.format(qty, g),
                         " \u00B7 ",
-                        F.format(total, g),
+                        F.shoppingAmount(total, g),
                         " on this list with that change");
                 }),
                 React.createElement("small", null, "Preview only. Adjust the next meal when it appears. This week\u2019s groceries stay unchanged."))));
@@ -22993,7 +23086,9 @@ function FamilyPlate({ part, meal, week }) {
                     part.size,
                     "%"),
                 canEdit && React.createElement("button", { className: "shire-button", "aria-label": 'More for ' + name, disabled: busy || part.size >= 150, onClick: () => change({ size: part.size + 25 }) }, "+"))),
-        React.createElement("small", null, part.serving),
+        React.createElement("details", { className: "serving-reference" },
+            React.createElement("summary", null, "Ingredient amounts"),
+            React.createElement(ServingLines, { text: part.serving })),
         busy && React.createElement("small", { role: "status" }, "Saving portion and groceries\u2026"),
         canEdit && React.createElement(React.Fragment, null,
             React.createElement("label", null,
@@ -23013,7 +23108,7 @@ function FamilyPlate({ part, meal, week }) {
                     part.plate.offer.food,
                     " on the side")),
             error && React.createElement("small", { role: "alert" }, error)),
-        React.createElement("p", null, part.prep),
+        React.createElement(ServingLines, { text: part.prep }),
         (canEdit || actor.id === part.id) && React.createElement(FamilyRating, { key: part.choiceVersion + '-' + part.reviewVersion, part, save, canEdit, meal, family }));
 }
 ;
@@ -23207,12 +23302,14 @@ function FamilyRecipe({ recipe, week }) {
         React.createElement("h3", null,
             React.createElement(Favorite, { name: recipe.name }),
             recipe.name),
-        recipe.recipeKey === 'ginger-chicken' && React.createElement("img", { alt: "Ginger chicken, cabbage and rice", src: FAMILY_SUPPER, className: "family-photo" }),
         methods.length === 1 ? React.createElement("small", null,
             methods[0].label,
             methods[0].detail ? ' · ' + methods[0].detail : '') : React.createElement(CookingMethodPicker, { meal: meal }),
         React.createElement(RecipeTiming, { recipe: meal }),
-        serving && React.createElement("p", null,
+        meal.plating ? React.createElement("details", { className: "serving-toggle" },
+            React.createElement("summary", null, "Serve by eye"),
+            React.createElement(ServingGuide, { plating: meal.plating }),
+            React.createElement(ServingLines, { text: recipe.serve })) : serving && React.createElement("p", null,
             React.createElement("strong", null, memberName(person)),
             " \u00B7 ",
             serving),
@@ -23223,17 +23320,12 @@ function FamilyRecipe({ recipe, week }) {
             recipe.parts.map(part => React.createElement(FamilyPlate, { key: part.id, part: part, meal: recipe, week: week }))),
         React.createElement("div", { className: "table-actions" },
             React.createElement(CookButton, { meal: meal, week: week })),
-        React.createElement("details", null,
+        React.createElement("details", { className: "family-ingredients" },
             React.createElement("summary", null, "Ingredients"),
-            React.createElement("ul", null, recipe.ingredients.map((v, i) => React.createElement("li", { key: i }, v)))),
+            React.createElement(FamilyIngredients, { meal: meal })),
         React.createElement("details", null,
             React.createElement("summary", null, "Steps & serving"),
-            React.createElement("ol", null, meal.steps.map((v, i) => React.createElement("li", { key: i }, v))),
-            React.createElement("p", null, recipe.serve),
-            Object.entries(recipe.portions).map(([id, p]) => React.createElement("p", { key: id },
-                React.createElement("b", null, memberName(id)),
-                " \u00B7 ",
-                p.serving))),
+            React.createElement(FamilyDirections, { meal: meal })),
         React.createElement("details", null,
             React.createElement("summary", null, "Rate this meal"),
             React.createElement(MealRating, { mealKey: recipe.id, mealName: recipe.name })));
@@ -23271,9 +23363,10 @@ function FamilyShopping({ week }) {
                 React.createElement("input", { type: "checkbox", checked: mark(g), onChange: () => home.save({ kind: 'buy', id: prefix + g.id, name: g.name, mark: week.family && !mark(g) ? { unit: g.unit, covered: g.required } : !mark(g) }) }),
                 React.createElement("span", null,
                     g.name,
-                    React.createElement("small", null,
-                        g.amount,
-                        week.family && !mark(g) && covered(g) > 0 && " · Still need " + FamilyPlan.format(g.required - covered(g), g))))))),
+                    React.createElement("small", null, week.family ? FamilyPlan.shoppingAmount(g.required, g) : g.amount),
+                    week.family && !mark(g) && covered(g) > 0 && React.createElement("small", { className: "serving-needed" },
+                        "Still need ",
+                        FamilyPlan.shoppingAmount(g.required - covered(g), g))))))),
         React.createElement("h4", null, "Extras"),
         extras.filter(r => !hide || !r.done).map(r => React.createElement("div", { className: "button-row", key: r.id },
             React.createElement("label", null,
@@ -23289,6 +23382,7 @@ function FamilyWeek({ week, tab }) {
     const home = useContext(HouseholdContext);
     const [date, setDate] = useState(() => week.dates.includes(familyDate()) ? familyDate() : week.meals[0]?.date || week.dates[0]);
     const [filter, setFilter] = useState('');
+    const [expanded, expand] = useState({});
     const dishes = week.meals.filter(m => m.date === date);
     const cards = items => items.map(m => React.createElement(FamilyRecipe, { key: m.id, recipe: m, week: week.id }));
     const favorites = week.meals.filter(m => home.rows[favoriteId(home.person, m.name)]?.starred);
@@ -23315,9 +23409,16 @@ function FamilyWeek({ week, tab }) {
                 React.createElement("h3", null, "All recipes")),
             cards(week.meals.filter(m => m.name.toLowerCase().includes(filter.trim().toLowerCase()))));
     if (tab === 'The week')
-        return week.dates.map(d => React.createElement("section", { key: d },
-            React.createElement("h3", null, familyLabel(d)),
-            cards(week.meals.filter(m => m.date === d))));
+        return week.dates.map(d => {
+            const items = week.meals.filter(m => m.date === d), open = !!expanded[d];
+            return React.createElement("section", { key: d, className: "family-day" },
+                React.createElement("button", { type: "button", "aria-expanded": open, "aria-controls": 'day-' + d, onClick: () => expand(old => ({ ...old, [d]: !old[d] })) },
+                    React.createElement("span", null,
+                        familyLabel(d),
+                        d === familyDate() ? ' · Today' : ''),
+                    React.createElement("small", null, items.length === 1 ? '1 meal' : items.length + ' meals')),
+                React.createElement("div", { id: 'day-' + d, hidden: !open }, open && (items.length ? cards(items) : React.createElement("p", null, "No meals scheduled."))));
+        });
     return React.createElement(React.Fragment, null,
         React.createElement("div", { className: "family-days" }, week.dates.map(d => React.createElement("button", { key: d, "aria-pressed": d === date, "aria-label": familyLabel(d), onClick: () => setDate(d) },
             familyLabel(d).slice(0, 2),
@@ -23594,7 +23695,7 @@ function App() {
     useEffect(() => {
         if (window.MEAL_PLAN_DATA) {
             setNutritionDB(window.MEAL_PLAN_DATA.nutrition);
-            setAllWeeks(reuseRecipePhotos(window.MEAL_PLAN_DATA.weeks));
+            setAllWeeks(window.MEAL_PLAN_DATA.weeks);
             setLoading(false);
             return;
         }
@@ -23611,7 +23712,7 @@ function App() {
                     }
                     return { ...await res.json(), id, label };
                 }));
-                setAllWeeks(reuseRecipePhotos(results.filter(Boolean)));
+                setAllWeeks(results.filter(Boolean));
             }
             catch (e) {
                 setError(e.message);

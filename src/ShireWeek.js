@@ -29,10 +29,10 @@ function ShireRecipeDetails({meal}) {
 }
 function ChoiceCard({meal,slot,selected,onChoose}) {
   return <article className={'choice-card'+(selected?' selected':'')} data-choice={meal.id}>
-    <MealHeading photo={meal.photo}>
+    <>
       <div className="choice-heading" style={{flexWrap:"wrap"}}><div><span className="shire-eyebrow">{meal.id}</span><h4><Favorite name={meal.name}/>{meal.name}</h4></div>
         <button className={selected?'shire-button selected':'shire-button'} aria-label={'Choose '+meal.id} aria-pressed={selected} onClick={onChoose}>{selected?'✓ Selected':'Choose'}</button></div>
-    </MealHeading>
+    </>
       <RecipeTiming recipe={meal}/>
       {meal.guestPlan&&<ServingControl meal={meal}/>}
     <p className="meal-description">{meal.description||meal.note}</p><MacroRow macros={meal.macros}/><ShireRecipeDetails meal={meal}/>
@@ -64,7 +64,7 @@ function ShireLunch({lunch}) {
   const [count,setCount] = useState(lunch.batchDays);
   const [previewOne,setPreviewOne] = useState(false);
   const meal=lunch.originalBatch && previewOne?scaleForTable(lunch.originalBatch,0,true):lunch.guestPlan?lunch:{...lunch,ingredients:scaledLunchIngredients(lunch,count),steps:scaledLunchSteps(lunch,count)};
-  return <article className="choice-card"><MealHeading photo={lunch.photo}><h3><Favorite name={lunch.name}/>{lunch.name}</h3></MealHeading>
+  return <article className="choice-card"><h3><Favorite name={lunch.name}/>{lunch.name}</h3>
       <RecipeTiming recipe={lunch}/><p className="muted">{lunch.note}</p><MacroRow macros={lunch.macros}/>
     {lunch.guestPlan?<><ServingControl meal={lunch}/><p className="muted">Nutrition is per container. The list covers {lunch.batchDays} portions.</p>
     {lunch.originalBatch&&<label className="portion-select">Recipe view <select aria-label="Lunch recipe display" value={previewOne?'one':'all'} onChange={e=>setPreviewOne(e.target.value==='one')}>

@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '..');
-const files = ['theme','recipePhotos','mealChoices','Preferences','servings','ServingControls','Household','ShoppingSync','Journey','Market','Swaps','Calendar','TableTools','CookingMethods','Cook','Taste','Budget','Receipts','components','shoppingEstimate','tabs/ShoppingTab','tabs/NutritionTab','ShireWeek','WeekView','tabs/RecipesTab','tabs/PantryTab','tabs/HistoryTab','PhoneMenus','FamilyPlates','Family','App'];
+const files = ['theme','mealChoices','Preferences','servings','ServingControls','Household','ShoppingSync','Journey','Market','Swaps','Calendar','TableTools','CookingMethods','Cook','Taste','Budget','Receipts','components','shoppingEstimate','tabs/ShoppingTab','tabs/NutritionTab','ShireWeek','WeekView','tabs/RecipesTab','tabs/PantryTab','tabs/HistoryTab','PhoneMenus','FamilyServing','FamilyPlates','Family','App'];
 // Keep the footer artwork with the app, including in standalone previews.
 const footerArt = 'data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/shire-walk.webp'),'base64');
 const mobile=process.argv[2]==='--phone';
@@ -14,7 +14,6 @@ const source = 'const localStorage=globalThis.ShireMobile?.storage||globalThis.l
   'const SHIRE_FOOTER_ART='+JSON.stringify(footerArt)+';\n'+
   (mobile?fs.readFileSync(path.join(root,'sync/profiles.mjs'),'utf8').replace(/^export /gm,'')+'\n;\n':'')+
   (mobile?fs.readFileSync(path.join(root,'sync/family.mjs'),'utf8').replace(/^export /gm,'')+'\n;\n':'')+
-  'const FAMILY_SUPPER='+JSON.stringify(mobile?'data:image/webp;base64,'+fs.readFileSync(path.join(root,'mobile/web/family-supper.webp'),'base64'):'')+';\n'+
   files.map(name=>fs.readFileSync(path.join(root,'src',name+'.js'),'utf8')).join('\n;\n');
 const transformed = ts.transpileModule(source,{fileName:'meal-app.jsx',compilerOptions:{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.None},reportDiagnostics:true});
 const errors = (transformed.diagnostics||[]).filter(d=>d.category===ts.DiagnosticCategory.Error);
@@ -34,7 +33,7 @@ console.log('Built app.bundle.js from '+files.length+' source files.');
 // A double-clickable snapshot: no web server, CDN, npm or network required.
 const weekLabels=Object.fromEntries([...fs.readFileSync(path.join(root,'src/theme.js'),'utf8').matchAll(/id:"([^"]+)", label:"([^"]+)"/g)].map(m=>[m[1],m[2]]));
 const weekDirs=fs.readdirSync(path.join(root,'weeks'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name).sort();
-const weeks=weekDirs.flatMap(id=>{const file=path.join(root,'weeks',id,'week.json');if(!fs.existsSync(file))return [];const data=JSON.parse(fs.readFileSync(file,'utf8'));return [{...data,id,label:data.label||weekLabels[id]||'Week of '+id}];});
+const weeks=weekDirs.flatMap(id=>{const file=path.join(root,'weeks',id,'week.json');if(!fs.existsSync(file))return [];const data=JSON.parse(fs.readFileSync(file,'utf8'),(key,value)=>key==='photo'?undefined:value);return [{...data,id,label:data.label||weekLabels[id]||'Week of '+id}];});
 const payload=JSON.stringify({weeks,preferences:JSON.parse(fs.readFileSync(path.join(root,'data/preferences.json'),'utf8')),nutrition:JSON.parse(fs.readFileSync(path.join(root,'data/nutrition.json'),'utf8'))}).replace(/</g,'\\u003c');
 const css=fs.readFileSync(path.join(root,'assets/styles.css'),'utf8').replaceAll("url('shire-", "url('assets/shire-");
 const bundle=fs.readFileSync(path.join(root,'assets/app.bundle.js'),'utf8').replace(/<\/script/gi,'<\\/script');

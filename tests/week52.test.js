@@ -16,7 +16,7 @@ for(const meal of all){
   assert.ok(fs.statSync(path.join(root,meal.photo.src)).size>0);
 }
 const db=JSON.parse(fs.readFileSync(path.join(root,'data/nutrition.json'),'utf8'));for(const m of all)for(const i of m.ingredients)assert.ok(db[i.nutritionKey],i.nutritionKey);
-const offline=fs.readFileSync(path.join(root,'offline.html'),'utf8');let data=JSON.parse(offline.split('window.MEAL_PLAN_DATA=')[1].split(';</script>')[0]);assert.ok(data.weeks.length>=24);assert.deepEqual(data.weeks.find(x=>x.id===w.id),w);assert.ok(data.preferences.feedback.length);
+const offline=fs.readFileSync(path.join(root,'offline.html'),'utf8');let data=JSON.parse(offline.split('window.MEAL_PLAN_DATA=')[1].split(';</script>')[0]);assert.ok(data.weeks.length>=24);assert.deepEqual(data.weeks.find(x=>x.id===w.id),JSON.parse(JSON.stringify(w),(k,v)=>k==='photo'?undefined:v));assert.ok(data.preferences.feedback.length);
 console.log('Week 52: passed holiday schedule, cinnamon-free recipe ingredients, choice depletion, shopping and portion sums, budget, nutrition, and offline snapshot tests.');
 assert.equal(w.jakeLunch.batchQuantities.loin,700);
 assert.equal(w.jakeLunch.batchQuantities.bacon,45);

@@ -17,14 +17,9 @@ function makeMenu() {
     if (id > active) continue;
     const file = 'weeks/'+id+'/week.json';
     if (!fs.existsSync(path.join(root,file)) && /optional:\s*true/.test(options)) continue;
-    const week = JSON.parse(read(file), (key, value) => {
-      if (key === 'photo' && value?.src) {
-        const src = value.src;
-        if (!/^(assets\/recipes|weeks\/\d{4}-W\d{2})\/[\w.-]+\.webp$/.test(src)) throw Error('Unexpected photo '+src);
-        photos[src] ||= 'data:image/webp;base64,' + fs.readFileSync(path.join(root,src),'base64');
-      }
-      return value;
-    });
+    // Keep the empty schema-1 photo map for older phones. No meal image
+    // files or historical thumbnail paths travel with a menu.
+    const week = JSON.parse(read(file), (key, value) => key==='photo'?undefined:value);
     weeks.push({...week,id,label:week.label||label});
   }
   if (weeks.at(-1)?.id !== active || new Set(weeks.map(w=>w.id)).size !== weeks.length)

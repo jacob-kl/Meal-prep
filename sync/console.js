@@ -158,10 +158,15 @@ function familyDraft(id,date){
   const sauce=['ginger','garlic','vinegar','soy','sesame'].filter(k=>base[k]).map(k=>groceries.find(g=>g.id===k).name.toLowerCase()).join(', ');
   const meal={id:'mon-dinner',date,slot:'Dinner',name:'Ginger chicken stir-fry',recipeKey:'ginger-chicken',servings:n,base,plates,
     portions:Object.fromEntries(adults.map(m=>[m.id,{serving:'One equal share of the adult stir-fry.'}])),
-    methods:[{id:'pan',label:'Stovetop',workingMinutes:20,totalMinutes:30,steps:[
+    methods:[{id:'pan',label:'Stovetop',workingMinutes:32,totalMinutes:48,steps:[
       ...(children.length?['If rice is listed, cook it according to its package. Keep child ingredients apart from the adult sauce.']:[]),
-      'Weigh out the planned ingredients before cooking. Sear the thinly sliced chicken in batches with olive oil to 165°F in the thickest pieces. Finish and set aside any child plates before preparing the adult sauce.',
-      'Crisp the sliced bacon and drain. Mix '+sauce+'. Sear the remaining shredded cabbage. Toss the adult chicken with cabbage and sauce. Finish with bacon.']}],
+      'Shred the cabbage. Put child portions in a small pan with a splash of water. Cover over medium-low heat for 5–8 minutes until very soft. Keep apart from the adult batch.',
+      'Slice chicken into ½-inch strips on a separate board. Wash hands, knife and board. Heat a wide nonstick skillet over medium heat. Cook plain chicken first with a splash of water.',
+      'Spread chicken in one layer. Turn after 3 minutes. Cook for 6–9 minutes total per batch. Check the thickest pieces with a thermometer and continue to 165°F. Transfer to a clean plate with clean tongs.',
+      'Finish the child plates and cover them before preparing the adult sauce. Cook the adult chicken the same way using half the olive oil. Transfer it to a clean plate.',
+      'Put chopped bacon in a cold skillet. Cook over medium heat for 7–10 minutes, stirring until crisp and fully cooked. Drain on a paper towel.',
+      'Grate the ginger and garlic. Combine '+sauce+'. Heat the remaining olive oil over medium-high heat and stir the cabbage for 4–6 minutes until soft with golden edges.',
+      'Return the adult chicken to the cabbage pan. Add the sauce and stir for 1 minute until hot. Scatter the bacon on top.']}],
     serve:'Divide the adult stir-fry equally. Follow the individual plate instructions for other diners.'};
   if([...separate].some(k=>base[k]))meal.separatePrep='Follow the confirmed allergy plan. Check labels, wash hands and use clean dedicated equipment. Prepare and cover protected plates first. Keep the adult sauce and serving tools separate.';
   return {id,family:true,restrictionsReviewed:false,groceries,meals:[meal],prep:[]};
@@ -277,21 +282,28 @@ function show(){
   for(const m of data.meals){
     const panel=add(dest,'details','');
     add(panel,'summary',m.date+' · '+m.slot+' · '+m.name);
-    add(panel,'p',m.servings+' servings · '+m.ingredients.join(', '));
+    add(panel,'p',m.servings+' servings');
+    if(m.plating){
+      for(const row of m.plating.rows){
+        const food=add(panel,'details','');
+        add(food,'summary',row.name+' · '+row.amount);
+        for(const s of row.shares)add(food,'p',s.name+' · '+s.amount);
+      }
+    }else add(panel,'p',m.ingredients.join(', '));
     for(const o of m.methods){
       for(const v of [o,o.parallel].filter(Boolean)){
         add(panel,'b',o.label+(v===o?'':' · Two zones')+' · '+v.totalMinutes+' min');
         if(v.detail)add(panel,'p',v.detail);
-        const list=add(panel,'ol','');for(const line of v.steps)add(list,'li',line);
+        const list=add(panel,'ol','');for(const line of v.steps)add(list,'li',line).style.whiteSpace='pre-line';
       }
     }
     if(m.advancePrep)add(panel,'p',m.advancePrep);
     add(panel,'p',m.serve);
     for(const person of selected.members)if(m.portions?.[person.id])
-      add(panel,'p',person.name+' · '+m.portions[person.id].serving);
+      add(panel,'p',person.name+' · '+m.portions[person.id].serving).style.whiteSpace='pre-line';
   }
   const groceries=add(dest,'details','');add(groceries,'summary','Groceries & prep');
-  for(const g of data.groceries)add(groceries,'p',g.name+' · '+g.amount);
+  for(const g of data.groceries)add(groceries,'p',g.name+' · '+(data.family?F.shoppingAmount(g.required,g):g.amount));
   for(const p of data.prep||[])add(groceries,'p',p);
   for(const p of review.profiles){
     const name=review.members.find(m=>m.id===p.member).name;

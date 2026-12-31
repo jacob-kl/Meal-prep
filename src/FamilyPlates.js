@@ -128,7 +128,7 @@ function FamilyRating({part,save,canEdit,meal,family}){
         {Object.entries(part.plate.options[part.style].items).map(([k,n])=>{
           const g=family.week.catalog.get(k),qty=n*chosen/100;
           const total=family.week.groceries.find(v=>v.id===k).required-part.amounts[k]+qty;
-          return <small key={k}>{g.name} · {F.format(qty,g)} · {F.format(total,g)} on this list with that change</small>;
+          return <small key={k}>{g.name} · {F.format(qty,g)} · {F.shoppingAmount(total,g)} on this list with that change</small>;
         })}
         <small>Preview only. Adjust the next meal when it appears. This week’s groceries stay unchanged.</small></details>}
     </div>
@@ -153,7 +153,8 @@ function FamilyPlate({part,meal,week}){
       <output>{part.size}%</output>
       {canEdit&&<button className="shire-button" aria-label={'More for '+name} disabled={busy||part.size>=150} onClick={()=>change({size:part.size+25})}>+</button>}
       </div></div>
-    <small>{part.serving}</small>
+    <details className="serving-reference"><summary>Ingredient amounts</summary>
+      <ServingLines text={part.serving}/></details>
     {busy&&<small role="status">Saving portion and groceries…</small>}
     {canEdit&&<>
       <label>Serving style<select aria-label={'Plate for '+name} value={part.style} disabled={busy} onChange={e=>change({style:e.target.value})}>
@@ -163,7 +164,7 @@ function FamilyPlate({part,meal,week}){
         <label className="taste-offer"><input type="checkbox" checked={part.offered} disabled={busy} onChange={e=>change({offer:e.target.checked})}/>Offer {part.plate.offer.food} on the side</label>)}
       {error&&<small role="alert">{error}</small>}
     </>}
-    <p>{part.prep}</p>
+    <ServingLines text={part.prep}/>
     {(canEdit||actor.id===part.id)&&<FamilyRating key={part.choiceVersion+'-'+part.reviewVersion} {...{part,save,canEdit,meal,family}}/>}
   </section>;
 }

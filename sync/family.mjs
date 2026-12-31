@@ -80,6 +80,11 @@ export const FamilyPlan=(()=>{
     plan.groceries.forEach((g,i)=>{
       const source=input.groceries[i];
       g.unit=required(source.unit,24);
+      if(source.buyAs!==undefined){
+        const pack=source.buyAs;
+        check(g.unit==='g'&&record(pack)&&Number.isFinite(pack.grams)&&pack.grams>=.1&&pack.grams<=10000,'Check the package conversion.');
+        g.buyAs={grams:pack.grams,unit:required(pack.unit,25)};
+      }
       check(Array.isArray(source.allergens)&&source.allergens.length<=50,'Include allergen tags for '+g.name);
       g.allergens=source.allergens.map(v=>required(v,80));groceries.set(g.id,g);
     });
@@ -109,6 +114,20 @@ export const FamilyPlan=(()=>{
       check(Object.keys(m.portions).every(id=>members.some(x=>x.id===id&&!minor(x))),'Adult portions only. Put child servings in plates.');
       check(Object.keys(m.portions).length===row.servings,'Base servings must match adult portions.');
       check(!!Object.keys(m.base).length===!!row.servings,'Check adult base ingredients.');
+      const adultIds=Object.keys(m.portions);
+      if(adultIds.some(id=>row.portions[id].items!==undefined)){
+        const totals=new Map();
+        for(const id of adultIds){
+          const split=row.portions[id].items;
+          check(record(split)&&Object.keys(split).length,'Give every adult their share of the ingredients.');
+          for(const [key,n] of Object.entries(split)){
+            check(Object.hasOwn(m.base,key)&&Number.isFinite(n)&&n>0,'Check adult ingredient shares.');
+            totals.set(key,(totals.get(key)||0)+n);
+          }
+          m.portions[id].items={...split};
+        }
+        check(Object.entries(m.base).every(([key,n])=>Math.abs((totals.get(key)||0)-n)<1e-6),'Adult ingredient shares must add up to the batch.');
+      }
       m.plates={};
       check(record(row.plates),'List the eligible child plates.');
       for(const [id,p] of Object.entries(row.plates)){
@@ -171,6 +190,67 @@ export const FamilyPlan=(()=>{
   }
   const round=n=>Math.round(n*1000)/1000;
   const format=(n,g)=>round(n)+' '+g.unit;
+  // Coverage stays in the unit used by the saved purchase. Never infer
+  // volume from a weight (even if the ingredient happens to be a liquid).
+  function shoppingAmount(n,g){
+    const metric=format(n,g),unit=g.unit.trim().toLowerCase();
+    const scale=({g:1,gram:1,grams:1,kg:1000,kilogram:1000,kilograms:1000})[unit];
+    const liquid=({ml:1,milliliter:1,milliliters:1,l:1000,liter:1000,liters:1000})[unit];
+    if(!(scale>0||liquid>0))return metric;
+    const value=scale?n*scale/453.59237:n*liquid/29.5735295625;
+    const shown=value>0&&value<.005?'<0.01':Number(value.toFixed(2));
+    const measured=shown+(scale?' lb':' fl oz')+' · '+metric;
+    if(g.unit!=='g'||!g.buyAs)return measured;
+    const {grams,unit:each}=g.buyAs;
+    const count=n/grams;
+    if(each==='fl oz')return '≈ '+(count<.005?'<0.01':Number(count.toFixed(2)))+' fl oz · '+metric;
+    const pieces=Math.ceil(count);
+    return pieces+' '+(pieces===1?each.replace(/s$/,''):each)+' · '+measured;
+  }
+  // A short scale for comparing like foods. A scoop is a relative serving,
+  // never a conversion from raw weights to cooked cups.
+  function scoops(ratio){
+    if(!ratio)return '—';
+    if(ratio<.10)return 'A little';
+    const sizes=[[1,'1'],[.875,'⅞'],[.8,'⅘'],[.75,'¾'],[2/3,'⅔'],[.6,'⅗'],[.5,'½'],[.4,'⅖'],[1/3,'⅓'],[.25,'¼'],[.2,'⅕'],[1/6,'⅙'],[.125,'⅛']];
+    return sizes.reduce((a,b)=>Math.abs(b[0]-ratio)<Math.abs(a[0]-ratio)?b:a)[1]+' scoop';
+  }
+  function servingRows(m,parts,items,catalog,members){
+    const adults=Object.keys(m.portions),name=id=>members.find(v=>v.id===id)?.name||id;
+    const separate=adults.every(id=>m.portions[id].items);
+    const equal=adults.length<=1||adults.every(id=>/^(?:one equal share\b|half (?:of )?the adult batch\b)/i.test(m.portions[id].serving));
+    return Object.entries(items).map(([key,total])=>{
+      const g=catalog.get(key),base=m.base[key]||0;
+      // Older menus can give only a combined adult amount. Do not guess
+      // a split for different adult servings or divide by a child's weight.
+      const rows=separate||equal?adults.map(id=>({id,name:name(id),n:separate?m.portions[id].items[key]||0:base/adults.length})):
+        [{id:'adult-batch',name:adults.map(name).join(' + ')+' together',n:base}];
+      for(const p of parts)rows.push({id:p.id,name:name(p.id),n:p.amounts[key]||0,packed:p.place==='pack'});
+      const largest=Math.max(...rows.map(r=>r.n));
+      const shares=rows.map(r=>({...r,amount:r.n?format(r.n,g):'None',ratio:r.n/largest,
+        scoop:scoops(r.n/largest),percent:100*r.n/total}));
+      return {key,name:g.name,amount:format(total,g),total,unit:g.unit,shares};
+    });
+  }
+  function guideGroup(rows){
+    // Compare ratios WITHIN each food, excluding sauces and optional tastes
+    // with a different set of diners. Never add unlike units or dry and wet weights.
+    const eligible=rows.filter(r=>r.shares.filter(s=>s.n).length>=2);
+    const scores=eligible.map(r=>({
+      row:r,count:r.shares.filter(s=>s.n).length,
+      similar:eligible.filter(t=>t.shares.every((s,i)=>!!s.n===!!r.shares[i].n&&Math.abs(s.ratio-r.shares[i].ratio)<=.06))
+    }));
+    scores.sort((a,b)=>b.count-a.count||b.similar.length-a.similar.length);
+    return scores[0]?.similar.map(r=>r.key)||[];
+  }
+  // Retire the old template's generic scale reminder only. Never rewrite
+  // a specific amount, a safety instruction, or the separate-prep field.
+  function servingText(s){
+    return s.replace('Half the adult batch. Weigh the individual plates before combining the rest.','Half the adult batch.')
+      .replace(/^Weigh separate servings first\. /,'Set aside separate servings before mixing. ')
+      .replace('Weigh the beaten egg into the planned portions.','Set aside the plain egg before adding anything else.')
+      .replace('Weigh the egg and milk for separate servings before making the dip.','Reserve the plain egg and milk before making the dip.');
+  }
   function resolve(week,state){
     if(!week?.family)return week;
     if(!state||week.approval!==state.approval)return null;
@@ -181,7 +261,7 @@ export const FamilyPlan=(()=>{
     const pretty=items=>Object.entries(items).map(([key,n])=>catalog.get(key).name+' · '+format(n,catalog.get(key)));
     const totals={},meals=[];
     for(const m of week.meals){
-      const parts=[],items={...m.base},portions={...m.portions};
+      const parts=[],items={...m.base},portions=Object.fromEntries(Object.entries(m.portions).map(([id,p])=>[id,{...p,serving:servingText(p.serving)}]));
       for(const [id,plate] of Object.entries(m.plates)){
         const p=profiles.find(o=>o.member===id);
         if(!p)continue;
@@ -201,7 +281,7 @@ export const FamilyPlan=(()=>{
         const offered=!!(plate.offer&&!blocked&&choice?.offer&&choice.food===plate.offer.food);
         if(offered)amounts[plate.offer.item]=plate.offer.amount;
         for(const [k,n] of Object.entries(amounts))items[k]=round((items[k]||0)+n);
-        const serving=pretty(amounts).join(' · ');
+        const serving=pretty(amounts).join('\n');
         portions[id]={serving};
         const rating=validChoice(review,m,id)?review:null;
         const next=advice(rating?[...same,rating]:same,factor);
@@ -211,17 +291,20 @@ export const FamilyPlan=(()=>{
       }
       if(!m.servings&&!parts.length)continue;
       for(const [k,n] of Object.entries(items))totals[k]=round((totals[k]||0)+n);
-      const notes=parts.map(a=>(state.members.find(v=>v.id===a.id)?.name||a.id)+(a.place==='pack'?' · Pack to go':'')+' • '+a.serving+'. '+a.prep);
+      const notes=parts.map(a=>(state.members.find(v=>v.id===a.id)?.name||a.id)+(a.place==='pack'?' · Pack to go':'')+'\n'+a.serving+'\n'+a.prep);
       const before=[m.separatePrep,...notes.map(text=>'Plan ahead · '+text)].filter(Boolean);
-      const adapt=o=>({...o,steps:[...before,...o.steps],...(o.parallel?{parallel:adapt(o.parallel)}:{})});
-      meals.push({...m,parts,portions,servings:m.servings+parts.length,ingredients:pretty(items),methods:m.methods.map(adapt)});
+      const rows=servingRows(m,parts,items,catalog,state.members);
+      const prep=parts.map(a=>({id:a.id,name:state.members.find(v=>v.id===a.id)?.name||a.id,pack:a.place==='pack',text:a.prep}));
+      const plating={rows,guide:guideGroup(rows),prep,offset:m.separatePrep?1:0};
+      const adapt=o=>({...o,steps:[...before,...o.steps.map(servingText)],...(o.parallel?{parallel:adapt(o.parallel)}:{})});
+      meals.push({...m,parts,portions,plating,advancePrep:servingText(m.advancePrep||''),servings:m.servings+parts.length,ingredients:pretty(items),methods:m.methods.map(adapt)});
     }
     const groceries=week.groceries.filter(g=>totals[g.id]).map(g=>({...g,required:totals[g.id],amount:format(totals[g.id],g)}));
     check(groceries.every(g=>g.required<=100000),'Split large shopping amounts into smaller groups.');
     return {...week,meals,groceries,catalog};
   }
   return {slots,places,styles,taste,finish,reasons,tries,roles,minor,eater,login,family,check,option,txt,size,label,classify,
-    defaults,profile,schedule,recId,advice,retry,resolve,format,safety,structure};
+    defaults,profile,schedule,recId,advice,retry,resolve,format,shoppingAmount,safety,structure};
 })();
 
 export function showFamilyEditor(root,m,initial,onSave,teen=false){
