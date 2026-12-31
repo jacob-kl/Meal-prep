@@ -13,7 +13,7 @@ function fbDownload(data,name){
   if(globalThis.ShireMobile) return globalThis.ShireMobile.exportFeedback(data);
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function FeedbackProvider({children}){
-  const [config,setConfig]=useState(()=>fbRead(FB_CONFIG));
+  const [config,setConfig]=useState(()=>globalThis.ShireMobile?.config||fbRead(FB_CONFIG));
   const [local,setLocal]=useState(()=>fbRead(FB_KEY));
   const [acks,setAcks]=useState(()=>fbRead(FB_ACK));
   const [seed,setSeed]=useState(()=>window.MEAL_PLAN_DATA?.preferences?.feedback||[]);
@@ -22,7 +22,7 @@ function FeedbackProvider({children}){
   useEffect(()=>{const handler=e=>{if(e.key===FB_KEY)setLocal(fbRead(FB_KEY));if(e.key===FB_ACK)setAcks(fbRead(FB_ACK));};window.addEventListener('storage',handler);return()=>window.removeEventListener('storage',handler);},[]);
   function configure(c){fbWrite(FB_CONFIG,c);setConfig(c);setStatus('Settings saved.');}
   const sync=useCallback(async()=>{
-    if(busy.current||!config.url||!config.code||!['Jake','Laine'].includes(config.person))return;
+    if(busy.current||!config.url||!config.code||(!globalThis.ShireMobile?.account&&!['Jake','Laine'].includes(config.person)))return;
     busy.current=true;setStatus('Syncing…');
     try{
       const pending=fbPending(fbRead(FB_KEY),fbRead(FB_ACK),config.person);

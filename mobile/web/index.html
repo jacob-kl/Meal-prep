@@ -1,16 +1,41 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:">
 <title>The Shire Table</title>
 <link rel="stylesheet" href="assets/styles.css">
 <script defer src="boot.js"></script>
 </head>
 <body class="light"><div id="root">
-  <main style="min-height:90vh;display:grid;align-content:center;justify-items:center;gap:1rem;text-align:center;padding:2rem">
-    <h1 style="font:italic 2rem Georgia,serif;color:var(--forest)">The Shire Table</h1>
+<main class="sign-in">
+  <section>
+    <svg viewBox="0 0 160 65" width="144" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true">
+      <path d="M3 55 Q32 34 56 39 M104 39 Q130 25 157 49M17 55 Q34 53 44 35 Q79 -8 116 35 Q125 53 147 55M11 56H149"/>
+      <circle cx="80" cy="36" r="20"/><circle cx="80" cy="36" r="15"/><circle cx="80" cy="36" r="2.5" fill="currentColor"/>
+      <path d="M80 21v12m0 6v12 M72 24v24 M88 24v24 M44 56v-9m-6 3 6 3 5-6m69 9v-8m-6 1 6 4 6-6M99 17V8h9v16"/>
+    </svg>
+    <h1>The Shire Table</h1>
+    <div class="shire-eyebrow">Household sign-in</div>
+    <form id="login" hidden autocomplete="off">
+      <label>Last name<input id="surname" required maxlength="70" autocomplete="username" autocapitalize="words"></label>
+      <label for="key">Household key</label>
+      <div class="key-entry"><input type="password" id="key" autocomplete="off" required minlength="6" maxlength="6" autocapitalize="characters" spellcheck="false">
+        <button type="button" id="show" aria-label="Show household key" aria-pressed="false">
+          <svg width="34" height="28" viewBox="0 0 36 30" aria-hidden="true">
+           <path d="M3 15c3-3 3-7 7-9l-1 4 5-4 3 4 4-5 3 5 4-3c0 4 3 5 5 8-4 5-9 8-15 8S7 20 3 15Z" fill="#a83e21" stroke="#78321f" stroke-width="1.2"/>
+           <path d="M5 16Q18 3 31 16 18 27 5 16Z" fill="#ffd78a"/><path d="M18 9c-3 4-3 10 0 14 3-4 3-10 0-14Z" fill="#381d19"/>
+           <path id="slash" d="M5 27 31 3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" visibility="hidden"/>
+          </svg>
+        </button>
+      </div>
+      <small>Enter the six letters or numbers your planner gave you.</small>
+      <button class="shire-button selected" id="submit" type="submit">Sign in</button>
+    </form>
+    <div id="members" hidden></div>
     <p id="opening" role="status">Setting the table…</p>
-    <button class="shire-button" id="recover" hidden>Open the bundled menu</button>
-  </main>
+    <button class="shire-button" id="recover" hidden>Try again</button>
+    <button class="quiet-button" id="another" hidden>Use another household</button>
+  </section>
+</main>
 </div></body></html>

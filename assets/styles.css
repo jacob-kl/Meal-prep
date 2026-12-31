@@ -428,3 +428,48 @@ dialog.table-settings {
 .method-picker small:empty {display:none}
 .cook-main .method-picker,.cook-main .method-picker .recipe-timing {margin-bottom:0}
 .cook-device {font-size:14px;color:var(--forest);font-weight:600}
+
+/* Household entry and the dated menu */
+.sign-in {display:grid;place-items:center;min-height:100svh;padding:26px 16px;color:var(--ink)}
+.sign-in section {width:min(100%,390px);text-align:center;padding:clamp(22px,6vw,36px);border:1px solid var(--line);border-radius:26px;background:var(--paper);box-shadow:0 16px 55px #4333160e}
+.sign-in section>svg {color:var(--forest);margin-bottom:8px}
+.sign-in h1,.family-app h1 {font:400 clamp(1.75rem,7vw,2.5rem)/1.2 Georgia,serif;color:var(--ink);margin-bottom:10px;letter-spacing:-.035em}
+.sign-in form {margin-top:26px;text-align:left}
+.sign-in label {display:block;font-size:15px;font-weight:500;margin-top:18px}
+.sign-in input,.family-app input:not([type]),.family-app select,.account-panel select {width:100%;border-radius:12px;padding:12px 13px;background:var(--paper);color:var(--ink);border:1px solid var(--line);margin-top:6px;font-size:16px;min-height:46px}
+.sign-in small,.sign-in p,.family-app small,.account-panel small {display:block;margin:8px 0;line-height:1.5;color:var(--muted)}
+.sign-in .shire-button {width:100%;margin-top:14px;min-height:48px;font-size:16px}
+.sign-in p:empty {display:none}
+.key-entry {position:relative}
+.key-entry input {letter-spacing:.23em;text-transform:uppercase;padding-right:56px}
+.key-entry button {position:absolute;top:7px;right:3px;width:46px;height:calc(100% - 8px);color:var(--forest);border:none;background:none}
+.family-app {margin:auto;max-width:880px;padding:28px 16px 80px;color:var(--ink);overflow-wrap:anywhere}
+.family-app h1 {margin-top:8px}
+.family-app h1 i {color:var(--forest)}
+.family-app h3,.family-app h4 {margin:12px 0}
+.family-app .family-bar {display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 20px;color:var(--muted);font-size:13px}
+.family-app .family-bar select {width:auto;margin:0}
+.family-tabs,.family-days {display:flex;background:var(--paper);padding:4px;border:1px solid var(--line);border-radius:16px;overflow:auto;margin:12px 0 18px;gap:3px}
+.family-tabs button,.family-days button {flex:1 0 auto;border:0;color:var(--forest);background:transparent;border-radius:12px;font-weight:500;font-size:14px;min-height:44px;padding:10px 13px}
+.family-days button {padding:7px 2px;flex:1 1 0;font-size:12px}
+.family-days b {display:block;font-size:16px}
+.family-tabs [aria-pressed=true],.family-days [aria-pressed=true] {background:var(--forest);color:var(--paper)}
+.family-meal details {border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.family-meal summary {font-weight:500;color:var(--forest);padding:7px 0;cursor:pointer}
+.family-meal ol {padding-left:24px}
+.family-app p,.family-meal li {margin:7px 0;line-height:1.55}
+.family-groceries label {display:flex;gap:12px;align-items:center;min-height:44px;margin:6px 0}
+.family-groceries small {margin:1px 0}
+.family-groceries input[type=checkbox] {width:22px;height:22px;accent-color:var(--forest);flex-shrink:0}
+.family-groceries .button-row,.account-panel .button-row {justify-content:space-between;align-items:center;flex-wrap:wrap}
+.family-groceries form input {flex:1;min-width:120px}
+.account-panel select {display:block;max-width:100%}
+.profile-fields {padding:10px 0}
+.profile-fields details {margin:14px 0;padding:12px;background:var(--soft);border-radius:14px}
+.profile-fields .pair {display:flex;gap:9px}
+.profile-fields label {display:block;flex:1;min-width:0;margin:9px 0;font-size:14px}
+.profile-fields input,.profile-fields select,.profile-fields textarea {width:100%;max-width:100%;min-height:44px;margin:4px 0;padding:8px 10px;font-size:16px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:10px}
+.profile-fields small,.profile-fields output {display:block;font-size:13px;line-height:1.5;color:var(--muted);margin:9px 0}
+.profile-fields output,.profile-fields [role=status] {font-weight:600;color:var(--forest)}
+.account-panel summary {margin:10px 0;padding:8px 0}
+.account-panel>.shire-button {margin-top:14px}

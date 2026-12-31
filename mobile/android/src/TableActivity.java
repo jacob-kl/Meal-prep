@@ -110,7 +110,7 @@ public final class TableActivity extends Activity {
             String path=uri.getPath();
             if("https".equals(uri.getScheme())&&"appassets.androidplatform.net".equals(uri.getAuthority())&&
                     "GET".equals(req.getMethod())&&path!=null&&
-                    path.matches("/(index\\.html|boot\\.js|menu\\.json|assets/(app\\.bundle\\.js|styles\\.css|shire-(day|night)\\.svg))")) {
+                    path.matches("/(index\\.html|boot\\.js|assets/(app\\.bundle\\.js|styles\\.css|shire-(day|night)\\.svg))")) {
                 String type=path.endsWith(".js")?"application/javascript":path.endsWith(".css")?"text/css":
                     path.endsWith(".json")?"application/json":path.endsWith(".svg")?"image/svg+xml":"text/html";
                 try{return new WebResourceResponse(type,"UTF-8",getAssets().open(path.substring(1)));}
@@ -145,6 +145,7 @@ public final class TableActivity extends Activity {
             JSONObject reply;
             try{reply=CookingTimers.command(this,req);}
             catch(Exception ignored){reply=new JSONObject().put("status",0);}
+            if("logout".equals(req.optString("action")))openedTimer=null;
             if(openedTimer!=null&&"status".equals(req.optString("action"))){
                 reply.put("focus",openedTimer);
                 openedTimer=null;

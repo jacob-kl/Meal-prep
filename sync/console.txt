@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shire Table · Planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#263d2b;font:16px/1.5 system-ui,sans-serif}
+header{background:#203e2d;color:#fffaf0;padding:24px max(5vw,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between}
+header b{font:27px Georgia}header small{display:block;color:#e4cc92;text-transform:uppercase;letter-spacing:.2em;font-size:11px}
+main{max-width:1140px;margin:24px auto;padding:0 20px 80px}
+#login{max-width:440px;margin:8vh auto}#dashboard{display:grid;grid-template-columns:minmax(270px,1fr) minmax(0,2.4fr);gap:22px;align-items:start}
+[hidden]{display:none!important}aside,article,section{background:#fffef9;border:1px solid #dcd7c5;border-radius:20px;padding:22px;margin-bottom:18px;overflow-wrap:anywhere}
+form,details{margin:12px 0}summary{color:#36573b;font-weight:600;cursor:pointer;padding:6px 0}
+h1,h2,h3{font:normal 28px/1.18 Georgia;margin:0 0 10px}h3{font-size:21px;margin-top:17px}
+p,small{color:#556351;margin:7px 0 16px}small{display:block}label{display:block;margin:12px 0 3px;font-size:14px;font-weight:600}
+button,input,textarea,select{font:inherit;padding:10px 13px;border-radius:11px;border:1px solid #bfc5b6;color:inherit;background:#fffefb}
+input,textarea,select{width:100%;margin:5px 0}textarea{resize:vertical;font-size:14px}button{font-weight:500;cursor:pointer;background:#eaf0df;font-size:14px;min-height:44px;color:#244330}
+button.primary{background:#36593b;color:white;border:1px solid #36593b}button:hover{filter:brightness(.96)}button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,summary:focus-visible{outline:3px solid #ba8d3c}#list button{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 12px;background:transparent}
+#list small{margin:2px 0 0}#list button[aria-pressed=true]{background:#eaf0df;border-color:#74916a}
+.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}.actions input,.actions select{flex:1;min-width:130px}
+#status:not(:empty){position:sticky;top:5px;background:#fff5d9;border:1px solid #dfc893;padding:12px;border-radius:12px;z-index:4;margin-bottom:16px}
+hr{border:0;border-top:1px solid #ded9c8;margin:20px 0}#preview{background:#f4f6ea;padding:16px;border-radius:14px;margin-top:14px}
+#preview ol{padding-left:22px}#review img{width:100%;max-height:60vh;object-fit:contain}input[type=checkbox]{width:auto}
+#draft{font:13px/1.45 monospace;min-height:255px}#label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#79602f}
+@media(max-width:760px){#dashboard{grid-template-columns:1fr;gap:0}main{padding:0 12px}article,section,aside{padding:16px}}
+.pair{display:flex;gap:12px}.pair label{min-width:0;flex:1}.profile-fields output{display:block;font-weight:bold;margin:15px 0}
+#profiles details{border-top:1px solid #ded9c8;padding:8px 0}#profiles strong,#preview strong.alert{display:block;color:#81391f;padding:8px 0}
+</style><script src="/manage.js" type="module"></script></head><body>
+<header><div><small>Meal planner</small><b>The Shire Table</b></div><button hidden id="out">Log out</button></header>
+<main><div id="status" role="status"></div>
+<section id="login"><h1>Planner sign-in</h1><p>Manage households and deliver their weekly meals.</p>
+<form id="auth"><label>Private planner key<input type="password" id="token" autocomplete="off" required></label>
+<button class="primary">Open planner</button></form></section>
+<div id="dashboard" hidden>
+<aside><h2>Households</h2><div id="list"></div>
+<details id="new"><summary>Add household</summary>
+<form id="create" autocomplete="off">
+<label>Last name<input id="surname" maxlength="70" required></label>
+<label>Members, one per line<textarea id="names" rows="3" placeholder="First names or nicknames" required></textarea></label>
+<label>Six-character key<input id="key" required maxlength="6" pattern="[A-Za-z0-9]{6}"></label>
+<button id="generate" type="button">Generate key</button><p>Save this key privately before creating the household. You can replace it later.</p>
+<label id="ownerOpt"><input id="original" type="checkbox"> Link my existing personal household</label>
+<button class="primary">Create household</button></form></details>
+</aside>
+<div><article id="welcome"><h1>Choose a household</h1><p>Select a family or add one to get started. Each household sees only the menus you assign to it.</p></article>
+<div hidden id="workspace">
+<article><span id="label"></span><h1 id="title"></h1><div id="roster"></div>
+<details><summary>Manage access</summary><p>Changing a key or pausing access signs members out when they reconnect.</p>
+<form class="actions" id="rotate"><input placeholder="New six-character key" aria-label="New household key" required maxlength="6" pattern="[A-Za-z0-9]{6}" autocomplete="off"><button>Replace key</button></form>
+<button id="pause"></button></details>
+</article>
+<section id="profiles" hidden><h2>Member profiles</h2><div id="people"></div></section>
+<section id="owner" hidden><h2>Existing personal menu</h2><p>Keep using your original weekly menu workflow. This login connects to your existing recipes, records and shopping history.</p></section>
+<div id="client">
+<section><h2>Weekly menus</h2><p>Choose an existing week to revise, upload a menu, or start a new week. Only publishing changes the phones.</p>
+<div id="published"></div><hr>
+<label>Menu week<input id="week" type="week" required></label>
+<div class="actions"><button id="template">Start from template</button><button id="download">Download draft</button></div>
+<label>Load household menu JSON<input id="upload" type="file" accept=".json,application/json"></label>
+<details id="editor"><summary>Edit menu JSON</summary>
+<p>Use stable meal and grocery IDs when revising the week. Match the portion IDs to the members above.</p>
+<textarea id="draft" spellcheck="false" aria-label="Menu draft"></textarea></details>
+<button id="previewButton">Preview menu</button>
+<div id="preview" hidden></div>
+<label id="ack" hidden><input id="reviewed" type="checkbox"> I reviewed each member’s allergies, restrictions, portions and the ingredients in this menu.</label>
+<div class="actions"><button class="primary" id="publish" hidden>Publish to this household</button></div>
+</section>
+<section><h2>Household feedback</h2><div class="actions"><button id="refresh">Refresh</button><button id="export">Download planning notes</button></div>
+<div id="review"></div></section>
+</div></div></div></div></main></body></html>

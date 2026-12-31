@@ -1,5 +1,7 @@
 """Stage a verified household APK and the approved phone menu for one private Worker release."""
 import argparse
+import secrets
+import zipfile
 import hashlib
 import os
 from pathlib import Path
@@ -63,17 +65,46 @@ def stage(folder, apk, tools, expected, config):
     assets = folder / "menu-assets"
     assets.mkdir()
     (folder / "wrangler.toml").write_text(private_config(config))
-    shutil.copyfile(ROOT / "sync/worker.mjs", folder / "worker.mjs")
+    for name in ("worker.mjs", "service.mjs", "profiles.mjs", "service.sql"):
+        shutil.copyfile(ROOT / "sync" / name, folder / name)
+    for name in ("console.txt", "console.js"):
+        shutil.copyfile(ROOT / "sync" / name, assets / name)
+    shutil.copyfile(ROOT / "sync/profiles.mjs", assets / "profile-editor.js")
     dest = assets / "android-release.apk"
     shutil.copyfile(apk, dest)
     release = verify(dest, tools, expected)
+    with zipfile.ZipFile(dest) as package:
+        require(expected >= 11 and "assets/menu.json" not in package.namelist(), "Build a household-safe APK first.")
+        require(b"Household key" in package.read("assets/index.html"), "Missing sign-in page.")
+        require(b"packageCart" not in package.read("assets/assets/app.bundle.js")[:2000], "Unexpected private market data.")
     (assets / "android-release.json").write_text(json.dumps(release))
     subprocess.run(["node", "-e", "require('./scripts/phone-menu.cjs').writeMenu(process.argv[1])",
                     assets], cwd=ROOT, check=True)
     require({p.name for p in assets.iterdir()} ==
-            {"android-release.json", "android-release.apk", "menu.json", "revision.json"},
+            {"android-release.json", "android-release.apk", "menu.json", "revision.json", "console.txt", "console.js", "profile-editor.js"},
             "Unexpected private asset.")
     return release
+
+
+def planner_keys(cli, folder):
+    # Bootstrap once. Never silently replace a running service's lookup secret.
+    private = Path.home() / ".config" / "shire-table"
+    private.mkdir(mode=0o700, parents=True, exist_ok=True)
+    target = private / "planner.json"
+    names = ("SHIRE_ADMIN", "SHIRE_PEPPER")
+    if not target.exists():
+        result = subprocess.check_output(cli + ["secret", "list", "--config", "wrangler.toml", "--format", "json"], cwd=folder)
+        deployed = json.loads(result)
+        require(isinstance(deployed, list) and not any(row.get("name") in names for row in deployed),
+                "Restore your .config/shire-table/planner.json from backup before publishing.")
+        with target.open("x") as dest:
+            json.dump({k:secrets.token_urlsafe(48) for k in names}, dest)
+    require(target.is_file() and not target.is_symlink() and target.stat().st_mode & 0o077 == 0,
+            "Keep the planner credentials private (chmod 600).")
+    keys = json.loads(target.read_text())
+    require(set(keys) == set(names) and all(re.fullmatch(r"[A-Za-z0-9_-]{64}", v) for v in keys.values()) and
+            len(set(keys.values())) == 2, "Restore the private planner credential file.")
+    return target
 
 
 def main():
@@ -95,8 +126,13 @@ def main():
         print("Verified", meta["versionName"], meta["bytes"], "bytes.", flush=True)
         subprocess.run(command + ["--dry-run"], cwd=folder, check=True)
         if args.publish:
+            keys = planner_keys(cli, folder)
+            subprocess.run(cli + ["d1", "execute", "DB", "--remote", "--file", "service.sql",
+                                  "--config", "wrangler.toml", "--yes"], cwd=folder, check=True)
+            command += ["--secrets-file", str(keys)]
             print("Publishing the signed app and current approved menu to the household Worker.", flush=True)
             subprocess.run(command, cwd=folder, check=True)
+            print("Planner ready. Back up ~/.config/shire-table/planner.json privately. Never send it to a household.")
         else:
             print("Dry run complete. Nothing was published.")
 

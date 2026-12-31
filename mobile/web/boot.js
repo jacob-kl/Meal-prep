@@ -56,7 +56,7 @@
     });
   }
   async function request(url,init={}) {
-    if (!url.startsWith(api+'/')) throw Error('Unknown service');
+    if (closing||!url.startsWith(api+'/')) throw Error('Unknown service');
     const method=init.method||'GET', headers=new Headers(init.headers);
     const type=headers.get('Content-Type')||'application/json';
     let body=init.body||'';
@@ -70,6 +70,7 @@
     }
     const result=await send({kind:'sync',path:url.slice(api.length),method,body,type,
       auth:headers.get('Authorization'),cook:headers.get('X-Shire-Cook')||''},init.signal);
+    if([401,403].includes(result.status)&&account?.token&&headers.get('Authorization')==='Bearer '+account.token&&result.status===401)leave(true);
     const data=result.type==='image/jpeg'?Uint8Array.from(atob(result.body),c=>c.charCodeAt(0)):result.body;
     return new Response(data,{status:result.status,headers:{'Content-Type':result.type}});
   }
@@ -184,7 +185,7 @@
           if(config!==appConfig)return;
           if(!response.ok){
             if(!ready){
-              const message=response.status===401||response.status===403?'Check your name and code in Meal feedback.':
+              const message=response.status===401||response.status===403?'Sign in again to check your access.':
                 response.status===404||response.status===503?'App updates haven’t been published yet.':'Couldn’t check for updates. Try again later.';
               appState({phase:'error',release:null,message});
               release=null;
@@ -236,6 +237,7 @@
   }
 
   async function install(pack) {
+    if(closing)return;
     if(pack.revision===current.revision)return update({message:'This menu is up to date.'});
     if(pack.menu.active<current.menu.active)return update({message:'A newer menu is already on this phone.'});
     await store(pack);
@@ -254,7 +256,7 @@
       if(response.status===404||response.status===503) {
         update({message:'Menu delivery isn’t set up yet. Your saved menu works offline.'});
       } else if(response.status===401||response.status===403) {
-        update({message:'Check your name and code in Meal feedback.'});
+        update({message:'Sign in again to check your access.'});
       } else {
         if(!response.ok)throw Error();
         const pack=await response.json();
@@ -284,27 +286,196 @@
     } catch {update({message:'Couldn’t load this menu file. Your saved menu hasn’t changed.'});}
     finally {update({busy:false});}
   }
-  async function start() {
-    const backup=await validate(await (await fetch('menu.json')).json());
-    current=backup;
-    try {
-      const cached=await store();
-      if (cached && cached.menu.active>=backup.menu.active) current=await validate(cached);
-    } catch { /* The packaged menu can always start without local storage. */ }
-    update({week:current.menu.active,message:'Saved on this phone for offline use.'});
-    window.MEAL_PLAN_DATA=current.menu;
+  const accountKey='shire_session_v1',oldKey='jl_feedback_config_v2',by=id=>document.getElementById(id);
+  const parse=k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}};
+  let closing=false,account=null,provisional=null;
+  function notice(message){if(by('opening'))by('opening').textContent=message;}
+  function reveal(show){
+    by('key').type=show?'text':'password';
+    by('show').setAttribute('aria-label',(show?'Hide':'Show')+' household key');
+    by('show').setAttribute('aria-pressed',String(show));
+    by('slash').setAttribute('visibility',show?'visible':'hidden');
+  }
+  function showLogin(message=''){
+    provisional=null;
+    by('members').hidden=by('recover').hidden=by('another').hidden=true;
+    by('members').replaceChildren();
+    by('login').hidden=false;
+    by('submit').disabled=false;
+    by('key').value='';
+    reveal(false);
+    notice(message);
+  }
+  async function call(path,token,data){
+    const res=await send({kind:'sync',path,method:data?'POST':'GET',auth:token?'Bearer '+token:'',
+      type:'application/json',cook:'',body:data?JSON.stringify(data):''});
+    if(res.status!==200)throw Object.assign(Error('Request failed'),{status:res.status});
+    return JSON.parse(res.body);
+  }
+  // Only the signed-in member's local state is visible to React. Customer data
+  // can never read or migrate the older unprefixed records.
+  function scope(prefix){
+    const keys=()=>Object.keys(localStorage).filter(k=>k.startsWith(prefix));
+    return {
+      getItem:k=>closing?null:localStorage.getItem(prefix+k),
+      setItem:(k,v)=>{if(!closing)localStorage.setItem(prefix+k,v);},
+      removeItem:k=>localStorage.removeItem(prefix+k),
+      get length(){return keys().length;},
+      key:n=>keys()[n]?.slice(prefix.length)||null
+    };
+  }
+  function timeout(task,ms){return Promise.race([task.catch(()=>{}),new Promise(resolve=>setTimeout(resolve,ms))]);}
+  async function leave(expired=false){
+    if(closing)return;
+    if(!expired&&!confirm('Log out on this phone? This stops cooking timers and removes the downloaded menu. Sync any pending changes first.'))return;
+    closing=true;
+    const active=account||provisional;
+    localStorage.removeItem(accountKey);localStorage.removeItem(oldKey);
+    document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+    document.body.textContent='Signing out…';
+    for(const key of Object.keys(localStorage)){
+      if(key.startsWith('st.home.')||key.startsWith('jl_cook_'))localStorage.removeItem(key);
+    }
+    const jobs=[timeout(send({kind:'cookTimer',action:'logout'}),2000),timeout(store(null),2000)];
+    if(active?.token)jobs.push(timeout(call('/logout',active.token,{}),3000));
+    await Promise.all(jobs);
+    location.replace('index.html');
+  }
+  phone.logout=()=>leave();
+  phone.savePin=async(current,pin)=>{
+    const info=await call('/pin',account.token,{current,pin});
+    if(!closing){account.members=info.members;localStorage.setItem(accountKey,JSON.stringify(account));}
+    return info;
+  };
+  phone.changeMember=async (member,pin)=>{
+    if(closing||!account?.token||member===account.member)return;
+    if(!confirm('Switch member on this phone? This stops active cooking timers. Sync pending edits first.'))return;
+    const next=await call('/profile',account.token,{member,pin});
+    if(closing)return;
+    localStorage.setItem(accountKey,JSON.stringify(next));
+    closing=true;
+    for(const k of Object.keys(localStorage))if(k.startsWith('jl_cook_')||k.startsWith('st.home.')&&k.includes(':jl_cook_'))localStorage.removeItem(k);
+    await timeout(send({kind:'cookTimer',action:'logout'}),2000);
+    location.replace('index.html');
+  };
+  function loadApp(data){
+    if(closing)return;
+    window.MEAL_PLAN_DATA=data;
     const script=document.createElement('script');
     script.src='assets/app.bundle.js';
     script.onerror=failed;
     document.head.appendChild(script);
   }
-  function failed(){
-    const label=document.getElementById('opening');
-    if(label)label.textContent='Couldn’t open the planner. Try the packaged menu or update Android System WebView.';
-    const button=document.getElementById('recover');
-    if(button)button.hidden=false;
+  async function openPersonal(config,verified){
+    let cached;
+    try{const pack=await store();if(pack)cached=await validate(pack);}catch{}
+    if(!verified||!cached){
+      try{
+        const res=await request(api+'/menu/'+(cached?.revision||'0'.repeat(64)),{headers:{
+          Authorization:'Bearer '+config.code,'X-Shire-Cook':config.person}});
+        if([401,403].includes(res.status))return leave(true);
+        if(!res.ok)throw Error();
+        const pack=await res.json();
+        if(pack.revision!==cached?.revision){
+          cached=await validate(pack);
+          if(!closing)await store(cached);
+        }
+      }catch{if(!cached||!verified&&!parse('shire_migrated'))throw Error('Reconnect');}
+    }
+    if(closing)return;
+    if(!verified)localStorage.setItem('shire_migrated','1');
+    current=cached;
+    update({week:current.menu.active,message:'Saved on this phone for offline use.'});
+    loadApp(current.menu);
   }
-  document.getElementById('recover').onclick=async()=>{await store(null);location.reload();};
-  window.addEventListener('error',failed);
+  async function enter(info,fresh=false){
+    account=info;
+    if(!info.member||!info.members.some(m=>m.id===info.member)||!/^sh1\.[a-f0-9]{64}$/.test(info.token))throw Error();
+    if(Date.now()>=info.expires)return leave(true);
+    if(!fresh){
+      try{
+        const check=await call('/session',info.token);
+        if(check.home!==info.home||check.member!==info.member||check.original!==info.original)return leave(true);
+        Object.assign(info,check);
+      }catch(e){if(e.status===401||e.status===403)return leave(true);}
+    }
+    if(closing)return;
+    localStorage.setItem(accountKey,JSON.stringify(info));
+    localStorage.removeItem(oldKey);
+    phone.account=info;
+    phone.config={person:info.member,url:api,code:info.token};
+    setInterval(()=>{if(Date.now()>=info.expires)leave(true);},30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=info.expires)leave(true);});
+    if(info.original)return openPersonal(phone.config,true);
+    phone.storage=scope('st.home.'+info.home+'.'+info.member+':');
+    update({message:'Checking your household menu…'});
+    loadApp({weeks:[],guide:{exceptions:{},prices:[],trips:[]},nutrition:{},recipeBook:[],photos:{}});
+  }
+  function choose(info){
+    provisional=info;
+    by('login').hidden=true;
+    by('members').hidden=by('another').hidden=false;
+    by('members').replaceChildren();
+    const heading=document.createElement('p');
+    heading.textContent='Who’s cooking in the '+info.surname+' household?';
+    by('members').appendChild(heading);
+    const pass=document.createElement('input');
+    pass.type='password';pass.inputMode='numeric';pass.autocomplete='off';pass.maxLength=8;
+    pass.placeholder='Member PIN';pass.setAttribute('aria-label','Member PIN');
+    pass.hidden=!info.members.some(m=>m.pin);by('members').appendChild(pass);
+    for(const member of info.members){
+      const button=document.createElement('button');
+      button.className='shire-button';button.textContent=member.name+(member.pin?' · PIN':'');
+      button.onclick=async()=>{
+        if(member.pin&&!/^\d{4,8}$/.test(pass.value)){notice('Enter your PIN and choose your name.');pass.focus();return;}
+        by('members').querySelectorAll('button').forEach(b=>b.disabled=true);
+        by('another').hidden=true;
+        try{
+          const next=await call('/profile',info.token,{member:member.id,pin:pass.value});
+          pass.value='';
+          by('members').hidden=true;
+          notice('Opening your menu…');
+          await enter(next,true);
+        }catch(e){
+          if(account)failed();
+          else if(e.status===403){choose(info);notice('Check your PIN and try again.');}
+          else showLogin(e.status===429?'Too many PIN attempts. Try again in 15 minutes.':'Sign in again to choose a member.');
+        }
+      };
+      by('members').appendChild(button);
+    }
+    notice('');
+  }
+  by('show').onclick=()=>reveal(by('key').type==='password');
+  by('login').onsubmit=async e=>{
+    e.preventDefault();
+    const surname=by('surname').value.trim(),key=by('key').value.trim().toUpperCase();
+    if(!surname||!/^[A-Z0-9]{6}$/.test(key))return notice('Enter your last name and six letters or numbers.');
+    by('submit').disabled=true;reveal(false);notice('Signing in…');
+    try{
+      const next=await call('/access','',{surname,key});
+      by('key').value='';
+      if(!next.member)return choose(next);
+      by('login').hidden=true;
+      await enter(next,true);
+    }catch(e){
+      if(account)return failed();
+      showLogin(e.status===429?'Too many attempts. Try again in 15 minutes.':e.status===401?
+        'Check the last name and household key.':'Couldn’t connect. Check your internet connection and try again.');
+    }
+  };
+  function failed(){
+    if(!by('opening'))return;
+    notice('Couldn’t open the planner. Connect to the internet and try again.');
+    by('recover').hidden=by('another').hidden=false;
+  }
+  by('recover').onclick=()=>location.reload();
+  by('another').onclick=()=>{if(provisional&&!account){call('/logout',provisional.token,{}).catch(()=>{});showLogin();}else leave();};
+  async function start(){
+    const existing=parse(accountKey),previous=parse(oldKey);
+    if(existing)return enter(existing);
+    if(previous?.code&&['Jake','Laine'].includes(previous.person)&&previous.url===api)return openPersonal(previous,false);
+    showLogin();
+  }
   start().catch(failed);
 })();

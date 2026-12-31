@@ -14,7 +14,9 @@ final class HouseholdClient {
 
     static boolean permitted(String method, String path) {
         boolean read = method.equals("GET"), write = method.equals("POST");
-        if (path.matches("/(household|feedback|servings)")) return read || write;
+        if (path.matches("/(access|profile|pin|logout)")) return write;
+        if (path.matches("/(session|weeks(?:/[0-9]{4}-W[0-9]{2})?)")) return read;
+        if (path.matches("/(household|feedback|servings|preferences)")) return read || write;
         if (path.equals("/app/latest")) return read;
         if (path.matches("/menu/[a-f0-9]{64}")) return read;
         if (path.matches("/receipts/[0-9]{4}-W[0-9]{2}")) return read;
@@ -37,8 +39,8 @@ final class HouseholdClient {
     static JSONObject exchange(JSONObject msg) throws Exception {
         String path=msg.getString("path"), method=msg.getString("method");
         String auth=msg.getString("auth"), cook=msg.optString("cook");
-        if (!permitted(method,path) || !auth.matches("Bearer [!-~]{1,512}") ||
-                !cook.matches("Jake|Laine|")) throw new IOException("Invalid household request");
+        if (!permitted(method,path) || (!path.equals("/access") && !auth.matches("Bearer [!-~]{1,512}")) ||
+                !cook.matches("Jake|Laine|m[1-9][0-9]?|")) throw new IOException("Invalid household request");
         HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
         try {
             c.setRequestMethod(method);
@@ -46,7 +48,7 @@ final class HouseholdClient {
             c.setReadTimeout(25000);
             c.setUseCaches(false);
             c.setInstanceFollowRedirects(false);
-            c.setRequestProperty("Authorization",auth);
+            if (!path.equals("/access")) c.setRequestProperty("Authorization",auth);
             if (!cook.isEmpty()) c.setRequestProperty("X-Shire-Cook",cook);
             if (method.equals("POST")) {
                 String body=msg.getString("body");

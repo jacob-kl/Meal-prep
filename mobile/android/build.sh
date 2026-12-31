@@ -9,7 +9,7 @@ bt="$sdk/build-tools/36.0.0"
 platform="$sdk/platforms/android-36/android.jar"
 keys="${SHIRE_SIGNING_DIR:-$HOME/Documents/ChatGPT/meal prep/.shire-signing}"
 out="$root/mobile/out"
-version="${VERSION_CODE:-10}"
+version="${VERSION_CODE:-11}"
 [[ "$version" =~ ^[1-9][0-9]{0,8}$ ]] || { echo "Set VERSION_CODE to a positive integer."; exit 2; }
 [[ -x "$bt/aapt2" && -f "$platform" ]] || { echo 'Set ANDROID_HOME to an SDK with platform 36 and build-tools 36.0.0.'; exit 2; }
 [[ "$keys" = /* && "$keys" != "$root"* ]] || { echo 'Keep the signing directory outside the repository.'; exit 2; }
@@ -19,9 +19,10 @@ trap 'rm -rf -- "$tmp"' EXIT
 mkdir -p "$tmp/assets/assets" "$tmp/classes"
 node scripts/build.js
 node scripts/phone-menu.cjs
-cp mobile/web/{index.html,boot.js} sync/menu-assets/menu.json "$tmp/assets/"
+node scripts/build.js --phone "$tmp/assets/assets/app.bundle.js"
+cp mobile/web/{index.html,boot.js} "$tmp/assets/"
 cat vendor/*-LICENSE.txt > "$tmp/assets/THIRD_PARTY_NOTICES.txt"
-cp assets/{app.bundle.js,styles.css,shire-day.svg,shire-night.svg} "$tmp/assets/assets/"
+cp assets/{styles.css,shire-day.svg,shire-night.svg} "$tmp/assets/assets/"
 "$bt/aapt2" compile --dir mobile/android/res -o "$tmp/res.zip"
 "$bt/aapt2" link -I "$platform" --manifest mobile/android/AndroidManifest.xml \
     --version-code "$version" --version-name "1.0.$version" -A "$tmp/assets" \

@@ -12,12 +12,12 @@ const assertLoaded=async (test,message)=>{
 const db=new DatabaseSync(':memory:');
 db.exec(fs.readFileSync('sync/schema.sql','utf8'));
 const DB={prepare(sql){return {bind(...args){return this.proxy(args)},proxy(args){const st=db.prepare(sql);return {run(){return st.run(...args)},all(){return {results:st.all(...args)}},first(){return st.get(...args)}}},all(){return this.proxy([]).all()},run(){return this.proxy([]).run()}}}};
-const installed=Number(process.env.VERSION_CODE||10);
+const installed=Number(process.env.VERSION_CODE||11);
 const release={versionCode:installed,versionName:'1.0.'+installed,bytes:4000000,sha256:'a'.repeat(64),packageName:'com.jacobkl.shiretable.home'};
 const env={JAKE_CODE:'fake-jake',LAINE_CODE:'fake-laine',DB,HOUSEHOLD_REVIEW_CODE:'fake-review',
  MENUS:{fetch:async req=>new URL(req.url).pathname==='/android-release.json'?Response.json(release):
    new Response(fs.readFileSync('sync/menu-assets'+new URL(req.url).pathname))}};
-const open=async (worker,who)=>{
+const open=async (worker,who,restart=false)=>{
  const errors=[],requests=[],v=new VirtualConsole();
  v.on("jsdomError",e=>{errors.push(e.message);console.error('DOM error',e.message.slice(0,220))});
  const {window:w}=new JSDOM(read('index.html'),{url:'https://appassets.androidplatform.net/index.html',runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:v});
@@ -25,8 +25,9 @@ const open=async (worker,who)=>{
  // jsdom lacks the native modal methods. Chromium tests cover focus and dismissal.
  w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
  w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');this.dispatchEvent(new w.Event('close'));};
- Object.assign(w,{indexedDB,Request,Response,Headers,TextEncoder,TextDecoder,AbortSignal,Blob,matchMedia:()=>({matches:false}),fetch:async url=>{assert.equal(url,'menu.json');return new Response(read(url));}});
+ Object.assign(w,{indexedDB,Request,Response,Headers,TextEncoder,TextDecoder,AbortSignal,Blob,matchMedia:()=>({matches:false}),fetch:async()=>{throw Error('Unexpected direct network request');}});
  Object.defineProperty(w.crypto,'subtle',{value:crypto.subtle});
+ if(restart){w.localStorage.setItem('shire_migrated','1');env.MENUS.fetch=async()=>new Response('{}',{status:503});}
  if(who)w.localStorage.setItem('jl_feedback_config_v2',JSON.stringify({person:who,url:"https://shire-meal-feedback.jacob-kl.workers.dev",code:'fake-'+who.toLowerCase()}));
  const append=d.head.appendChild.bind(d.head);
  d.head.appendChild=el=>{append(el);if(el.tagName==='SCRIPT')w.eval(read(new URL(el.src).pathname.slice(1)));return el;};
@@ -63,19 +64,21 @@ const open=async (worker,who)=>{
  }};
  w.eval(read('boot.js'));
  w.dispatchEvent(new w.MessageEvent('message',{data:'shire-android',ports:[port]}));
+ if(!who){
+    await assertLoaded(()=>!d.querySelector('#login').hidden,'Missing household sign-in');
+    assert(!w.MEAL_PLAN_DATA);
+    assert.equal(requests.length,0);
+    assert(!d.body.textContent.includes('Jake'));
+    return {w,d,requests};
+ }
  await assertLoaded(()=>d.querySelector('footer'),'No footer. '+d.body.textContent.slice(0,200));
  const settings=d.getElementById('table-settings');
  assert(settings&&!settings.open);
  assert.equal(settings.querySelectorAll('.settings-body > details').length,5);
  assert(settings.querySelector('.phone-menus')&&settings.querySelector('.visit-panel'));
- if(!who) {
-    assert.equal(requests.length,0);
-    assert.equal(d.querySelectorAll('.supper-tabs button').length,6);
-    assert(d.body.textContent.includes('Menus on this phone'));
-    assert.deepEqual(errors,[]);
-    return {w,d,requests};
- }
+ if(restart)return {w,d};
  await assertLoaded(()=>d.body.textContent.includes('This menu is up to date.'),'Menu error '+d.body.textContent.slice(0,620));
+
  await assertLoaded(()=>w.ShireMobile.state.app?.phase==='idle','App version check failed');
  for(const path of ['/feedback','/household','/servings','/app/latest'])assert(requests.includes(path),path);
  assert.equal(d.querySelectorAll('.main-tabs button').length,6);
@@ -121,15 +124,16 @@ const open=async (worker,who)=>{
 (async()=>{
  const worker=(await import(pathToFileURL(path.resolve('sync/worker.mjs')))).default;
  const offline=await open(worker,null);
- const water=offline.d.querySelector('.water-log');
+ offline.w.close();
+ console.log('Clean install displays only sign-in.');
+ const first=await open(worker,'Jake');
+ const water=first.d.querySelector('.water-log');
  assert(water.querySelector('#water-glasses').hidden);
  water.querySelector('.water-add').click();
  await assertLoaded(()=>water.querySelector('.water-amount').textContent==='16 of 128 oz','Water quick add failed');
  water.querySelector('.water-undo').click();
  await assertLoaded(()=>water.querySelector('.water-amount').textContent==='0 of 128 oz','Water undo failed');
- offline.w.close();
- console.log('First launch without a code or server rendered the menu');
- const first=await open(worker,'Jake');
+
  const checks=()=>[...first.d.querySelectorAll('.shopping-row input[type=checkbox]')];
  assert(checks().length>0);
  checks()[0].click();
@@ -145,7 +149,7 @@ const open=async (worker,who)=>{
  const resp=await q.request(q.api+photo,{headers:{Authorization:'Bearer fake-laine','X-Shire-Cook':'Laine'}});
  assert.deepEqual(new Uint8Array(await resp.arrayBuffer()),jpg);
  console.log('Synthetic receipt bytes round-tripped between profiles');
- const current=JSON.parse(read('menu.json'));
+ const current=JSON.parse(fs.readFileSync('sync/menu-assets/menu.json','utf8'));
  const pack=structuredClone(current);
  pack.menu.weeks.at(-1).subtitle='test revision';
  await p.importMenu(new Blob([JSON.stringify(pack)]));
@@ -215,7 +219,7 @@ const open=async (worker,who)=>{
  assert(!device.downloads.at(-1).once);
  console.log('App updates passed: size, one-use mobile data, Wi-Fi loss, metered pause, retry, verification failure and explicit install.');
  first.w.close();other.w.close();
- const restarted=await open(worker,null);
+ const restarted=await open(worker,'Jake',true);
  assert.equal(restarted.w.MEAL_PLAN_DATA.weeks.at(-1).subtitle,'test revision');
  restarted.w.close();
  console.log('New menu opened offline after a simulated restart');

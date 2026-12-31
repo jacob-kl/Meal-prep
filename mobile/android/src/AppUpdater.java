@@ -89,7 +89,7 @@ final class AppUpdater {
     private JSONObject download(JSONObject msg,UpdatePolicy.Progress progress) throws Exception {
         JSONObject m=msg.getJSONObject("release");
         String auth=msg.getString("auth"),cook=msg.getString("cook");
-        if(!valid(m)||!auth.matches("Bearer [!-~]{1,512}")||!cook.matches("Jake|Laine"))throw new IOException();
+        if(!valid(m)||!auth.matches("Bearer [!-~]{1,512}")||!cook.matches("Jake|Laine|m[1-9][0-9]?"))throw new IOException();
         // This choice lives only on this request. Bind the socket to the selected network so
         // loss of Wi-Fi cannot transparently migrate the transfer to a cellular connection.
         boolean once=Boolean.TRUE.equals(msg.opt("once"));

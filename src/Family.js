@@ -1,0 +1,265 @@
+// Service menus have a roster and dated recipe cards. Use the existing feedback,
+// photo, shopping, cooking and timer logic with the signed-in member's storage.
+function memberName(id){
+  return globalThis.ShireMobile?.account?.members.find(m=>m.id===id)?.name||id;
+}
+function AccountPanel(){
+  const phone=globalThis.ShireMobile,a=phone.account;
+  const [error,setError]=useState(''),[member,select]=useState(a?.member);
+  const [locked,setLocked]=useState(()=>a?.members.find(m=>m.id===a.member)?.pin);
+  const problem=e=>setError(e.status===403?'Check the PIN.':e.status===429?'Too many attempts. Wait 15 minutes.':'Reconnect and try again.');
+  async function save(e,remove=false){
+    e.preventDefault();
+    const f=e.currentTarget.closest('form'),fields=f.elements;
+    const value=remove?'':fields.next.value;
+    if(!remove&&(!/^\d{4,8}$/.test(value)||fields.confirmation.value!==value))return setError('Enter the same 4–8 digits twice.');
+    if(remove&&!confirm('Remove your PIN? Anyone signed into the household can select your profile.'))return;
+    try{
+      await phone.savePin(fields.current?.value||'',value);
+      f.reset();setLocked(!remove);setError(remove?'PIN removed.':'PIN saved. Other devices must sign in to this profile again.');
+    }catch(e){problem(e);}
+  }
+  return <section className="choice-card account-panel">
+    <div className="shire-eyebrow">{a?a.surname+' household':'Existing household'}</div>
+    {a&&<><p>Signed in as <b>{memberName(a.member)}</b></p>
+    {a.members.length>1&&<details name="table-option" onToggle={e=>{if(!e.currentTarget.open){select(a.member);setError('');}}}>
+      <summary>Switch member</summary>
+      <form className="profile-fields" autoComplete="off" onSubmit={e=>{
+        e.preventDefault();
+        const field=e.currentTarget.elements.memberPin;
+        phone.changeMember(member,field?.value||'').catch(problem);
+        if(field)field.value='';
+      }}>
+        <label>Member<select value={member} onChange={e=>{select(e.target.value);setError('');}}>
+          {a.members.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
+        {member!==a.member&&a.members.find(m=>m.id===member)?.pin&&<label>Member PIN<input type="password" name="memberPin" inputMode="numeric" maxLength={8} required/></label>}
+        <button disabled={member===a.member} className="shire-button">Switch member</button>
+      </form>
+    </details>}
+    <details name="table-option" onToggle={e=>{if(!e.currentTarget.open)e.currentTarget.querySelector('form').reset();setError('');}}>
+      <summary>{locked?'Change my PIN':'Set my PIN'}</summary>
+      <form className="profile-fields" autoComplete="off" onSubmit={save}>
+        <small>Optional · 4–8 digits. A PIN protects profile selection. Household ratings, menus and groceries stay shared. Ask your planner for a reset if you forget it.</small>
+        {locked&&<label>Current PIN<input type="password" inputMode="numeric" name="current" maxLength={8}/></label>}
+        <label>New PIN<input type="password" inputMode="numeric" name="next" maxLength={8}/></label>
+        <label>Confirm PIN<input type="password" inputMode="numeric" name="confirmation" maxLength={8}/></label>
+        <div className="button-row"><button className="shire-button selected">Save PIN</button>
+        {locked&&<button className="quiet-button" type="button" onClick={e=>save(e,true)}>Remove PIN</button>}</div>
+      </form>
+    </details></>}
+    {error&&<small role="status">{error}</small>}
+    {!a&&<small>Set up your household key with your planner before logging out.</small>}
+    <button className="shire-button" onClick={phone.logout}>Log out</button>
+  </section>;
+}
+function MemberSync(){
+  const fb=useContext(FeedbackContext);
+  const count=fbPending(fb.local,fb.acks,fb.config.person).length;
+  return <details className="choice-card"><summary>Meal feedback · {memberName(fb.config.person)}</summary>
+    <p>{count} pending · {fb.status}</p>
+    <p className="muted">Ratings and notes are visible to your household and planner.</p>
+    <button className="shire-button" onClick={fb.sync}>Sync now</button>
+  </details>;
+}
+function familyDate(date=new Date()){
+  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+}
+function familyLabel(date){
+  return new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+}
+function familyWeek(){
+  const now=new Date(),d=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+  d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));
+  return d.getUTCFullYear()+'-W'+String(Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/86400000+1)/7)).padStart(2,'0');
+}
+function useFamilyMenu(config){
+  const [pack,setPack]=useState(()=>fbRead('menu',null));
+  const [weeks,setWeeks]=useState(()=>fbRead('weeks',[]));
+  const [status,setStatus]=useState('Checking for a menu…'),[busy,setBusy]=useState(false);
+  const live=useRef(pack),pending=useRef(false),pinned=useRef('');
+  const check=useCallback(async choice=>{
+    if(pending.current)return;
+    pending.current=true;setBusy(true);
+    const get=async path=>{
+      const response=await fetch(config.url+path,{headers:{Authorization:'Bearer '+config.code},cache:'no-store'});
+      if(!response.ok)throw Error();
+      return response.json();
+    };
+    try{
+      const rows=(await get('/weeks')).weeks;
+      setWeeks(rows);
+      const target=choice||pinned.current||rows.find(w=>w.week<=familyWeek())?.week||rows.at(-1)?.week;
+      const match=rows.find(w=>w.week===target);
+      if(!match){
+        live.current=null;setPack(null);localStorage.removeItem('menu');
+        setStatus('Your planner hasn’t posted a menu yet. Check back soon.');
+      }else{
+        let next=live.current;
+        if(target!==next?.week.id||match.revision!==next.revision){
+          next=await get('/weeks/'+target);
+          if(next.week?.id!==target||next.revision!==match.revision)throw Error();
+          const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(next.week)));
+          if(Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')!==match.revision)throw Error();
+          setPack(next);live.current=next;
+        }
+        if(choice)pinned.current=choice;
+        try{
+          fbWrite('menu',next);fbWrite('weeks',rows);
+          setStatus('Menu up to date · Available offline');
+        }catch{setStatus('Menu open. Free space to save it for offline use.');}
+      }
+    }catch{setStatus(live.current?'Can’t refresh. Showing your saved menu.':'Connect to the internet to load your first menu.');}
+    finally{pending.current=false;setBusy(false);}
+  },[config]);
+  useEffect(()=>{
+    const refresh=()=>{if(!document.hidden){check();globalThis.ShireMobile.checkApp(config);}};
+    refresh();
+    const timer=setInterval(refresh,15*60000);
+    document.addEventListener('visibilitychange',refresh);window.addEventListener('online',refresh);
+    return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh);window.removeEventListener('online',refresh);};
+  },[check,config]);
+  return {week:pack?.week,weeks,status,busy,check};
+}
+function FamilyRecipe({recipe,week}){
+  const {load}=useContext(KitchenContext);
+  const {person}=useContext(HouseholdContext);
+  const methodKey='jl_device_'+week+'_'+recipe.id,cookKey='jl_cook_'+week+'_'+recipe.id;
+  const enrich=o=>({...o,timing:{...o.timing,advancePrep:recipe.advancePrep}});
+  const methods=recipe.methods.map(o=>({...enrich(o),parallel:o.parallel?enrich(o.parallel):null}));
+  const serving=recipe.portions[person]?.serving;
+  const meal=mealWithMethod({...recipe,methods,methodKey,cookKey,yieldCount:recipe.servings,
+    ingredients:recipe.ingredients.map(item=>({item})),serving:{comparison:serving?'Your portion · '+serving:'',instructions:recipe.serve}},load(methodKey));
+  return <article className="choice-card family-meal">
+    <div className="shire-eyebrow">{recipe.slot} · {recipe.servings} {recipe.servings===1?'portion':'portions'}</div>
+    <h3><Favorite name={recipe.name}/>{recipe.name}</h3>
+    {methods.length===1?<small>{methods[0].label}{methods[0].detail?' · '+methods[0].detail:''}</small>:<CookingMethodPicker meal={meal}/>}
+    <RecipeTiming recipe={meal}/>
+    {serving&&<p><strong>{memberName(person)}</strong> · {serving}</p>}
+    <div className="table-actions"><CookButton meal={meal} week={week}/></div>
+    <details><summary>Ingredients</summary><ul>{recipe.ingredients.map((v,i)=><li key={i}>{v}</li>)}</ul></details>
+    <details><summary>Steps &amp; serving</summary><ol>{meal.steps.map((v,i)=><li key={i}>{v}</li>)}</ol><p>{recipe.serve}</p>
+      {Object.entries(recipe.portions).map(([id,p])=><p key={id}><b>{memberName(id)}</b> · {p.serving}</p>)}</details>
+    <details><summary>Rate this meal</summary><MealRating mealKey={recipe.id} mealName={recipe.name}/></details>
+  </article>;
+}
+function FamilyShopping({week}){
+  const home=useContext(HouseholdContext),[hide,setHide]=useState(false),[extra,setExtra]=useState('');
+  const prefix='buy/'+week.id+'/';
+  const mark=g=>home.rows[prefix+g.id]?.mark===true;
+  const groups=[...new Set(week.groceries.map(g=>g.group))];
+  const extras=Object.values(home.rows).filter(r=>r.id.startsWith('extra/'+week.id+'/')&&!r.removed);
+  function save(e){
+    e.preventDefault();const name=extra.trim();if(!name)return;
+    const id='extra/'+week.id+'/'+name.toLowerCase().normalize('NFKC').replace(/\s+/g,' ').replaceAll('/','∕');
+    home.save({id,kind:'extra',name,qty:'',done:false,removed:false});setExtra('');
+  }
+  return <div className="choice-card family-groceries">
+    <h3>Provisions</h3>
+    <p>{week.groceries.filter(mark).length} of {week.groceries.length} checked · {home.status||(Object.values(home.rows).some(r=>r.pending)?'Sync pending':home.lastSync?'Synced '+home.lastSync:'Connecting…')}</p>
+    <label><input type="checkbox" checked={hide} onChange={()=>setHide(!hide)}/> Hide checked</label>
+    {groups.map(group=><section key={group}><h4>{group}</h4>
+      {week.groceries.filter(g=>g.group===group&&(!hide||!mark(g))).map(g=><label key={g.id}>
+        <input type="checkbox" checked={mark(g)} onChange={()=>home.save({kind:'buy',id:prefix+g.id,name:g.name,mark:!mark(g)})}/>
+        <span>{g.name}<small>{g.amount}</small></span></label>)}</section>)}
+    <h4>Extras</h4>
+    {extras.filter(r=>!hide||!r.done).map(r=><div className="button-row" key={r.id}><label><input type="checkbox" checked={r.done} onChange={()=>home.save({...r,done:!r.done})}/>{r.name}</label>
+      <button className="quiet-button" onClick={()=>home.save({...r,removed:true})}>Remove</button></div>)}
+    <form className="button-row" onSubmit={save}><input placeholder="Add an item" aria-label="Extra grocery item" value={extra} maxLength={80} onChange={e=>setExtra(e.target.value)}/><button className="shire-button">Add</button></form>
+    <ReceiptPanel week={week.id}/>
+  </div>;
+}
+function FamilyWeek({week,tab}){
+  const home=useContext(HouseholdContext);
+  const [date,setDate]=useState(()=>week.dates.includes(familyDate())?familyDate():week.meals[0].date);
+  const [filter,setFilter]=useState('');
+  const dishes=week.meals.filter(m=>m.date===date);
+  const cards=items=>items.map(m=><FamilyRecipe key={m.id} recipe={m} week={week.id}/>);
+  const favorites=week.meals.filter(m=>home.rows[favoriteId(home.person,m.name)]?.starred);
+  if(tab==='Provisions')return <FamilyShopping week={week}/>;
+  if(tab==='Prep')return <div className="choice-card"><h3>Plan ahead</h3>{week.prep.map((p,i)=><p key={i}>{p}</p>)}
+    {week.meals.filter(m=>m.advancePrep).map(m=><p key={m.id}><b>{familyLabel(m.date)} · {m.name}</b><br/>{m.advancePrep}</p>)}
+    {!week.prep.length&&!week.meals.some(m=>m.advancePrep)&&<p>No advance prep listed.</p>}</div>;
+  if(tab==='Recipe Book')return <><input className="family-search" placeholder="Search this week’s recipes" value={filter} onChange={e=>setFilter(e.target.value)}/>
+    {favorites.length>0&&!filter&&<><h3>Your favorites</h3>{cards(favorites)}<h3>All recipes</h3></>}
+    {cards(week.meals.filter(m=>m.name.toLowerCase().includes(filter.trim().toLowerCase())))}</>;
+  if(tab==='The week')return week.dates.map(d=><section key={d}><h3>{familyLabel(d)}</h3>{cards(week.meals.filter(m=>m.date===d))}</section>);
+  return <>
+    <div className="family-days">{week.dates.map(d=><button key={d} aria-pressed={d===date} aria-label={familyLabel(d)} onClick={()=>setDate(d)}>
+      {familyLabel(d).slice(0,2)}<b>{Number(d.slice(-2))}</b></button>)}</div>
+    {!dishes.length&&<p className="choice-card">No meals scheduled for {familyLabel(date)}.</p>}
+    {tab==='Meals'?cards(dishes):<div className="choice-card"><h3>{memberName(home.person)} · {familyLabel(date)}</h3>
+      {dishes.map(m=>{const v=m.portions[home.person];return <section key={m.id}><h4>{m.name}</h4>
+        <p>{v?.serving||m.serve}</p>{v&&<p>{[v.calories!=null?v.calories+' kcal':'',...['protein','carbs','fat','fiber'].filter(k=>v[k]!=null).map(k=>v[k]+' g '+k)].filter(Boolean).join(' · ')}</p>}</section>;})}
+      {dishes.length>0&&dishes.every(m=>m.portions[home.person]?.calories!=null)&&<b>Planned meals · {Math.round(dishes.reduce((n,m)=>n+m.portions[home.person].calories,0))} kcal</b>}
+    </div>}
+  </>;
+}
+function FamilyApp(){
+  const phone=globalThis.ShireMobile,account=phone.account;
+  const [dark,setDark]=useState(()=>fbRead(DARK_KEY,window.matchMedia('(prefers-color-scheme: dark)').matches));
+  const [tab,setTab]=useState('Meals');
+  const fb=useContext(FeedbackContext),home=useHousehold(fb.config,tab==='Provisions');
+  const menu=useFamilyMenu(fb.config),week=menu.week;
+  useEffect(()=>{document.body.className=dark?'dark':'light';},[dark]);
+  return <DarkCtx.Provider value={dark}><HouseholdContext.Provider value={home}><KitchenProvider>
+    <main className="shire-app family-app">
+      <div className="table-header"><div><div className="shire-eyebrow">The Shire Table · {memberName(home.person)}</div>
+        <h1>{account.surname} <i>household</i></h1></div><div className="header-tools">
+          <DarkToggle dark={dark} setDark={setDark}/><TableSettings config={fb.config} familyMenu={menu}/></div></div>
+      <div className="family-bar">
+        {week&&<select aria-label="Menu week" value={week.id} disabled={menu.busy} onChange={e=>menu.check(e.target.value)}>
+          {menu.weeks.map(w=><option key={w.week} value={w.week}>{w.week}</option>)}</select>}
+        <span role="status">{menu.status}</span>
+        <button className="quiet-button" disabled={menu.busy} onClick={()=>menu.check()}>Refresh</button>
+      </div>
+      <WaterTracker/>
+      {week?<FeedbackWeekContext.Provider value={week.id}>
+        <nav className="family-tabs">{['Meals','The week','Provisions','Nourishment','Recipe Book','Prep'].map(t=>
+          <button key={t} aria-pressed={t===tab} onClick={()=>setTab(t)}>{t}</button>)}</nav>
+        {tab==='Nourishment'&&<MemberTargets/>}<FamilyWeek key={week.id} week={week} tab={tab}/>
+      </FeedbackWeekContext.Provider>:<section className="choice-card"><h2>Welcome, {memberName(home.person)}</h2>
+        <p>Your weekly meals and grocery list will appear here when your planner publishes them.</p></section>}
+      <footer className="shire-footer"><FooterArt viewBox="460 33 240 204"/><span>May every road lead back to the Shire in time for supper.</span><FooterArt viewBox="36 20 240 204"/></footer>
+    </main>
+  </KitchenProvider></HouseholdContext.Provider></DarkCtx.Provider>;
+}
+function MemberPreferences({config}){
+  const el=useRef(null),[open,setOpen]=useState(false);
+  useEffect(()=>{
+    if(!open)return;
+    const root=el.current;
+    let closed=false;
+    async function requestProfile(value){
+      const r=await fetch(config.url+'/preferences',{method:value?'POST':'GET',
+        headers:{Authorization:'Bearer '+config.code,'Content-Type':'application/json'},body:value?JSON.stringify(value):undefined});
+      if(!r.ok)throw Error(r.status===409?'Profile changed elsewhere. Close and reopen to review.':'Reconnect and try again.');
+      const saved=await r.json();
+      if(!closed){
+        fbWrite('member-targets',saved);
+        window.dispatchEvent(new CustomEvent('targets-changed',{detail:saved}));
+      }
+      return saved;
+    }
+    root.textContent='Loading profile…';
+    requestProfile().then(data=>{
+      if(!closed)showProfileEditor(root,data,(values,version)=>requestProfile({values,version}));
+    }).catch(()=>{if(!closed)root.textContent='Connect to the internet to edit your profile.';});
+    return ()=>{closed=true;root.replaceChildren();};
+  },[open,config]);
+  return <details className="choice-card" name="table-option" onToggle={e=>{if(e.target===e.currentTarget)setOpen(e.currentTarget.open);}}>
+    <summary>Diet, macros &amp; food preferences</summary><div ref={el}/></details>;
+}
+function MemberTargets(){
+  const {config}=useContext(FeedbackContext);
+  const [data,set]=useState(()=>fbRead('member-targets',null));
+  useEffect(()=>{
+    const updated=e=>set(e.detail);
+    window.addEventListener('targets-changed',updated);
+    fetch(config.url+'/preferences',{headers:{Authorization:'Bearer '+config.code}}).then(r=>r.ok?r.json():null).then(value=>{
+      if(value){set(value);fbWrite('member-targets',value);}
+    }).catch(()=>{});
+    return ()=>window.removeEventListener('targets-changed',updated);
+  },[config]);
+  return data?<aside className="choice-card"><div className="shire-eyebrow">Daily target · {data.diet}</div><p>{data.calories} kcal · {data.grams[0]} g protein · {data.grams[1]} g carbs · {data.grams[2]} g fat</p>
+    {data.allergies&&<p><strong>Food allergies</strong> · {data.allergies}. Verify meals and labels before cooking.</p>}</aside>:null;
+}

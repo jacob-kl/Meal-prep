@@ -1,19 +1,19 @@
 # The Shire Table for Android
 
-This household package is for Jake and Laine. Keep it private. The APK contains historical menus, names, approved planning notes, grocery estimates, reviewed price history and recipe photos. It contains no personal access codes, raw receipt photos or separate feedback export. Friends need a separate household build and isolated data before testing.
+See [Household setup and weekly planning](HOUSEHOLDS.md) before distributing version 1.0.11. New installations sign in with a last name and six-character household key. The private personal menu is fetched from the Worker after authentication. Keep earlier APKs and the personal website private.
 
-## Set up both phones
+## Set up both existing phones
 
-1. Open the signed APK on each Android phone. For an update, install over the existing app. Keep the previous installation and its on-device records.
-2. Tap the gear beside the theme button. In **Settings → Meal feedback**, select the correct name and enter that person's existing code. Tap **Save settings**. The app already has the household service address. You can also leave the code empty to use local mode.
+1. In the computer planner, link your existing household before logging out. Sync pending edits using your existing codes.
+2. Install over the existing app, open online and verify the menu. To use member settings, log out and sign in with the linked household key. Each person chooses their own PIN.
 3. Check a grocery row on one phone, verify it reaches the other and then undo that check. With a disposable photo, try **Provisions → Grocery receipts** and check the preview before sending. Only the sender can delete a submitted receipt.
 4. Sync pending edits from the old browser before retiring it. Each installation has separate storage. Water, local-only pantry entries, display preferences and unsent browser edits stay in the browser.
 
 The package targets Android 16 and supports Android 9 or later with an up-to-date Android System WebView. It opens local React assets through an app-only HTTPS origin. It makes no request to GitHub Pages. Android handles the camera, document picker, JSON export and HTTPS requests to the existing household Worker. Network requests require the household code. The app does not request camera or broad storage permissions. The system camera receives a temporary output URI. A camera file is cleared after the image loads, on cancellation, or when the activity restarts.
 
-## Test the upgrade to 1.0.10
+## Test the upgrade to 1.0.11
 
-On a connected 1.0.9 phone, note the water total. After publishing the signed release, open **Settings → App updates → Check for app updates**. Check for 1.0.10 and the download size. Choose **Use mobile data this time** on cellular or let the download start on unmetered Wi-Fi. Tap **Install update** and confirm in Android. Keep the existing installation and its data in place. Confirm **Installed 1.0.10** and the same water total if it is still the same local day. Try the other network type on the second phone.
+On a connected 1.0.10 phone, note the water total. After publishing the signed release, open **Settings → App updates → Check for app updates**. Check for 1.0.11 and the download size. Choose **Use mobile data this time** on cellular or let the download start on unmetered Wi-Fi. Tap **Install update** and confirm in Android. Keep the existing installation and its data in place. Confirm **Installed 1.0.11** and the same water total if it is still the same local day. Try the other network type on the second phone.
 
 ## Choosing a cooking method
 
@@ -40,7 +40,7 @@ The floating timer is optional and starts off. On each phone, open **Settings �
 
 ## App updates from 1.0.5 onward
 
-Install the signed 1.0.5 build manually over the existing version on each phone. Once each phone is connected in **Settings → Meal feedback**, the installer can receive future releases. The gear shows a gold dot for available releases and menus. **Settings → App updates** shows the installed version, release size, progress and install action.
+Signed-in phones can receive future releases. For a new customer install the current signed household APK. The gear shows a gold dot for available releases and menus. **Settings → App updates** shows the installed version, release size, progress and install action.
 
 - A small authenticated version check runs on startup, resume or reconnection, with a 15-minute cooldown after successful checks. It can use mobile data. **Check for app updates** bypasses the cooldown. This works while the app runs. It does not wake a stopped app.
 - Downloads start automatically on unmetered Wi-Fi. On cellular, choose **Use mobile data this time** for the displayed APK or **Wait for Wi-Fi** to close Settings. A metered Wi-Fi connection or a network of uncertain cost also needs permission. The choice only covers that transfer on the displayed connection type. The native download is bound to the current network. An interrupted transfer starts over on the next eligible connection.
@@ -52,11 +52,11 @@ Install the signed 1.0.5 build manually over the existing version on each phone.
 Build on Fedora with the original signing setup. The normal build stays local. For a private release use the versioned installer’s `--publish` step or the equivalent commands below. Use the correct APK and version code for that release. The publisher needs Python 3.11+, the Android SDK, Node and an authenticated Wrangler session with access to the existing Worker. It uses an installed Wrangler or fetches a pinned version via npx.
 
 ```sh
-python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 10
-python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 10 --publish
+python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 11
+python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 11 --publish
 ```
 
-The first command checks the production signer and performs a Wrangler dry run. The second also deploys. The publisher stages a temporary copy of the existing private `sync/wrangler.toml` and Worker with exactly four assets. It adds the protected assets block to the temporary config if absent. The existing Worker name, D1 binding and secrets must be in place. No signing key or phone code is uploaded. Only a matching household code and cook may read `/app/latest` and `/app/<sha256>`. Direct asset paths must return 404 and unauthenticated update requests must return 401. After deployment verify both phones can check and confirm the current version.
+The first command checks the production signer and performs a Wrangler dry run. The second also deploys. The publisher stages a temporary copy of the existing private `sync/wrangler.toml` and Worker with seven assets. Publication also initializes the separate household tables and private planner credentials. It adds the protected assets block to the temporary config if absent. The existing Worker name, D1 binding and secrets must be in place. No signing key or phone code is uploaded. Only an authenticated member with a matching cook ID may read `/app/latest` and `/app/<sha256>`. Direct asset paths must return 404 and unauthenticated update requests must return 401. After deployment verify both phones can check and confirm the current version.
 
 **Keep the last published APK for weekly releases.** Use the same publisher with the latest signed APK and its existing code after approving a new menu. This keeps both app and menu assets present in a single Worker deployment. A plain Worker deployment with only menu assets would remove app availability. Do not publish an older working tree over a newer approved menu.
 
@@ -72,7 +72,9 @@ For the cooking UI, run `python3 tests/cooking-alerts-browser.py` with Playwrigh
 
 On real phones, check Wi-Fi loss, metered and cellular waiting, mobile approval, installer permission, cancellation, upgrade without uninstall, and retention of ratings and grocery checks.
 
-## Weekly menus without an APK update
+## Personal menus without an APK update
+
+This section applies only to the original household. Publish customer menus through the [computer planner](HOUSEHOLDS.md).
 
 After approval and normal weekly installation into the repository, run the following in the repository root.
 
@@ -83,18 +85,18 @@ npm run menu:phone
 The command creates a menu pack and a small revision file under the ignored `sync/menu-assets/` directory. The pack includes only registered weeks through the active week. It is independent of the signing key.
 
 - **Manual delivery** works immediately. Transfer `sync/menu-assets/menu.json` privately to both phones. Use **Settings → Menus on this phone → Import menu file**. Only import files from your own planner. The integrity check detects incomplete files. It does not authenticate the author.
-- **Automatic delivery** needs a separate, authorized release of the Worker. In the existing private `sync/wrangler.toml`, copy the full `[assets]` block from `sync/wrangler.example.toml`, retaining the existing database, allowed origins, secrets and expiry trigger. Keep `run_worker_first = true` to protect both files. Do not host this folder publicly. Run the menu generation command before each approved Worker release. No schema changes are needed for menu delivery. The already deployed feedback, household, guest and receipt routes operate independently of this new route.
+- **Automatic delivery** needs a separate, authorized release of the Worker. In the existing private `sync/wrangler.toml`, copy the full `[assets]` block from `sync/wrangler.example.toml`, retaining the existing database, allowed origins, secrets and expiry trigger. Keep `run_worker_first = true` to protect both files. Do not host this folder publicly. Run the menu generation command before each approved Worker release. Use the release publisher to keep the service schema, planner and APK in place. The already deployed feedback, household, guest and receipt routes operate independently of this new route.
 - Verify that direct access to `/menu.json` and `/revision.json` returns 404, that unauthenticated `/menu/<revision>` returns 401, and that both signed-in phones report an up-to-date menu. Never put personal codes in a URL. The app compares the current revision at startup and on resume, with a 15-minute cooldown. **Check for updates** skips the cooldown. A revised menu is staged in IndexedDB. A gold dot on the gear means a new menu is ready. Tap the gear to go directly to the menu controls. Open it when convenient or on the next cold launch. Checks and guest changes remain separate.
 
 ## Maintaining the Android package
 
 The phone and website use the same application source under `src/`. The mobile boot code supplies the active week, offline photos, nutrition, grocery guide and a platform-specific transport. The existing browser and offline builds remain available. A future iOS client can reuse the planner and menu format with a separate native host.
 
-The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.10 has code 10. Increase the code for each subsequent release.
+The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.11 has code 11. Increase the code for each subsequent release.
 
 ```sh
 npm install --no-package-lock
-VERSION_CODE=10 npm run android
+VERSION_CODE=11 npm run android
 npm test
 npm run test:python
 npm install --prefix mobile/qa --no-package-lock --ignore-scripts

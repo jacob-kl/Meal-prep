@@ -161,7 +161,7 @@ function ReceiptInbox({week,config}) {
     </div>}
     <div className="muted" role="status">{note}</div>
     {list.map(r=><div key={r.id} className="sent-receipt">
-      <div className="stock-row"><span>{r.owner} · {new Date(r.created).toLocaleString()}</span>
+      <div className="stock-row"><span>{globalThis.ShireMobile?.account?memberName(r.owner):r.owner} · {new Date(r.created).toLocaleString()}</span>
         <button className="quiet-button" disabled={busy} onClick={()=>view?.id===r.id?setView(null):manage(r.id,'GET')}>{view?.id===r.id?'Close':'View'}</button>
         {r.owner===config.person&&(remove===r.id?<span>Remove photo?
           <button className="quiet-button" disabled={busy} onClick={()=>manage(r.id,'DELETE')}>Yes</button>

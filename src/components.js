@@ -15,7 +15,7 @@ function MealRating({ mealKey, mealName }) {
   useEffect(()=>()=>clearTimeout(timerRef.current),[]);
   const saved=existing?.rating??null, draft=pending??saved, notes=note??existing?.notes??'';
   const isChanged=(pending!==null&&pending!==saved)||(note!==null&&note!==(existing?.notes||''));
-  const enabled=!!week && ['Jake','Laine'].includes(person);
+  const enabled=!!week && (['Jake','Laine'].includes(person)||!!person&&globalThis.ShireMobile?.account?.member===person);
   if(!week)return null; // Recipe book is not a dated meal occurrence.
 
   const valFromE = e => {
@@ -37,7 +37,7 @@ function MealRating({ mealKey, mealName }) {
   return (
     <div style={{marginTop:14,paddingTop:12,borderTop:`1px solid ${T.divider}`}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10}}>
-        <span style={{fontSize:11,color:T.textLight,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase"}}>Rate this meal {person?" · "+person:""}</span>
+        <span style={{fontSize:11,color:T.textLight,fontFamily:"'DM Mono',monospace",letterSpacing:"0.08em",textTransform:"uppercase"}}>Rate this meal {person?" · "+(globalThis.ShireMobile?.account?memberName(person):person):""}</span>
         <span style={{fontSize:11,fontWeight:500,color:showSaved?T.green:ratingClr(draft??null),transition:"color 0.2s",fontStyle:draft==null?"italic":"normal"}}>
           {showSaved?"✓ saved on device":draft!=null?`${draft}/10 — ${RATING_LABELS[draft]}`:"drag to score"}
         </span>
@@ -63,7 +63,7 @@ function MealRating({ mealKey, mealName }) {
         <span style={{fontSize:9,color:T.textLight,fontFamily:"monospace"}}>10</span>
       </div>
       {!enabled&&<p className="muted">Choose your name in Settings → Meal feedback to rate.</p>}
-      {historical.map(r=><div key={r.id} style={{fontSize:11,color:T.textMid,marginBottom:4}}>{r.rater||'Historical (rater unknown)'}: {r.rating==null?'note only':r.rating+'/10'}{r.notes?' · '+r.notes:''}</div>)}
+      {historical.map(r=><div key={r.id} style={{fontSize:11,color:T.textMid,marginBottom:4}}>{(globalThis.ShireMobile?.account?memberName(r.rater):r.rater)||'Historical (rater unknown)'}: {r.rating==null?'note only':r.rating+'/10'}{r.notes?' · '+r.notes:''}</div>)}
       {!existing&&Number.isInteger(legacy)&&legacy>=0&&legacy<=10&&<div style={{fontSize:11,color:T.textMid}}>Previous device rating: {legacy}/10 (week/rater unverified). {enabled&&<button className="quiet-button" onClick={()=>setPending(legacy)}>Use as my rating</button>}</div>}
       {enabled&&<details style={{marginTop:8,color:T.textMid}}><summary style={{cursor:'pointer',fontSize:12}}>{notes?'Notes (saved or edited)':'Add notes (optional)'}</summary><textarea aria-label="Meal feedback notes" rows={3} maxLength={4000} value={notes} onChange={e=>setNote(e.target.value)} placeholder="Flavor, portion, reheating, texture, or what to change…" style={{width:'100%',boxSizing:'border-box',padding:8,marginTop:8,background:T.card,color:T.text,border:`1px solid ${T.border}`,borderRadius:8,font:'inherit'}}/></details>}
       {isChanged&&enabled&&<div style={{display:'flex',justifyContent:'flex-end',gap:10,marginTop:8}}><button className="quiet-button" onClick={()=>{setPending(null);setNote(null);setError('');}}>Cancel</button><button className="shire-button" onClick={commit}>{btn} · Save feedback</button></div>}

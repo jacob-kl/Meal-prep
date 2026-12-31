@@ -17151,6 +17151,7 @@ exports.unstable_wrapCallback = function (callback) {
 };
 
 }};const cache={};function require(id){if(cache[id])return cache[id].exports;if(!modules[id])throw new Error("Missing bundled module: "+id);const module={exports:{}};cache[id]=module;modules[id](require,module,module.exports);return module.exports;}const React=require("react");const ReactDOM=require("react-dom/client");
+const localStorage = globalThis.ShireMobile?.storage || globalThis.localStorage;
 const TABLE_GUIDE = globalThis.MEAL_PLAN_DATA?.guide || { "trips": [{ "week": "2026-W46", "cart": 225.82, "range": null, "paid": 234.7, "receipts": 1, "rewards": null, "storeSavings": null }, { "week": "2026-W47", "cart": 298.5, "range": null, "paid": 269.3, "receipts": 1, "rewards": null, "storeSavings": null }, { "week": "2026-W49", "cart": null, "range": [135, 150], "paid": 221.6, "receipts": 1, "rewards": 25, "storeSavings": null }, { "week": "2026-W50", "cart": 153, "range": null, "paid": 208.9, "receipts": 1, "rewards": null, "storeSavings": null }, { "week": "2026-W51", "cart": 180.5, "range": null, "paid": 177.05, "receipts": 1, "rewards": null, "storeSavings": 54.33 }, { "week": "2026-W52", "cart": 186.5, "range": null, "paid": 169.68, "receipts": 1, "rewards": null, "storeSavings": 15.51 }], "prices": [{ "week": "2026-W51", "food": "salmon", "name": "Salmon 16 oz", "size": 453.59237, "unit": "g", "paid": 8.99, "regular": 8.99, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Baby bok choy", "size": 317.514659, "unit": "g", "paid": 1.91, "regular": 2.09, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Yellow onions", "size": 612.3496995, "unit": "g", "paid": 1.23, "regular": 1.74, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Savoy cabbage", "size": 521.6312255, "unit": "g", "paid": 2.09, "regular": 2.29, "reward": 0 }, { "week": "2026-W51", "food": null, "name": "Yellow squash", "size": 508.02345440000005, "unit": "g", "paid": 1.83, "regular": 2.23, "reward": 0 }, { "week": "2026-W52", "food": "cabbage", "name": "Green cabbage", "size": 984.2954429, "unit": "g", "paid": 2.15, "regular": 2.15, "reward": 0 }, { "week": "2026-W52", "food": null, "name": "Purple cauliflower", "size": 1034.1906036, "unit": "g", "paid": 9.1, "regular": 9.1, "reward": 0 }], "exceptions": { "2026-W53": { "daysOff": ["2026-12-31", "2027-01-01"], "notes": "Soup both lunches. Add two adults from Friday supper including dessert through Sunday. Match each guest portion to Jake’s. Shop only through Sunday. Laine uses existing leftovers for all four daytime slots Monday through Wednesday. Exclude extra snacks from the cart.", "laineDaytimeLeftovers": ["2026-12-28", "2026-12-29", "2026-12-30"] }, "2027-W01": { "daysOff": ["2027-01-04", "2027-01-05"], "extraAdults": { "2027-01-04": { "Breakfast": 2, "Lunch": 2, "Dinner": 2 }, "2027-01-05": { "Breakfast": 2, "Lunch": 2, "Dinner": 2 } }, "notes": "Monday and Tuesday at home, three shared keto meals for four both days. Each guest gets the same portion as Jake at every meal. Show total and net carbs. No office containers or mini-meals those two days. Revert to the usual household after Tuesday dinner. Only this week's cart covers these meals. Serve grilled cabbage steaks for four at Monday dinner, or Tuesday dinner if that pairs better. Include them only once.", "requestedSides": [{ "name": "Grilled cabbage steaks", "preferredDate": "2027-01-04", "alternateDate": "2027-01-05", "meal": "Dinner", "servings": 4 }] } } };
 const fetch = (...args) => globalThis.ShireMobile ? globalThis.ShireMobile.request(...args) : globalThis.fetch(...args);
 const BOOK_RECIPES = globalThis.MEAL_PLAN_DATA?.recipeBook || [{ "id": "oikos-cheesecake-yogurt", "name": "Cheesecake Greek yogurt cups", "recipeCategory": "Snack", "yieldCount": 5, "timing": { "workingMinutes": 3, "totalMinutes": 13 }, "ingredients": [{ "foodKey": "oikosproplain", "nutritionKey": "Oikos Pro plain yogurt (25 g protein per 170 g)", "item": "Oikos Pro plain Greek yogurt — 1 full 32 oz tub (907 g)", "quantity": 907, "unit": "g" }, { "foodKey": "cheesecakepudding", "nutritionKey": "Jell-O Zero Sugar Cheesecake instant pudding mix (dry)", "item": "Jell-O Zero Sugar Cheesecake instant pudding mix — 1 dry packet (28 g)", "quantity": 28, "unit": "g" }], "note": "The sugar-free pudding mix adds 4 g of carbs per portion. Use the dry mix straight from the packet and skip the milk.", "steps": ["Empty the whole tub into a mixing bowl. Stir the yogurt until smooth.", "Sprinkle in the dry cheesecake pudding mix a little at a time, whisking as you go. Scrape the sides and bottom to work out any lumps.", "Divide into five equal cups and refrigerate for 10 minutes to thicken. Keep chilled."], "portionGrams": 187, "macros": { "cal": 190.72941176470584, "protein": 26.67647058823529, "fat": 3.734705882352941, "totalCarbs": 10.40235294117647, "fiber": 0, "netCarbs": true, "carbs": 10.40235294117647 }, "macrosNote": "Per portion · about 187 g · makes 5" }];
@@ -17442,7 +17443,7 @@ function fbDownload(data, name) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function FeedbackProvider({ children }) {
-    const [config, setConfig] = useState(() => fbRead(FB_CONFIG));
+    const [config, setConfig] = useState(() => globalThis.ShireMobile?.config || fbRead(FB_CONFIG));
     const [local, setLocal] = useState(() => fbRead(FB_KEY));
     const [acks, setAcks] = useState(() => fbRead(FB_ACK));
     const [seed, setSeed] = useState(() => window.MEAL_PLAN_DATA?.preferences?.feedback || []);
@@ -17456,7 +17457,7 @@ function FeedbackProvider({ children }) {
         setAcks(fbRead(FB_ACK)); }; window.addEventListener('storage', handler); return () => window.removeEventListener('storage', handler); }, []);
     function configure(c) { fbWrite(FB_CONFIG, c); setConfig(c); setStatus('Settings saved.'); }
     const sync = useCallback(async () => {
-        if (busy.current || !config.url || !config.code || !['Jake', 'Laine'].includes(config.person))
+        if (busy.current || !config.url || !config.code || (!globalThis.ShireMobile?.account && !['Jake', 'Laine'].includes(config.person)))
             return;
         busy.current = true;
         setStatus('Syncing…');
@@ -18112,7 +18113,7 @@ function useHousehold(config, shopping = false) {
     const store = useRef(rows), busy = useRef(false), again = useRef(false), active = useRef(config);
     active.current = config;
     const { person, url, code } = config;
-    const connected = !isReview && url && code && ['Jake', 'Laine'].includes(person);
+    const connected = !isReview && url && code && (globalThis.ShireMobile?.account?.member === person && !!person || ['Jake', 'Laine'].includes(person));
     function persist(next) {
         store.current = next;
         setRows(next);
@@ -18232,7 +18233,7 @@ function Favorite({ name }) {
     const [hint, show] = useState(false);
     const { person, rows } = home;
     const id = favoriteId(person, name), on = !!rows[id]?.starred;
-    const label = person ? (on ? 'Remove from ' : 'Add to ') + person + '’s favorites' : 'Choose your name in Settings → Meal feedback to save favorites';
+    const label = person ? (on ? 'Remove from ' : 'Add to ') + (globalThis.ShireMobile?.account ? memberName(person) : person) + '’s favorites' : 'Choose your name in Settings → Meal feedback to save favorites';
     return React.createElement(React.Fragment, null,
         React.createElement("button", { className: "favorite-star", type: "button", "aria-label": label + ' · ' + name, title: label, "aria-pressed": on, onClick: () => {
                 if (!person) {
@@ -20645,7 +20646,7 @@ function ReceiptInbox({ week, config }) {
         list.map(r => React.createElement("div", { key: r.id, className: "sent-receipt" },
             React.createElement("div", { className: "stock-row" },
                 React.createElement("span", null,
-                    r.owner,
+                    globalThis.ShireMobile?.account ? memberName(r.owner) : r.owner,
                     " \u00B7 ",
                     new Date(r.created).toLocaleString()),
                 React.createElement("button", { className: "quiet-button", disabled: busy, onClick: () => view?.id === r.id ? setView(null) : manage(r.id, 'GET') }, view?.id === r.id ? 'Close' : 'View'),
@@ -20674,7 +20675,7 @@ function MealRating({ mealKey, mealName }) {
     useEffect(() => () => clearTimeout(timerRef.current), []);
     const saved = existing?.rating ?? null, draft = pending ?? saved, notes = note ?? existing?.notes ?? '';
     const isChanged = (pending !== null && pending !== saved) || (note !== null && note !== (existing?.notes || ''));
-    const enabled = !!week && ['Jake', 'Laine'].includes(person);
+    const enabled = !!week && (['Jake', 'Laine'].includes(person) || !!person && globalThis.ShireMobile?.account?.member === person);
     if (!week)
         return null; // Recipe book is not a dated meal occurrence.
     const valFromE = e => {
@@ -20716,7 +20717,7 @@ function MealRating({ mealKey, mealName }) {
         React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 } },
             React.createElement("span", { style: { fontSize: 11, color: T.textLight, fontFamily: "'DM Mono',monospace", letterSpacing: "0.08em", textTransform: "uppercase" } },
                 "Rate this meal ",
-                person ? " · " + person : ""),
+                person ? " · " + (globalThis.ShireMobile?.account ? memberName(person) : person) : ""),
             React.createElement("span", { style: { fontSize: 11, fontWeight: 500, color: showSaved ? T.green : ratingClr(draft ?? null), transition: "color 0.2s", fontStyle: draft == null ? "italic" : "normal" } }, showSaved ? "✓ saved on device" : draft != null ? `${draft}/10 — ${RATING_LABELS[draft]}` : "drag to score")),
         React.createElement("div", { ref: trackRef, style: { position: "relative", height: 36, cursor: "ew-resize", userSelect: "none", touchAction: "none" }, role: "slider", tabIndex: enabled ? 0 : -1, "aria-label": "Meal rating", "aria-valuemin": 0, "aria-valuemax": 10, "aria-valuenow": draft ?? 5, "aria-disabled": !enabled, onKeyDown: e => { if (!enabled)
                 return; const v = draft ?? 5; const next = { ArrowLeft: v - 1, ArrowDown: v - 1, ArrowRight: v + 1, ArrowUp: v + 1, Home: 0, End: 10 }[e.key]; if (next !== undefined) {
@@ -20734,7 +20735,7 @@ function MealRating({ mealKey, mealName }) {
             React.createElement("span", { style: { fontSize: 9, color: T.textLight, fontFamily: "monospace" } }, "10")),
         !enabled && React.createElement("p", { className: "muted" }, "Choose your name in Settings \u2192 Meal feedback to rate."),
         historical.map(r => React.createElement("div", { key: r.id, style: { fontSize: 11, color: T.textMid, marginBottom: 4 } },
-            r.rater || 'Historical (rater unknown)',
+            (globalThis.ShireMobile?.account ? memberName(r.rater) : r.rater) || 'Historical (rater unknown)',
             ": ",
             r.rating == null ? 'note only' : r.rating + '/10',
             r.notes ? ' · ' + r.notes : '')),
@@ -22732,6 +22733,430 @@ function AppUpdates({ config, app = {} }) {
             'App updates download automatically on unmetered Wi-Fi. You choose when to install.'));
 }
 ;
+// Service menus have a roster and dated recipe cards. Use the existing feedback,
+// photo, shopping, cooking and timer logic with the signed-in member's storage.
+function memberName(id) {
+    return globalThis.ShireMobile?.account?.members.find(m => m.id === id)?.name || id;
+}
+function AccountPanel() {
+    const phone = globalThis.ShireMobile, a = phone.account;
+    const [error, setError] = useState(''), [member, select] = useState(a?.member);
+    const [locked, setLocked] = useState(() => a?.members.find(m => m.id === a.member)?.pin);
+    const problem = e => setError(e.status === 403 ? 'Check the PIN.' : e.status === 429 ? 'Too many attempts. Wait 15 minutes.' : 'Reconnect and try again.');
+    async function save(e, remove = false) {
+        e.preventDefault();
+        const f = e.currentTarget.closest('form'), fields = f.elements;
+        const value = remove ? '' : fields.next.value;
+        if (!remove && (!/^\d{4,8}$/.test(value) || fields.confirmation.value !== value))
+            return setError('Enter the same 4–8 digits twice.');
+        if (remove && !confirm('Remove your PIN? Anyone signed into the household can select your profile.'))
+            return;
+        try {
+            await phone.savePin(fields.current?.value || '', value);
+            f.reset();
+            setLocked(!remove);
+            setError(remove ? 'PIN removed.' : 'PIN saved. Other devices must sign in to this profile again.');
+        }
+        catch (e) {
+            problem(e);
+        }
+    }
+    return React.createElement("section", { className: "choice-card account-panel" },
+        React.createElement("div", { className: "shire-eyebrow" }, a ? a.surname + ' household' : 'Existing household'),
+        a && React.createElement(React.Fragment, null,
+            React.createElement("p", null,
+                "Signed in as ",
+                React.createElement("b", null, memberName(a.member))),
+            a.members.length > 1 && React.createElement("details", { name: "table-option", onToggle: e => { if (!e.currentTarget.open) {
+                    select(a.member);
+                    setError('');
+                } } },
+                React.createElement("summary", null, "Switch member"),
+                React.createElement("form", { className: "profile-fields", autoComplete: "off", onSubmit: e => {
+                        e.preventDefault();
+                        const field = e.currentTarget.elements.memberPin;
+                        phone.changeMember(member, field?.value || '').catch(problem);
+                        if (field)
+                            field.value = '';
+                    } },
+                    React.createElement("label", null,
+                        "Member",
+                        React.createElement("select", { value: member, onChange: e => { select(e.target.value); setError(''); } }, a.members.map(m => React.createElement("option", { key: m.id, value: m.id }, m.name)))),
+                    member !== a.member && a.members.find(m => m.id === member)?.pin && React.createElement("label", null,
+                        "Member PIN",
+                        React.createElement("input", { type: "password", name: "memberPin", inputMode: "numeric", maxLength: 8, required: true })),
+                    React.createElement("button", { disabled: member === a.member, className: "shire-button" }, "Switch member"))),
+            React.createElement("details", { name: "table-option", onToggle: e => { if (!e.currentTarget.open)
+                    e.currentTarget.querySelector('form').reset(); setError(''); } },
+                React.createElement("summary", null, locked ? 'Change my PIN' : 'Set my PIN'),
+                React.createElement("form", { className: "profile-fields", autoComplete: "off", onSubmit: save },
+                    React.createElement("small", null, "Optional \u00B7 4\u20138 digits. A PIN protects profile selection. Household ratings, menus and groceries stay shared. Ask your planner for a reset if you forget it."),
+                    locked && React.createElement("label", null,
+                        "Current PIN",
+                        React.createElement("input", { type: "password", inputMode: "numeric", name: "current", maxLength: 8 })),
+                    React.createElement("label", null,
+                        "New PIN",
+                        React.createElement("input", { type: "password", inputMode: "numeric", name: "next", maxLength: 8 })),
+                    React.createElement("label", null,
+                        "Confirm PIN",
+                        React.createElement("input", { type: "password", inputMode: "numeric", name: "confirmation", maxLength: 8 })),
+                    React.createElement("div", { className: "button-row" },
+                        React.createElement("button", { className: "shire-button selected" }, "Save PIN"),
+                        locked && React.createElement("button", { className: "quiet-button", type: "button", onClick: e => save(e, true) }, "Remove PIN"))))),
+        error && React.createElement("small", { role: "status" }, error),
+        !a && React.createElement("small", null, "Set up your household key with your planner before logging out."),
+        React.createElement("button", { className: "shire-button", onClick: phone.logout }, "Log out"));
+}
+function MemberSync() {
+    const fb = useContext(FeedbackContext);
+    const count = fbPending(fb.local, fb.acks, fb.config.person).length;
+    return React.createElement("details", { className: "choice-card" },
+        React.createElement("summary", null,
+            "Meal feedback \u00B7 ",
+            memberName(fb.config.person)),
+        React.createElement("p", null,
+            count,
+            " pending \u00B7 ",
+            fb.status),
+        React.createElement("p", { className: "muted" }, "Ratings and notes are visible to your household and planner."),
+        React.createElement("button", { className: "shire-button", onClick: fb.sync }, "Sync now"));
+}
+function familyDate(date = new Date()) {
+    return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+}
+function familyLabel(date) {
+    return new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+}
+function familyWeek() {
+    const now = new Date(), d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+    return d.getUTCFullYear() + '-W' + String(Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7)).padStart(2, '0');
+}
+function useFamilyMenu(config) {
+    const [pack, setPack] = useState(() => fbRead('menu', null));
+    const [weeks, setWeeks] = useState(() => fbRead('weeks', []));
+    const [status, setStatus] = useState('Checking for a menu…'), [busy, setBusy] = useState(false);
+    const live = useRef(pack), pending = useRef(false), pinned = useRef('');
+    const check = useCallback(async (choice) => {
+        if (pending.current)
+            return;
+        pending.current = true;
+        setBusy(true);
+        const get = async (path) => {
+            const response = await fetch(config.url + path, { headers: { Authorization: 'Bearer ' + config.code }, cache: 'no-store' });
+            if (!response.ok)
+                throw Error();
+            return response.json();
+        };
+        try {
+            const rows = (await get('/weeks')).weeks;
+            setWeeks(rows);
+            const target = choice || pinned.current || rows.find(w => w.week <= familyWeek())?.week || rows.at(-1)?.week;
+            const match = rows.find(w => w.week === target);
+            if (!match) {
+                live.current = null;
+                setPack(null);
+                localStorage.removeItem('menu');
+                setStatus('Your planner hasn’t posted a menu yet. Check back soon.');
+            }
+            else {
+                let next = live.current;
+                if (target !== next?.week.id || match.revision !== next.revision) {
+                    next = await get('/weeks/' + target);
+                    if (next.week?.id !== target || next.revision !== match.revision)
+                        throw Error();
+                    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(next.week)));
+                    if (Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('') !== match.revision)
+                        throw Error();
+                    setPack(next);
+                    live.current = next;
+                }
+                if (choice)
+                    pinned.current = choice;
+                try {
+                    fbWrite('menu', next);
+                    fbWrite('weeks', rows);
+                    setStatus('Menu up to date · Available offline');
+                }
+                catch {
+                    setStatus('Menu open. Free space to save it for offline use.');
+                }
+            }
+        }
+        catch {
+            setStatus(live.current ? 'Can’t refresh. Showing your saved menu.' : 'Connect to the internet to load your first menu.');
+        }
+        finally {
+            pending.current = false;
+            setBusy(false);
+        }
+    }, [config]);
+    useEffect(() => {
+        const refresh = () => { if (!document.hidden) {
+            check();
+            globalThis.ShireMobile.checkApp(config);
+        } };
+        refresh();
+        const timer = setInterval(refresh, 15 * 60000);
+        document.addEventListener('visibilitychange', refresh);
+        window.addEventListener('online', refresh);
+        return () => { clearInterval(timer); document.removeEventListener('visibilitychange', refresh); window.removeEventListener('online', refresh); };
+    }, [check, config]);
+    return { week: pack?.week, weeks, status, busy, check };
+}
+function FamilyRecipe({ recipe, week }) {
+    const { load } = useContext(KitchenContext);
+    const { person } = useContext(HouseholdContext);
+    const methodKey = 'jl_device_' + week + '_' + recipe.id, cookKey = 'jl_cook_' + week + '_' + recipe.id;
+    const enrich = o => ({ ...o, timing: { ...o.timing, advancePrep: recipe.advancePrep } });
+    const methods = recipe.methods.map(o => ({ ...enrich(o), parallel: o.parallel ? enrich(o.parallel) : null }));
+    const serving = recipe.portions[person]?.serving;
+    const meal = mealWithMethod({ ...recipe, methods, methodKey, cookKey, yieldCount: recipe.servings,
+        ingredients: recipe.ingredients.map(item => ({ item })), serving: { comparison: serving ? 'Your portion · ' + serving : '', instructions: recipe.serve } }, load(methodKey));
+    return React.createElement("article", { className: "choice-card family-meal" },
+        React.createElement("div", { className: "shire-eyebrow" },
+            recipe.slot,
+            " \u00B7 ",
+            recipe.servings,
+            " ",
+            recipe.servings === 1 ? 'portion' : 'portions'),
+        React.createElement("h3", null,
+            React.createElement(Favorite, { name: recipe.name }),
+            recipe.name),
+        methods.length === 1 ? React.createElement("small", null,
+            methods[0].label,
+            methods[0].detail ? ' · ' + methods[0].detail : '') : React.createElement(CookingMethodPicker, { meal: meal }),
+        React.createElement(RecipeTiming, { recipe: meal }),
+        serving && React.createElement("p", null,
+            React.createElement("strong", null, memberName(person)),
+            " \u00B7 ",
+            serving),
+        React.createElement("div", { className: "table-actions" },
+            React.createElement(CookButton, { meal: meal, week: week })),
+        React.createElement("details", null,
+            React.createElement("summary", null, "Ingredients"),
+            React.createElement("ul", null, recipe.ingredients.map((v, i) => React.createElement("li", { key: i }, v)))),
+        React.createElement("details", null,
+            React.createElement("summary", null, "Steps & serving"),
+            React.createElement("ol", null, meal.steps.map((v, i) => React.createElement("li", { key: i }, v))),
+            React.createElement("p", null, recipe.serve),
+            Object.entries(recipe.portions).map(([id, p]) => React.createElement("p", { key: id },
+                React.createElement("b", null, memberName(id)),
+                " \u00B7 ",
+                p.serving))),
+        React.createElement("details", null,
+            React.createElement("summary", null, "Rate this meal"),
+            React.createElement(MealRating, { mealKey: recipe.id, mealName: recipe.name })));
+}
+function FamilyShopping({ week }) {
+    const home = useContext(HouseholdContext), [hide, setHide] = useState(false), [extra, setExtra] = useState('');
+    const prefix = 'buy/' + week.id + '/';
+    const mark = g => home.rows[prefix + g.id]?.mark === true;
+    const groups = [...new Set(week.groceries.map(g => g.group))];
+    const extras = Object.values(home.rows).filter(r => r.id.startsWith('extra/' + week.id + '/') && !r.removed);
+    function save(e) {
+        e.preventDefault();
+        const name = extra.trim();
+        if (!name)
+            return;
+        const id = 'extra/' + week.id + '/' + name.toLowerCase().normalize('NFKC').replace(/\s+/g, ' ').replaceAll('/', '∕');
+        home.save({ id, kind: 'extra', name, qty: '', done: false, removed: false });
+        setExtra('');
+    }
+    return React.createElement("div", { className: "choice-card family-groceries" },
+        React.createElement("h3", null, "Provisions"),
+        React.createElement("p", null,
+            week.groceries.filter(mark).length,
+            " of ",
+            week.groceries.length,
+            " checked \u00B7 ",
+            home.status || (Object.values(home.rows).some(r => r.pending) ? 'Sync pending' : home.lastSync ? 'Synced ' + home.lastSync : 'Connecting…')),
+        React.createElement("label", null,
+            React.createElement("input", { type: "checkbox", checked: hide, onChange: () => setHide(!hide) }),
+            " Hide checked"),
+        groups.map(group => React.createElement("section", { key: group },
+            React.createElement("h4", null, group),
+            week.groceries.filter(g => g.group === group && (!hide || !mark(g))).map(g => React.createElement("label", { key: g.id },
+                React.createElement("input", { type: "checkbox", checked: mark(g), onChange: () => home.save({ kind: 'buy', id: prefix + g.id, name: g.name, mark: !mark(g) }) }),
+                React.createElement("span", null,
+                    g.name,
+                    React.createElement("small", null, g.amount)))))),
+        React.createElement("h4", null, "Extras"),
+        extras.filter(r => !hide || !r.done).map(r => React.createElement("div", { className: "button-row", key: r.id },
+            React.createElement("label", null,
+                React.createElement("input", { type: "checkbox", checked: r.done, onChange: () => home.save({ ...r, done: !r.done }) }),
+                r.name),
+            React.createElement("button", { className: "quiet-button", onClick: () => home.save({ ...r, removed: true }) }, "Remove"))),
+        React.createElement("form", { className: "button-row", onSubmit: save },
+            React.createElement("input", { placeholder: "Add an item", "aria-label": "Extra grocery item", value: extra, maxLength: 80, onChange: e => setExtra(e.target.value) }),
+            React.createElement("button", { className: "shire-button" }, "Add")),
+        React.createElement(ReceiptPanel, { week: week.id }));
+}
+function FamilyWeek({ week, tab }) {
+    const home = useContext(HouseholdContext);
+    const [date, setDate] = useState(() => week.dates.includes(familyDate()) ? familyDate() : week.meals[0].date);
+    const [filter, setFilter] = useState('');
+    const dishes = week.meals.filter(m => m.date === date);
+    const cards = items => items.map(m => React.createElement(FamilyRecipe, { key: m.id, recipe: m, week: week.id }));
+    const favorites = week.meals.filter(m => home.rows[favoriteId(home.person, m.name)]?.starred);
+    if (tab === 'Provisions')
+        return React.createElement(FamilyShopping, { week: week });
+    if (tab === 'Prep')
+        return React.createElement("div", { className: "choice-card" },
+            React.createElement("h3", null, "Plan ahead"),
+            week.prep.map((p, i) => React.createElement("p", { key: i }, p)),
+            week.meals.filter(m => m.advancePrep).map(m => React.createElement("p", { key: m.id },
+                React.createElement("b", null,
+                    familyLabel(m.date),
+                    " \u00B7 ",
+                    m.name),
+                React.createElement("br", null),
+                m.advancePrep)),
+            !week.prep.length && !week.meals.some(m => m.advancePrep) && React.createElement("p", null, "No advance prep listed."));
+    if (tab === 'Recipe Book')
+        return React.createElement(React.Fragment, null,
+            React.createElement("input", { className: "family-search", placeholder: "Search this week\u2019s recipes", value: filter, onChange: e => setFilter(e.target.value) }),
+            favorites.length > 0 && !filter && React.createElement(React.Fragment, null,
+                React.createElement("h3", null, "Your favorites"),
+                cards(favorites),
+                React.createElement("h3", null, "All recipes")),
+            cards(week.meals.filter(m => m.name.toLowerCase().includes(filter.trim().toLowerCase()))));
+    if (tab === 'The week')
+        return week.dates.map(d => React.createElement("section", { key: d },
+            React.createElement("h3", null, familyLabel(d)),
+            cards(week.meals.filter(m => m.date === d))));
+    return React.createElement(React.Fragment, null,
+        React.createElement("div", { className: "family-days" }, week.dates.map(d => React.createElement("button", { key: d, "aria-pressed": d === date, "aria-label": familyLabel(d), onClick: () => setDate(d) },
+            familyLabel(d).slice(0, 2),
+            React.createElement("b", null, Number(d.slice(-2)))))),
+        !dishes.length && React.createElement("p", { className: "choice-card" },
+            "No meals scheduled for ",
+            familyLabel(date),
+            "."),
+        tab === 'Meals' ? cards(dishes) : React.createElement("div", { className: "choice-card" },
+            React.createElement("h3", null,
+                memberName(home.person),
+                " \u00B7 ",
+                familyLabel(date)),
+            dishes.map(m => {
+                const v = m.portions[home.person];
+                return React.createElement("section", { key: m.id },
+                    React.createElement("h4", null, m.name),
+                    React.createElement("p", null, v?.serving || m.serve),
+                    v && React.createElement("p", null, [v.calories != null ? v.calories + ' kcal' : '', ...['protein', 'carbs', 'fat', 'fiber'].filter(k => v[k] != null).map(k => v[k] + ' g ' + k)].filter(Boolean).join(' · ')));
+            }),
+            dishes.length > 0 && dishes.every(m => m.portions[home.person]?.calories != null) && React.createElement("b", null,
+                "Planned meals \u00B7 ",
+                Math.round(dishes.reduce((n, m) => n + m.portions[home.person].calories, 0)),
+                " kcal")));
+}
+function FamilyApp() {
+    const phone = globalThis.ShireMobile, account = phone.account;
+    const [dark, setDark] = useState(() => fbRead(DARK_KEY, window.matchMedia('(prefers-color-scheme: dark)').matches));
+    const [tab, setTab] = useState('Meals');
+    const fb = useContext(FeedbackContext), home = useHousehold(fb.config, tab === 'Provisions');
+    const menu = useFamilyMenu(fb.config), week = menu.week;
+    useEffect(() => { document.body.className = dark ? 'dark' : 'light'; }, [dark]);
+    return React.createElement(DarkCtx.Provider, { value: dark },
+        React.createElement(HouseholdContext.Provider, { value: home },
+            React.createElement(KitchenProvider, null,
+                React.createElement("main", { className: "shire-app family-app" },
+                    React.createElement("div", { className: "table-header" },
+                        React.createElement("div", null,
+                            React.createElement("div", { className: "shire-eyebrow" },
+                                "The Shire Table \u00B7 ",
+                                memberName(home.person)),
+                            React.createElement("h1", null,
+                                account.surname,
+                                " ",
+                                React.createElement("i", null, "household"))),
+                        React.createElement("div", { className: "header-tools" },
+                            React.createElement(DarkToggle, { dark: dark, setDark: setDark }),
+                            React.createElement(TableSettings, { config: fb.config, familyMenu: menu }))),
+                    React.createElement("div", { className: "family-bar" },
+                        week && React.createElement("select", { "aria-label": "Menu week", value: week.id, disabled: menu.busy, onChange: e => menu.check(e.target.value) }, menu.weeks.map(w => React.createElement("option", { key: w.week, value: w.week }, w.week))),
+                        React.createElement("span", { role: "status" }, menu.status),
+                        React.createElement("button", { className: "quiet-button", disabled: menu.busy, onClick: () => menu.check() }, "Refresh")),
+                    React.createElement(WaterTracker, null),
+                    week ? React.createElement(FeedbackWeekContext.Provider, { value: week.id },
+                        React.createElement("nav", { className: "family-tabs" }, ['Meals', 'The week', 'Provisions', 'Nourishment', 'Recipe Book', 'Prep'].map(t => React.createElement("button", { key: t, "aria-pressed": t === tab, onClick: () => setTab(t) }, t))),
+                        tab === 'Nourishment' && React.createElement(MemberTargets, null),
+                        React.createElement(FamilyWeek, { key: week.id, week: week, tab: tab })) : React.createElement("section", { className: "choice-card" },
+                        React.createElement("h2", null,
+                            "Welcome, ",
+                            memberName(home.person)),
+                        React.createElement("p", null, "Your weekly meals and grocery list will appear here when your planner publishes them.")),
+                    React.createElement("footer", { className: "shire-footer" },
+                        React.createElement(FooterArt, { viewBox: "460 33 240 204" }),
+                        React.createElement("span", null, "May every road lead back to the Shire in time for supper."),
+                        React.createElement(FooterArt, { viewBox: "36 20 240 204" }))))));
+}
+function MemberPreferences({ config }) {
+    const el = useRef(null), [open, setOpen] = useState(false);
+    useEffect(() => {
+        if (!open)
+            return;
+        const root = el.current;
+        let closed = false;
+        async function requestProfile(value) {
+            const r = await fetch(config.url + '/preferences', { method: value ? 'POST' : 'GET',
+                headers: { Authorization: 'Bearer ' + config.code, 'Content-Type': 'application/json' }, body: value ? JSON.stringify(value) : undefined });
+            if (!r.ok)
+                throw Error(r.status === 409 ? 'Profile changed elsewhere. Close and reopen to review.' : 'Reconnect and try again.');
+            const saved = await r.json();
+            if (!closed) {
+                fbWrite('member-targets', saved);
+                window.dispatchEvent(new CustomEvent('targets-changed', { detail: saved }));
+            }
+            return saved;
+        }
+        root.textContent = 'Loading profile…';
+        requestProfile().then(data => {
+            if (!closed)
+                showProfileEditor(root, data, (values, version) => requestProfile({ values, version }));
+        }).catch(() => { if (!closed)
+            root.textContent = 'Connect to the internet to edit your profile.'; });
+        return () => { closed = true; root.replaceChildren(); };
+    }, [open, config]);
+    return React.createElement("details", { className: "choice-card", name: "table-option", onToggle: e => { if (e.target === e.currentTarget)
+            setOpen(e.currentTarget.open); } },
+        React.createElement("summary", null, "Diet, macros & food preferences"),
+        React.createElement("div", { ref: el }));
+}
+function MemberTargets() {
+    const { config } = useContext(FeedbackContext);
+    const [data, set] = useState(() => fbRead('member-targets', null));
+    useEffect(() => {
+        const updated = e => set(e.detail);
+        window.addEventListener('targets-changed', updated);
+        fetch(config.url + '/preferences', { headers: { Authorization: 'Bearer ' + config.code } }).then(r => r.ok ? r.json() : null).then(value => {
+            if (value) {
+                set(value);
+                fbWrite('member-targets', value);
+            }
+        }).catch(() => { });
+        return () => window.removeEventListener('targets-changed', updated);
+    }, [config]);
+    return data ? React.createElement("aside", { className: "choice-card" },
+        React.createElement("div", { className: "shire-eyebrow" },
+            "Daily target \u00B7 ",
+            data.diet),
+        React.createElement("p", null,
+            data.calories,
+            " kcal \u00B7 ",
+            data.grams[0],
+            " g protein \u00B7 ",
+            data.grams[1],
+            " g carbs \u00B7 ",
+            data.grams[2],
+            " g fat"),
+        data.allergies && React.createElement("p", null,
+            React.createElement("strong", null, "Food allergies"),
+            " \u00B7 ",
+            data.allergies,
+            ". Verify meals and labels before cooking.")) : null;
+}
+;
 // Two windows onto the same artwork. The inverted ink masks out the white paper.
 function FooterArt({ viewBox }) {
     const maskId = React.useId();
@@ -22741,7 +23166,7 @@ function FooterArt({ viewBox }) {
         React.createElement("rect", { width: "725", height: "271", fill: "currentColor", mask: `url(#${maskId})` })));
 }
 // Keep the dialog mounted so menu checks run while the settings are closed.
-function TableSettings({ config, week }) {
+function TableSettings({ config, week, familyMenu }) {
     const dialog = useRef(null);
     const phone = globalThis.ShireMobile;
     const [menu, setMenu] = useState(() => phone?.state);
@@ -22774,10 +23199,12 @@ function TableSettings({ config, week }) {
                     React.createElement("button", { type: "button", className: "settings-close", "aria-label": "Close settings", onClick: () => dialog.current.close() },
                         React.createElement("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", "aria-hidden": "true" },
                             React.createElement("path", { d: "M6 6l12 12M18 6 6 18" })))),
+                phone?.logout && React.createElement(AccountPanel, null),
+                phone?.account && React.createElement(MemberPreferences, { config: config }),
                 phone && React.createElement(AppUpdates, { config: config, app: menu?.app }),
                 phone?.cookTimer && React.createElement(TimerSettings, null),
-                React.createElement(FeedbackSettings, null),
-                phone && React.createElement(PhoneMenus, { config: config, state: menu }),
+                phone?.account ? React.createElement(MemberSync, null) : React.createElement(FeedbackSettings, null),
+                phone && !familyMenu && React.createElement(PhoneMenus, { config: config, state: menu }),
                 week?.guestServingVersion && React.createElement(VisitingGuests, { key: week.id, week: week }))));
 }
 function App() {
@@ -22887,7 +23314,6 @@ function App() {
                                             React.createElement("span", { style: { color: T.textLight } }, "May every road lead back to the Shire in time for supper."),
                                             React.createElement(FooterArt, { viewBox: "36 20 240 204" }))))))))))));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(FeedbackProvider, null,
-    React.createElement(App, null)));
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(FeedbackProvider, null, globalThis.ShireMobile?.account && !globalThis.ShireMobile.account.original ? React.createElement(FamilyApp, null) : React.createElement(App, null)));
 
 })();

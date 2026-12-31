@@ -11,7 +11,7 @@ function useHousehold(config,shopping=false) {
   const store=useRef(rows),busy=useRef(false),again=useRef(false),active=useRef(config);
   active.current=config;
   const {person,url,code}=config;
-  const connected=!isReview&&url&&code&&['Jake','Laine'].includes(person);
+  const connected=!isReview&&url&&code&&(globalThis.ShireMobile?.account?.member===person&&!!person||['Jake','Laine'].includes(person));
   function persist(next) {
     store.current=next;
     setRows(next);
@@ -100,7 +100,7 @@ function Favorite({name}) {
   const [hint,show]=useState(false);
   const {person,rows}=home;
   const id=favoriteId(person,name), on=!!rows[id]?.starred;
-  const label=person?(on?'Remove from ':'Add to ')+person+'’s favorites':'Choose your name in Settings → Meal feedback to save favorites';
+  const label=person?(on?'Remove from ':'Add to ')+(globalThis.ShireMobile?.account?memberName(person):person)+'’s favorites':'Choose your name in Settings → Meal feedback to save favorites';
   return <><button className="favorite-star" type="button" aria-label={label+' · '+name} title={label}
     aria-pressed={on} onClick={()=>{
       if(!person){show(!hint);return;}

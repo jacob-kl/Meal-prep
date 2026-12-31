@@ -12,7 +12,7 @@ function FooterArt({viewBox}) {
 }
 
 // Keep the dialog mounted so menu checks run while the settings are closed.
-function TableSettings({config,week}) {
+function TableSettings({config,week,familyMenu}) {
   const dialog=useRef(null);
   const phone=globalThis.ShireMobile;
   const [menu,setMenu]=useState(()=>phone?.state);
@@ -50,10 +50,12 @@ function TableSettings({config,week}) {
             </svg>
           </button>
         </div>
+        {phone?.logout&&<AccountPanel/>}
+        {phone?.account&&<MemberPreferences config={config}/>}
         {phone&&<AppUpdates config={config} app={menu?.app}/>}
         {phone?.cookTimer&&<TimerSettings/>}
-        <FeedbackSettings/>
-        {phone&&<PhoneMenus config={config} state={menu}/>}
+        {phone?.account?<MemberSync/>:<FeedbackSettings/>}
+        {phone&&!familyMenu&&<PhoneMenus config={config} state={menu}/>}
         {week?.guestServingVersion&&<VisitingGuests key={week.id} week={week}/>}
       </div>
     </dialog>
@@ -172,4 +174,4 @@ function App() {
     </DarkCtx.Provider>
   );
 }
-ReactDOM.createRoot(document.getElementById("root")).render(<FeedbackProvider><App/></FeedbackProvider>);
+ReactDOM.createRoot(document.getElementById("root")).render(<FeedbackProvider>{globalThis.ShireMobile?.account&&!globalThis.ShireMobile.account.original?<FamilyApp/>:<App/>}</FeedbackProvider>);

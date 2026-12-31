@@ -138,6 +138,11 @@ public final class CookingTimers extends BroadcastReceiver {
         String action=request.getString("action");
         switch(action){
             case "status": break;
+            case "logout":
+                for(String key:timers(a).getAll().keySet()) cancel(a,key);
+                notifications(a).cancelAll();
+                CameraOutput.clear(a);
+                break;
             case "enable": setup(a,access(a));break;
             case "floatEnable": FloatingTimer.enable(a);break;
             case "floatDisable": FloatingTimer.disable(a);break;

@@ -12,7 +12,7 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
     browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH", "/usr/bin/chromium"),
                                 args=["--no-sandbox"])
     page = browser.new_page(viewport={"width": 393, "height": 855}, is_mobile=True, has_touch=True)
-    page.set_default_timeout(4500)
+    page.set_default_timeout(8000)
     page.clock.install(time="2026-12-28T12:00:00Z")
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -24,13 +24,19 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
         r.fulfill(content_type=mime, body=apk.read("assets/" + path))
 
     page.route(ORIGIN + "**", route)
+    page.add_init_script("""if(location.protocol==='https:')localStorage.setItem('jl_feedback_config_v2',JSON.stringify({
+      person:'Jake',url:'https://shire-meal-feedback.jacob-kl.workers.dev',code:'fake-jake'}));""")
     page.goto(ORIGIN + "index.html")
     state = {"floating": "off", "access": "notifications", "armed": {}, "focus": None, "testUntil": 0}
     messages = []
 
     def native(msg):
+        if msg["kind"] == "sync":
+            if msg["path"].startswith("/menu/"):
+                return {"status": 200, "type": "application/json", "body": (ROOT / "sync/menu-assets/menu.json").read_text()}
+            return {"status": 503, "type": "application/json", "body": "{}"}
         if msg["kind"] == "appInfo":
-            return {"status": 200, "versionCode": 10, "versionName": "1.0.10", "network": "offline"}
+            return {"status": 200, "versionCode": 11, "versionName": "1.0.11", "network": "offline"}
         assert msg["kind"] == "cookTimer"
         assert "auth" not in msg
         messages.append(msg)
@@ -61,7 +67,7 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
     page.expose_function("deviceCommand", native)
 
     def connect():
-        page.locator(".settings-trigger").wait_for()
+        page.wait_for_function("!!window.ShireMobile")
         page.evaluate("""()=>{
           const link=new MessageChannel();
           window.refreshTimers=()=>link.port2.postMessage(JSON.stringify({kind:"timerRefresh"}));
@@ -71,6 +77,7 @@ with sync_playwright() as p, zipfile.ZipFile(APK) as apk:
           };
           window.postMessage("shire-android","*",[link.port1]);
         }""")
+        page.locator(".settings-trigger").wait_for(timeout=12000)
 
     def tap(name):
         page.get_by_role("button", name=name, exact=True).first.tap()

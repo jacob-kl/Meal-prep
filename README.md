@@ -4,6 +4,8 @@ Open [offline.html](offline.html) directly, or run `npm start` from the reposito
 
 See [The Shire Table for Android](docs/ANDROID.md) for private installation, weekly menu delivery and signed app updates.
 
+See [Household service](docs/HOUSEHOLDS.md) for customer onboarding, the private computer planner and household-specific menus. Keep this repository, the personal website and offline archive private.
+
 ## Find a file
 
 | Directory | Contents |
