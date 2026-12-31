@@ -1,4 +1,4 @@
-import {FamilyPlan as F,showFamilyEditor} from '/family.js?v=3';
+import {FamilyPlan as F,showFamilyEditor} from '/family.js?v=5';
 import {showProfileEditor,macroText} from '/profiles.js?v=3';
 const $=id=>document.getElementById(id);
 let token='',homes=[],selected=null,review=null,preview=null,active=0;

@@ -81,20 +81,89 @@ export const FamilyPlan=(()=>{
       draw();quick.open=false;
     });
     const days=add(cal,'div');
-    function row(el,label,data){
+    const dayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const weekName=i=>'Week '+(i<7?'A':'B');
+    const setters=[];
+    function copyDay(source,host,notice){
+      const day=dayNames[source%7]+(p.alternate?' · '+weekName(source):'');
+      const dialog=add(host,'dialog');
+      dialog.className='copy-days';
+      dialog.setAttribute('aria-label','Copy '+day);
+      dialog.onclose=e=>{e.stopPropagation();dialog.remove()};
+      dialog.oninput=e=>e.stopPropagation();
+      add(dialog,'h3','Copy '+day);
+      add(dialog,'p','Replace all six meal and snack choices on the days you select. You can edit each day afterward.');
+      const groups=add(dialog,'div'),targets=[];
+      groups.className='copy-targets';
+      for(let start=0;start<(p.alternate?14:7);start+=7){
+        const section=add(groups,'div'),bar=add(section,'div'),group=add(section,'div');
+        bar.className='copy-bar';group.className='copy-grid';
+        const label=p.alternate?weekName(start):'Copy to';
+        add(bar,'b',label);
+        section.setAttribute('role','group');section.setAttribute('aria-label',label);
+        const checks=[];
+        button(bar,'Select weekdays',()=>{
+          for(const {i,check} of checks)if(i%7<5)check.checked=true;
+          update();
+        });
+        button(bar,'Clear',()=>{
+          for(const {check} of checks)check.checked=false;
+          update();
+        });
+        for(let i=start;i<start+7;i++){
+          if(i===source)continue;
+          const line=add(group,'label'),check=add(line,'input');
+          check.type='checkbox';check.onchange=update;
+          add(line,'span',dayNames[i%7]);
+          checks.push({i,check});
+        }
+        targets.push(...checks);
+      }
+      if(Object.keys(p.exceptions).length)add(dialog,'small','One-time date changes will stay in place.');
+      const actions=add(dialog,'div');
+      actions.className='copy-actions';
+      const count=add(actions,'span');count.setAttribute('aria-live','polite');
+      button(actions,'Cancel',()=>dialog.close());
+      const confirm=button(actions,'Confirm',()=>{
+        const picked=targets.filter(t=>t.check.checked);
+        if(!picked.length)return;
+        // Update the existing controls and their independent arrays, preserving open rows.
+        for(const {i} of picked)setters[i](p.days[source]);
+        notice.textContent='Copied to '+picked.length+(picked.length===1?' day.':' days.')+' Save profile to apply.';
+        dialog.close();
+      });
+      confirm.className='primary shire-button selected';
+      function update(){
+        const n=targets.filter(t=>t.check.checked).length;
+        count.textContent=n+' selected';confirm.disabled=!n;
+      }
+      update();dialog.showModal();
+    }
+    function row(el,label,data,index){
       const d=add(el,'details'),title=add(d,'summary');
       const describe=()=>{
         title.textContent=label;
         const changes=slots.map((slot,i)=>data[i]===(adult||i%2===0?'home':'skip')?'':slot+' · '+options[data[i]].split(' · ')[0]).filter(Boolean);
         if(changes.length)add(title,'small',changes.join(' / '));
       };
-      slots.forEach((slot,i)=>field(d,slot,'',data,i,options).onchange=describe);
+      const fields=slots.map((slot,i)=>field(d,slot,'',data,i,options));
+      fields.forEach(control=>control.onchange=describe);
+      if(index!==undefined){
+        const bar=add(d,'div');bar.className='copy-day';
+        button(bar,'Copy day',()=>copyDay(index,d,notice));
+        const notice=add(bar,'span');notice.setAttribute('aria-live','polite');
+        setters[index]=values=>{
+          fields.forEach((control,i)=>{control.value=data[i]=values[i];});
+          notice.textContent='';
+          describe();
+        };
+      }
       describe();return d;
     }
     function draw(){
       anchor.parentElement.hidden=which.parentElement.hidden=!p.alternate;
-      days.replaceChildren();
-      p.days.slice(0,p.alternate?14:7).forEach((data,i)=>row(days,(p.alternate?i>6?'B · ':'A · ':'')+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i%7],data));
+      days.replaceChildren();setters.length=0;
+      p.days.slice(0,p.alternate?14:7).forEach((data,i)=>row(days,(p.alternate?i>6?'B · ':'A · ':'')+dayNames[i%7],data,i));
     }
     alt.onchange=draw;draw();
     const ex=add(cal,'div');

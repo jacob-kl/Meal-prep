@@ -2,6 +2,10 @@
 
 Last verified December 12, 2026. **The Worker is live. Jake has synced feedback. GitHub Actions imports and analysis are verified.** Update this file with every infrastructure change, including the date, verification results and outstanding work. Record secret names only.
 
+## December 31, 2026 · Copy day
+
+Prepared locally for the planner. The shared schedule editor copies six choices to independently editable days within one profile. Recurring days and dated overrides remain separate. Local Firefox and Chromium tests covered a weekday copy, cancellation, alternating weeks, exceptions, edits and save/reload. The dashboard update reuses the signed 1.0.16 APK. The phone control is prepared for the next Android build. No schema change or customer menu publication is needed.
+
 ## December 31, 2026 · Planner schedule shortcuts
 
 The live planner's public files matched the Android 1.0.16 release. Its existing schedule editor was verified against a local household in Firefox. Local dashboard changes add direct links to that editor for each diner. Firefox and Chromium tests covered adult weekday prep, a date exception, child options, a roster-only infant and persisted schedules. Publication is pending. The Android package, customer menu data and database schema are unchanged.

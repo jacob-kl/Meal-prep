@@ -39,7 +39,29 @@ hr{border:0;border-top:1px solid #ded9c8;margin:20px 0}#preview{background:#f4f6
 .profile-fields button{margin:4px 6px 4px 0}
 #existingRoles>div,#newRoles>div,#extraRoles>div,.young-editor details{padding:10px;border-bottom:1px solid #d9d8c8}
 .young-editor label{display:block;margin:8px 0}.young-editor input[type=checkbox]{width:auto}
-</style><script src="/manage.js?v=4" type="module"></script></head><body>
+
+.copy-day{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;color:#36573b;font-size:14px}
+.copy-day button{padding-inline:18px}
+dialog.copy-days{background:#fffef9;color:#263d2b;width:min(470px,94vw);max-width:none;max-height:92vh;padding:clamp(16px,4vw,26px);border:1px solid #dcd7c5;border-radius:20px;box-shadow:0 18px 60px #152d2340;overscroll-behavior:contain}
+.copy-days::backdrop{background:#102b20a6}
+.copy-days h3{margin:0;font-size:27px}
+.copy-days p{font-size:15px;margin:8px 0 10px}
+.copy-days small{margin:12px 0 0}
+.copy-bar,.copy-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.copy-bar b,.copy-actions span{margin-right:auto}
+.copy-bar button,.copy-actions button{margin:0}
+.copy-bar button{background:none;border:0;color:#36573b;text-decoration:underline;text-underline-offset:3px;padding:4px;min-height:40px}
+.copy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.copy-targets>div+div{margin-top:15px}
+.copy-days .copy-grid label{display:flex;align-items:center;gap:10px;border:1px solid #dcd7c5;border-radius:11px;margin:0;min-height:46px;padding:8px 12px;cursor:pointer;font-weight:500}
+.copy-grid label:has(:checked){background:#eaf0df;border-color:#74916a}
+.copy-grid input[type=checkbox]{width:18px;height:18px;accent-color:#36593b;margin:0;flex:none;cursor:pointer}
+.copy-actions{border-top:1px solid #dcd7c5;padding-top:18px;margin-top:20px}
+.copy-actions span{font-size:14px;color:#556351}
+.copy-actions button:not(.primary){background:transparent}
+.copy-actions button:disabled{cursor:default}
+@media(max-width:370px){.copy-days .copy-grid label{gap:6px;padding:6px;font-size:13px}.copy-actions,.copy-bar{gap:5px}.copy-actions button{padding:7px 9px}}
+</style><script src="/manage.js?v=5" type="module"></script></head><body>
 <header><div><small>Meal planner</small><b>The Shire Table</b></div><button hidden id="out">Log out</button></header>
 <main><div id="status" role="status"></div>
 <section id="login"><h1>Planner sign-in</h1><p>Manage households and deliver their weekly meals.</p>

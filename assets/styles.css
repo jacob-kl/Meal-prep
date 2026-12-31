@@ -495,6 +495,25 @@ dialog.table-settings {
 .child-plate input[type=checkbox],.profile-fields input[type=checkbox] {width:21px;height:21px;min-height:20px;vertical-align:middle;margin:6px;accent-color:var(--forest)}
 .profile-fields [hidden]{display:none}
 .profile-fields button:not(.shire-button){border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:10px 14px;color:var(--forest);margin:6px 0}
+/* Meal schedule, including the child editor and alternating weeks. */
+.copy-day {display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.copy-day span {font-size:13px;color:var(--forest)}
+dialog.copy-days {width:min(94vw,460px);max-width:none;max-height:90dvh;overscroll-behavior:contain;margin:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:19px;padding:16px}
+.copy-days::backdrop {background:#071f17aa}
+.copy-days h3 {font:normal 24px Georgia,serif;color:var(--ink)}
+.copy-days p {margin:9px 0 12px;color:var(--muted);font-size:14px;line-height:1.45}
+.copy-bar,.copy-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.copy-bar b,.copy-actions span {margin-right:auto}
+.copy-days .copy-bar button:not(.shire-button) {min-height:44px;background:none;border:0;padding:4px 0;margin:0;text-decoration:underline;text-underline-offset:3px}
+.copy-targets>div+div {margin-top:12px}
+.copy-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.copy-grid label:has(:checked) {background:var(--soft);border-color:var(--forest)}
+.copy-days .copy-grid label {display:flex;align-items:center;gap:6px;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:6px 8px;margin:0;cursor:pointer;font-size:14px}
+.copy-grid input[type=checkbox] {width:18px;height:18px;flex:none;margin:0}
+.copy-actions {margin-top:18px;padding-top:10px;border-top:1px solid var(--line)}
+.copy-actions .shire-button {margin:0;min-height:44px}
+.copy-actions button:disabled {opacity:.5}
+@media(max-width:355px){.copy-days .copy-grid label{font-size:13px;padding:5px}.copy-actions,.copy-bar{gap:6px;font-size:13px}.copy-actions .shire-button{padding:8px 11px}}
 .family-rate {min-width:0;border:none;margin:12px 0}
 .family-rate legend {margin-bottom:6px;font-weight:600}
 .family-rate button {margin:3px 5px 3px 0;padding:10px}
