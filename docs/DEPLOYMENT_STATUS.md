@@ -2,6 +2,10 @@
 
 Last verified December 12, 2026. **The Worker is live. Jake has synced feedback. GitHub Actions imports and analysis are verified.** Update this file with every infrastructure change, including the date, verification results and outstanding work. Record secret names only.
 
+## December 31, 2026 · Android 1.0.16 and planner
+
+Prepared locally. The existing profile payload stores adult schedules. The household service returns shared attendance separately from private adult targets and notes. The existing menu format supports optional measured prep recipes. No new secrets or database migrations are required. Local tests covered a three-container schedule, two adults, a dated override, a simulated Android update, meal preview fallback and the protected review flow. The Worker passed a Wrangler dry run with a local test configuration. Production publication and physical device checks remain with the operator.
+
 ## December 28, 2026 · Android 1.0.5 update feed
 
 Local preparation only. The Worker adds authenticated GETs for release metadata and a digest-specific APK. Both share the protected MENUS binding with the weekly menu. Existing D1, household access and receipt handling are unchanged. The release script checks the existing signing certificate and stages only the approved feed files. Local tests cover access control and a simulated update flow. A Wrangler dry run used a disposable fixture configuration. Live deployment and real-device confirmation remain outstanding. See [Android release instructions](ANDROID.md).

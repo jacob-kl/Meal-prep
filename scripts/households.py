@@ -78,7 +78,7 @@ def editable(plan, home):
     plan['home'] = home
     plan.pop('dates', None)
     plan.pop('approval', None)
-    for meal in plan['meals']:
+    for meal in [*plan['meals'], *plan.get('mealPrep', [])]:
         for option in meal['methods']:
             for method in (option, option.get('parallel')):
                 if method and 'timing' in method:

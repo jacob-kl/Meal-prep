@@ -492,9 +492,9 @@ dialog.table-settings {
 .plate-amount output {min-width:48px;text-align:center;font-weight:600}
 .child-plate label,.child-plate small {display:block;margin:10px 0;line-height:1.5}
 .child-plate select,.child-plate input:not([type=checkbox]) {display:block;width:100%;padding:8px;color:var(--ink);font:inherit;background:var(--paper);min-height:44px;border-radius:12px;margin-top:6px;border:1px solid var(--line)}
-.child-plate input[type=checkbox],.young-editor input[type=checkbox] {width:21px;height:21px;min-height:20px;vertical-align:middle;margin:6px;accent-color:var(--forest)}
-.young-editor [hidden]{display:none}
-.young-editor button:not(.shire-button){border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:10px 14px;color:var(--forest);margin:6px 0}
+.child-plate input[type=checkbox],.profile-fields input[type=checkbox] {width:21px;height:21px;min-height:20px;vertical-align:middle;margin:6px;accent-color:var(--forest)}
+.profile-fields [hidden]{display:none}
+.profile-fields button:not(.shire-button){border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:10px 14px;color:var(--forest);margin:6px 0}
 .family-rate {min-width:0;border:none;margin:12px 0}
 .family-rate legend {margin-bottom:6px;font-weight:600}
 .family-rate button {margin:3px 5px 3px 0;padding:10px}

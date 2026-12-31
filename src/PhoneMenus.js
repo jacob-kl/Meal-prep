@@ -48,6 +48,18 @@ function AppUpdates({config,app={}}) {
     {release&&<p className="muted">{current}</p>}
     <p className="muted" role="status">{app.message||'Checking for app updates…'}</p>
     {phase==='downloading'&&release&&<progress aria-label="Update download" value={app.progress} max={release.bytes}/>}
+    {phase==='ready'&&<div className="install-help">
+      {app.installAllowed===false&&<>
+        <p>Android needs your permission to install updates. Choose The Shire Table and turn on <b>Allow from this source</b>. Return here and tap Install update.</p>
+        <button type="button" className="shire-button" disabled={busy} onClick={()=>act('source')}>Open install permission</button>
+      </>}
+      {app.samsung&&<div className="table-outlook">
+        <b>Samsung blocked the update?</b>
+        <p>Auto Blocker can stop this update even with install permission. Go to Settings → Security and privacy → Auto Blocker.</p>
+        <p>If you choose to pause it for this verified update, return here, tap Install update, then turn Auto Blocker back on immediately.</p>
+        <button type="button" className="shire-button" disabled={busy} onClick={()=>act('security')}>Open security settings</button>
+      </div>}
+    </div>}
     <div className="button-row">
       {once&&<button className="shire-button selected" disabled={busy} onClick={()=>act('once')}>
         {network==='mobile'?'Use mobile data this time':network==='metered'?'Use metered Wi-Fi this time':'Download once · may use mobile data'}

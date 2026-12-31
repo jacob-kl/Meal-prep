@@ -13,6 +13,10 @@ For a customer, use [the household workflow](../../../docs/HOUSEHOLDS.md). Ident
 
 Omit food photos from all menus, recipe cards and review drafts. For a family draft, include measured adult `portions[id].items` adding up to each `base` ingredient. Let Serve by eye handle adjusted portions. Keep weighing optional. For every cooking method, explain equipment, heat, cut size, sequence, turning, timing, what to look for, safe temperature and when to reserve components. Give a first-time cook enough detail to make the dish. Keep Cook steps short and include each timer with its action.
 
+Use natural ingredient names in every customer and personal menu. Write “Avocado” in shopping, ingredient and prep lists. In cooking steps use people’s names from the selected roster for individual instructions, e.g. “Finely grate Ava’s cucumber.” Avoid age or size as a substitute for a name. Keep allergy and separation instructions intact. Use the serving guide for the current group instead of naming a fixed split when attendance can change.
+
+Check each adult’s mealSchedule and resolve date exceptions and alternating weeks before planning. A Meal prep slot gets one container from a dedicated batch and no shared portion. Pack to go takes the shared food. Skip and away get neither. Include a separate, measured mealPrep recipe per requested adult and slot in the private draft, including nutrition per container and safe storage and reheating steps. Calculate actual groceries and portions only once with FamilyPlan.resolve. Put the selected dates, container counts and shopping impact in the preview. See docs/HOUSEHOLDS.md for the schema. The linked original household keeps its separate personal format. Use its saved schedules when drafting that household’s upcoming menus and confirm any conflicts with dated instructions.
+
 The remaining household-specific instructions describe the original personal menu.
 
 ## Start and collect evidence

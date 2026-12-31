@@ -130,7 +130,9 @@ function FamilyRecipe({recipe,week}){
   const meal=mealWithMethod({...recipe,methods,methodKey,cookKey,yieldCount:recipe.servings,
     ingredients:recipe.ingredients.map(item=>({item})),serving:{comparison:serving?'Your portion · '+serving:'',instructions:recipe.serve}},load(methodKey));
   return <article className="choice-card family-meal">
-    <div className="shire-eyebrow">{recipe.slot} · {recipe.servings} {recipe.servings===1?'portion':'portions'}</div>
+    <div className="shire-eyebrow">{recipe.boxes?'Meal prep · ':''}{recipe.slot} · {recipe.servings} {recipe.boxes?(recipe.servings===1?'container':'containers'):(recipe.servings===1?'portion':'portions')}</div>
+    {recipe.packing?.map(line=><p key={line}>{line}</p>)}
+    {!!recipe.packed?.length&&<small>Pack to go for {recipe.packed.join(', ')}</small>}
     <h3><Favorite name={recipe.name}/>{recipe.name}</h3>
     {methods.length===1?<small>{methods[0].label}{methods[0].detail?' · '+methods[0].detail:''}</small>:<CookingMethodPicker meal={meal}/>}
     <RecipeTiming recipe={meal}/>
@@ -180,15 +182,23 @@ function FamilyWeek({week,tab}){
   const [filter,setFilter]=useState('');
   const [expanded,expand]=useState({});
   const dishes=week.meals.filter(m=>m.date===date);
-  const cards=items=>items.map(m=><FamilyRecipe key={m.id} recipe={m} week={week.id}/>);
-  const favorites=week.meals.filter(m=>home.rows[favoriteId(home.person,m.name)]?.starred);
+  const cards=items=>items.map(m=>m.batch?
+    <article className="choice-card family-prepped" key={m.id}>
+      <div className="shire-eyebrow">{m.slot} · Meal prep</div>
+      <h3>{m.name}</h3><p>{m.forNames.join(', ')} · {m.forNames.length===1?'One container':'One container each'}</p>
+      <details><summary>View weekly batch · {m.batch.servings} {m.batch.servings===1?'container':'containers'}</summary>
+        <FamilyRecipe recipe={m.batch} week={week.id}/>
+      </details>
+    </article>:<FamilyRecipe key={m.id} recipe={m} week={week.id}/>);
+  const recipes=[...week.meals.filter(m=>!m.batch),...(week.batches||[])];
+  const favorites=recipes.filter(m=>home.rows[favoriteId(home.person,m.name)]?.starred);
   if(tab==='Provisions')return <FamilyShopping week={week}/>;
-  if(tab==='Prep')return <div className="choice-card"><h3>Plan ahead</h3>{week.prep.map((p,i)=><p key={i}>{p}</p>)}
+  if(tab==='Prep')return <>{cards(week.batches||[])}<div className="choice-card"><h3>Plan ahead</h3>{week.prep.map((p,i)=><p key={i}>{p}</p>)}
     {week.meals.filter(m=>m.advancePrep).map(m=><p key={m.id}><b>{familyLabel(m.date)} · {m.name}</b><br/>{m.advancePrep}</p>)}
-    {!week.prep.length&&!week.meals.some(m=>m.advancePrep)&&<p>No advance prep listed.</p>}</div>;
+    {!week.prep.length&&!week.meals.some(m=>m.advancePrep)&&<p>No advance prep listed.</p>}</div></>;
   if(tab==='Recipe Book')return <><input className="family-search" placeholder="Search this week’s recipes" value={filter} onChange={e=>setFilter(e.target.value)}/>
     {favorites.length>0&&!filter&&<><h3>Your favorites</h3>{cards(favorites)}<h3>All recipes</h3></>}
-    {cards(week.meals.filter(m=>m.name.toLowerCase().includes(filter.trim().toLowerCase())))}</>;
+    {cards(recipes.filter(m=>m.name.toLowerCase().includes(filter.trim().toLowerCase())))}</>;
   if(tab==='The week')return week.dates.map(d=>{
     const items=week.meals.filter(m=>m.date===d),open=!!expanded[d];
     return <section key={d} className="family-day">
@@ -211,6 +221,7 @@ function FamilyNutrition({dishes,date,home}){
   const net=home.targets?.carbBasis==='net';
   const basis=net?'net':'total';
   const format=n=>Number(n.toFixed(1));
+  dishes=dishes.filter(m=>!!m.portions[home.person]);
   const portions=dishes.map(m=>m.portions[home.person]);
   const carbs=p=>portionCarbs(p,basis);
   function lines(p){
@@ -228,6 +239,7 @@ function FamilyNutrition({dishes,date,home}){
   const totals=[sum(p=>p?.calories,'kcal'),sum(p=>p?.protein,'g protein'),
     sum(carbs,'g '+basis+' carbs'),sum(p=>p?.fat,'g fat'),sum(p=>p?.fiber,'g fiber')].filter(Boolean);
   return <div className="choice-card"><h3>{memberName(home.person)} · {familyLabel(date)}</h3>
+    {!dishes.length&&<p>No portions scheduled for you.</p>}
     {dishes.map((m,i)=><section key={m.id}><h4>{m.name}</h4>
       <p>{portions[i]?.serving||m.serve}</p><p>{lines(portions[i])}</p></section>)}
     {!!dishes.length&&!!totals.length&&<p><b>Planned meals · {totals.join(' · ')}</b></p>}
@@ -242,8 +254,9 @@ function FamilyApp(){
   const actor=account.members.find(m=>m.id===account.member),young=FamilyPlan.minor(actor);
   const targets=useMemberTargets(young?null:fb.config);
   const menu=useFamilyMenu(fb.config),enabled=FamilyPlan.family(account.members);
-  const service=useFamilyPlates(fb.config,enabled);
-  const week=enabled===!!menu.week?.family?FamilyPlan.resolve(menu.week,service.state):null;
+  const measured=enabled||!!menu.week?.family;
+  const service=useFamilyPlates(fb.config,measured);
+  const week=measured===!!menu.week?.family?FamilyPlan.resolve(menu.week,service.state):null;
   const family=enabled?{actor,week,service,revision:menu.revision}:null;
   useEffect(()=>{document.body.className=dark?'dark':'light';},[dark]);
   return <DarkCtx.Provider value={dark}><HouseholdContext.Provider value={{...home,targets,family}}><KitchenProvider>
@@ -258,7 +271,9 @@ function FamilyApp(){
         <button className="quiet-button" disabled={menu.busy} onClick={()=>{service.refresh();menu.check()}}>Refresh</button>
       </div>
       {service.status&&<p role="status">{service.status}</p>}
-      {menu.week&&!week&&<p role="alert">{enabled&&!service.state?'Connect to load current family settings.':'Menu paused. Ask the planner to review the roster and restrictions and republish.'}</p>}
+      {week?.notices?.map((note,i)=><p key={i} className="table-outlook" role="status">{note}</p>)}
+      {week&&!measured&&<small>Fixed menu · Schedule changes are saved for the next plan. Portions and shopping stay as published.</small>}
+      {menu.week&&!week&&<p role="alert">{measured&&!service.state?'Connect to load current family settings.':'Menu paused. Ask the planner to review the roster and restrictions and republish.'}</p>}
       {!young&&<WaterTracker/>}
       {week?<FeedbackWeekContext.Provider value={week.id}>
         <nav className="family-tabs">{['Meals','The week','Provisions','Nourishment','Recipe Book','Prep'].filter(t=>!young||t!=='Nourishment').map(t=>
@@ -283,12 +298,13 @@ function MemberPreferences({config}){
       const saved=await r.json();
       if(!closed){
         window.dispatchEvent(new CustomEvent('targets-changed',{detail:saved}));
+        if(value)window.dispatchEvent(new Event('schedule-changed'));
       }
       return saved;
     }
     root.textContent='Loading profile…';
     requestProfile().then(data=>{
-      if(!closed)showProfileEditor(root,data,(values,version)=>requestProfile({values,version}));
+      if(!closed)showProfileEditor(root,data,(values,version)=>requestProfile({values,version}),FamilyPlan,!globalThis.ShireMobile.account.original);
     }).catch(()=>{if(!closed)root.textContent='Connect to the internet to edit your profile.';});
     return ()=>{closed=true;root.replaceChildren();};
   },[open,config]);

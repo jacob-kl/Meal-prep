@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.households import planner_key, pull
+from scripts.households import editable, planner_key, pull
 
 
 class PlannerTest(unittest.TestCase):
@@ -43,6 +43,14 @@ class PlannerTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pull(fetch, root)
             self.assertEqual(draft.read_text(), 'work in progress')
+
+    def test_batch_methods_round_trip(self):
+        saved = {'meals': [], 'mealPrep': [{'methods': [
+            {'timing': {'workingMinutes': 12, 'totalMinutes': 35},
+             'parallel': {'timing': {'totalMinutes': 29}}}]}]}
+        dish = editable(saved, 'test')['mealPrep'][0]
+        self.assertEqual(dish['methods'][0], {'workingMinutes': 12, 'totalMinutes': 35,
+                                             'parallel': {'totalMinutes': 29}})
 
     def test_private_planner_key_only(self):
         with tempfile.TemporaryDirectory() as tmp:

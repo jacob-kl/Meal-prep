@@ -175,7 +175,7 @@ public final class TableActivity extends Activity {
             JSONObject reply=new JSONObject().put("status",0);
             if("sync".equals(msg.optString("kind"))) {
                 try{reply=HouseholdClient.exchange(msg);}catch(Exception ignored){}
-            } else if(msg.optString("kind").matches("appInfo|appDownload|appInstall")){
+            } else if(msg.optString("kind").matches("appInfo|appDownload|appInstall|appSettings")){
                 long[] last={0};
                 try{
                     reply=updater.handle(msg,n->{

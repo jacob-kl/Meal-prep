@@ -22,9 +22,9 @@ function useFamilyPlates(config,enabled){
     if(!enabled)return;
     refresh();
     const timer=setInterval(refresh,30000);
-    window.addEventListener('online',refresh);
+    window.addEventListener('online',refresh);window.addEventListener('schedule-changed',refresh);
     document.addEventListener('visibilitychange',refresh);
-    return ()=>{order.current++;clearInterval(timer);window.removeEventListener('online',refresh);document.removeEventListener('visibilitychange',refresh)};
+    return ()=>{order.current++;clearInterval(timer);window.removeEventListener('online',refresh);window.removeEventListener('schedule-changed',refresh);document.removeEventListener('visibilitychange',refresh)};
   },[enabled,refresh]);
   async function save(data){
     if(inFlight.current)throw Error('Wait for the current change to finish.');

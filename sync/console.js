@@ -1,5 +1,5 @@
-import {FamilyPlan as F,showFamilyEditor} from '/family.js?v=2';
-import {showProfileEditor,macroText} from '/profiles.js';
+import {FamilyPlan as F,showFamilyEditor} from '/family.js?v=3';
+import {showProfileEditor,macroText} from '/profiles.js?v=3';
 const $=id=>document.getElementById(id);
 let token='',homes=[],selected=null,review=null,preview=null,active=0;
 let urls=[];
@@ -42,7 +42,7 @@ function edit(data){
     if(data.home!==undefined&&data.home!==selected.home)throw Error('This draft belongs to another household.');
     data.home=selected.home;
     delete data.dates;delete data.approval;
-    for(const m of data.meals||[])for(const o of m.methods||[]){
+    for(const m of [...(data.meals||[]),...(data.mealPrep||[])])for(const o of m.methods||[]){
       for(const v of [o,o.parallel].filter(Boolean))if(v.timing){
         v.totalMinutes=v.timing.totalMinutes;
         v.workingMinutes=v.timing.workingMinutes;
@@ -145,7 +145,7 @@ function familyDraft(id,date){
     const [chicken,rice,cabbage]=m.age<6?[60,24,20]:m.age<13?[100,40,40]:[160,60,60];
     const items={chicken,rice,cabbage},apple=m.age<6?40:60;
     const early=m.age<6?' Shred the cooked chicken finely and soften and cut vegetables to match chewing skills.':'';
-    const prep='Use the child’s rice and fully cooked, unsauced chicken.'+early;
+    const prep='For '+m.name+', set aside rice and fully cooked chicken before adding sauce.'+early;
     plates[m.id]={options:{
       same:{items,prep:prep+' Fold in tender cabbage and warm through.'},
       apart:{items,prep:prep+' Serve chicken, rice and tender cabbage side by side.'},
@@ -156,14 +156,15 @@ function familyDraft(id,date){
   const groceries=catalog.filter(([k])=>base[k]||children.length&&['rice','apple','carrot'].includes(k))
     .map(([id,name,unit,allergens=[]])=>({id,name,unit,allergens,group:'Supper'}));
   const sauce=['ginger','garlic','vinegar','soy','sesame'].filter(k=>base[k]).map(k=>groceries.find(g=>g.id===k).name.toLowerCase()).join(', ');
+  const names=children.map(m=>m.name).join(', ');
   const meal={id:'mon-dinner',date,slot:'Dinner',name:'Ginger chicken stir-fry',recipeKey:'ginger-chicken',servings:n,base,plates,
     portions:Object.fromEntries(adults.map(m=>[m.id,{serving:'One equal share of the adult stir-fry.'}])),
     methods:[{id:'pan',label:'Stovetop',workingMinutes:32,totalMinutes:48,steps:[
-      ...(children.length?['If rice is listed, cook it according to its package. Keep child ingredients apart from the adult sauce.']:[]),
-      'Shred the cabbage. Put child portions in a small pan with a splash of water. Cover over medium-low heat for 5–8 minutes until very soft. Keep apart from the adult batch.',
-      'Slice chicken into ½-inch strips on a separate board. Wash hands, knife and board. Heat a wide nonstick skillet over medium heat. Cook plain chicken first with a splash of water.',
+      ...(children.length?['If rice is listed, cook it according to its package. Keep the ingredients for '+names+' apart from the sauce.',
+        'Shred the cabbage. Put the plain portions in a small pan with a splash of water. Cover over medium-low heat for 5–8 minutes until very soft. Keep apart from the adult batch.']:['Shred the cabbage.']),
+      'Slice chicken into ½-inch strips on a separate board. Wash hands, knife and board. Heat a wide nonstick skillet over medium heat. '+(children.length?'Cook plain chicken first with a splash of water.':'Add half the olive oil.'),
       'Spread chicken in one layer. Turn after 3 minutes. Cook for 6–9 minutes total per batch. Check the thickest pieces with a thermometer and continue to 165°F. Transfer to a clean plate with clean tongs.',
-      'Finish the child plates and cover them before preparing the adult sauce. Cook the adult chicken the same way using half the olive oil. Transfer it to a clean plate.',
+      ...(children.length?['Finish the plain plates for '+names+' and cover them. Cook the remaining chicken the same way using half the olive oil. Transfer it to a clean plate.']:[]),
       'Put chopped bacon in a cold skillet. Cook over medium heat for 7–10 minutes, stirring until crisp and fully cooked. Drain on a paper towel.',
       'Grate the ginger and garlic. Combine '+sauce+'. Heat the remaining olive oil over medium-high heat and stir the cabbage for 4–6 minutes until soft with golden edges.',
       'Return the adult chicken to the cabbage pan. Add the sauce and stir for 1 minute until hot. Scatter the bacon on top.']}],
@@ -186,8 +187,8 @@ async function refresh(){
   selected.members=review.members;
   $('roster').textContent=review.members.map(m=>m.id+' · '+m.name+' · '+F.label(m)).join('   /   ');
   editRoster();
-  $('familyHelp').hidden=!F.family(review.members);
-  $('template').textContent=F.family(review.members)?'Start family template':'Start from template';
+  $('familyHelp').hidden=!!selected.original;
+  $('template').textContent=F.family(review.members)?'Start family template':'Start measured template';
   $('people').replaceChildren();
   for(const member of review.members){
     const p=review.profiles.find(p=>p.member===member.id);
@@ -206,7 +207,7 @@ async function refresh(){
       }finally{active--;}
     };
     if(F.minor(member))showFamilyEditor(editor,member,p,save);
-    else showProfileEditor(editor,p,save);
+    else showProfileEditor(editor,p,save,F,!selected.original);
     if(!F.minor(member))box.ontoggle=()=>{
       if(!box.open)for(const name of ['age','sex','height','weight','activity'])editor.querySelector('[name='+name+']').value='';
     };
@@ -256,11 +257,7 @@ $('template').onclick=task(()=>{
   const [y,w]=id.split('-W').map(Number),jan=new Date(Date.UTC(y,0,4));
   const date=new Date(jan.getTime()+((w-1)*7-(jan.getUTCDay()+6)%7)*86400000).toISOString().slice(0,10);
   if($('draft').value&&!confirm('Replace the working draft with a template?'))return;
-  if(F.family(review.members))return edit(familyDraft(id,date));
-  edit({id,meals:[{id:'mon-dinner',date,slot:'Dinner',name:'',servings:selected.members.length,ingredients:[''],
-    methods:[{id:'original',label:'Stovetop',workingMinutes:10,totalMinutes:20,steps:['']}],
-    serve:'',portions:Object.fromEntries(selected.members.map(m=>[m.id,{serving:''}]))}],
-    groceries:[{id:'item-1',name:'',amount:'',group:'Produce'}],prep:[]});
+  return edit(familyDraft(id,date));
 });
 function read(){
   let data;
@@ -272,17 +269,21 @@ function read(){
 function show(){
   invalidate();
   const raw=read(),dest=$('preview');
-  if(F.family(review.members)!==(raw.family===true))throw Error('Use the current household template.');
+  if((F.family(review.members)||raw.mealPrep)&&raw.family!==true)throw Error('Use the measured household template.');
+  if(raw.mealPrep&&!F.cleanSchedule)throw Error('Save your draft and reload this planner for meal prep.');
   const data=raw.family?familyPreview(raw):raw;
   dest.replaceChildren();
   const previous=review.weeks.find(w=>w.week===data.id)?.revision||null;
   add(dest,'h3',(previous?'Replace ':'New week · ')+data.id);
   add(dest,'strong',label(selected)+' · '+selected.members.map(m=>m.name).join(', '));
   add(dest,'p',data.meals.length+' meals · '+data.groceries.length+' groceries');
-  for(const m of data.meals){
+  for(const note of data.notices||[])add(dest,'strong',note).className='alert';
+  if(!data.family)add(dest,'p','This fixed menu keeps the original portions and shopping list. Use the measured template for schedule changes.');
+  for(const m of [...(data.batches||[]),...data.meals.filter(m=>!m.batch)]){
     const panel=add(dest,'details','');
-    add(panel,'summary',m.date+' · '+m.slot+' · '+m.name);
-    add(panel,'p',m.servings+' servings');
+    add(panel,'summary',(m.boxes?'Meal prep · '+m.servings+' containers':m.date)+' · '+m.slot+' · '+m.name);
+    add(panel,'p',m.servings+(m.servings===1?' serving':' servings'));
+    if(m.packed?.length)add(panel,'p','Pack to go for '+m.packed.join(', '));
     if(m.plating){
       for(const row of m.plating.rows){
         const food=add(panel,'details','');
@@ -301,6 +302,23 @@ function show(){
     add(panel,'p',m.serve);
     for(const person of selected.members)if(m.portions?.[person.id])
       add(panel,'p',person.name+' · '+m.portions[person.id].serving).style.whiteSpace='pre-line';
+  }
+  for(const m of raw.mealPrep||[]){
+    if(data.batches.some(b=>b.id===m.id))continue;
+    const box=add(dest,'details','');
+    add(box,'summary',m.name+' · Optional '+m.slot.toLowerCase()+' prep · 0 containers');
+    for(const [id,p] of Object.entries(m.portions)){
+      add(box,'b',review.members.find(x=>x.id===id).name+' · One container');
+      for(const [key,n] of Object.entries(p.items)){
+        const g=data.catalog.get(key);add(box,'p',g.name+' · '+F.format(n,g));
+      }
+    }
+    if(m.separatePrep)add(box,'p',m.separatePrep);
+    if(m.advancePrep)add(box,'p',m.advancePrep);
+    for(const method of m.methods)for(const v of [method,method.parallel].filter(Boolean)){
+      const list=add(box,'ol','');for(const step of v.steps)add(list,'li',step);
+    }
+    add(box,'p',m.serve);
   }
   const groceries=add(dest,'details','');add(groceries,'summary','Groceries & prep');
   // During a rollout an older family module may only supply the resolved recipe units.

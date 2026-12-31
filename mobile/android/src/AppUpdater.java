@@ -75,11 +75,32 @@ final class AppUpdater {
         return new JSONObject().put("status",200).put("result",state);
     }
 
+    private void openSettings(boolean security) {
+        // Android owns both decisions. Only open the requested system screen.
+        Intent screen=security?new Intent(Settings.ACTION_SECURITY_SETTINGS):
+            new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+activity.getPackageName()));
+        activity.runOnUiThread(()->{
+            try{activity.startActivity(screen);}
+            catch(ActivityNotFoundException|SecurityException e){
+                android.widget.Toast.makeText(activity,security?
+                    "Search Settings for Auto Blocker.":"Search Settings for Install unknown apps, then choose The Shire Table.",
+                    android.widget.Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
     synchronized JSONObject handle(JSONObject msg,UpdatePolicy.Progress progress) throws Exception {
         switch(msg.getString("kind")){
             case "appInfo":
                 return result("info").put("versionName",installed.versionName).put("versionCode",installed.getLongVersionCode())
-                    .put("network",connection()).put("cached",cached());
+                    .put("network",connection()).put("cached",cached())
+                    .put("samsung","samsung".equalsIgnoreCase(Build.MANUFACTURER))
+                    .put("installAllowed",activity.getPackageManager().canRequestPackageInstalls());
+            case "appSettings":
+                String screen=msg.getString("screen");
+                if(!"source".equals(screen)&&!"security".equals(screen))throw new IOException();
+                openSettings("security".equals(screen));
+                return result("settings");
             case "appDownload": return download(msg,progress);
             case "appInstall": return install(msg.getString("sha256"));
             default: throw new IOException();
@@ -136,11 +157,7 @@ final class AppUpdater {
         if(!verified(staged,m)){clear();return result("invalid");}
         PackageManager pm=activity.getPackageManager();
         if(!pm.canRequestPackageInstalls()){
-            Intent settings=new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                Uri.parse("package:"+activity.getPackageName()));
-            activity.runOnUiThread(()->{
-                try{activity.startActivity(settings);}catch(ActivityNotFoundException|SecurityException ignored){}
-            });
+            openSettings(false);
             return result("permission");
         }
         PackageInstaller pi=pm.getPackageInstaller();

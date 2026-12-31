@@ -78,7 +78,7 @@ export function cleanProfile(v){
   p.allergyStatus=v.allergyStatus;
   return p;
 }
-export function showProfileEditor(root,initial,save){
+export function showProfileEditor(root,initial,save,F,measured=true){
   const form=document.createElement('form');
   form.className='profile-fields';form.autocomplete='off';
   form.innerHTML=`
@@ -135,6 +135,18 @@ export function showProfileEditor(root,initial,save){
     <button type="submit" class="shire-button selected primary">Save profile</button>
     <p role="status"></p>`;
   root.replaceChildren(form);
+  const mealSchedule=F?.cleanSchedule?.(initial.mealSchedule);
+  if(mealSchedule){
+    const panel=document.createElement('details');
+    panel.innerHTML='<summary>Meal schedule</summary>';
+    if(!measured){
+      const hint=document.createElement('small');
+      hint.textContent='Your planner can use this schedule for your next menu. Fixed menus keep their original portions and grocery lists.';
+      panel.append(hint);
+    }
+    F.editSchedule(panel,mealSchedule);
+    form.insertBefore(panel,form.querySelector('[type=submit]'));
+  }
   const get=k=>form.elements.namedItem(k),msg=form.querySelector('[role="status"]');
   const names=['protein','carbs','fat'],notice=t=>{msg.textContent=t;};
   for(const diet of Object.keys(splits))get('diet').add(new Option(diet,diet));
@@ -274,6 +286,7 @@ export function showProfileEditor(root,initial,save){
     try{
       if(get('mode').value==='estimated'&&!estimated)throw Error('Calculate maintenance before saving.');
       const value=cleanProfile(read());
+      if(mealSchedule)value.mealSchedule=F.cleanSchedule(mealSchedule);
       submit.disabled=true;
       const result=await save(value,version);
       version=result.version;

@@ -123,16 +123,18 @@ async function familyState(env,s){
     const {member,style,size,days,anchor,alternate,exceptions,retry,pause}=p;
     return {member,style,size,days,anchor,alternate,exceptions,retry,pause};
   });
-  const records=rows.results.map(row=>JSON.parse(row.payload)).map(r=>{
+  const records=rows.results.map(row=>JSON.parse(row.payload)).filter(r=>s.members.some(m=>m.id===r.child&&F.eater(m))).map(r=>{
     if(parent||viewer.id===r.child||r.kind==='portion')return r;
     const {notes,ingredient,editor,...shared}=r;
     return shared;
   });
-  return {members:s.members,profiles:data,records,approval:await familyStamp(s.members,ps)};
+  // Share only the schedule for adult diners, never their targets or notes.
+  const schedules=Object.fromEntries(ps.filter(p=>p.mealSchedule).map(p=>[p.member,p.mealSchedule]));
+  return {members:s.members,profiles:data,schedules,records,approval:await familyStamp(s.members,ps)};
 }
 async function familyRoute(req,env,s,reply,json){
   const bad=(error,status=400)=>reply({error},status);
-  if(s.original||!F.family(s.members))return bad('Family planning is disabled.',403);
+  if(s.original||(!F.family(s.members)&&req.method!=='GET'))return bad('Family planning is disabled.',403);
   if(req.method==='GET')return reply(await familyState(env,s));
   if(req.method!=='POST')return bad('Invalid request.');
   const b=await json(48000),me=s.members.find(m=>m.id===s.member),child=s.members.find(m=>m.id===b?.child);
@@ -211,6 +213,7 @@ async function profiles(env,home,members,original=false){
     const saved=F.minor(m)?F.profile(data?.days?data:{...F.defaults(),likes:data?.likes,dislikes:data?.dislikes,notes:data?.notes,
       allergyStatus:data?.allergies?'listed':data?.allergyStatus||'unknown',rules:data?.allergies?[{food:data.allergies.slice(0,80),rule:'review'}]:[]}):
       cleanProfile(data?.days?{...profileDefaults(),likes:data.likes,dislikes:data.dislikes,notes:data.notes,allergyStatus:data.allergyStatus,allergies:data.allergies.slice(0,1000)}:data||profileDefaults());
+    if(!F.minor(m))saved.mealSchedule=F.cleanSchedule(data?.mealSchedule);
     return {member:m.id,version:row?.version||0,...saved,...(original?{previousPlan:previousPlan(m.id)}:{})};
   });
 }
@@ -218,7 +221,7 @@ async function preferences(req,env,home,member,reply,json,original=false,target=
   if(!['GET','POST'].includes(req.method))return reply({error:'Incorrect method'},405);
   const [current]=await profiles(env,home,[target],original);
   if(req.method==='GET')return reply(current);
-  const body=await json(24000);
+  const body=await json(48000);
   let value;
   if(!Number.isSafeInteger(body?.version)||body.version<0)return reply({error:'Invalid profile version'},400);
   if(body.version!==current.version)return reply({error:'Profile changed elsewhere. Reopen it to review before saving.'},409);
@@ -231,7 +234,11 @@ async function preferences(req,env,home,member,reply,json,original=false,target=
     if(F.minor(target)){
       const v=body?.values;
       value=F.profile(teen?{...current,...Object.fromEntries(['likes','dislikes','notes','texture','seasoning','familiar'].map(k=>[k,v[k]]))}:v);
-    }else value=cleanProfile(body?.values);
+    }else{
+      value=cleanProfile(body?.values);
+      // Earlier clients have no schedule field. Preserve changes made in the planner.
+      value.mealSchedule=Object.hasOwn(body.values,'mealSchedule')?F.cleanSchedule(body.values.mealSchedule):current.mealSchedule;
+    }
   }catch(err){return reply({error:err.message},400);}
   const result=await query(env,`INSERT INTO service_profiles (home,member,version,payload,updated)
     SELECT home,?,1,?,? FROM service_homes WHERE home=? AND (? IS NULL OR generation=?) ON CONFLICT(home,member) DO UPDATE SET version=service_profiles.version+1,
@@ -395,7 +402,7 @@ async function manage(req,env,path,reply,json,{photoRequest,headers}){
       if(data.profileVersion!==profilesAtReview||data.reviewed!==true)return bad('Review the latest profiles and food allergies before publishing.',409);
       let plan;
       try{
-        if(F.family(members)&&data.generation!==home.generation)return bad('Review this household roster first.',409);
+        if((F.family(members)||data.week.family===true)&&data.generation!==home.generation)return bad('Review this household roster first.',409);
         plan=validateWeek(data.week,members,ps);
         if(plan.family)plan.approval=await familyStamp(members,ps);
       }catch(e){return bad(e.message);}
@@ -414,8 +421,8 @@ async function manage(req,env,path,reply,json,{photoRequest,headers}){
 // Rebuild the authorized display fields. Never import a whole household archive,
 // staff notes, URLs, previous feedback or the personal shopping history.
 export function validateWeek(input,members,ps=[]){
-  const family=F.family(members);
-  F.check(family===(input.family===true),'Use the current household template.');
+  const family=input.family===true;
+  F.check(family||(!F.family(members)&&input.mealPrep===undefined),'Use a measured menu for family meals and meal prep.');
   const check=(ok,why)=>{if(!ok)throw Error(why);};
   const field=(s,max=240)=>{check(typeof s==='string'&&s.trim()&&s.length<=max,'Check for missing or oversized text.');return s.trim();};
   const list=(v,max)=>{check(Array.isArray(v)&&v.length<=max,'Check the number of entries.');return v;};
@@ -437,7 +444,8 @@ export function validateWeek(input,members,ps=[]){
     check(steps.length,'Every cooking method needs steps.');
     return {steps,detail:o.detail?field(o.detail,400):'',timing:{workingMinutes,totalMinutes}};
   };
-  const meals=unique(list(input.meals,100).map(m=>{
+  const shared=list(input.meals,100),batches=list(input.mealPrep??[],100);
+  const meals=unique(list([...shared,...batches],100).map(m=>{
     const date=field(m.date,10);
     check(dates.includes(date),'Meal dates must belong to the selected Monday–Sunday week.');
     const options=unique(list(m.methods,8).map(o=>({id:safeId(o.id),label:field(o.label,35),...method(o),
@@ -461,6 +469,7 @@ export function validateWeek(input,members,ps=[]){
   }));
   check(meals.length,'Select a household menu file with at least one meal.');
   check(encoder.encode(JSON.stringify({id,groceries,meals})).length<900000,'Menu is too large.');
-  const plan={id,dates,meals,groceries,prep:lines(input.prep||[],80)};
+  const plan={id,dates,meals:meals.slice(0,shared.length),groceries,prep:lines(input.prep||[],80)};
+  if(batches.length)plan.mealPrep=meals.slice(shared.length);
   return family?F.structure(input,plan,members,ps):plan;
 }

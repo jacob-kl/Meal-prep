@@ -17,7 +17,9 @@ public final class UpdateResult extends BroadcastReceiver {
             }catch(ActivityNotFoundException|SecurityException ignored){}
         }
         Toast.makeText(context,status==PackageInstaller.STATUS_FAILURE_ABORTED?
-            "Update cancelled. You can install it later.":"Android couldn’t install the update. Try again in Settings.",
+            "Update cancelled. You can install it later.":status==PackageInstaller.STATUS_FAILURE_BLOCKED?
+            "Installation blocked. Open The Shire Table → Settings → App updates for help.":
+            "Android couldn’t install the update. Try again in Settings.",
             Toast.LENGTH_LONG).show();
     }
 }

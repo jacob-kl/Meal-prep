@@ -492,9 +492,9 @@ dialog.table-settings {
 .plate-amount output {min-width:48px;text-align:center;font-weight:600}
 .child-plate label,.child-plate small {display:block;margin:10px 0;line-height:1.5}
 .child-plate select,.child-plate input:not([type=checkbox]) {display:block;width:100%;padding:8px;color:var(--ink);font:inherit;background:var(--paper);min-height:44px;border-radius:12px;margin-top:6px;border:1px solid var(--line)}
-.child-plate input[type=checkbox],.young-editor input[type=checkbox] {width:21px;height:21px;min-height:20px;vertical-align:middle;margin:6px;accent-color:var(--forest)}
-.young-editor [hidden]{display:none}
-.young-editor button:not(.shire-button){border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:10px 14px;color:var(--forest);margin:6px 0}
+.child-plate input[type=checkbox],.profile-fields input[type=checkbox] {width:21px;height:21px;min-height:20px;vertical-align:middle;margin:6px;accent-color:var(--forest)}
+.profile-fields [hidden]{display:none}
+.profile-fields button:not(.shire-button){border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:10px 14px;color:var(--forest);margin:6px 0}
 .family-rate {min-width:0;border:none;margin:12px 0}
 .family-rate legend {margin-bottom:6px;font-weight:600}
 .family-rate button {margin:3px 5px 3px 0;padding:10px}
@@ -23261,6 +23261,18 @@ function AppUpdates({ config, app = {} }) {
         release && React.createElement("p", { className: "muted" }, current),
         React.createElement("p", { className: "muted", role: "status" }, app.message || 'Checking for app updates…'),
         phase === 'downloading' && release && React.createElement("progress", { "aria-label": "Update download", value: app.progress, max: release.bytes }),
+        phase === 'ready' && React.createElement("div", { className: "install-help" },
+            app.installAllowed === false && React.createElement(React.Fragment, null,
+                React.createElement("p", null,
+                    "Android needs your permission to install updates. Choose The Shire Table and turn on ",
+                    React.createElement("b", null, "Allow from this source"),
+                    ". Return here and tap Install update."),
+                React.createElement("button", { type: "button", className: "shire-button", disabled: busy, onClick: () => act('source') }, "Open install permission")),
+            app.samsung && React.createElement("div", { className: "table-outlook" },
+                React.createElement("b", null, "Samsung blocked the update?"),
+                React.createElement("p", null, "Auto Blocker can stop this update even with install permission. Go to Settings \u2192 Security and privacy \u2192 Auto Blocker."),
+                React.createElement("p", null, "If you choose to pause it for this verified update, return here, tap Install update, then turn Auto Blocker back on immediately."),
+                React.createElement("button", { type: "button", className: "shire-button", disabled: busy, onClick: () => act('security') }, "Open security settings"))),
         React.createElement("div", { className: "button-row" },
             once && React.createElement("button", { className: "shire-button selected", disabled: busy, onClick: () => act('once') }, network === 'mobile' ? 'Use mobile data this time' : network === 'metered' ? 'Use metered Wi-Fi this time' : 'Download once · may use mobile data'),
             phase === 'ready' && React.createElement("button", { className: "shire-button selected", disabled: busy, onClick: () => act('install') }, "Install update"),
@@ -23438,8 +23450,9 @@ function useFamilyPlates(config, enabled) {
         refresh();
         const timer = setInterval(refresh, 30000);
         window.addEventListener('online', refresh);
+        window.addEventListener('schedule-changed', refresh);
         document.addEventListener('visibilitychange', refresh);
-        return () => { order.current++; clearInterval(timer); window.removeEventListener('online', refresh); document.removeEventListener('visibilitychange', refresh); };
+        return () => { order.current++; clearInterval(timer); window.removeEventListener('online', refresh); window.removeEventListener('schedule-changed', refresh); document.removeEventListener('visibilitychange', refresh); };
     }, [enabled, refresh]);
     async function save(data) {
         if (inFlight.current)
@@ -23852,11 +23865,16 @@ function FamilyRecipe({ recipe, week }) {
         ingredients: recipe.ingredients.map(item => ({ item })), serving: { comparison: serving ? 'Your portion · ' + serving : '', instructions: recipe.serve } }, load(methodKey));
     return React.createElement("article", { className: "choice-card family-meal" },
         React.createElement("div", { className: "shire-eyebrow" },
+            recipe.boxes ? 'Meal prep · ' : '',
             recipe.slot,
             " \u00B7 ",
             recipe.servings,
             " ",
-            recipe.servings === 1 ? 'portion' : 'portions'),
+            recipe.boxes ? (recipe.servings === 1 ? 'container' : 'containers') : (recipe.servings === 1 ? 'portion' : 'portions')),
+        recipe.packing?.map(line => React.createElement("p", { key: line }, line)),
+        !!recipe.packed?.length && React.createElement("small", null,
+            "Pack to go for ",
+            recipe.packed.join(', ')),
         React.createElement("h3", null,
             React.createElement(Favorite, { name: recipe.name }),
             recipe.name),
@@ -23942,22 +23960,41 @@ function FamilyWeek({ week, tab }) {
     const [filter, setFilter] = useState('');
     const [expanded, expand] = useState({});
     const dishes = week.meals.filter(m => m.date === date);
-    const cards = items => items.map(m => React.createElement(FamilyRecipe, { key: m.id, recipe: m, week: week.id }));
-    const favorites = week.meals.filter(m => home.rows[favoriteId(home.person, m.name)]?.starred);
+    const cards = items => items.map(m => m.batch ?
+        React.createElement("article", { className: "choice-card family-prepped", key: m.id },
+            React.createElement("div", { className: "shire-eyebrow" },
+                m.slot,
+                " \u00B7 Meal prep"),
+            React.createElement("h3", null, m.name),
+            React.createElement("p", null,
+                m.forNames.join(', '),
+                " \u00B7 ",
+                m.forNames.length === 1 ? 'One container' : 'One container each'),
+            React.createElement("details", null,
+                React.createElement("summary", null,
+                    "View weekly batch \u00B7 ",
+                    m.batch.servings,
+                    " ",
+                    m.batch.servings === 1 ? 'container' : 'containers'),
+                React.createElement(FamilyRecipe, { recipe: m.batch, week: week.id }))) : React.createElement(FamilyRecipe, { key: m.id, recipe: m, week: week.id }));
+    const recipes = [...week.meals.filter(m => !m.batch), ...(week.batches || [])];
+    const favorites = recipes.filter(m => home.rows[favoriteId(home.person, m.name)]?.starred);
     if (tab === 'Provisions')
         return React.createElement(FamilyShopping, { week: week });
     if (tab === 'Prep')
-        return React.createElement("div", { className: "choice-card" },
-            React.createElement("h3", null, "Plan ahead"),
-            week.prep.map((p, i) => React.createElement("p", { key: i }, p)),
-            week.meals.filter(m => m.advancePrep).map(m => React.createElement("p", { key: m.id },
-                React.createElement("b", null,
-                    familyLabel(m.date),
-                    " \u00B7 ",
-                    m.name),
-                React.createElement("br", null),
-                m.advancePrep)),
-            !week.prep.length && !week.meals.some(m => m.advancePrep) && React.createElement("p", null, "No advance prep listed."));
+        return React.createElement(React.Fragment, null,
+            cards(week.batches || []),
+            React.createElement("div", { className: "choice-card" },
+                React.createElement("h3", null, "Plan ahead"),
+                week.prep.map((p, i) => React.createElement("p", { key: i }, p)),
+                week.meals.filter(m => m.advancePrep).map(m => React.createElement("p", { key: m.id },
+                    React.createElement("b", null,
+                        familyLabel(m.date),
+                        " \u00B7 ",
+                        m.name),
+                    React.createElement("br", null),
+                    m.advancePrep)),
+                !week.prep.length && !week.meals.some(m => m.advancePrep) && React.createElement("p", null, "No advance prep listed.")));
     if (tab === 'Recipe Book')
         return React.createElement(React.Fragment, null,
             React.createElement("input", { className: "family-search", placeholder: "Search this week\u2019s recipes", value: filter, onChange: e => setFilter(e.target.value) }),
@@ -23965,7 +24002,7 @@ function FamilyWeek({ week, tab }) {
                 React.createElement("h3", null, "Your favorites"),
                 cards(favorites),
                 React.createElement("h3", null, "All recipes")),
-            cards(week.meals.filter(m => m.name.toLowerCase().includes(filter.trim().toLowerCase()))));
+            cards(recipes.filter(m => m.name.toLowerCase().includes(filter.trim().toLowerCase()))));
     if (tab === 'The week')
         return week.dates.map(d => {
             const items = week.meals.filter(m => m.date === d), open = !!expanded[d];
@@ -23991,6 +24028,7 @@ function FamilyNutrition({ dishes, date, home }) {
     const net = home.targets?.carbBasis === 'net';
     const basis = net ? 'net' : 'total';
     const format = n => Number(n.toFixed(1));
+    dishes = dishes.filter(m => !!m.portions[home.person]);
     const portions = dishes.map(m => m.portions[home.person]);
     const carbs = p => portionCarbs(p, basis);
     function lines(p) {
@@ -24013,6 +24051,7 @@ function FamilyNutrition({ dishes, date, home }) {
             memberName(home.person),
             " \u00B7 ",
             familyLabel(date)),
+        !dishes.length && React.createElement("p", null, "No portions scheduled for you."),
         dishes.map((m, i) => React.createElement("section", { key: m.id },
             React.createElement("h4", null, m.name),
             React.createElement("p", null, portions[i]?.serving || m.serve),
@@ -24031,8 +24070,9 @@ function FamilyApp() {
     const actor = account.members.find(m => m.id === account.member), young = FamilyPlan.minor(actor);
     const targets = useMemberTargets(young ? null : fb.config);
     const menu = useFamilyMenu(fb.config), enabled = FamilyPlan.family(account.members);
-    const service = useFamilyPlates(fb.config, enabled);
-    const week = enabled === !!menu.week?.family ? FamilyPlan.resolve(menu.week, service.state) : null;
+    const measured = enabled || !!menu.week?.family;
+    const service = useFamilyPlates(fb.config, measured);
+    const week = measured === !!menu.week?.family ? FamilyPlan.resolve(menu.week, service.state) : null;
     const family = enabled ? { actor, week, service, revision: menu.revision } : null;
     useEffect(() => { document.body.className = dark ? 'dark' : 'light'; }, [dark]);
     return React.createElement(DarkCtx.Provider, { value: dark },
@@ -24056,7 +24096,9 @@ function FamilyApp() {
                         React.createElement("span", { role: "status" }, menu.status),
                         React.createElement("button", { className: "quiet-button", disabled: menu.busy, onClick: () => { service.refresh(); menu.check(); } }, "Refresh")),
                     service.status && React.createElement("p", { role: "status" }, service.status),
-                    menu.week && !week && React.createElement("p", { role: "alert" }, enabled && !service.state ? 'Connect to load current family settings.' : 'Menu paused. Ask the planner to review the roster and restrictions and republish.'),
+                    week?.notices?.map((note, i) => React.createElement("p", { key: i, className: "table-outlook", role: "status" }, note)),
+                    week && !measured && React.createElement("small", null, "Fixed menu \u00B7 Schedule changes are saved for the next plan. Portions and shopping stay as published."),
+                    menu.week && !week && React.createElement("p", { role: "alert" }, measured && !service.state ? 'Connect to load current family settings.' : 'Menu paused. Ask the planner to review the roster and restrictions and republish.'),
                     !young && React.createElement(WaterTracker, null),
                     week ? React.createElement(FeedbackWeekContext.Provider, { value: week.id },
                         React.createElement("nav", { className: "family-tabs" }, ['Meals', 'The week', 'Provisions', 'Nourishment', 'Recipe Book', 'Prep'].filter(t => !young || t !== 'Nourishment').map(t => React.createElement("button", { key: t, "aria-pressed": t === tab, onClick: () => setTab(t) }, t))),
@@ -24086,13 +24128,15 @@ function MemberPreferences({ config }) {
             const saved = await r.json();
             if (!closed) {
                 window.dispatchEvent(new CustomEvent('targets-changed', { detail: saved }));
+                if (value)
+                    window.dispatchEvent(new Event('schedule-changed'));
             }
             return saved;
         }
         root.textContent = 'Loading profile…';
         requestProfile().then(data => {
             if (!closed)
-                showProfileEditor(root, data, (values, version) => requestProfile({ values, version }));
+                showProfileEditor(root, data, (values, version) => requestProfile({ values, version }), FamilyPlan, !globalThis.ShireMobile.account.original);
         }).catch(() => { if (!closed)
             root.textContent = 'Connect to the internet to edit your profile.'; });
         return () => { closed = true; root.replaceChildren(); };

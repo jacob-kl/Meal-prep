@@ -197,3 +197,22 @@ test('a manually saved swap protein target is honored only during the initial im
  write(190);
  assert.deepEqual((await call('/preferences',j)).grams,[209,20,126]);
 });
+
+test('Adult schedules sync without sharing private details and survive old clients',async()=>{
+ const {call,create,sign}=setup();
+ const house=await create('PREP01'),one=await sign('PREP01'),two=await sign('PREP01','m2');
+ const p=await call('/preferences',one),route='/manage/'+house.home+'/preferences/m1';
+ p.notes='Only for my planner';p.mealSchedule.days[0][2]='prep';
+ const first=await call(route,admin,{version:0,values:p});
+ assert.equal((await call('/preferences',one)).mealSchedule.days[0][2],'prep');
+ const {mealSchedule,...old}=first;
+ await call('/preferences',one,{version:1,values:{...old,likes:'Apples'}});
+ const shared=await call('/family',two);
+ assert.equal(shared.schedules.m1.days[0][2],'prep');
+ assert(!JSON.stringify(shared).includes('Only for my planner'));
+ assert(!JSON.stringify(shared).includes('calories'));
+ await call(route,admin,{version:1,values:p},409);
+ p.mealSchedule.days[0][2]='anything';
+ await call('/preferences',one,{version:2,values:p},400);
+ assert.equal((await call('/preferences',one)).mealSchedule.days[0][2],'prep');
+});

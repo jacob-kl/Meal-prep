@@ -1,6 +1,6 @@
 # The Shire Table for Android
 
-See [Household setup and weekly planning](HOUSEHOLDS.md) before distributing version 1.0.15. New installations sign in with a last name and six-character household key. The private personal menu is fetched from the Worker after authentication. Keep earlier APKs and the personal website private.
+See [Household setup and weekly planning](HOUSEHOLDS.md) before distributing version 1.0.16. New installations sign in with a last name and six-character household key. The private personal menu is fetched from the Worker after authentication. Keep earlier APKs and the personal website private.
 
 ## Upgrading an existing linked household
 
@@ -15,9 +15,15 @@ Leave the household linked and stay signed in. Publish the new Worker and APK to
 
 The package targets Android 16 and supports Android 9 or later with an up-to-date Android System WebView. It opens local React assets through an app-only HTTPS origin. It makes no request to GitHub Pages. Android handles the camera, document picker, JSON export and HTTPS requests to the existing household Worker. Network requests require the household code. The app does not request camera or broad storage permissions. The system camera receives a temporary output URI. A camera file is cleared after the image loads, on cancellation, or when the activity restarts.
 
-## Test the upgrade to 1.0.15
+## Test the upgrade to 1.0.16
 
-On a connected 1.0.14 phone, note the water total. After publishing the signed release, open **Settings → App updates → Check for app updates**. Check for 1.0.15 and the download size. Choose **Use mobile data this time** on cellular or let the download start on unmetered Wi-Fi. Tap **Install update** and confirm in Android. Keep the existing installation and its data in place. Confirm **Installed 1.0.15** and the same water total if it is still the same local day. Try the other network type on the second phone.
+On a connected 1.0.15 phone, note the water total. After publishing the signed release, open **Settings → App updates → Check for app updates**. Check for 1.0.16 and the download size. Choose **Use mobile data this time** on cellular or let the download start on unmetered Wi-Fi. Tap **Install update** and confirm in Android. Keep the existing installation and its data in place. Confirm **Installed 1.0.16** and the same water total if it is still the same local day. Try the other network type on the second phone.
+
+### Install help on Android
+
+With a verified update ready, **Open install permission** opens Android’s permission page for The Shire Table. The user can enable **Allow from this source** and return to install. This applies to updates installed by this app. It does not grant a browser or file manager the same permission.
+
+On Samsung, **Open security settings** opens the Android security panel. If the system names Auto Blocker, check **Settings → Security and privacy → Auto Blocker**. This is a separate device-wide protection. Keeping it enabled blocks direct APK installs on affected phones. If the user chooses to pause it for a verified update, restore it immediately after installation. The app never changes the system setting or assumes whether it is on. Do not change restrictions on a managed phone. This guidance appears in 1.0.16 when a later release is ready. Installation from 1.0.15 still uses the older screen.
 
 ## Choosing a cooking method
 
@@ -96,11 +102,11 @@ The command creates a menu pack and a small revision file under the ignored `syn
 
 The phone and website use the same application source under `src/`. The mobile boot code supplies the active week, nutrition, grocery guide and a platform-specific transport. Food photos are excluded from the client and menu payload. Older clients receive an empty photo map. The existing browser and offline builds remain available. A future iOS client can reuse the planner and menu format with a separate native host.
 
-The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.15 has code 15. Increase the code for each subsequent release.
+The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.16 has code 16. Increase the code for each subsequent release.
 
 ```sh
 npm install --no-package-lock
-VERSION_CODE=15 npm run android
+VERSION_CODE=16 npm run android
 npm test
 npm run test:python
 npm install --prefix mobile/qa --no-package-lock --ignore-scripts

@@ -156,7 +156,12 @@
       const info=await send({kind:'appInfo'});
       if(config!==appConfig)return;
       const {network,versionCode,versionName,cached}=info;
-      appState({network,versionName});
+      const installAllowed=info.installAllowed;
+      appState({network,versionName,samsung:info.samsung===true,installAllowed});
+      if(action==='security'||action==='source'){
+        await send({kind:'appSettings',screen:action});
+        return;
+      }
       if(!config?.code||!config.person){
         appState({phase:'local',message:'Connect in Meal feedback to receive app updates.'});
         return;
@@ -207,7 +212,7 @@
       }
       appState({release});
       if(ready&&release.sha256===cached.sha256){
-        appState({phase:'ready',message:previous.message&&previous.phase==='ready'&&action==='auto'?
+        appState({phase:'ready',message:previous.message&&previous.phase==='ready'&&action==='auto'&&previous.installAllowed===installAllowed?
           previous.message:'Verified and ready to install.'});
         return;
       }

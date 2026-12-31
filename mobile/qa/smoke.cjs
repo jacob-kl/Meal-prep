@@ -12,7 +12,7 @@ const assertLoaded=async (test,message)=>{
 const db=new DatabaseSync(':memory:');
 db.exec(fs.readFileSync('sync/schema.sql','utf8'));
 const DB={prepare(sql){return {bind(...args){return this.proxy(args)},proxy(args){const st=db.prepare(sql);return {run(){return st.run(...args)},all(){return {results:st.all(...args)}},first(){return st.get(...args)}}},all(){return this.proxy([]).all()},run(){return this.proxy([]).run()}}}};
-const installed=Number(process.env.VERSION_CODE||15);
+const installed=Number(process.env.VERSION_CODE||16);
 const release={versionCode:installed,versionName:'1.0.'+installed,bytes:4000000,sha256:'a'.repeat(64),packageName:'com.jacobkl.shiretable.home'};
 const env={JAKE_CODE:'fake-jake',LAINE_CODE:'fake-laine',DB,HOUSEHOLD_REVIEW_CODE:'fake-review',
  MENUS:{fetch:async req=>new URL(req.url).pathname==='/android-release.json'?Response.json(release):
@@ -36,7 +36,8 @@ const open=async (worker,who,restart=false)=>{
    const msg=JSON.parse(payload);
    const reply=values=>port.onmessage({data:JSON.stringify({id:msg.id,status:200,...values})});
    if(msg.kind==='cookTimer')return reply({access:'ready',armed:[],testUntil:0,floating:'off'});
-   if(msg.kind==='appInfo')return reply({versionCode:installed,versionName:'1.0.'+installed,network:device.network,cached:device.cached});
+   if(msg.kind==='appSettings')return reply({result:'settings',screen:device.settings=msg.screen});
+   if(msg.kind==='appInfo')return reply({samsung:device.samsung,installAllowed:!!device.allowed,versionCode:installed,versionName:'1.0.'+installed,network:device.network,cached:device.cached});
    if(msg.kind==='appDownload'){
      assert.equal(msg.auth,'Bearer fake-'+who.toLowerCase());
      assert.equal(msg.cook,who);
@@ -174,6 +175,7 @@ const open=async (worker,who,restart=false)=>{
  };
  const button=text=>[...other.d.querySelectorAll('.app-updates button')].find(el=>el.textContent===text&&!el.disabled);
  const tap=async text=>{await assertLoaded(()=>button(text),'Missing action '+text);button(text).click();};
+ device.samsung=true;
  provide(installed+1);
  await check();
  assert.equal(phone.state.app.phase,'waiting');
@@ -190,8 +192,17 @@ const open=async (worker,who,restart=false)=>{
  await assertLoaded(()=>phone.state.app.phase==='ready','Download did not stage');
  assert.deepEqual(device.downloads,[{once:true,network:'mobile',sha256:release.sha256}]);
  assert.equal(device.installs.length,0);
+ await tap('Open install permission');
+ await assertLoaded(()=>device.settings==='source'&&!phone.state.app.busy,'Missing Android permission shortcut');
+ assert(other.d.querySelector('.install-help').textContent.includes('Auto Blocker'));
+ await tap('Open security settings');
+ await assertLoaded(()=>device.settings==='security'&&!phone.state.app.busy,'Missing Samsung settings shortcut');
+ assert.equal(device.installs.length,0);
  await tap('Install update');
  await assertLoaded(()=>phone.state.app.message.includes('Allow installs'),'No permission guidance');
+ device.allowed=true;
+ await check();
+ assert(!button('Open install permission'));
  await tap('Install update');
  await assertLoaded(()=>device.installs.length===2,'Manual install not requested');
  provide(installed+2);
