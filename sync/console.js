@@ -1,4 +1,4 @@
-import {FamilyPlan as F,showFamilyEditor} from '/family.js';
+import {FamilyPlan as F,showFamilyEditor} from '/family.js?v=2';
 import {showProfileEditor,macroText} from '/profiles.js';
 const $=id=>document.getElementById(id);
 let token='',homes=[],selected=null,review=null,preview=null,active=0;
@@ -303,7 +303,13 @@ function show(){
       add(panel,'p',person.name+' · '+m.portions[person.id].serving).style.whiteSpace='pre-line';
   }
   const groceries=add(dest,'details','');add(groceries,'summary','Groceries & prep');
-  for(const g of data.groceries)add(groceries,'p',g.name+' · '+(data.family?F.shoppingAmount(g.required,g):g.amount));
+  // During a rollout an older family module may only supply the resolved recipe units.
+  const convert=data.family&&typeof F.shoppingAmount==='function';
+  if(data.family&&!convert)add(dest,'p','Groceries are shown in recipe units. Reopen the planner for pounds and fluid ounces.');
+  for(const g of data.groceries){
+    const amount=convert?F.shoppingAmount(g.required,g):g.amount;
+    add(groceries,'p',g.name+' · '+amount);
+  }
   for(const p of data.prep||[])add(groceries,'p',p);
   for(const p of review.profiles){
     const name=review.members.find(m=>m.id===p.member).name;

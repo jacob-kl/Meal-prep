@@ -29,7 +29,7 @@ hr{border:0;border-top:1px solid #ded9c8;margin:20px 0}#preview{background:#f4f6
 .profile-fields button{margin:4px 6px 4px 0}
 #existingRoles>div,#newRoles>div,#extraRoles>div,.young-editor details{padding:10px;border-bottom:1px solid #d9d8c8}
 .young-editor label{display:block;margin:8px 0}.young-editor input[type=checkbox]{width:auto}
-</style><script src="/manage.js" type="module"></script></head><body>
+</style><script src="/manage.js?v=2" type="module"></script></head><body>
 <header><div><small>Meal planner</small><b>The Shire Table</b></div><button hidden id="out">Log out</button></header>
 <main><div id="status" role="status"></div>
 <section id="login"><h1>Planner sign-in</h1><p>Manage households and deliver their weekly meals.</p>
