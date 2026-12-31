@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '..');
-const files = ['theme','recipePhotos','mealChoices','Preferences','servings','ServingControls','Household','ShoppingSync','Journey','Market','Swaps','Calendar','TableTools','CookingMethods','Cook','Taste','Budget','Receipts','components','shoppingEstimate','tabs/ShoppingTab','tabs/NutritionTab','ShireWeek','WeekView','tabs/RecipesTab','tabs/PantryTab','tabs/HistoryTab','PhoneMenus','Family','App'];
+const files = ['theme','recipePhotos','mealChoices','Preferences','servings','ServingControls','Household','ShoppingSync','Journey','Market','Swaps','Calendar','TableTools','CookingMethods','Cook','Taste','Budget','Receipts','components','shoppingEstimate','tabs/ShoppingTab','tabs/NutritionTab','ShireWeek','WeekView','tabs/RecipesTab','tabs/PantryTab','tabs/HistoryTab','PhoneMenus','FamilyPlates','Family','App'];
 // Keep the footer artwork with the app, including in standalone previews.
 const footerArt = 'data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/shire-walk.webp'),'base64');
 const mobile=process.argv[2]==='--phone';
@@ -13,6 +13,8 @@ const source = 'const localStorage=globalThis.ShireMobile?.storage||globalThis.l
   'const BOOK_RECIPES=globalThis.MEAL_PLAN_DATA?.recipeBook||'+JSON.stringify(mobile?[]:require('./recipe-book.cjs'))+';\n'+
   'const SHIRE_FOOTER_ART='+JSON.stringify(footerArt)+';\n'+
   (mobile?fs.readFileSync(path.join(root,'sync/profiles.mjs'),'utf8').replace(/^export /gm,'')+'\n;\n':'')+
+  (mobile?fs.readFileSync(path.join(root,'sync/family.mjs'),'utf8').replace(/^export /gm,'')+'\n;\n':'')+
+  'const FAMILY_SUPPER='+JSON.stringify(mobile?'data:image/webp;base64,'+fs.readFileSync(path.join(root,'mobile/web/family-supper.webp'),'base64'):'')+';\n'+
   files.map(name=>fs.readFileSync(path.join(root,'src',name+'.js'),'utf8')).join('\n;\n');
 const transformed = ts.transpileModule(source,{fileName:'meal-app.jsx',compilerOptions:{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.None},reportDiagnostics:true});
 const errors = (transformed.diagnostics||[]).filter(d=>d.category===ts.DiagnosticCategory.Error);

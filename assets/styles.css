@@ -480,3 +480,23 @@ dialog.table-settings {
 .profile-fields .shire-button {margin:4px 6px 4px 0}
 .profile-fields textarea {min-height:90px}
 .member-targets p {line-height:1.55;margin:9px 0 0}
+
+/* Child controls use the same palette as the rest of the table. */
+.family-photo {width:100%;height:clamp(150px,39vw,285px);object-fit:cover;display:block;border-radius:16px;margin:12px 0}
+.family-plates,.young-profiles details {margin:12px 0}
+.child-plate {margin:12px 0;background:var(--soft);padding:clamp(12px,3vw,20px);border-radius:16px;overflow-wrap:anywhere}
+.plate-title,.plate-amount {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.plate-title b {font:1.25rem Georgia,serif;color:var(--forest)}
+.plate-amount button {font-size:21px;color:var(--forest);background:var(--paper);width:42px;height:42px;border-radius:50%;border:1px solid var(--line)}
+.plate-amount output {min-width:48px;text-align:center;font-weight:600}
+.child-plate label,.child-plate small {display:block;margin:10px 0;line-height:1.5}
+.child-plate select,.child-plate input:not([type=checkbox]) {display:block;width:100%;padding:8px;color:var(--ink);font:inherit;background:var(--paper);min-height:44px;border-radius:12px;margin-top:6px;border:1px solid var(--line)}
+.child-plate input[type=checkbox],.young-editor input[type=checkbox] {width:21px;height:21px;min-height:20px;vertical-align:middle;margin:6px;accent-color:var(--forest)}
+.young-editor [hidden]{display:none}
+.young-editor button:not(.shire-button){border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:10px 14px;color:var(--forest);margin:6px 0}
+.family-rate {min-width:0;border:none;margin:12px 0}
+.family-rate legend {margin-bottom:6px;font-weight:600}
+.family-rate button {margin:3px 5px 3px 0;padding:10px}
+.family-advice {background:var(--paper);padding:13px;border-radius:12px;margin:14px 0}
+.child-plate button:disabled {opacity:.5}
+.child-plate .shire-button[aria-pressed=true]{background:var(--forest);color:var(--paper)}

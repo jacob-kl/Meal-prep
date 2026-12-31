@@ -17156,6 +17156,7 @@ const TABLE_GUIDE = globalThis.MEAL_PLAN_DATA?.guide || { "trips": [{ "week": "2
 const fetch = (...args) => globalThis.ShireMobile ? globalThis.ShireMobile.request(...args) : globalThis.fetch(...args);
 const BOOK_RECIPES = globalThis.MEAL_PLAN_DATA?.recipeBook || [{ "id": "oikos-cheesecake-yogurt", "name": "Cheesecake Greek yogurt cups", "recipeCategory": "Snack", "yieldCount": 5, "timing": { "workingMinutes": 3, "totalMinutes": 13 }, "ingredients": [{ "foodKey": "oikosproplain", "nutritionKey": "Oikos Pro plain yogurt (25 g protein per 170 g)", "item": "Oikos Pro plain Greek yogurt — 1 full 32 oz tub (907 g)", "quantity": 907, "unit": "g" }, { "foodKey": "cheesecakepudding", "nutritionKey": "Jell-O Zero Sugar Cheesecake instant pudding mix (dry)", "item": "Jell-O Zero Sugar Cheesecake instant pudding mix — 1 dry packet (28 g)", "quantity": 28, "unit": "g" }], "note": "The sugar-free pudding mix adds 4 g of carbs per portion. Use the dry mix straight from the packet and skip the milk.", "steps": ["Empty the whole tub into a mixing bowl. Stir the yogurt until smooth.", "Sprinkle in the dry cheesecake pudding mix a little at a time, whisking as you go. Scrape the sides and bottom to work out any lumps.", "Divide into five equal cups and refrigerate for 10 minutes to thicken. Keep chilled."], "portionGrams": 187, "macros": { "cal": 190.72941176470584, "protein": 26.67647058823529, "fat": 3.734705882352941, "totalCarbs": 10.40235294117647, "fiber": 0, "netCarbs": true, "carbs": 10.40235294117647 }, "macrosNote": "Per portion · about 187 g · makes 5" }];
 const SHIRE_FOOTER_ART = "data:image/webp;base64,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";
+const FAMILY_SUPPER = "";
 const { useState, useEffect, useContext, createContext, useCallback, useRef, useMemo } = React;
 // ── Config ────────────────────────────────────────────────────────────
 const WEEK_REGISTRY = [
@@ -22745,6 +22746,277 @@ function AppUpdates({ config, app = {} }) {
             'App updates download automatically on unmetered Wi-Fi. You choose when to install.'));
 }
 ;
+// Only used for customer families. Use the current member’s scoped cache.
+function useFamilyPlates(config, enabled) {
+    const [state, setState] = useState(() => enabled ? fbRead('family-v1', null) : null);
+    const [status, setStatus] = useState(''), inFlight = useRef(false), order = useRef(0);
+    const auth = { Authorization: 'Bearer ' + config.code, 'Content-Type': 'application/json' };
+    function update(next) {
+        setState(next);
+        try {
+            fbWrite('family-v1', next);
+        }
+        catch {
+            setStatus('Free phone storage to keep family choices offline.');
+        }
+    }
+    const refresh = useCallback(async () => {
+        if (!enabled || document.hidden || inFlight.current)
+            return;
+        const n = ++order.current;
+        try {
+            const r = await fetch(config.url + '/family', { headers: auth, cache: 'no-store' });
+            if (r.status === 401)
+                return globalThis.ShireMobile.endFamilySession();
+            if (!r.ok)
+                throw Error();
+            const result = await r.json();
+            if (n === order.current) {
+                setStatus('');
+                update(result);
+            }
+        }
+        catch {
+            if (n === order.current)
+                setStatus('Offline. Reconnect to verify restrictions and save family changes.');
+        }
+    }, [config.code, config.url, enabled]);
+    useEffect(() => {
+        if (!enabled)
+            return;
+        refresh();
+        const timer = setInterval(refresh, 30000);
+        window.addEventListener('online', refresh);
+        document.addEventListener('visibilitychange', refresh);
+        return () => { order.current++; clearInterval(timer); window.removeEventListener('online', refresh); document.removeEventListener('visibilitychange', refresh); };
+    }, [enabled, refresh]);
+    async function save(data) {
+        if (inFlight.current)
+            throw Error('Wait for the current change to finish.');
+        order.current++;
+        inFlight.current = true;
+        try {
+            const res = await fetch(config.url + '/family', { method: 'POST', headers: auth, body: JSON.stringify(data) });
+            if (!res.ok)
+                throw Error(res.status === 409 ? 'Changed elsewhere. Refresh before saving.' : res.status === 403 ? 'Parent access required.' : 'Check the settings and reconnect before saving.');
+            const saved = await res.json();
+            if (saved.signedOut) {
+                globalThis.ShireMobile.endFamilySession();
+                return saved;
+            }
+            if (saved.record) {
+                const rec = saved.record;
+                update({ ...state, records: [...state.records.filter(r => r.id !== rec.id), rec] });
+            }
+            return saved;
+        }
+        finally {
+            inFlight.current = false;
+            refresh();
+        }
+    }
+    return { state, status, refresh, save };
+}
+function YoungProfile({ member, initial, parent, service }) {
+    const ref = useRef(), [message, set] = useState('');
+    const [open, expand] = useState(false);
+    useEffect(() => {
+        if (!open || !initial)
+            return;
+        const root = ref.current;
+        showFamilyEditor(root, member, initial, async (values, version) => {
+            const saved = await service.save({ op: 'profile', child: member.id, values, version });
+            set('Profile saved.');
+            return saved;
+        }, !parent);
+        return () => root.replaceChildren();
+    }, [open, member.id, initial?.version]);
+    async function access() {
+        if (!confirm('Change teen access and sign out the household? Everyone will need to sign in again.'))
+            return;
+        try {
+            await service.save({ op: 'login', child: member.id, enabled: !member.login });
+        }
+        catch (e) {
+            set(e.message);
+        }
+    }
+    return React.createElement("details", { onToggle: e => expand(e.currentTarget.open) },
+        React.createElement("summary", null,
+            member.name,
+            " \u00B7 ",
+            FamilyPlan.label(member)),
+        parent && member.role === 'teen' && React.createElement(React.Fragment, null,
+            React.createElement("button", { className: "shire-button", onClick: access }, member.login ? 'Manage without a teen login' : 'Enable teen sign-in'),
+            React.createElement("small", null, "All parents must set PINs before teen sign-in is available.")),
+        React.createElement("div", { ref: ref }),
+        message && React.createElement("small", { role: "status" }, message));
+}
+function FamilyProfiles() {
+    const { family } = useContext(HouseholdContext);
+    if (!family)
+        return null;
+    const { service, actor } = family, parent = actor.role === 'parent';
+    if (!parent && !FamilyPlan.minor(actor))
+        return null;
+    return React.createElement("details", { name: "table-option", className: "choice-card young-profiles" },
+        React.createElement("summary", null, parent ? 'Children, teens & schedules' : 'My food preferences'),
+        service.state ? service.state.members.filter(m => FamilyPlan.minor(m) && (parent || m.id === actor.id)).map(m => React.createElement(YoungProfile, { key: m.id, member: m, parent: parent, service: service, initial: service.state.profiles.find(p => p.member === m.id) })) : React.createElement("small", null, "Connect to load profiles."),
+        React.createElement("small", null, service.status || 'Changes sync to your planner. Changes to restrictions require a fresh menu review.'));
+}
+function FamilyRating({ part, save, canEdit, meal, family }) {
+    const F = FamilyPlan, initial = part.rating || {};
+    const [form, update] = useState(initial), [message, set] = useState(''), [busy, working] = useState(false);
+    const patch = (k, v) => {
+        update(old => ({ ...old, [k]: v, ...(k === 'taste' && v === 'skipped' ? { finish: '', reason: '', ingredient: '' } : {}),
+            ...(k === 'reason' || k === 'finish' ? { ingredient: '' } : {}), ...(k === 'finish' ? { reason: '' } : {}) }));
+        set('');
+    };
+    const buttons = (label, k, opts) => React.createElement("fieldset", { className: "family-rate" },
+        React.createElement("legend", null, label),
+        Object.entries(opts).map(([value, name]) => React.createElement("button", { key: value, type: "button", className: 'shire-button' + (form[k] === value ? ' selected' : ''), disabled: busy, "aria-pressed": form[k] === value, onClick: () => patch(k, form[k] === value ? '' : value) }, name)));
+    async function submit() {
+        if (!form.taste && !form.finish && !form.notes && !form.offer)
+            return set('Choose a response or add a note.');
+        working(true);
+        try {
+            await save({ op: 'review', version: part.reviewVersion, taste: form.taste, finish: form.finish, reason: form.reason, ingredient: form.ingredient,
+                notes: form.notes || '', offer: form.offer });
+            set('Feedback saved.');
+        }
+        catch (e) {
+            set(e.message);
+        }
+        finally {
+            working(false);
+        }
+    }
+    const next = form.finish && form.taste !== 'skipped' ? F.advice([...part.previous, { ...form, size: part.size }], part.size) : part.size;
+    const [override, setOverride] = useState(null);
+    const chosen = override ?? next;
+    const food = part.plate.offer?.food;
+    const pause = food && part.offered && form.offer === 'declined' ? F.retry(family.service.state.profiles.find(p => p.member === part.id), food, [...family.service.state.records.filter(r => r.kind === 'review' && r.child === part.id && r.date < meal.date), { date: meal.date, food, offer: 'declined' }], new Date(Date.parse(meal.date) + 86400000).toISOString().slice(0, 10)) : '';
+    return React.createElement("details", { className: "child-feedback" },
+        React.createElement("summary", null,
+            memberName(part.id),
+            " \u00B7 ",
+            part.rating ? 'Review feedback' : 'Rate this plate'),
+        buttons('How did it go?', 'taste', F.taste),
+        form.taste !== 'skipped' && buttons('Finished the meal?', 'finish', F.finish),
+        form.finish === 'left' && React.createElement(React.Fragment, null,
+            React.createElement("label", null,
+                "Why was some left?",
+                React.createElement("select", { value: form.reason || 'unknown', onChange: e => patch('reason', e.target.value) }, Object.entries(F.reasons).map(([k, v]) => React.createElement("option", { key: k, value: k }, v)))),
+            ['taste', 'texture'].includes(form.reason) && React.createElement("label", null,
+                "Which food?",
+                React.createElement("select", { value: form.ingredient || '', onChange: e => patch('ingredient', e.target.value) },
+                    React.createElement("option", { value: "" }, "Unsure"),
+                    Object.keys(part.amounts).map(k => React.createElement("option", { key: k, value: k }, family.week.catalog.get(k).name))))),
+        part.offered && buttons('Optional taste · ' + food, 'offer', F.tries),
+        pause && React.createElement("small", null, pause),
+        React.createElement("label", null,
+            "Notes",
+            React.createElement("input", { maxLength: 500, value: form.notes || '', onChange: e => patch('notes', e.target.value) })),
+        React.createElement("div", { className: "actions" },
+            React.createElement("button", { className: "shire-button selected", disabled: busy, onClick: submit }, "Save feedback")),
+        message && React.createElement("small", { role: "status" }, message),
+        React.createElement("div", { className: "family-advice" },
+            React.createElement("b", null,
+                "Next time \u00B7 ",
+                next,
+                "%"),
+            part.rating && React.createElement("small", null,
+                "Saved \u00B7 ",
+                part.rating.size,
+                "% \u00B7 ",
+                F.finish[part.rating.finish] || F.taste[part.rating.taste] || 'Notes'),
+            React.createElement("small", null, form.taste === 'skipped' || form.finish === 'left' && form.reason !== 'full' ? 'Taste or texture feedback won’t reduce a portion.' :
+                next !== part.size ? 'Two recent responses at this amount agree.' : 'Two matching responses at this portion can change the next suggestion.'),
+            part.previous.map(r => React.createElement("small", { key: r.id },
+                r.date,
+                " \u00B7 ",
+                r.size,
+                "% \u00B7 ",
+                F.taste[r.taste],
+                " ",
+                F.finish[r.finish],
+                " ",
+                F.reasons[r.reason])),
+            canEdit && React.createElement("details", null,
+                React.createElement("summary", null, "Preview next serving"),
+                React.createElement("label", null,
+                    "Try a different amount",
+                    React.createElement("select", { value: chosen, onChange: e => setOverride(Number(e.target.value)) }, [50, 75, 100, 125, 150].map(n => React.createElement("option", { key: n, value: n },
+                        n,
+                        "%")))),
+                Object.entries(part.plate.options[part.style].items).map(([k, n]) => {
+                    const g = family.week.catalog.get(k), qty = n * chosen / 100;
+                    const total = family.week.groceries.find(v => v.id === k).required - part.amounts[k] + qty;
+                    return React.createElement("small", { key: k },
+                        g.name,
+                        " \u00B7 ",
+                        F.format(qty, g),
+                        " \u00B7 ",
+                        F.format(total, g),
+                        " on this list with that change");
+                }),
+                React.createElement("small", null, "Preview only. Adjust the next meal when it appears. This week\u2019s groceries stay unchanged."))));
+}
+function FamilyPlate({ part, meal, week }) {
+    const { family } = useContext(HouseholdContext);
+    const { actor, service, revision } = family, F = FamilyPlan;
+    const canEdit = actor.role === 'parent';
+    const [error, set] = useState(''), [busy, working] = useState(false);
+    const save = data => service.save({ week, revision, meal: meal.id, child: part.id, choiceVersion: part.choiceVersion, ...data });
+    async function change(delta) {
+        working(true);
+        set('');
+        try {
+            await save({ op: 'portion', version: part.choiceVersion, size: part.size, style: part.style, offer: part.offered, ...delta });
+        }
+        catch (e) {
+            set(e.message);
+        }
+        finally {
+            working(false);
+        }
+    }
+    const name = memberName(part.id);
+    return React.createElement("section", { className: "child-plate" },
+        React.createElement("div", { className: "plate-title" },
+            React.createElement("b", null,
+                name,
+                part.place === 'pack' ? ' · Pack to go' : ''),
+            React.createElement("div", { className: "plate-amount" },
+                canEdit && React.createElement("button", { className: "shire-button", "aria-label": 'Less for ' + name, disabled: busy || part.size <= 50, onClick: () => change({ size: part.size - 25 }) }, "\u2212"),
+                React.createElement("output", null,
+                    part.size,
+                    "%"),
+                canEdit && React.createElement("button", { className: "shire-button", "aria-label": 'More for ' + name, disabled: busy || part.size >= 150, onClick: () => change({ size: part.size + 25 }) }, "+"))),
+        React.createElement("small", null, part.serving),
+        busy && React.createElement("small", { role: "status" }, "Saving portion and groceries\u2026"),
+        canEdit && React.createElement(React.Fragment, null,
+            React.createElement("label", null,
+                "Serving style",
+                React.createElement("select", { "aria-label": 'Plate for ' + name, value: part.style, disabled: busy, onChange: e => change({ style: e.target.value }) }, Object.keys(part.plate.options).map(k => React.createElement("option", { key: k, value: k }, F.styles[k])))),
+            React.createElement("small", null,
+                "Suggested prep \u00B7 ",
+                part.suggested,
+                "% of the planned amount. Changes update Provisions."),
+            part.plate.offer && (part.blocked ? React.createElement("small", null,
+                part.plate.offer.food,
+                " \u00B7 ",
+                part.blocked) :
+                React.createElement("label", { className: "taste-offer" },
+                    React.createElement("input", { type: "checkbox", checked: part.offered, disabled: busy, onChange: e => change({ offer: e.target.checked }) }),
+                    "Offer ",
+                    part.plate.offer.food,
+                    " on the side")),
+            error && React.createElement("small", { role: "alert" }, error)),
+        React.createElement("p", null, part.prep),
+        (canEdit || actor.id === part.id) && React.createElement(FamilyRating, { key: part.choiceVersion + '-' + part.reviewVersion, part, save, canEdit, meal, family }));
+}
+;
 // Service menus have a roster and dated recipe cards. Use the existing feedback,
 // photo, shopping, cooking and timer logic with the signed-in member's storage.
 function memberName(id) {
@@ -22779,7 +23051,7 @@ function AccountPanel() {
             React.createElement("p", null,
                 "Signed in as ",
                 React.createElement("b", null, memberName(a.member))),
-            a.members.length > 1 && React.createElement("details", { name: "table-option", onToggle: e => { if (!e.currentTarget.open) {
+            a.members.filter(FamilyPlan.login).length > 1 && React.createElement("details", { name: "table-option", onToggle: e => { if (!e.currentTarget.open) {
                     select(a.member);
                     setError('');
                 } } },
@@ -22793,7 +23065,7 @@ function AccountPanel() {
                     } },
                     React.createElement("label", null,
                         "Member",
-                        React.createElement("select", { value: member, onChange: e => { select(e.target.value); setError(''); } }, a.members.map(m => React.createElement("option", { key: m.id, value: m.id }, m.name)))),
+                        React.createElement("select", { value: member, onChange: e => { select(e.target.value); setError(''); } }, a.members.filter(FamilyPlan.login).map(m => React.createElement("option", { key: m.id, value: m.id }, m.name)))),
                     member !== a.member && a.members.find(m => m.id === member)?.pin && React.createElement("label", null,
                         "Member PIN",
                         React.createElement("input", { type: "password", name: "memberPin", inputMode: "numeric", maxLength: 8, required: true })),
@@ -22855,7 +23127,7 @@ function useFamilyMenu(config) {
         pending.current = true;
         setBusy(true);
         const get = async (path) => {
-            const response = await fetch(config.url + path, { headers: { Authorization: 'Bearer ' + config.code }, cache: 'no-store' });
+            const response = await fetch(config.url + path, { headers: { Authorization: 'Bearer ' + config.code, 'X-Shire-Cook': config.person }, cache: 'no-store' });
             if (!response.ok)
                 throw Error();
             return response.json();
@@ -22914,7 +23186,7 @@ function useFamilyMenu(config) {
         window.addEventListener('online', refresh);
         return () => { clearInterval(timer); document.removeEventListener('visibilitychange', refresh); window.removeEventListener('online', refresh); };
     }, [check, config]);
-    return { week: pack?.week, weeks, status, busy, check };
+    return { week: pack?.week, revision: pack?.revision, weeks, status, busy, check };
 }
 function FamilyRecipe({ recipe, week }) {
     const { load } = useContext(KitchenContext);
@@ -22935,6 +23207,7 @@ function FamilyRecipe({ recipe, week }) {
         React.createElement("h3", null,
             React.createElement(Favorite, { name: recipe.name }),
             recipe.name),
+        recipe.recipeKey === 'ginger-chicken' && React.createElement("img", { alt: "Ginger chicken, cabbage and rice", src: FAMILY_SUPPER, className: "family-photo" }),
         methods.length === 1 ? React.createElement("small", null,
             methods[0].label,
             methods[0].detail ? ' · ' + methods[0].detail : '') : React.createElement(CookingMethodPicker, { meal: meal }),
@@ -22943,6 +23216,11 @@ function FamilyRecipe({ recipe, week }) {
             React.createElement("strong", null, memberName(person)),
             " \u00B7 ",
             serving),
+        !!recipe.parts?.length && React.createElement("details", { className: "family-plates" },
+            React.createElement("summary", null,
+                "Family portions & feedback \u00B7 ",
+                recipe.parts.length),
+            recipe.parts.map(part => React.createElement(FamilyPlate, { key: part.id, part: part, meal: recipe, week: week }))),
         React.createElement("div", { className: "table-actions" },
             React.createElement(CookButton, { meal: meal, week: week })),
         React.createElement("details", null,
@@ -22963,7 +23241,8 @@ function FamilyRecipe({ recipe, week }) {
 function FamilyShopping({ week }) {
     const home = useContext(HouseholdContext), [hide, setHide] = useState(false), [extra, setExtra] = useState('');
     const prefix = 'buy/' + week.id + '/';
-    const mark = g => home.rows[prefix + g.id]?.mark === true;
+    const covered = g => { const mark = home.rows[prefix + g.id]?.mark; return mark?.unit === g.unit ? mark?.covered || 0 : 0; };
+    const mark = g => week.family ? covered(g) >= g.required : home.rows[prefix + g.id]?.mark === true;
     const groups = [...new Set(week.groceries.map(g => g.group))];
     const extras = Object.values(home.rows).filter(r => r.id.startsWith('extra/' + week.id + '/') && !r.removed);
     function save(e) {
@@ -22989,10 +23268,12 @@ function FamilyShopping({ week }) {
         groups.map(group => React.createElement("section", { key: group },
             React.createElement("h4", null, group),
             week.groceries.filter(g => g.group === group && (!hide || !mark(g))).map(g => React.createElement("label", { key: g.id },
-                React.createElement("input", { type: "checkbox", checked: mark(g), onChange: () => home.save({ kind: 'buy', id: prefix + g.id, name: g.name, mark: !mark(g) }) }),
+                React.createElement("input", { type: "checkbox", checked: mark(g), onChange: () => home.save({ kind: 'buy', id: prefix + g.id, name: g.name, mark: week.family && !mark(g) ? { unit: g.unit, covered: g.required } : !mark(g) }) }),
                 React.createElement("span", null,
                     g.name,
-                    React.createElement("small", null, g.amount)))))),
+                    React.createElement("small", null,
+                        g.amount,
+                        week.family && !mark(g) && covered(g) > 0 && " · Still need " + FamilyPlan.format(g.required - covered(g), g))))))),
         React.createElement("h4", null, "Extras"),
         extras.filter(r => !hide || !r.done).map(r => React.createElement("div", { className: "button-row", key: r.id },
             React.createElement("label", null,
@@ -23006,7 +23287,7 @@ function FamilyShopping({ week }) {
 }
 function FamilyWeek({ week, tab }) {
     const home = useContext(HouseholdContext);
-    const [date, setDate] = useState(() => week.dates.includes(familyDate()) ? familyDate() : week.meals[0].date);
+    const [date, setDate] = useState(() => week.dates.includes(familyDate()) ? familyDate() : week.meals[0]?.date || week.dates[0]);
     const [filter, setFilter] = useState('');
     const dishes = week.meals.filter(m => m.date === date);
     const cards = items => items.map(m => React.createElement(FamilyRecipe, { key: m.id, recipe: m, week: week.id }));
@@ -23088,11 +23369,15 @@ function FamilyApp() {
     const [dark, setDark] = useState(() => fbRead(DARK_KEY, window.matchMedia('(prefers-color-scheme: dark)').matches));
     const [tab, setTab] = useState('Meals');
     const fb = useContext(FeedbackContext), home = useHousehold(fb.config, tab === 'Provisions');
-    const targets = useMemberTargets(fb.config);
-    const menu = useFamilyMenu(fb.config), week = menu.week;
+    const actor = account.members.find(m => m.id === account.member), young = FamilyPlan.minor(actor);
+    const targets = useMemberTargets(young ? null : fb.config);
+    const menu = useFamilyMenu(fb.config), enabled = FamilyPlan.family(account.members);
+    const service = useFamilyPlates(fb.config, enabled);
+    const week = enabled === !!menu.week?.family ? FamilyPlan.resolve(menu.week, service.state) : null;
+    const family = enabled ? { actor, week, service, revision: menu.revision } : null;
     useEffect(() => { document.body.className = dark ? 'dark' : 'light'; }, [dark]);
     return React.createElement(DarkCtx.Provider, { value: dark },
-        React.createElement(HouseholdContext.Provider, { value: { ...home, targets } },
+        React.createElement(HouseholdContext.Provider, { value: { ...home, targets, family } },
             React.createElement(KitchenProvider, null,
                 React.createElement("main", { className: "shire-app family-app" },
                     React.createElement("div", { className: "table-header" },
@@ -23110,10 +23395,12 @@ function FamilyApp() {
                     React.createElement("div", { className: "family-bar" },
                         week && React.createElement("select", { "aria-label": "Menu week", value: week.id, disabled: menu.busy, onChange: e => menu.check(e.target.value) }, menu.weeks.map(w => React.createElement("option", { key: w.week, value: w.week }, w.week))),
                         React.createElement("span", { role: "status" }, menu.status),
-                        React.createElement("button", { className: "quiet-button", disabled: menu.busy, onClick: () => menu.check() }, "Refresh")),
-                    React.createElement(WaterTracker, null),
+                        React.createElement("button", { className: "quiet-button", disabled: menu.busy, onClick: () => { service.refresh(); menu.check(); } }, "Refresh")),
+                    service.status && React.createElement("p", { role: "status" }, service.status),
+                    menu.week && !week && React.createElement("p", { role: "alert" }, enabled && !service.state ? 'Connect to load current family settings.' : 'Menu paused. Ask the planner to review the roster and restrictions and republish.'),
+                    !young && React.createElement(WaterTracker, null),
                     week ? React.createElement(FeedbackWeekContext.Provider, { value: week.id },
-                        React.createElement("nav", { className: "family-tabs" }, ['Meals', 'The week', 'Provisions', 'Nourishment', 'Recipe Book', 'Prep'].map(t => React.createElement("button", { key: t, "aria-pressed": t === tab, onClick: () => setTab(t) }, t))),
+                        React.createElement("nav", { className: "family-tabs" }, ['Meals', 'The week', 'Provisions', 'Nourishment', 'Recipe Book', 'Prep'].filter(t => !young || t !== 'Nourishment').map(t => React.createElement("button", { key: t, "aria-pressed": t === tab, onClick: () => setTab(t) }, t))),
                         tab === 'Nourishment' && React.createElement(MemberTargets, null),
                         React.createElement(FamilyWeek, { key: week.id, week: week, tab: tab })) : React.createElement("section", { className: "choice-card" },
                         React.createElement("h2", null,
@@ -23262,7 +23549,8 @@ function TableSettings({ config, week, familyMenu }) {
                         React.createElement("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", "aria-hidden": "true" },
                             React.createElement("path", { d: "M6 6l12 12M18 6 6 18" })))),
                 phone?.logout && React.createElement(AccountPanel, null),
-                phone?.account && React.createElement(MemberPreferences, { config: config }),
+                phone?.account && !FamilyPlan.minor(phone.account.members.find(m => m.id === phone.account.member)) && React.createElement(MemberPreferences, { config: config }),
+                familyMenu && React.createElement(FamilyProfiles, null),
                 phone && React.createElement(AppUpdates, { config: config, app: menu?.app }),
                 phone?.cookTimer && React.createElement(TimerSettings, null),
                 phone?.account ? React.createElement(MemberSync, null) : React.createElement(FeedbackSettings, null),

@@ -77,6 +77,7 @@ def save(path, data):
 def editable(plan, home):
     plan['home'] = home
     plan.pop('dates', None)
+    plan.pop('approval', None)
     for meal in plan['meals']:
         for option in meal['methods']:
             for method in (option, option.get('parallel')):
@@ -90,6 +91,8 @@ def trends(review):
                for m in review['members']}
     for row in review['records']:
         r = row['record']
+        if row.get('area') == 'family' and r.get('child') in summary:
+            summary[r['child']].setdefault('familyFeedback', []).append(r)
         if r.get('kind') == 'favorite' and r.get('starred'):
             summary[r['person']]['starred'].append(r['name'])
         if r.get('rating') is not None and (r['rating'] >= 8 or r['rating'] <= 4):

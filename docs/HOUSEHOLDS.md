@@ -4,22 +4,22 @@ The Android app serves individual households. You manage access, member preferen
 
 ## Release on Fedora
 
-For an existing 1.0.11 installation, keep the current household, PIN, planner credentials and app data. Run the sequence below. Reopen the planner and update both phones through **Settings → App updates**. You can skip the initial household linking instructions.
+For an existing 1.0.12 installation, keep the current household, PIN, planner credentials and app data. Run the sequence below. Reopen the planner and update both phones through **Settings → App updates**. You can skip the initial household linking instructions.
 
 Download the release script to Downloads. Close other builds. From a terminal run the commands below in order.
 
 ```bash
-bash ~/Downloads/shire-1.0.12.sh
-bash ~/Downloads/shire-1.0.12.sh --publish
+bash ~/Downloads/shire-1.0.13.sh
+bash ~/Downloads/shire-1.0.13.sh --publish
 git -C "$HOME/Documents/Projects/Meal-prep" pull --ff-only "$HOME/Documents/ChatGPT/meal prep/Meal-prep" week-53
-bash ~/Downloads/shire-1.0.12.sh --planner
+bash ~/Downloads/shire-1.0.13.sh --planner
 ```
 
-The first command verifies a clean checkout and builds with your original Android key. Use `--check` for a local check without signing or merging. A successful build writes `~/Downloads/The-Shire-Table-1.0.12.apk`. Only send a verified household release to customers. The Git pull updates the other checkout. It does not push.
+The first command verifies a clean checkout and builds with your original Android key. Use `--check` for a local check without signing or merging. A successful build writes `~/Downloads/The-Shire-Table-1.0.13.apk`. Only send a verified household release to customers. The Git pull updates the other checkout. It does not push.
 
 **Publication changes the live service.** It uses your existing Cloudflare account, D1 binding and Worker configuration, adds separate service tables, and deploys updated code, the signed app, the protected personal menu and the planner. The first deploy creates `~/.config/shire-table/planner.json` on this computer. Back up this file privately, separately from the APK, repository and Android signing key. Its admin key controls every customer account. Losing or replacing the second secret breaks verification of existing sign-ins and PINs. Keep the original Worker access codes, bindings and cleanup schedule in place. Use a current Wrangler with support for deploy secrets files. Restore the private config from backup if the computer changes. Never post it into chat or a support ticket.
 
-**Open the planner** with `--planner`. It opens [the computer planner](https://shire-meal-feedback.jacob-kl.workers.dev/manage) and tries to copy the private planner key for one paste on Wayland or X11. Paste into **Private planner key**. If clipboard support is unavailable, in a private terminal run `bash ~/Downloads/shire-1.0.12.sh --planner-key` and copy only that output. Avoid screen sharing or clipboard history. Sign out when done. The phone has no management UI or admin key.
+**Open the planner** with `--planner`. It opens [the computer planner](https://shire-meal-feedback.jacob-kl.workers.dev/manage) and tries to copy the private planner key for one paste on Wayland or X11. Paste into **Private planner key**. If clipboard support is unavailable, in a private terminal run `bash ~/Downloads/shire-1.0.13.sh --planner-key` and copy only that output. Avoid screen sharing or clipboard history. Sign out when done. The phone has no management UI or admin key.
 
 ### Migrate the original two phones
 
@@ -29,11 +29,30 @@ The first command verifies a clean checkout and builds with your original Androi
 
 ### Add a customer
 
-1. Create a separate household with a surname, one distinct first name or nickname per line, and a six-character key. Use **Generate key** or enter six letters and digits. Save it before creation. The same last name can be used with different keys. The short household ID on the dashboard helps distinguish families. Check the roster carefully. This version supports 1–64 members at creation and has no roster editor.
-2. Leave the personal household checkbox off. Give the household only the current signed APK, surname and household key through a private channel. Each member selects their name. A single unlocked member signs in directly.
+1. Create a separate household with a surname, one distinct first name or nickname per line, and a six-character key. Use **Generate key** or enter six letters and digits. Save it before creation. The same last name can be used with different keys. The short household ID on the dashboard helps distinguish families. Check the roster carefully. A household supports 1–64 members. Select a role for each member.
+2. Leave the personal household checkbox off. Give the household only the current signed APK, surname and household key through a private channel. Each sign-in enabled member selects their name. A single unlocked member signs in directly.
 3. Ask members to use **Settings → Set my PIN** promptly. Each person chooses 4–8 digits and may change or remove the PIN. Before enrollment anyone with the key can select the profile. A PIN guards profile selection, including member switching. It does not lock a phone that is already signed in. Shared ratings, notes, groceries and portions are visible within the household. Protect the phone with its own screen lock.
 4. Members stay signed in for up to 30 days. If a PIN is forgotten, verify the member's identity privately, open the member on the computer, and select **Reset PIN**. It clears the PIN and revokes that member's sessions. Arrange immediate reenrollment. No plaintext PIN is shown or recoverable. **Manage access** replaces a lost household key or pauses the household. Session revocation takes effect on the next authorized service check. It cannot erase an offline device remotely.
 5. **Settings → Log out** removes the saved customer session and downloaded customer data and stops local cooking timers. Sync before logging out. Unsynced customer edits can be lost at logout or expiration. Automatic menu checks occur at launch, reconnection, foreground and about every 15 minutes of app use. The last opened week is available offline while signed in.
+
+## Family pilot in 1.0.13
+
+Update all phones before changing a customer roster. Existing households keep their roles. The linked original household stays on its personal workflow. Adult-only households have no child controls.
+
+1. Try a fictional household with two parents and children aged 6 and 3. Choose roles beside each name during creation. In **Members & roles** you can also add people or change age and role in a customer household. Existing names and order stay fixed. Sync first. Saving the roster signs that household out. Review affected profiles and republish the menus before serving.
+2. Assign a **Parent or guardian**. Enroll each guardian’s PIN privately before sharing access. Under 2 is roster only, with no meals or sign-in. Ages 2–12 are parent-managed. Ages 13–17 can stay parent-managed or use optional sign-in once every guardian has a PIN. Teens can edit tastes and submit their own feedback. Guardians control restrictions, servings, schedules and independent access. Changing teen access signs out the household. Attendance, shopping and meal logistics are shared.
+3. Use the planner’s profile editor or a guardian’s **Settings → Children, teens & schedules**. Child and teen profiles have no adult calorie or diet default. Enter likes, dislikes, familiar foods, textures and seasoning preferences. Set a weekly schedule or alternate two weeks from a Monday. A date exception replaces that day’s schedule. **Home** and **Pack to go** add portions. School, daycare, away and skipped meals count as zero.
+4. Review allergies with every member including adults and infants. Unknown status or unresolved kitchen rules block publication. Use a whole-kitchen exclusion or, only under an explicit household plan, confirmed separate prep. Checks cover declared names and tags, including every alternative and optional taste. They cannot detect missing tags, label changes or cross-contact. Manually verify all ingredients, labels, equipment and cooking steps. Never use a taste offer to test a restriction.
+5. Choose a week and **Start family template**. This creates one editable example supper. Adults get ginger chicken with cabbage. Children can have chicken, rice and cabbage mixed or served apart, a familiar side or a simple alternative. Replace and expand the draft for this household. Review age-appropriate preparation and amounts. These are example preparation quantities, not prescribed intakes. Recheck and republish after safety changes. Offline copies cannot verify current instructions.
+6. In **Family portions & feedback**, try 125% for one child and check the recipe and Provisions. Then try **Away** for that dinner. The serving should drop out. Profile, portion and feedback edits need a connection. Refresh on the computer to check the reviews.
+
+### Family menu files
+
+- Keep `family: true`. Give each dish a stable `recipeKey` across weeks and each meal a distinct ID. Slots are Breakfast, Morning snack, Lunch, Afternoon snack, Dinner and Evening snack. Use the current roster and template. Free-text recipes need measured ingredients before family use.
+- In `groceries`, include `unit` and an explicit `allergens` array for each product. Set `base` to the total adult quantities keyed by grocery ID, in these units. `servings` equals the count of adult `portions`. A child-only meal has zero and empty adult objects. List each intended child and teen in `plates` even if their usual schedule might exclude them. Give each `options.same` with `items` and `prep`. Optional keys are `apart`, `side` and `backup`. Each lists a full plate at 100%. Adapt the cooking steps to the alternatives.
+- If a child’s confirmed separate-preparation plan permits an ingredient, it can appear in the adult base only and requires `separatePrep` instructions. Adult listed allergens are excluded throughout. After reviewing and resolving child intolerances, set `restrictionsReviewed` to `true`. The flag records your manual review.
+- Optional `offer` needs a stable `food` ID, separate grocery `item`, `amount` and `prep`. Parents opt in and choose a small taste for the meal. They can pause specific food IDs. A decline delays the next offer by six calendar months. Three declines since the last acceptance pause further offers.
+- Record taste separately from whether the portion was finished. For leftovers, record why and which food was involved. A smaller suggestion needs repeated fullness. Texture, dislike or uncertainty alone never reduce a portion. For each child and recipe, two matching signals at the same size among the last three eligible responses, including the latest, change the suggestion by 25 percentage points within 50–150%. Otherwise the last rated amount carries forward. The parent can override the amount on any meal.
 
 ## Exact grams and carbohydrate tracking
 
@@ -45,7 +64,7 @@ The first authenticated profile read for the original linked household seeds mis
 
 For an existing approximate split, open **Previous keto plan → Use previous targets** in the original member editor. **Fill empty food preferences** populates only blank likes, dislikes and notes. Review the changes and click **Save profile**. Existing allergy information is never taken from preferences. Old clients cannot save over exact gram, fiber or net-carb profiles. Update the app and reopen the editor before making changes.
 
-## Set up each member
+## Set up each adult
 
 Both the planner and member can edit the same profile. In the app open **Settings → Diet, macros & food preferences**.
 
@@ -56,7 +75,7 @@ Both the planner and member can edit the same profile. In the app open **Setting
 
 ## Weekly workflow
 
-1. Use **Refresh** on the selected customer or run `bash ~/Downloads/shire-1.0.12.sh --pull`. The command collects active customers into separate owner-only folders in `~/Documents/ChatGPT/meal prep/Households/`. It leaves the original household on its existing workflow. Each folder has `planning.json`, a copy of the newest posted menu under `published/`, and a working `drafts/` folder. Pulling never replaces working drafts. The review includes individual ratings and notes, starred dishes, a summary of high (8–10) and low (0–4) ratings, preferences and targets. The planner can show submitted receipts for 14 days. Pulling saves metadata only. Keep downloads private and remove obsolete local copies.
+1. Use **Refresh** on the selected customer or run `bash ~/Downloads/shire-1.0.13.sh --pull`. The command collects active customers into separate owner-only folders in `~/Documents/ChatGPT/meal prep/Households/`. It leaves the original household on its existing workflow. Each folder has `planning.json`, a copy of the newest posted menu under `published/`, and a working `drafts/` folder. Pulling never replaces working drafts. The review includes individual ratings and notes, starred dishes, a summary of high (8–10) and low (0–4) ratings, preferences and targets. The planner can show submitted receipts for 14 days. Pulling saves metadata only. Keep downloads private and remove obsolete local copies.
 2. Open the selected household, check the ID and roster, choose the ISO week and use **Start from template**. Save the draft. Prepare the menu in that household's private folder with only its preferences, feedback, allergies and schedule. Use feedback as context for a varied next week. A highly rated dish is a preference signal, not a request for an automatic repeat.
 3. Load the completed JSON or paste it into the editor. **Preview menu**, expand the recipes and check portions, alternatives, ingredients, cross-contact and groceries. Resolve unknown allergies directly before publishing. Verify the six displayed ID characters and names, tick the review checkbox and confirm the destination. Published weeks can be reopened, edited and replaced. Changes to profiles or the same week since preview require a refresh. Publishing a customer menu needs no app build, Git commit or Worker deployment.
 4. On a test phone confirm the new week, rate a dish, check an item and verify the review on the computer. Check a second household and confirm that it has its own menu. New households use the weekly roster, portions, nutrition, recipes, timers, shared groceries, receipts and review tools. The original household retains its specialized guest, swap, budget and personal schedule logic.

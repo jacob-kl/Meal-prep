@@ -214,16 +214,16 @@ export default {
   const url=new URL(req.url),path=url.pathname;
   const manage=path.startsWith('/manage/');
   if(origin&&origin!==url.origin&&(manage||!allowed.includes(origin)))return reply({error:'Origin not allowed'},403);
-  if(path==='/manage'||path==='/manage.js'||path==='/profiles.js'){
+  if(path==='/manage'||path==='/manage.js'||path==='/profiles.js'||path==='/family.js'){
     if(req.method!=='GET'||!env.MENUS)return reply({error:'Not found'},404);
     const script=path.endsWith('.js');
-    const asset=await env.MENUS.fetch(new Request(new URL(path==='/profiles.js'?'/profile-editor.js':script?'/console.js':'/console.txt',url)));
+    const asset=await env.MENUS.fetch(new Request(new URL(path==='/family.js'?'/family-editor.js':path==='/profiles.js'?'/profile-editor.js':script?'/console.js':'/console.txt',url)));
     if(!asset.ok)return reply({error:'Not found'},404);
     return new Response(asset.body,{headers:{'Content-Type':script?'text/javascript; charset=utf-8':'text/html; charset=utf-8',
       'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff',
       'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src blob:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"}});
   }
-  if(manage||/^\/(access|profile|pin|preferences|session|logout|weeks(?:\/[^/]+)?)$/.test(path)){
+  if(manage||/^\/(access|profile|pin|preferences|family|session|logout|weeks(?:\/[^/]+)?)$/.test(path)){
     if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
     try{return await serviceRoute(req,env,path,reply,{limitedBytes,equal,headers,photoRequest});}
     catch{return reply({error:'Service unavailable'},503);}

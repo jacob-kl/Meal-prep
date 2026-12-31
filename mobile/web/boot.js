@@ -343,6 +343,7 @@
     location.replace('index.html');
   }
   phone.logout=()=>leave();
+  phone.endFamilySession=()=>leave(true);
   phone.savePin=async(current,pin)=>{
     const info=await call('/pin',account.token,{current,pin});
     if(!closing){account.members=info.members;localStorage.setItem(accountKey,JSON.stringify(account));}

@@ -26,6 +26,7 @@ export function fixture(){
     MENUS:{fetch(req){
       const file=new URL(req.url).pathname.slice(1);
       if(file==='android-release.json')return Response.json({versionCode:12,versionName:'1.0.12',packageName:'com.jacobkl.shiretable.home',sha256:'1'.repeat(64),bytes:123});
+      if(file==='family-editor.js')return new Response(readFileSync('sync/family.mjs'));
       if(['console.txt','console.js','profile-editor.js'].includes(file))return new Response(readFileSync('sync/'+(file==='profile-editor.js'?'profiles.mjs':file)));
       return new Response(readFileSync('sync/menu-assets/'+file));
     }}};

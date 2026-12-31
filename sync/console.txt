@@ -27,6 +27,8 @@ hr{border:0;border-top:1px solid #ded9c8;margin:20px 0}#preview{background:#f4f6
 .profile-fields output{padding:12px 14px;background:#edf2e5;border-radius:10px;color:#264831}
 .profile-fields output small{font-weight:400;line-height:1.35;margin:6px 0 0}
 .profile-fields button{margin:4px 6px 4px 0}
+#existingRoles>div,#newRoles>div,#extraRoles>div,.young-editor details{padding:10px;border-bottom:1px solid #d9d8c8}
+.young-editor label{display:block;margin:8px 0}.young-editor input[type=checkbox]{width:auto}
 </style><script src="/manage.js" type="module"></script></head><body>
 <header><div><small>Meal planner</small><b>The Shire Table</b></div><button hidden id="out">Log out</button></header>
 <main><div id="status" role="status"></div>
@@ -38,7 +40,7 @@ hr{border:0;border-top:1px solid #ded9c8;margin:20px 0}#preview{background:#f4f6
 <details id="new"><summary>Add household</summary>
 <form id="create" autocomplete="off">
 <label>Last name<input id="surname" maxlength="70" required></label>
-<label>Members, one per line<textarea id="names" rows="3" placeholder="First names or nicknames" required></textarea></label>
+<label>Members, one per line<textarea id="names" rows="3" placeholder="First names or nicknames" required></textarea></label><div id="newRoles"></div>
 <label>Six-character key<input id="key" required maxlength="6" pattern="[A-Za-z0-9]{6}"></label>
 <button id="generate" type="button">Generate key</button><p>Save this key privately before creating the household. You can replace it later.</p>
 <label id="ownerOpt"><input id="original" type="checkbox"> Link my existing personal household</label>
@@ -47,6 +49,10 @@ hr{border:0;border-top:1px solid #ded9c8;margin:20px 0}#preview{background:#f4f6
 <div><article id="welcome"><h1>Choose a household</h1><p>Select a family or add one to get started. Each household sees only the menus you assign to it.</p></article>
 <div hidden id="workspace">
 <article><span id="label"></span><h1 id="title"></h1><div id="roster"></div>
+<details id="roleBox" hidden><summary>Members &amp; roles</summary>
+<p>Update all phones first. A family needs a parent or guardian. Set every guardian’s PIN before enabling teen sign-in.</p>
+<div id="existingRoles"></div><label>Add members, one per line<textarea id="extraNames" rows="2"></textarea></label>
+<div id="extraRoles"></div><button id="saveRoles">Save roster</button></details>
 <details><summary>Manage access</summary><p>Changing a key or pausing access signs members out when they reconnect.</p>
 <form class="actions" id="rotate"><input placeholder="New six-character key" aria-label="New household key" required maxlength="6" pattern="[A-Za-z0-9]{6}" autocomplete="off"><button>Replace key</button></form>
 <button id="pause"></button></details>
@@ -57,7 +63,7 @@ hr{border:0;border-top:1px solid #ded9c8;margin:20px 0}#preview{background:#f4f6
 <section><h2>Weekly menus</h2><p>Choose an existing week to revise, upload a menu, or start a new week. Only publishing changes the phones.</p>
 <div id="published"></div><hr>
 <label>Menu week<input id="week" type="week" required></label>
-<div class="actions"><button id="template">Start from template</button><button id="download">Download draft</button></div>
+<div class="actions"><p id="familyHelp" hidden>Start with one sample supper. Review every option, allergy tag, label and kitchen precaution before publishing. Replace the example with the family’s measured recipes. For intolerances, set restrictionsReviewed to true after checking every plate.</p><button id="template">Start from template</button><button id="download">Download draft</button></div>
 <label>Load household menu JSON<input id="upload" type="file" accept=".json,application/json"></label>
 <details id="editor"><summary>Edit menu JSON</summary>
 <p>Use stable meal and grocery IDs when revising the week. Match the portion IDs to the members above. Enter total carbs and fiber in grams so the app can calculate net carbs.</p>

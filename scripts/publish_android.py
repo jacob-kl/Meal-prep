@@ -65,10 +65,11 @@ def stage(folder, apk, tools, expected, config):
     assets = folder / "menu-assets"
     assets.mkdir()
     (folder / "wrangler.toml").write_text(private_config(config))
-    for name in ("worker.mjs", "service.mjs", "profiles.mjs", "service.sql"):
+    for name in ("worker.mjs", "service.mjs", "profiles.mjs", "family.mjs", "service.sql"):
         shutil.copyfile(ROOT / "sync" / name, folder / name)
     for name in ("console.txt", "console.js"):
         shutil.copyfile(ROOT / "sync" / name, assets / name)
+    shutil.copyfile(ROOT / "sync/family.mjs", assets / "family-editor.js")
     shutil.copyfile(ROOT / "sync/profiles.mjs", assets / "profile-editor.js")
     dest = assets / "android-release.apk"
     shutil.copyfile(apk, dest)
@@ -81,7 +82,7 @@ def stage(folder, apk, tools, expected, config):
     subprocess.run(["node", "-e", "require('./scripts/phone-menu.cjs').writeMenu(process.argv[1])",
                     assets], cwd=ROOT, check=True)
     require({p.name for p in assets.iterdir()} ==
-            {"android-release.json", "android-release.apk", "menu.json", "revision.json", "console.txt", "console.js", "profile-editor.js"},
+            {"android-release.json", "android-release.apk", "menu.json", "revision.json", "console.txt", "console.js", "profile-editor.js", "family-editor.js"},
             "Unexpected private asset.")
     return release
 

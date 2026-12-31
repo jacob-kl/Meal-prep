@@ -22,7 +22,7 @@ function AccountPanel(){
   return <section className="choice-card account-panel">
     <div className="shire-eyebrow">{a?a.surname+' household':'Existing household'}</div>
     {a&&<><p>Signed in as <b>{memberName(a.member)}</b></p>
-    {a.members.length>1&&<details name="table-option" onToggle={e=>{if(!e.currentTarget.open){select(a.member);setError('');}}}>
+    {a.members.filter(FamilyPlan.login).length>1&&<details name="table-option" onToggle={e=>{if(!e.currentTarget.open){select(a.member);setError('');}}}>
       <summary>Switch member</summary>
       <form className="profile-fields" autoComplete="off" onSubmit={e=>{
         e.preventDefault();
@@ -31,7 +31,7 @@ function AccountPanel(){
         if(field)field.value='';
       }}>
         <label>Member<select value={member} onChange={e=>{select(e.target.value);setError('');}}>
-          {a.members.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
+          {a.members.filter(FamilyPlan.login).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
         {member!==a.member&&a.members.find(m=>m.id===member)?.pin&&<label>Member PIN<input type="password" name="memberPin" inputMode="numeric" maxLength={8} required/></label>}
         <button disabled={member===a.member} className="shire-button">Switch member</button>
       </form>
@@ -81,7 +81,7 @@ function useFamilyMenu(config){
     if(pending.current)return;
     pending.current=true;setBusy(true);
     const get=async path=>{
-      const response=await fetch(config.url+path,{headers:{Authorization:'Bearer '+config.code},cache:'no-store'});
+      const response=await fetch(config.url+path,{headers:{Authorization:'Bearer '+config.code,'X-Shire-Cook':config.person},cache:'no-store'});
       if(!response.ok)throw Error();
       return response.json();
     };
@@ -118,7 +118,7 @@ function useFamilyMenu(config){
     document.addEventListener('visibilitychange',refresh);window.addEventListener('online',refresh);
     return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh);window.removeEventListener('online',refresh);};
   },[check,config]);
-  return {week:pack?.week,weeks,status,busy,check};
+  return {week:pack?.week,revision:pack?.revision,weeks,status,busy,check};
 }
 function FamilyRecipe({recipe,week}){
   const {load}=useContext(KitchenContext);
@@ -132,9 +132,13 @@ function FamilyRecipe({recipe,week}){
   return <article className="choice-card family-meal">
     <div className="shire-eyebrow">{recipe.slot} · {recipe.servings} {recipe.servings===1?'portion':'portions'}</div>
     <h3><Favorite name={recipe.name}/>{recipe.name}</h3>
+    {recipe.recipeKey==='ginger-chicken'&&<img alt="Ginger chicken, cabbage and rice" src={FAMILY_SUPPER} className="family-photo"/>}
     {methods.length===1?<small>{methods[0].label}{methods[0].detail?' · '+methods[0].detail:''}</small>:<CookingMethodPicker meal={meal}/>}
     <RecipeTiming recipe={meal}/>
     {serving&&<p><strong>{memberName(person)}</strong> · {serving}</p>}
+    {!!recipe.parts?.length&&<details className="family-plates"><summary>Family portions &amp; feedback · {recipe.parts.length}</summary>
+      {recipe.parts.map(part=><FamilyPlate key={part.id} part={part} meal={recipe} week={week}/>)}
+    </details>}
     <div className="table-actions"><CookButton meal={meal} week={week}/></div>
     <details><summary>Ingredients</summary><ul>{recipe.ingredients.map((v,i)=><li key={i}>{v}</li>)}</ul></details>
     <details><summary>Steps &amp; serving</summary><ol>{meal.steps.map((v,i)=><li key={i}>{v}</li>)}</ol><p>{recipe.serve}</p>
@@ -145,7 +149,8 @@ function FamilyRecipe({recipe,week}){
 function FamilyShopping({week}){
   const home=useContext(HouseholdContext),[hide,setHide]=useState(false),[extra,setExtra]=useState('');
   const prefix='buy/'+week.id+'/';
-  const mark=g=>home.rows[prefix+g.id]?.mark===true;
+  const covered=g=>{const mark=home.rows[prefix+g.id]?.mark;return mark?.unit===g.unit?mark?.covered||0:0};
+  const mark=g=>week.family?covered(g)>=g.required:home.rows[prefix+g.id]?.mark===true;
   const groups=[...new Set(week.groceries.map(g=>g.group))];
   const extras=Object.values(home.rows).filter(r=>r.id.startsWith('extra/'+week.id+'/')&&!r.removed);
   function save(e){
@@ -159,8 +164,8 @@ function FamilyShopping({week}){
     <label><input type="checkbox" checked={hide} onChange={()=>setHide(!hide)}/> Hide checked</label>
     {groups.map(group=><section key={group}><h4>{group}</h4>
       {week.groceries.filter(g=>g.group===group&&(!hide||!mark(g))).map(g=><label key={g.id}>
-        <input type="checkbox" checked={mark(g)} onChange={()=>home.save({kind:'buy',id:prefix+g.id,name:g.name,mark:!mark(g)})}/>
-        <span>{g.name}<small>{g.amount}</small></span></label>)}</section>)}
+        <input type="checkbox" checked={mark(g)} onChange={()=>home.save({kind:'buy',id:prefix+g.id,name:g.name,mark:week.family&&!mark(g)?{unit:g.unit,covered:g.required}:!mark(g)})}/>
+        <span>{g.name}<small>{g.amount}{week.family&&!mark(g)&&covered(g)>0&&" · Still need "+FamilyPlan.format(g.required-covered(g),g)}</small></span></label>)}</section>)}
     <h4>Extras</h4>
     {extras.filter(r=>!hide||!r.done).map(r=><div className="button-row" key={r.id}><label><input type="checkbox" checked={r.done} onChange={()=>home.save({...r,done:!r.done})}/>{r.name}</label>
       <button className="quiet-button" onClick={()=>home.save({...r,removed:true})}>Remove</button></div>)}
@@ -170,7 +175,7 @@ function FamilyShopping({week}){
 }
 function FamilyWeek({week,tab}){
   const home=useContext(HouseholdContext);
-  const [date,setDate]=useState(()=>week.dates.includes(familyDate())?familyDate():week.meals[0].date);
+  const [date,setDate]=useState(()=>week.dates.includes(familyDate())?familyDate():week.meals[0]?.date||week.dates[0]);
   const [filter,setFilter]=useState('');
   const dishes=week.meals.filter(m=>m.date===date);
   const cards=items=>items.map(m=><FamilyRecipe key={m.id} recipe={m} week={week.id}/>);
@@ -222,10 +227,14 @@ function FamilyApp(){
   const [dark,setDark]=useState(()=>fbRead(DARK_KEY,window.matchMedia('(prefers-color-scheme: dark)').matches));
   const [tab,setTab]=useState('Meals');
   const fb=useContext(FeedbackContext),home=useHousehold(fb.config,tab==='Provisions');
-  const targets=useMemberTargets(fb.config);
-  const menu=useFamilyMenu(fb.config),week=menu.week;
+  const actor=account.members.find(m=>m.id===account.member),young=FamilyPlan.minor(actor);
+  const targets=useMemberTargets(young?null:fb.config);
+  const menu=useFamilyMenu(fb.config),enabled=FamilyPlan.family(account.members);
+  const service=useFamilyPlates(fb.config,enabled);
+  const week=enabled===!!menu.week?.family?FamilyPlan.resolve(menu.week,service.state):null;
+  const family=enabled?{actor,week,service,revision:menu.revision}:null;
   useEffect(()=>{document.body.className=dark?'dark':'light';},[dark]);
-  return <DarkCtx.Provider value={dark}><HouseholdContext.Provider value={{...home,targets}}><KitchenProvider>
+  return <DarkCtx.Provider value={dark}><HouseholdContext.Provider value={{...home,targets,family}}><KitchenProvider>
     <main className="shire-app family-app">
       <div className="table-header"><div><div className="shire-eyebrow">The Shire Table · {memberName(home.person)}</div>
         <h1>{account.surname} <i>household</i></h1></div><div className="header-tools">
@@ -234,11 +243,13 @@ function FamilyApp(){
         {week&&<select aria-label="Menu week" value={week.id} disabled={menu.busy} onChange={e=>menu.check(e.target.value)}>
           {menu.weeks.map(w=><option key={w.week} value={w.week}>{w.week}</option>)}</select>}
         <span role="status">{menu.status}</span>
-        <button className="quiet-button" disabled={menu.busy} onClick={()=>menu.check()}>Refresh</button>
+        <button className="quiet-button" disabled={menu.busy} onClick={()=>{service.refresh();menu.check()}}>Refresh</button>
       </div>
-      <WaterTracker/>
+      {service.status&&<p role="status">{service.status}</p>}
+      {menu.week&&!week&&<p role="alert">{enabled&&!service.state?'Connect to load current family settings.':'Menu paused. Ask the planner to review the roster and restrictions and republish.'}</p>}
+      {!young&&<WaterTracker/>}
       {week?<FeedbackWeekContext.Provider value={week.id}>
-        <nav className="family-tabs">{['Meals','The week','Provisions','Nourishment','Recipe Book','Prep'].map(t=>
+        <nav className="family-tabs">{['Meals','The week','Provisions','Nourishment','Recipe Book','Prep'].filter(t=>!young||t!=='Nourishment').map(t=>
           <button key={t} aria-pressed={t===tab} onClick={()=>setTab(t)}>{t}</button>)}</nav>
         {tab==='Nourishment'&&<MemberTargets/>}<FamilyWeek key={week.id} week={week} tab={tab}/>
       </FeedbackWeekContext.Provider>:<section className="choice-card"><h2>Welcome, {memberName(home.person)}</h2>

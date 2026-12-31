@@ -1,0 +1,113 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fixture} from './service-fixture.mjs';
+import {FamilyPlan as F} from '../sync/family.mjs';
+import {validateWeek} from '../sync/service.mjs';
+import {profileDefaults} from '../sync/profiles.mjs';
+import {readFileSync} from 'node:fs';
+
+const members=['Ari','Bo','Kim','Leo','Baby','Jules'].map((name,i)=>F.classify(
+  {name,id:'m'+(i+1)},{role:['parent','adult','child','child','infant','teen'][i],age:[0,0,6,3,0,15][i],login:true}));
+const profiles=members.map(m=>({...F.minor(m)?F.defaults():profileDefaults(),member:m.id,allergyStatus:'none'}));
+const template=readFileSync('sync/console.js','utf8').split('function familyDraft')[1].split('function familyPreview')[0];
+function example(){
+  const review=structuredClone({members,profiles,records:[]});
+  review.profiles[5].days[0][4]='school';
+  const raw=new Function('F','review','return function familyDraft'+template)(F,review)('2026-W53','2026-12-28');
+  const plan=()=>validateWeek(raw,review.members,review.profiles);
+  return {review,raw,plan};
+}
+test('Measured plates update the batch, cooking directions and shopping for 100 combinations',()=>{
+ const {review,plan}=example(),week=plan();
+ for(const a of [50,75,100,125,150])for(const b of [50,75,100,125,150])for(const style of Object.keys(F.styles)){
+   review.profiles[2].size=a;review.profiles[3].size=b;review.profiles[2].style=style;
+   const actual=F.resolve(week,review),quantity=id=>actual.groceries.find(g=>g.id===id).required;
+   assert.equal(quantity('chicken'),525+a+0.6*b);
+   assert.equal(quantity('rice'),0.4*a+0.24*b);
+   assert.equal(quantity('cabbage'),245+(style==='backup'?0:0.4*a)+0.2*b);
+   assert.equal(actual.meals[0].servings,4);
+   assert.match(actual.meals[0].methods[0].steps[0],/Kim/);
+   assert.ok(!actual.meals[0].portions.m5);
+ }
+});
+test('Alternating schedule and dated exceptions take precedence, including child-only meals',()=>{
+ const {review,raw,plan}=example(),p=review.profiles[2];
+ p.alternate=true;p.days[7][4]='away';
+ assert.equal(F.schedule(p,'2027-01-04')[4],'away');
+ assert.equal(F.schedule(p,'2026-12-28')[4],'home');
+ p.exceptions['2026-12-28']=['home','skip','pack','skip','care','skip'];
+ assert.equal(F.resolve(plan(),review).meals[0].parts.length,1);
+ review.profiles[3].days[0][4]='pack';
+ assert.equal(F.resolve(plan(),review).meals[0].parts[0].place,'pack');
+ const m=raw.meals[0];m.base={};m.servings=0;m.portions={};
+ raw.groceries=raw.groceries.filter(g=>['chicken','cabbage','apple','carrot','rice'].includes(g.id));
+ review.profiles[3].days[0][4]='away';
+ assert.equal(F.resolve(plan(),review).meals.length,0);
+ assert.equal(F.resolve(plan(),review).groceries.length,0);
+});
+test('All variants and optional tastes are reviewed even on an away day',()=>{
+ const {review,raw,plan}=example(),p=review.profiles[3];
+ p.allergyStatus='unknown';assert.throws(plan,/allergies/);
+ p.allergyStatus='listed';p.rules=[{food:'soy',rule:'review'}];assert.throws(plan,/precautions/);
+ p.rules[0].rule='all';assert.throws(plan,/Excluded/);
+ p.rules[0].rule='apart';assert.throws(plan,/separate/);
+ raw.meals[0].separatePrep='Check labels and use dedicated tools.';plan();
+ p.rules[0].food='carrot';assert.throws(plan,/Excluded/);
+ p.rules[0].food='apple';assert.throws(plan,/Excluded/);
+ p.rules=[];p.allergyStatus='none';p.intolerances='milk';assert.throws(plan,/intolerances/);
+ raw.restrictionsReviewed=true;
+ assert.equal(F.resolve({...plan(),approval:'old'},{...review,approval:'new'}),null);
+ raw.meals[0].plates.m5=raw.meals[0].plates.m4;assert.throws(plan,/child or teen/);
+});
+test('Taste is separate from portion evidence and paused foods stay out',()=>{
+ const full={finish:'left',reason:'full',size:100},more={finish:'more',size:100};
+ assert.equal(F.advice([more,more],100),125);
+ assert.equal(F.advice([full,full],100),75);
+ for(const r of [{...full,reason:'texture'},{...full,reason:'unknown'},{...full,taste:'skipped'},{...full,taste:'disliked'}])
+   assert.equal(F.advice([full,r],100),100);
+ assert.equal(F.advice([full,{...full,size:75}],100),75);
+ assert.equal(F.advice([more,more,{finish:'right',size:125}],100),125);
+ const p={...F.defaults(),retry:true},rows=['2025-01-20','2025-08-31','2026-03-01'].map(date=>({date,food:'carrot',offer:'declined'}));
+ assert.match(F.retry(p,'carrot',rows,'2026-02-01'),/2026-02-28/);
+ assert.equal(F.retry(p,'carrot',rows,'2026-02-28'),'');
+ assert.match(F.retry(p,'carrot',rows,'2026-12-30'),/Paused/);
+});
+test('A guardian controls child portions and access, teens have scoped preferences and feedback',async()=>{
+ const {env,invoke}=fixture(),admin=env.SHIRE_ADMIN;
+ async function call(path,token,body,status=200){
+   const r=await invoke(path,token,body),data=await r.json();
+   assert.equal(r.status,status,path+' '+JSON.stringify(data.error));return data;
+ }
+ const credentials={surname:'Green',key:'GREEN9'};
+ const h=await call('/manage/homes',admin,{...credentials,members}),url='/manage/'+h.home;
+ const access=()=>call('/access','',credentials),a=await access();
+ assert.deepEqual(a.members.map(m=>m.id),['m1','m2']);
+ await call('/profile',a.token,{member:'m3'},400);
+ await call('/profile',a.token,{member:'m6'},400);
+ const {token}=await call('/profile',a.token,{member:'m1'});
+ await call('/pin',token,{pin:'4321'});
+ const t=await call('/profile',(await access()).token,{member:'m6'});
+ for(const p of profiles)await call(url+'/preferences/'+p.member,admin,{values:p,version:0});
+ const review=await call(url+'/review',admin);
+ assert.ok(!('calories' in review.profiles[2]));
+ const draft=example().raw;
+ const publish={week:draft,home:h.home,profileVersion:6,generation:review.generation,reviewed:true,previous:null};
+ const {revision}=await call(url+'/week/'+draft.id,admin,publish);
+ const change={op:'portion',week:draft.id,revision,meal:'mon-dinner',child:'m3',version:0,choiceVersion:0,size:125,style:'side'};
+ await call('/family',t.token,change,403);
+ await call('/family',t.token,{...change,child:'m6'},403);
+ await call('/family',token,change);
+ await call('/family',token,change,409);
+ const rating={...change,op:'review',choiceVersion:1,finish:'left',reason:'texture',ingredient:'cabbage',notes:'Prefer softer'};
+ const {record}=await call('/family',token,rating);
+ assert.equal(record.size,125);
+ assert.equal((await call('/family',t.token)).records.find(r=>r.kind==='review').notes,undefined);
+ const own=await call('/family',t.token,{op:'profile',child:'m6',version:1,values:{...profiles[5],likes:'Ginger',size:150}});
+ assert.equal(own.size,100);assert.equal(own.likes,'Ginger');
+ await call('/family',t.token,{...rating,child:'m6',choiceVersion:0});
+ const other=await call('/manage/homes',admin,{...credentials,key:'GREE99',members});
+ assert.equal((await call('/manage/'+other.home+'/review',admin)).records.length,0);
+ await call(url+'/roster',admin,{generation:review.generation,members:[...members,{name:'Lee',role:'infant'}]});
+ await call('/family',token,undefined,401);
+ await call('/family',t.token,undefined,401);
+});

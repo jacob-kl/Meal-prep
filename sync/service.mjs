@@ -1,3 +1,4 @@
+import {FamilyPlan as F} from './family.mjs';
 import {cleanProfile,profileDefaults} from './profiles.mjs';
 // Household keys are used only for sign-in. The server resolves every subsequent
 // request from a random session, never from a household ID supplied by a member.
@@ -37,7 +38,9 @@ export async function expireService(env){
 const validPin=v=>typeof v==='string'&&/^\d{4,8}$/.test(v);
 async function roster(env,row){
   const {results}=await query(env,'SELECT member FROM service_pins WHERE home=?',row.home).all();
-  return row.members.map(m=>({...m,pin:results.some(p=>p.member===m.id)}));
+  const members=row.members.map(m=>({...m,pin:results.some(p=>p.member===m.id)}));
+  const unlocked=members.some(m=>m.role==='parent'&&!m.pin);
+  return members.map(m=>m.role==='teen'&&m.login&&unlocked?{...m,locked:true}:m);
 }
 async function pinCheck(env,s,member,pin,equal){
   const lock=await query(env,'SELECT verifier FROM service_pins WHERE home=? AND member=?',s.home,member).first();
@@ -93,6 +96,91 @@ function previousPlan(member){
     notes:'Avoid cinnamon. Prefer ground meats for daytime mini-meals. Five smaller meals on workdays. Three shared meals on weekends and Fridays off with room for snacks.'});
   throw Error('Unknown original member');
 }
+function makeRoster(raw,previous=[]){
+  F.check(Array.isArray(raw)&&raw.length>=Math.max(1,previous.length)&&raw.length<=64,'Keep members in order and add new members at the end.');
+  const list=raw.map((item,i)=>{
+    const data=typeof item==='string'?{name:item}:item;
+    const name=normalize(data?.name),id='m'+(i+1);
+    F.check(validName(name)&&(!previous[i]||previous[i].name===name),'Check names. Existing names cannot be reassigned.');
+    return F.classify({id,name},data);
+  });
+  F.check(new Set(list.map(m=>surnameKey(m.name))).size===list.length,'Use distinct member names.');
+  F.check(!F.family(list)||list.some(m=>m.role==='parent'),'Designate at least one parent or guardian.');
+  return list;
+}
+const familyStamp=(members,ps)=>digest(JSON.stringify(F.safety(members,ps)));
+async function updateRoster(env,home,old,members){
+  const change=await query(env,'UPDATE service_homes SET members=?,generation=generation+1 WHERE home=? AND members=? AND generation=? RETURNING generation',
+    JSON.stringify(members),home.home,JSON.stringify(old),home.generation).first();
+  return !!change;
+}
+async function familyState(env,s){
+  const viewer=s.members.find(m=>m.id===s.member),parent=viewer.role==='parent';
+  const ps=await profiles(env,s.home,s.members);
+  const rows=await query(env,"SELECT payload FROM service_records WHERE home=? AND area='family' ORDER BY updated_at",s.home).all();
+  const data=ps.filter(p=>F.minor(s.members.find(m=>m.id===p.member))).map(p=>{
+    if(parent||p.member===viewer.id)return p;
+    const {member,style,size,days,anchor,alternate,exceptions,retry,pause}=p;
+    return {member,style,size,days,anchor,alternate,exceptions,retry,pause};
+  });
+  const records=rows.results.map(row=>JSON.parse(row.payload)).map(r=>{
+    if(parent||viewer.id===r.child||r.kind==='portion')return r;
+    const {notes,ingredient,editor,...shared}=r;
+    return shared;
+  });
+  return {members:s.members,profiles:data,records,approval:await familyStamp(s.members,ps)};
+}
+async function familyRoute(req,env,s,reply,json){
+  const bad=(error,status=400)=>reply({error},status);
+  if(s.original||!F.family(s.members))return bad('Family planning is disabled.',403);
+  if(req.method==='GET')return reply(await familyState(env,s));
+  if(req.method!=='POST')return bad('Invalid request.');
+  const b=await json(48000),me=s.members.find(m=>m.id===s.member),child=s.members.find(m=>m.id===b?.child);
+  const parent=me.role==='parent';
+  if(!F.minor(child)||(!parent&&me.id!==child.id))return bad('Parent access required.',403);
+  if(b.op==='login'){
+    if(!parent||child.role!=='teen'||typeof b.enabled!=='boolean')return bad('Parent access required.',403);
+    const next=s.members.map(m=>m===child?{...m,login:b.enabled}:m);
+    return await updateRoster(env,s,s.members,next)?reply({signedOut:true}):bad('Refresh first.',409);
+  }
+  if(b.op==='profile')return preferences(req,env,s.home,child.id,reply,async()=>b,false,child,!parent,s.generation);
+  if(!F.eater(child)||!validWeek(b.week)||!['portion','review'].includes(b.op)||(!parent&&b.op==='portion'))return bad('Action unavailable.',403);
+  const row=await query(env,'SELECT payload,revision FROM service_weeks WHERE home=? AND week=?',s.home,b.week).first();
+  if(!row||row.revision!==b.revision)return bad('Check menu version.',409);
+  const state=await familyState(env,s),plan=F.resolve(JSON.parse(row.payload),state);
+  const meal=plan?.meals.find(m=>m.id===b.meal),part=meal?.parts?.find(x=>x.id===child.id);
+  if(!part||b.choiceVersion!==part.choiceVersion||b.version!==(b.op==='portion'?part.choiceVersion:part.reviewVersion))
+    return bad('Review the current plate.',409);
+  const id=F.recId(b.op,b.week,b.meal,b.child);
+  const rec={id,kind:b.op,week:b.week,meal:b.meal,recipeKey:meal.recipeKey,date:meal.date,child:b.child,editor:s.member,
+    style:part.style,size:part.size,version:b.version+1,updated_at:new Date().toISOString()};
+  try{
+    if(b.op==='portion'){
+      rec.size=F.size(b.size);rec.style=F.option(b.style,part.plate.options);
+      rec.offer=b.offer===true;
+      if(rec.offer){
+        F.check(part.plate.offer&&!part.blocked,'Offer unavailable.');
+        rec.food=part.plate.offer.food;
+      }
+    }else{
+      rec.notes=F.txt(b.notes);rec.taste=b.taste?F.option(b.taste,F.taste):'';
+      rec.finish=b.finish&&rec.taste!=='skipped'?F.option(b.finish,F.finish):'';
+      if(rec.finish==='left'){
+        rec.reason=F.option(b.reason||'unknown',F.reasons);
+        if(b.ingredient&&['taste','texture'].includes(rec.reason))rec.ingredient=F.option(b.ingredient,part.amounts);
+      }
+      if(part.offered&&b.offer){rec.food=part.plate.offer.food;rec.offer=F.option(b.offer,F.tries)}
+      F.check(rec.taste||rec.finish||rec.offer||rec.notes,'Choose a response.');
+    }
+  }catch(e){return bad(e.message)}
+  const saved=await query(env,`INSERT INTO service_records (home,area,id,updated_at,payload)
+    SELECT h.home,'family',?,?,? FROM service_homes h JOIN service_weeks w ON w.home=h.home
+    WHERE h.home=? AND h.generation=? AND w.week=? AND w.revision=?
+    ON CONFLICT(home,area,id) DO UPDATE SET payload=excluded.payload,updated_at=excluded.updated_at
+    WHERE json_extract(service_records.payload,'$.version')=? RETURNING id`,
+    id,rec.updated_at,JSON.stringify(rec),s.home,s.generation,b.week,b.revision,b.version).first();
+  return saved?reply({record:rec}):bad('Refresh before saving.',409);
+}
 async function profiles(env,home,members,original=false){
   const read=async()=> (await query(env,'SELECT member,version,payload FROM service_profiles WHERE home=?',home).all()).results;
   let rows=await read();
@@ -119,13 +207,16 @@ async function profiles(env,home,members,original=false){
   }
   return members.map(m=>{
     const row=rows.find(r=>r.member===m.id);
-    const saved=cleanProfile(row?JSON.parse(row.payload):profileDefaults());
+    const data=row?JSON.parse(row.payload):null;
+    const saved=F.minor(m)?F.profile(data?.days?data:{...F.defaults(),likes:data?.likes,dislikes:data?.dislikes,notes:data?.notes,
+      allergyStatus:data?.allergies?'listed':data?.allergyStatus||'unknown',rules:data?.allergies?[{food:data.allergies.slice(0,80),rule:'review'}]:[]}):
+      cleanProfile(data?.days?{...profileDefaults(),likes:data.likes,dislikes:data.dislikes,notes:data.notes,allergyStatus:data.allergyStatus,allergies:data.allergies.slice(0,1000)}:data||profileDefaults());
     return {member:m.id,version:row?.version||0,...saved,...(original?{previousPlan:previousPlan(m.id)}:{})};
   });
 }
-async function preferences(req,env,home,member,reply,json,original=false){
+async function preferences(req,env,home,member,reply,json,original=false,target={id:member},teen=false,generation=null){
   if(!['GET','POST'].includes(req.method))return reply({error:'Incorrect method'},405);
-  const [current]=await profiles(env,home,[{id:member}],original);
+  const [current]=await profiles(env,home,[target],original);
   if(req.method==='GET')return reply(current);
   const body=await json(24000);
   let value;
@@ -133,14 +224,19 @@ async function preferences(req,env,home,member,reply,json,original=false){
   if(body.version!==current.version)return reply({error:'Profile changed elsewhere. Reopen it to review before saving.'},409);
   // 1.0.11 can only write whole percentages and total carbs. Do not allow an
   // old editor to silently reinterpret a new target when editing food notes.
-  if((current.macroMode==='grams'||current.carbBasis==='net'||current.fiber!=null)&&
+  if(!F.minor(target)&&(current.macroMode==='grams'||current.carbBasis==='net'||current.fiber!=null)&&
     !['macroMode','carbBasis','fiber'].every(key=>Object.hasOwn(body.values||{},key)))
     return reply({error:'Update the app before editing these targets.'},409);
-  try{value=cleanProfile(body?.values);}catch(err){return reply({error:err.message},400);}
+  try{
+    if(F.minor(target)){
+      const v=body?.values;
+      value=F.profile(teen?{...current,...Object.fromEntries(['likes','dislikes','notes','texture','seasoning','familiar'].map(k=>[k,v[k]]))}:v);
+    }else value=cleanProfile(body?.values);
+  }catch(err){return reply({error:err.message},400);}
   const result=await query(env,`INSERT INTO service_profiles (home,member,version,payload,updated)
-    VALUES (?,?,1,?,?) ON CONFLICT(home,member) DO UPDATE SET version=service_profiles.version+1,
+    SELECT home,?,1,?,? FROM service_homes WHERE home=? AND (? IS NULL OR generation=?) ON CONFLICT(home,member) DO UPDATE SET version=service_profiles.version+1,
     payload=excluded.payload,updated=excluded.updated WHERE service_profiles.version=? RETURNING version`,
-    home,member,JSON.stringify(value),Date.now(),body.version).first();
+    member,JSON.stringify(value),Date.now(),home,generation,generation,body.version).first();
   return result?reply({...value,member,version:result.version}):reply({error:'Profile changed elsewhere. Reopen it to review before saving.'},409);
 }
 export async function serviceRoute(req,env,path,reply,helpers){
@@ -170,8 +266,9 @@ export async function serviceRoute(req,env,path,reply,helpers){
     const row=await query(env,'SELECT * FROM service_homes WHERE login=? AND enabled=1',login).first();
     if(!row)return denied();
     const info=view(row);
-    info.members=await roster(env,info);
-    const next=await issue(env,{...info,generation:row.generation},info.members.length===1&&!info.members[0].pin?info.members[0].id:'');
+    const all=await roster(env,info),allowed=all.filter(F.login);
+    info.members=allowed.length===1&&!allowed[0].pin?all:allowed;
+    const next=await issue(env,{...info,generation:row.generation},allowed.length===1&&!allowed[0].pin?allowed[0].id:'');
     return next?reply(next):denied();
   }
   const s=await session(req,env);
@@ -182,33 +279,39 @@ export async function serviceRoute(req,env,path,reply,helpers){
   }
   if(path==='/profile'&&method==='POST'){
     const data=await json(),member=data?.member;
-    if(!s.members.some(m=>m.id===member))return invalid();
+    if(!(await roster(env,s)).some(m=>m.id===member&&F.login(m)))return invalid();
     const status=await pinCheck(env,s,member,data.pin,equal);
     if(status!==200)return reply({error:'Check the member PIN.'},status);
     s.members=await roster(env,s);
     const next=await issue(env,s,member,s.hash,data.pin);
     return next?reply(next):denied();
   }
-  if(!s.member)return denied();
+  const viewer=s.members.find(m=>m.id===s.member);
+  if(!F.login(viewer))return denied();
+  if(path==='/family')return familyRoute(req,env,s,reply,json);
   if(path==='/pin'&&method==='POST'){
     const data=await json();
     if(!data||(data.pin!==''&&!validPin(data.pin)))return invalid();
     const status=await pinCheck(env,s,s.member,data.current,equal);
     if(status!==200)return reply({error:'Check your current PIN.'},status);
+    if(!data.pin&&viewer.role==='parent'&&s.members.some(m=>m.role==='teen'&&m.login))
+      return reply({error:'Disable teen access before removing a parent PIN.'},409);
     await savePin(env,s,s.member,data.pin);
     return reply({members:await roster(env,s)});
   }
   if(path==='/session'&&method==='GET')
     return reply({home:s.home,original:s.original,surname:s.surname,member:s.member,members:await roster(env,s),expires:s.expires});
-  if(path==='/preferences')return preferences(req,env,s.home,s.member,reply,json,s.original);
+  if(path==='/preferences')return F.minor(viewer)?reply({error:'Use family preferences.'},403):preferences(req,env,s.home,s.member,reply,json,s.original,viewer,false,s.generation);
   if(s.original)return denied();
   if(path==='/weeks'&&method==='GET'){
     const {results}=await query(env,'SELECT week,revision,published FROM service_weeks WHERE home=? ORDER BY week DESC',s.home).all();
+    if(F.family(s.members)&&req.headers.get('X-Shire-Cook')!==s.member)return reply({weeks:[]});
     return reply({weeks:results});
   }
   const week=path.split('/')[2];
   if(path==='/weeks/'+week&&validWeek(week)&&method==='GET'){
     const row=await query(env,'SELECT payload,revision FROM service_weeks WHERE home=? AND week=?',s.home,week).first();
+    if(row&&(F.family(s.members)||JSON.parse(row.payload).family)&&req.headers.get('X-Shire-Cook')!==s.member)return reply({error:'Update the app.'},409);
     return row?reply({week:JSON.parse(row.payload),revision:row.revision}):reply({error:'Week unavailable'},404);
   }
   return reply({error:'Not found'},404);
@@ -224,7 +327,8 @@ async function manage(req,env,path,reply,json,{photoRequest,headers}){
     const data=await json(16000),surname=normalize(data?.surname),key=normalize(data?.key).toUpperCase();
     if(!validName(surname)||!validKey(key)||!Array.isArray(data?.members)||!data.members.length||data.members.length>64)return bad();
     const original=data.original===true;
-    const members=original?['Jake','Laine'].map(name=>({id:name,name})):data.members.map((v,i)=>({id:'m'+(i+1),name:normalize(v)}));
+    let members;
+    try{members=original?['Jake','Laine'].map(name=>({id:name,name})):makeRoster(data.members)}catch(e){return bad(e.message)}
     if(members.some(m=>!validName(m.name))||new Set(members.map(m=>surnameKey(m.name))).size!==members.length)
       return bad('Use distinct member names.');
     const home=random().slice(0,32),login=await keyed(env,['login',surnameKey(surname),key]);
@@ -252,20 +356,28 @@ async function manage(req,env,path,reply,json,{photoRequest,headers}){
     return reply({enabled:!!enabled});
   }
   const members=JSON.parse(home.members);
+  if(!home.original&&action==='roster'&&method==='POST'){
+    const data=await json(32000);
+    if(data?.generation!==home.generation)return bad('This household changed. Refresh first.',409);
+    let next;
+    try{next=makeRoster(data.members,members)}catch(e){return bad(e.message)}
+    if(!await updateRoster(env,home,members,next))return bad('Refresh this household.',409);
+    return reply({members:next});
+  }
   if(action==='reset-pin'&&method==='POST'&&members.some(m=>m.id===week)){
     const data=await json();
     if(data?.confirm!==week)return bad();
     await savePin(env,home,week,'');
     return reply({reset:true});
   }
-  if(action==='preferences'&&members.some(m=>m.id===week))return preferences(req,env,id,week,reply,json,!!home.original);
-  if(home.original&&action==='review'&&method==='GET')return reply({...view(home),members:await roster(env,view(home)),profiles:await profiles(env,id,members,true),weeks:[],photos:[],records:[]});
+  if(action==='preferences'&&members.some(m=>m.id===week))return preferences(req,env,id,week,reply,json,!!home.original,members.find(m=>m.id===week),false,home.generation);
+  if(home.original&&action==='review'&&method==='GET')return reply({...view(home),generation:home.generation,members:await roster(env,view(home)),profiles:await profiles(env,id,members,true),weeks:[],photos:[],records:[]});
   if(home.original)return bad('Use your original planning workflow for the existing menu.');
   if(action==='review'&&method==='GET'){
     const {results}=await query(env,'SELECT week,published,revision FROM service_weeks WHERE home=? ORDER BY week DESC',id).all();
     const rows=await query(env,'SELECT area,payload FROM service_records WHERE home=? ORDER BY updated_at DESC',id).all();
     const photos=await query(env,'SELECT id,owner,week,created FROM service_photos WHERE home=? AND created>? ORDER BY created DESC',id,Date.now()-14*day).all();
-    return reply({...view(home),members:await roster(env,view(home)),profiles:await profiles(env,id,members),weeks:results,records:rows.results.map(r=>({area:r.area,record:JSON.parse(r.payload)})),photos:photos.results});
+    return reply({...view(home),generation:home.generation,members:await roster(env,view(home)),profiles:await profiles(env,id,members),weeks:results,records:rows.results.map(r=>({area:r.area,record:JSON.parse(r.payload)})),photos:photos.results});
   }
   if(action==='receipts'&&method==='GET'&&validWeek(week)&&validId(file))
     return photoRequest(req,env,'review',reply,headers,'/receipts/'+week+'/'+file,id);
@@ -275,16 +387,20 @@ async function manage(req,env,path,reply,json,{photoRequest,headers}){
     if(method==='POST'){
       const data=await json(950000);
       if(!data||data.home!==id||data.week?.id!==week||(data.week.home!==undefined&&data.week.home!==id))return bad('Choose a matching household and week.');
-      const profilesAtReview=(await profiles(env,id,members)).reduce((n,p)=>n+p.version,0);
+      const ps=await profiles(env,id,members),profilesAtReview=ps.reduce((n,p)=>n+p.version,0);
       if(data.profileVersion!==profilesAtReview||data.reviewed!==true)return bad('Review the latest profiles and food allergies before publishing.',409);
       let plan;
-      try{plan=validateWeek(data.week,JSON.parse(home.members));}catch(e){return bad(e.message);}
+      try{
+        if(F.family(members)&&data.generation!==home.generation)return bad('Review this household roster first.',409);
+        plan=validateWeek(data.week,members,ps);
+        if(plan.family)plan.approval=await familyStamp(members,ps);
+      }catch(e){return bad(e.message);}
       const payload=JSON.stringify(plan),revision=await digest(payload);
       const published=Date.now();
       if((old?.revision??null)!==data.previous)return bad('This week changed. Refresh and review the latest menu.',409);
-      const result=await query(env,`INSERT INTO service_weeks (home,week,revision,published,payload) SELECT ?,?,?,?,? WHERE (SELECT COALESCE(SUM(version),0) FROM service_profiles WHERE home=?)=?
+      const result=await query(env,`INSERT INTO service_weeks (home,week,revision,published,payload) SELECT ?,?,?,?,? WHERE (SELECT COALESCE(SUM(version),0) FROM service_profiles WHERE home=?)=? AND EXISTS (SELECT 1 FROM service_homes WHERE home=? AND generation=?)
         ON CONFLICT(home,week) DO UPDATE SET revision=excluded.revision,published=excluded.published,payload=excluded.payload
-        WHERE service_weeks.revision=? RETURNING revision`,id,week,revision,published,payload,id,profilesAtReview,data.previous).first();
+        WHERE service_weeks.revision=? RETURNING revision`,id,week,revision,published,payload,id,profilesAtReview,id,home.generation,data.previous).first();
       return result?reply({week,revision,published}):bad('Refresh before replacing this menu.',409);
     }
   }
@@ -293,7 +409,9 @@ async function manage(req,env,path,reply,json,{photoRequest,headers}){
 
 // Rebuild the authorized display fields. Never import a whole household archive,
 // staff notes, URLs, previous feedback or the personal shopping history.
-export function validateWeek(input,members){
+export function validateWeek(input,members,ps=[]){
+  const family=F.family(members);
+  F.check(family===(input.family===true),'Use the current household template.');
   const check=(ok,why)=>{if(!ok)throw Error(why);};
   const field=(s,max=240)=>{check(typeof s==='string'&&s.trim()&&s.length<=max,'Check for missing or oversized text.');return s.trim();};
   const list=(v,max)=>{check(Array.isArray(v)&&v.length<=max,'Check the number of entries.');return v;};
@@ -308,7 +426,7 @@ export function validateWeek(input,members){
   const monday=jan.getTime()+((number-1)*7-(jan.getUTCDay()+6)%7)*day;
   check(new Date(monday+3*day).getUTCFullYear()===year,'That week does not exist.');
   const dates=Array.from({length:7},(_,i)=>new Date(monday+i*day).toISOString().slice(0,10));
-  const groceries=unique(list(input.groceries,400).map(g=>({id:safeId(g.id),name:field(g.name,100),amount:field(g.amount,120),group:field(g.group||'Groceries',80)})));
+  const groceries=unique(list(input.groceries,400).map(g=>({id:safeId(g.id),name:field(g.name,100),amount:family?'':field(g.amount,120),group:field(g.group||'Groceries',80)})));
   const method=o=>{
     const totalMinutes=count(o.totalMinutes,1,10080),workingMinutes=count(o.workingMinutes,0,totalMinutes);
     const steps=lines(o.steps,60);
@@ -333,11 +451,12 @@ export function validateWeek(input,members){
       if(part.fiber!=null&&part.carbs!=null)check(part.fiber<=part.carbs,'Portion carbs must include fiber.');
       portions[key]=part;
     }
-    check(m.ingredients?.length,'List ingredients for every meal before publishing.');
-    return {id:safeId(m.id),date,slot:field(m.slot,50),name:field(m.name,150),servings:count(m.servings,1,200),
-      ingredients:lines(m.ingredients,100),methods:options,portions,serve:field(m.serve,800),advancePrep:m.advancePrep?field(m.advancePrep,500):''};
+    check(family||m.ingredients?.length,'List ingredients for every meal before publishing.');
+    return {id:safeId(m.id),date,slot:field(m.slot,50),name:field(m.name,150),servings:count(m.servings,family?0:1,200),
+      ingredients:family?[]:lines(m.ingredients,100),methods:options,portions,serve:field(m.serve,800),advancePrep:m.advancePrep?field(m.advancePrep,500):''};
   }));
   check(meals.length,'Select a household menu file with at least one meal.');
   check(encoder.encode(JSON.stringify({id,groceries,meals})).length<900000,'Menu is too large.');
-  return {id,dates,meals,groceries,prep:lines(input.prep||[],80)};
+  const plan={id,dates,meals,groceries,prep:lines(input.prep||[],80)};
+  return family?F.structure(input,plan,members,ps):plan;
 }

@@ -16,7 +16,7 @@ final class HouseholdClient {
         boolean read = method.equals("GET"), write = method.equals("POST");
         if (path.matches("/(access|profile|pin|logout)")) return write;
         if (path.matches("/(session|weeks(?:/[0-9]{4}-W[0-9]{2})?)")) return read;
-        if (path.matches("/(household|feedback|servings|preferences)")) return read || write;
+        if (path.matches("/(household|feedback|servings|preferences|family)")) return read || write;
         if (path.equals("/app/latest")) return read;
         if (path.matches("/menu/[a-f0-9]{64}")) return read;
         if (path.matches("/receipts/[0-9]{4}-W[0-9]{2}")) return read;

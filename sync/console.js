@@ -1,3 +1,4 @@
+import {FamilyPlan as F,showFamilyEditor} from '/family.js';
 import {showProfileEditor,macroText} from '/profiles.js';
 const $=id=>document.getElementById(id);
 let token='',homes=[],selected=null,review=null,preview=null,active=0;
@@ -40,7 +41,7 @@ function edit(data){
   if(data){
     if(data.home!==undefined&&data.home!==selected.home)throw Error('This draft belongs to another household.');
     data.home=selected.home;
-    delete data.dates;
+    delete data.dates;delete data.approval;
     for(const m of data.meals||[])for(const o of m.methods||[]){
       for(const v of [o,o.parallel].filter(Boolean))if(v.timing){
         v.totalMinutes=v.timing.totalMinutes;
@@ -78,19 +79,118 @@ async function openHome(home){
   if(home.original)return;
   $('client').hidden=false;
 }
+let newMembers=[];
+function roles(host,names){
+  const keep=Array.from(host.children,c=>[...c.querySelectorAll('select,input')].map(x=>x.type==='checkbox'?x.checked:x.value));
+  host.replaceChildren();
+  return names.map((m,i)=>{
+    const previous=typeof m==='string'?keep[i]:null;
+    if(typeof m==='string')m={name:m};
+    const row=add(host,'div','');
+    add(row,'strong',m.name);
+    const role=add(add(row,'label','Role'),'select');
+    for(const [key,v] of Object.entries(F.roles))role.add(new Option(v,key));
+    role.value=m.role||previous?.[0]||'adult';
+    const age=add(add(row,'label','Age in years'),'input');age.type='number';
+    age.value=m.age||previous?.[1]||'';
+    const allow=add(add(row,'label','Allow teen sign-in '),'input');allow.type='checkbox';allow.checked=m.login??previous?.[2]??false;
+    role.onchange=()=>{
+      age.parentElement.hidden=!['child','teen'].includes(role.value);
+      age.disabled=age.parentElement.hidden;
+      age.min=role.value==='teen'?13:2;age.max=role.value==='teen'?17:12;
+      allow.parentElement.hidden=role.value!=='teen';
+    };
+    role.onchange();
+    return ()=>({name:m.name,role:role.value,age:Number(age.value),login:allow.checked});
+  });
+}
+const memberNames=el=>el.value.split(/\n/).map(v=>v.trim()).filter(Boolean);
+$('names').oninput=()=>{newMembers=roles($('newRoles'),memberNames($('names')))};
+function editRoster(){
+  $('roleBox').hidden=!!selected.original;
+  if(selected.original)return;
+  const current=roles($('existingRoles'),review.members);
+  let extra=[];
+  $('extraNames').value='';$('extraRoles').replaceChildren();
+  $('extraNames').oninput=()=>{extra=roles($('extraRoles'),memberNames($('extraNames')))};
+  $('saveRoles').onclick=task(async()=>{
+    const members=[...current,...extra].map(fn=>fn());
+    if(!confirm('Save the roster and sign this household out? Review and republish affected menus.'))return;
+    await request(selected.home+'/roster',{generation:review.generation,members});
+    const id=selected.home;
+    await list();await openHome(homes.find(h=>h.home===id));say('Roster saved. Review the profiles and menu before serving.');
+  });
+}
+function familyDraft(id,date){
+  const adults=review.members.filter(m=>!F.minor(m)),children=review.members.filter(F.eater);
+  const n=adults.length;
+  const catalog=[
+    ['chicken','Boneless chicken thighs','g'],['cabbage','Green cabbage','g'],['oil','Olive oil','ml'],
+    ['ginger','Ginger','g'],['soy','Soy sauce','ml',['soy','wheat']],['sesame','Toasted sesame oil','ml',['sesame']],
+    ['bacon','Bacon','g'],['vinegar','Rice vinegar','ml'],['garlic','Garlic','g'],
+    ['rice','Dry rice','g'],['apple','Unsweetened applesauce','g'],['carrot','Carrots','g']
+  ];
+  const base={chicken:262.5*n,cabbage:122.5*n,oil:10*n,ginger:5*n,soy:11*n,sesame:7.5*n,bacon:57.5*n,vinegar:7.5*n,garlic:1.5*n};
+  const separate=new Set();
+  for(const g of catalog.filter(([id])=>['soy','sesame'].includes(id))){
+    for(const [member,,,status,rules] of F.safety(review.members,review.profiles)){
+      for(const r of rules)if(g[3].includes(r.food.toLowerCase())){
+        if(r.rule==='apart'&&children.some(m=>m.id===member))separate.add(g[0]);
+        else delete base[g[0]];
+      }
+    }
+  }
+  const plates={};
+  for(const m of children){
+    const [chicken,rice,cabbage]=m.age<6?[60,24,20]:m.age<13?[100,40,40]:[160,60,60];
+    const items={chicken,rice,cabbage},apple=m.age<6?40:60;
+    const early=m.age<6?' Shred the cooked chicken finely and soften and cut vegetables to match chewing skills.':'';
+    const prep='Use the child’s rice and fully cooked, unsauced chicken.'+early;
+    plates[m.id]={options:{
+      same:{items,prep:prep+' Fold in tender cabbage and warm through.'},
+      apart:{items,prep:prep+' Serve chicken, rice and tender cabbage side by side.'},
+      side:{items:{...items,apple},prep:prep+' Toss with tender cabbage and serve applesauce alongside.'},
+      backup:{items:{chicken,rice,apple},prep:prep+' Serve plain with applesauce.'}
+    },offer:{food:'carrot',item:'carrot',amount:10,prep:'Steam and mash the carrot. Offer a small taste separately.'}};
+  }
+  const groceries=catalog.filter(([k])=>base[k]||children.length&&['rice','apple','carrot'].includes(k))
+    .map(([id,name,unit,allergens=[]])=>({id,name,unit,allergens,group:'Supper'}));
+  const sauce=['ginger','garlic','vinegar','soy','sesame'].filter(k=>base[k]).map(k=>groceries.find(g=>g.id===k).name.toLowerCase()).join(', ');
+  const meal={id:'mon-dinner',date,slot:'Dinner',name:'Ginger chicken stir-fry',recipeKey:'ginger-chicken',servings:n,base,plates,
+    portions:Object.fromEntries(adults.map(m=>[m.id,{serving:'One equal share of the adult stir-fry.'}])),
+    methods:[{id:'pan',label:'Stovetop',workingMinutes:20,totalMinutes:30,steps:[
+      ...(children.length?['If rice is listed, cook it according to its package. Keep child ingredients apart from the adult sauce.']:[]),
+      'Weigh out the planned ingredients before cooking. Sear the thinly sliced chicken in batches with olive oil to 165°F in the thickest pieces. Finish and set aside any child plates before preparing the adult sauce.',
+      'Crisp the sliced bacon and drain. Mix '+sauce+'. Sear the remaining shredded cabbage. Toss the adult chicken with cabbage and sauce. Finish with bacon.']}],
+    serve:'Divide the adult stir-fry equally. Follow the individual plate instructions for other diners.'};
+  if([...separate].some(k=>base[k]))meal.separatePrep='Follow the confirmed allergy plan. Check labels, wash hands and use clean dedicated equipment. Prepare and cover protected plates first. Keep the adult sauce and serving tools separate.';
+  return {id,family:true,restrictionsReviewed:false,groceries,meals:[meal],prep:[]};
+}
+function familyPreview(data){
+  const draft=JSON.parse(JSON.stringify(data));
+  delete draft.approval;
+  const members=review.members;
+  F.structure(data,draft,members,review.profiles);
+  return F.resolve(draft,{members,profiles:review.profiles,records:review.records.filter(r=>r.area==='family').map(r=>r.record)});
+}
 async function refresh(){
   const snapshot=await request(selected.home+'/review');
   if(snapshot.home!==selected.home)throw Error('Please reselect the household.');
   review=snapshot;invalidate();revoke();
   $('profiles').hidden=false;
+  selected.members=review.members;
+  $('roster').textContent=review.members.map(m=>m.id+' · '+m.name+' · '+F.label(m)).join('   /   ');
+  editRoster();
+  $('familyHelp').hidden=!F.family(review.members);
+  $('template').textContent=F.family(review.members)?'Start family template':'Start from template';
   $('people').replaceChildren();
   for(const member of review.members){
     const p=review.profiles.find(p=>p.member===member.id);
     const box=add($('people'),'details','');
-    add(box,'summary',member.name+' · '+p.diet+' · '+p.calories+' kcal'+(member.pin?' · PIN set':''));
-    add(box,'p',macroText(p));
+    add(box,'summary',F.minor(member)?member.name+' · '+F.label(member):member.name+' · '+p.diet+' · '+p.calories+' kcal'+(member.pin?' · PIN set':''));
+    if(!F.minor(member))add(box,'p',macroText(p));
     const editor=add(box,'div','');
-    showProfileEditor(editor,p,async(values,version)=>{
+    const save=async(values,version)=>{
       if(active)throw Error('Wait for the current action to finish.');
       const id=selected.home;
       active++;
@@ -99,8 +199,10 @@ async function refresh(){
         await refresh();say(member.name+'’s profile was saved.');
         return result;
       }finally{active--;}
-    });
-    box.ontoggle=()=>{
+    };
+    if(F.minor(member))showFamilyEditor(editor,member,p,save);
+    else showProfileEditor(editor,p,save);
+    if(!F.minor(member))box.ontoggle=()=>{
       if(!box.open)for(const name of ['age','sex','height','weight','activity'])editor.querySelector('[name='+name+']').value='';
     };
     if(member.pin)button(box,'Reset PIN for '+member.name,async()=>{
@@ -122,6 +224,7 @@ async function refresh(){
   if(!review.weeks.length)add($('published'),'p','No weeks posted yet.');
   const who=id=>selected.members.find(m=>m.id===id)?.name||id;
   for(const {record:r} of review.records){
+    if(r.kind==='review'||r.kind==='portion')add($('review'),'p',[r.date,who(r.child),r.meal,r.size+'%',F.styles[r.style],F.taste[r.taste],F.finish[r.finish],F.reasons[r.reason],r.ingredient,r.food,F.tries[r.offer],r.notes].filter(Boolean).join(' · '));
     if(r.rater)add($('review'),'p',r.week+' · '+who(r.rater)+' · '+r.meal+' · '+(r.rating==null?'Note':r.rating+'/10')+' '+r.notes);
     if(r.kind==='favorite'&&r.starred)add($('review'),'p',who(r.person)+' starred '+r.name);
   }
@@ -148,6 +251,7 @@ $('template').onclick=task(()=>{
   const [y,w]=id.split('-W').map(Number),jan=new Date(Date.UTC(y,0,4));
   const date=new Date(jan.getTime()+((w-1)*7-(jan.getUTCDay()+6)%7)*86400000).toISOString().slice(0,10);
   if($('draft').value&&!confirm('Replace the working draft with a template?'))return;
+  if(F.family(review.members))return edit(familyDraft(id,date));
   edit({id,meals:[{id:'mon-dinner',date,slot:'Dinner',name:'',servings:selected.members.length,ingredients:[''],
     methods:[{id:'original',label:'Stovetop',workingMinutes:10,totalMinutes:20,steps:['']}],
     serve:'',portions:Object.fromEntries(selected.members.map(m=>[m.id,{serving:''}]))}],
@@ -162,7 +266,9 @@ function read(){
 }
 function show(){
   invalidate();
-  const data=read(),dest=$('preview');
+  const raw=read(),dest=$('preview');
+  if(F.family(review.members)!==(raw.family===true))throw Error('Use the current household template.');
+  const data=raw.family?familyPreview(raw):raw;
   dest.replaceChildren();
   const previous=review.weeks.find(w=>w.week===data.id)?.revision||null;
   add(dest,'h3',(previous?'Replace ':'New week · ')+data.id);
@@ -189,13 +295,18 @@ function show(){
   for(const p of data.prep||[])add(groceries,'p',p);
   for(const p of review.profiles){
     const name=review.members.find(m=>m.id===p.member).name;
+    if(p.days){
+      add(dest,'strong',[name,p.allergyStatus,...p.rules.map(r=>r.food+' · '+r.rule),p.intolerances].filter(Boolean).join(' · ')).className='alert';
+      add(dest,'p',[p.familiar,p.dislikes,p.texture,p.seasoning,p.notes].filter(Boolean).join(' · '));
+      continue;
+    }
     add(dest,'strong',name+' · '+p.diet+' · '+p.calories+' kcal · '+(p.allergies?'Allergies · '+p.allergies:p.allergyStatus==='none'?'No known allergies':'Allergies not reviewed')).className='alert';
     add(dest,'p',macroText(p));
     if(p.notes)add(dest,'p',p.notes);
     if(p.dislikes)add(dest,'p','Dislikes · '+p.dislikes);
   }
   $('ack').hidden=false;
-  preview={home:selected.home,week:data,previous,profileVersion:review.profiles.reduce((n,p)=>n+p.version,0)};
+  preview={home:selected.home,week:raw,generation:review.generation,previous,profileVersion:review.profiles.reduce((n,p)=>n+p.version,0)};
   $('preview').hidden=$('publish').hidden=false;
   $('publish').textContent=(previous?'Replace week for ':'Publish to ')+label(selected);
 }
@@ -210,13 +321,13 @@ $('generate').onclick=()=>{
   const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   $('key').value=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>alphabet[n%32]).join('');
 };
-$('original').onchange=()=>{$('names').disabled=$('original').checked;};
+$('original').onchange=()=>{$('newRoles').hidden=$('original').checked;$('names').disabled=$('original').checked;};
 $('create').onsubmit=task(async()=>{
   const original=$('original').checked;
   if(original&&!confirm('Give this login access to the existing personal menu and history? Use only for your own household.'))return;
-  const members=original?['Jake','Laine']:$('names').value.split(/\n/).filter(s=>s.trim());
+  const members=original?['Jake','Laine']:newMembers.map(get=>get());
   const h=await request('homes',{surname:$('surname').value,members,original,key:$('key').value});
-  $('create').reset();$('names').disabled=false;$('new').open=false;
+  $('create').reset();$('newRoles').replaceChildren();newMembers=[];$('newRoles').hidden=false;$('names').disabled=false;$('new').open=false;
   await list();await openHome(h);say('Household created. Provide the last name and key privately.');
 });
 async function access(data){

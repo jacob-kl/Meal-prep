@@ -51,7 +51,8 @@ function TableSettings({config,week,familyMenu}) {
           </button>
         </div>
         {phone?.logout&&<AccountPanel/>}
-        {phone?.account&&<MemberPreferences config={config}/>}
+        {phone?.account&&!FamilyPlan.minor(phone.account.members.find(m=>m.id===phone.account.member))&&<MemberPreferences config={config}/>}
+        {familyMenu&&<FamilyProfiles/>}
         {phone&&<AppUpdates config={config} app={menu?.app}/>}
         {phone?.cookTimer&&<TimerSettings/>}
         {phone?.account?<MemberSync/>:<FeedbackSettings/>}
