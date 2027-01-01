@@ -2,6 +2,10 @@
 
 Last verified December 12, 2026. **The Worker is live. Jake has synced feedback. GitHub Actions imports and analysis are verified.** Update this file with every infrastructure change, including the date, verification results and outstanding work. Record secret names only.
 
+## December 31, 2026 · Copy week
+
+Prepared for the desktop planner. Copy one recurring week between eligible members, review differences and adjust the recipient before saving. Local Firefox and Chromium tests covered cancellation, edits, independent profiles, dates, alternating weeks, adult prep and child restrictions. Run `python3 tests/copy-week-browser.py` with Playwright and CHROMIUM_PATH, or set ENGINE=firefox. The signed 1.0.16 APK is unchanged. Deployment is pending.
+
 ## December 31, 2026 · Copy day
 
 Prepared locally for the planner. The shared schedule editor copies six choices to independently editable days within one profile. Recurring days and dated overrides remain separate. Local Firefox and Chromium tests covered a weekday copy, cancellation, alternating weeks, exceptions, edits and save/reload. The dashboard update reuses the signed 1.0.16 APK. The phone control is prepared for the next Android build. No schema change or customer menu publication is needed.

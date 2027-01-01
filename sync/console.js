@@ -1,4 +1,4 @@
-import {FamilyPlan as F,showFamilyEditor} from '/family.js?v=5';
+import {FamilyPlan as F,showFamilyEditor} from '/family.js?v=6';
 import {showProfileEditor,macroText} from '/profiles.js?v=3';
 const $=id=>document.getElementById(id);
 let token='',homes=[],selected=null,review=null,preview=null,active=0;
@@ -179,9 +179,96 @@ function familyPreview(data){
   F.structure(data,draft,members,review.profiles);
   return F.resolve(draft,{members,profiles:review.profiles,records:review.records.filter(r=>r.area==='family').map(r=>r.record)});
 }
-async function refresh(){
+// Work within this household's open editors. A copy is never an API write.
+function copyWeek(initial=''){
+  if(active||!review)return;
+  const people=review.members.filter(m=>F.weekEditor?.($('schedule-'+m.id)));
+  if(people.length<2)return;
+  const dialog=add($('profiles'),'dialog','');
+  dialog.className='copy-days copy-week';
+  dialog.setAttribute('aria-label','Copy week');
+  dialog.onclose=()=>dialog.remove();
+  add(dialog,'h3','Copy week');
+  add(dialog,'p','Copy all six meal and snack choices for Monday through Sunday. Edit any day before saving.');
+  const pair=add(dialog,'div','');pair.className='pair';
+  function picker(label){
+    const column=add(pair,'div',''),choose=add(add(column,'label',label),'select','');
+    choose.add(new Option('Choose a member',''));
+    for(const m of people){
+      const duplicate=people.some(other=>other!==m&&other.name===m.name);
+      choose.add(new Option(m.name+(duplicate?' · '+m.id:''),m.id));
+    }
+    const week=add(add(column,'label',label+' week'),'select','');
+    week.add(new Option('Week A','0'));week.add(new Option('Week B','1'));
+    choose.onchange=()=>{week.value='0';render()};
+    week.onchange=render;
+    return {choose,week};
+  }
+  const from=picker('From'),to=picker('To');
+  from.choose.value=initial;
+  const view=add(dialog,'div','');view.setAttribute('aria-live','polite');
+  add(dialog,'small','One-time dates, portion sizes, allergies and preferences stay with each person.');
+  const actions=add(dialog,'div','');actions.className='copy-actions';
+  const cancel=add(actions,'button','Cancel');cancel.onclick=()=>dialog.close();
+  const confirm=add(actions,'button','Confirm');confirm.className='primary';
+  function read(pick){
+    const member=people.find(m=>m.id===pick.choose.value);
+    const panel=member&&$('schedule-'+member.id),editor=F.weekEditor(panel);
+    pick.week.parentElement.hidden=!editor?.alternate;
+    if(!editor)return null;
+    const week=editor.alternate?Number(pick.week.value):0;
+    return {member,panel,editor,week,rows:editor.read(week)};
+  }
+  function render(){
+    if(from.choose.value===to.choose.value)to.choose.value='';
+    for(const opt of to.choose.options)opt.disabled=!!opt.value&&opt.value===from.choose.value;
+    const a=read(from),b=read(to);
+    confirm.disabled=true;confirm.onclick=null;
+    view.replaceChildren();view.className='week-changes';
+    if(!a||!b){view.hidden=true;return}
+    view.hidden=false;
+    if(F.minor(b.member)&&a.rows.some(row=>row.includes('prep'))){
+      view.classList.add('blocked');
+      view.textContent='This week includes adult meal prep. Choose a week without separate batches for '+b.member.name+'.';
+      return;
+    }
+    const summary=add(view,'b',''),list=add(view,'ul','');
+    const places=v=>F.adultPlaces[v].split(' · ')[0];
+    a.rows.forEach((row,i)=>row.forEach((value,j)=>{
+      const old=b.rows[i][j];
+      if(old===value)return;
+      const item=add(list,'li',['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+' · '+F.slots[j]);
+      add(item,'span',places(old)+' → '+places(value));
+    }));
+    const n=list.childElementCount;
+    summary.textContent=n?b.member.name+' · '+n+(n===1?' change':' changes'):'These weeks already match.';
+    list.hidden=!n;
+    confirm.disabled=!n;
+    confirm.onclick=()=>{
+      if(active||!b.panel.isConnected)return;
+      b.editor.apply(b.week,a.rows);
+      dialog.close();
+      b.panel.closest('.profile-row').querySelector('.schedule-link').click();
+      say('Copied '+a.member.name+'’s week to '+b.member.name+'. Adjust the days, then select Save profile for '+b.member.name+'.');
+    };
+  }
+  render();dialog.showModal();
+  (initial?to:from).choose.focus();
+}
+
+async function refresh(savedMember){
   const snapshot=await request(selected.home+'/review');
   if(snapshot.home!==selected.home)throw Error('Please reselect the household.');
+  // Saving a copy must not discard in-progress edits on the source or a sibling.
+  const keep=new Map();
+  if(typeof savedMember==='string'&&review?.home===snapshot.home&&review.generation===snapshot.generation){
+    for(const p of review.profiles){
+      if(p.member!==savedMember&&snapshot.profiles.some(x=>x.member===p.member&&x.version===p.version)){
+        const row=$('schedule-'+p.member)?.closest('.profile-row');
+        if(row)keep.set(p.member,row);
+      }
+    }
+  }
   review=snapshot;invalidate();revoke();
   $('profiles').hidden=false;
   selected.members=review.members;
@@ -190,7 +277,11 @@ async function refresh(){
   $('familyHelp').hidden=!!selected.original;
   $('template').textContent=F.family(review.members)?'Start family template':'Start measured template';
   $('people').replaceChildren();
+  const canCopy=!!F.weekEditor&&review.members.filter(m=>!F.minor(m)||F.eater(m)).length>1;
+  const trigger=$('copyWeek');
+  if(trigger){trigger.hidden=!canCopy;trigger.onclick=()=>copyWeek()}
   for(const member of review.members){
+    if(keep.has(member.id)){$('people').append(keep.get(member.id));continue}
     const p=review.profiles.find(p=>p.member===member.id);
     const row=add($('people'),'div','');row.className='profile-row';
     const box=add(row,'details','');
@@ -203,7 +294,7 @@ async function refresh(){
       active++;
       try{
         const result=await request(id+'/preferences/'+member.id,{values,version});
-        await refresh();say(member.name+'’s profile was saved.');
+        await refresh(member.id);say(member.name+'’s profile was saved.');
         return result;
       }finally{active--;}
     };
@@ -219,6 +310,13 @@ async function refresh(){
       jump.setAttribute('aria-controls',calendar.id);
       const heading=calendar.querySelector('summary');
       add(heading,'span',' · '+member.name);
+      if(canCopy){
+        const copy=add(calendar,'button','Copy week to…');
+        copy.className='week-copy-link';copy.type='button';
+        copy.setAttribute('aria-haspopup','dialog');
+        copy.onclick=()=>copyWeek(member.id);
+        heading.after(copy);
+      }
       jump.onclick=()=>{
         if(active)return;
         const wasOpen=box.open;

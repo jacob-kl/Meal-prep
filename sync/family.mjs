@@ -62,6 +62,9 @@ export const FamilyPlan=(()=>{
     for(const [d,a] of Object.entries(v.exceptions)){check(dateOk(d),'Check the exception date.');p.exceptions[d]=row(a)}
     return p;
   }
+  // The desktop planner can copy the visible, unsaved choices without exposing profile fields.
+  const editors=new WeakMap();
+  function weekEditor(panel){return editors.get(panel)}
   function editSchedule(cal,p,adult=true){
     const {add,button,field}=mealEditorTools(),options=adult?adultPlaces:places;
     cal.classList.add('meal-schedule');
@@ -166,6 +169,19 @@ export const FamilyPlan=(()=>{
       p.days.slice(0,p.alternate?14:7).forEach((data,i)=>row(days,(p.alternate?i>6?'B · ':'A · ':'')+dayNames[i%7],data,i));
     }
     alt.onchange=draw;draw();
+    editors.set(cal,{
+      get alternate(){return p.alternate},
+      read(week){
+        check(week===0||week===1&&p.alternate,'Choose an active week.');
+        return p.days.slice(week*7,week*7+7).map(row=>row.slice());
+      },
+      apply(week,rows){
+        check(week===0||week===1&&p.alternate,'Choose an active week.');
+        check(rows.length===7&&rows.every(row=>row.length===slots.length&&row.every(v=>Object.hasOwn(options,v))),
+          'These meal choices are unavailable for this member.');
+        rows.forEach((row,i)=>setters[week*7+i](row));
+      }
+    });
     const ex=add(cal,'div');
     function exception(date){
       const d=row(ex,date,p.exceptions[date]);
@@ -520,7 +536,7 @@ export const FamilyPlan=(()=>{
     return {...week,dates,meals,batches,notices,groceries,catalog};
   }
   return {slots,places,styles,taste,finish,reasons,tries,roles,minor,eater,login,family,check,option,txt,size,label,classify,
-    defaults,profile,schedule,cleanSchedule,editSchedule,adultPlaces,recId,advice,retry,resolve,format,shoppingAmount,safety,structure};
+    defaults,profile,schedule,cleanSchedule,editSchedule,weekEditor,adultPlaces,recId,advice,retry,resolve,format,shoppingAmount,safety,structure};
 })();
 
 function mealEditorTools(){

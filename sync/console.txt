@@ -61,7 +61,20 @@ dialog.copy-days{background:#fffef9;color:#263d2b;width:min(470px,94vw);max-widt
 .copy-actions button:not(.primary){background:transparent}
 .copy-actions button:disabled{cursor:default}
 @media(max-width:370px){.copy-days .copy-grid label{gap:6px;padding:6px;font-size:13px}.copy-actions,.copy-bar{gap:5px}.copy-actions button{padding:7px 9px}}
-</style><script src="/manage.js?v=5" type="module"></script></head><body>
+.profiles-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.profiles-title h2{margin:0}
+dialog.copy-week{width:min(530px,94vw)}
+.copy-week .pair>div{flex:1;min-width:0}
+.copy-week select{padding-inline:9px}
+.copy-week .copy-actions{justify-content:flex-end}
+.week-changes{background:#f3f5eb;border-radius:11px;padding:12px 14px;margin:13px 0}
+.week-changes ul{list-style:none;margin:8px 0 0;padding:0;max-height:25vh;overflow:auto}
+.week-changes li{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:6px 0;border-top:1px solid #dde2d4;font-size:14px}
+.week-changes li span{font-weight:600}
+.week-changes.blocked{background:#fff1d6;color:#76350f}
+.week-copy-link{float:right;margin-left:12px}
+@media(max-width:420px){.copy-week .pair{display:block}.week-copy-link{float:none;margin:0}}
+</style><script src="/manage.js?v=6" type="module"></script></head><body>
 <header><div><small>Meal planner</small><b>The Shire Table</b></div><button hidden id="out">Log out</button></header>
 <main><div id="status" role="status"></div>
 <section id="login"><h1>Planner sign-in</h1><p>Manage households and deliver their weekly meals.</p>
@@ -89,7 +102,7 @@ dialog.copy-days{background:#fffef9;color:#263d2b;width:min(470px,94vw);max-widt
 <form class="actions" id="rotate"><input placeholder="New six-character key" aria-label="New household key" required maxlength="6" pattern="[A-Za-z0-9]{6}" autocomplete="off"><button>Replace key</button></form>
 <button id="pause"></button></details>
 </article>
-<section id="profiles" hidden><h2>Member profiles</h2><div id="people"></div></section>
+<section id="profiles" hidden><div class="profiles-title"><h2>Member profiles</h2><button id="copyWeek" hidden aria-haspopup="dialog">Copy week</button></div><div id="people"></div></section>
 <section id="owner" hidden><h2>Existing personal menu</h2><p>Keep using your original weekly menu workflow. This login connects to your existing recipes, records and shopping history.</p></section>
 <div id="client">
 <section><h2>Weekly menus</h2><p>Choose an existing week to revise, upload a menu, or start a new week. Only publishing changes the phones.</p>
