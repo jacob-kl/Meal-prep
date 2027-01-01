@@ -1,6 +1,6 @@
 # The Shire Table for Android
 
-See [Household setup and weekly planning](HOUSEHOLDS.md) before distributing version 1.0.16. New installations sign in with a last name and six-character household key. The private personal menu is fetched from the Worker after authentication. Keep earlier APKs and the personal website private.
+See [Household setup and weekly planning](HOUSEHOLDS.md) before distributing version 1.0.17. New installations sign in with a last name and six-character household key. The private personal menu is fetched from the Worker after authentication. Keep earlier APKs and the personal website private.
 
 ## Upgrading an existing linked household
 
@@ -15,9 +15,9 @@ Leave the household linked and stay signed in. Publish the new Worker and APK to
 
 The package targets Android 16 and supports Android 9 or later with an up-to-date Android System WebView. It opens local React assets through an app-only HTTPS origin. It makes no request to GitHub Pages. Android handles the camera, document picker, JSON export and HTTPS requests to the existing household Worker. Network requests require the household code. The app does not request camera or broad storage permissions. The system camera receives a temporary output URI. A camera file is cleared after the image loads, on cancellation, or when the activity restarts.
 
-## Test the upgrade to 1.0.16
+## Test the upgrade to 1.0.17
 
-On a connected 1.0.15 phone, note the water total. After publishing the signed release, open **Settings → App updates → Check for app updates**. Check for 1.0.16 and the download size. Choose **Use mobile data this time** on cellular or let the download start on unmetered Wi-Fi. Tap **Install update** and confirm in Android. Keep the existing installation and its data in place. Confirm **Installed 1.0.16** and the same water total if it is still the same local day. Try the other network type on the second phone.
+On a connected 1.0.16 phone, note the water total. After publishing the signed release, open **Settings → App updates → Check for app updates**. Check for 1.0.17 and the download size. Choose **Use mobile data this time** on cellular or let the download start on unmetered Wi-Fi. Tap **Install update** and confirm in Android. Keep the existing installation and its data in place. Confirm **Installed 1.0.17** and the same water total if it is still the same local day. Try the other network type on the second phone.
 
 ### Install help on Android
 
@@ -62,8 +62,8 @@ Signed-in phones can receive future releases. For a new customer install the cur
 Build on Fedora with the original signing setup. The normal build stays local. For a private release use the versioned installer’s `--publish` step or the equivalent commands below. Use the correct APK and version code for that release. The publisher needs Python 3.11+, the Android SDK, Node and an authenticated Wrangler session with access to the existing Worker. It uses an installed Wrangler or fetches a pinned version via npx.
 
 ```sh
-python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 15
-python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 15 --publish
+python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 17
+python3 scripts/publish_android.py mobile/out/The-Shire-Table.apk --code 17 --publish
 ```
 
 The first command checks the production signer and performs a Wrangler dry run. The second also deploys. The publisher stages a temporary copy of the existing private `sync/wrangler.toml` and Worker with seven assets. Publication also initializes the separate household tables and private planner credentials. It adds the protected assets block to the temporary config if absent. The existing Worker name, D1 binding and secrets must be in place. No signing key or phone code is uploaded. Only an authenticated member with a matching cook ID may read `/app/latest` and `/app/<sha256>`. Direct asset paths must return 404 and unauthenticated update requests must return 401. After deployment verify both phones can check and confirm the current version.
@@ -102,11 +102,11 @@ The command creates a menu pack and a small revision file under the ignored `syn
 
 The phone and website use the same application source under `src/`. The mobile boot code supplies the active week, nutrition, grocery guide and a platform-specific transport. Food photos are excluded from the client and menu payload. Older clients receive an empty photo map. The existing browser and offline builds remain available. A future iOS client can reuse the planner and menu format with a separate native host.
 
-The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.16 has code 16. Increase the code for each subsequent release.
+The Linux build uses Node 22, TypeScript from the root package, a Java development kit with keytool, zip, OpenSSL, Android SDK platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME` to the SDK path. Run from the repository root. Version 1.0.17 has code 17. Increase the code for each subsequent release.
 
 ```sh
 npm install --no-package-lock
-VERSION_CODE=16 npm run android
+VERSION_CODE=17 npm run android
 npm test
 npm run test:python
 npm install --prefix mobile/qa --no-package-lock --ignore-scripts

@@ -74,7 +74,12 @@ dialog.copy-week{width:min(530px,94vw)}
 .week-changes.blocked{background:#fff1d6;color:#76350f}
 .week-copy-link{float:right;margin-left:12px}
 @media(max-width:420px){.copy-week .pair{display:block}.week-copy-link{float:none;margin:0}}
-</style><script src="/manage.js?v=6" type="module"></script></head><body>
+#preview .batch-preview {background:#fffdf5;border:1px solid #d4d8bc;border-left:4px solid #ae8743;border-radius:14px;padding:8px 15px 12px;margin:8px 0}
+#preview .batch-preview>summary {font-size:17px}
+#preview .batch-preview>summary small {margin:5px 0 0;color:#475c3b;font-weight:500}
+#preview .batch-preview>summary b {display:block;font:22px Georgia,serif;margin-top:6px}
+#published details .actions {margin:7px 0}
+</style><script src="/manage.js?v=7" type="module"></script></head><body>
 <header><div><small>Meal planner</small><b>The Shire Table</b></div><button hidden id="out">Log out</button></header>
 <main><div id="status" role="status"></div>
 <section id="login"><h1>Planner sign-in</h1><p>Manage households and deliver their weekly meals.</p>

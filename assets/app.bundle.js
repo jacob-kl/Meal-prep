@@ -23296,7 +23296,7 @@ function useFamilyMenu(config) {
     }, [check, config]);
     return { week: pack?.week, revision: pack?.revision, weeks, status, busy, check };
 }
-function FamilyRecipe({ recipe, week }) {
+function FamilyRecipe({ recipe, week, batchPage = false }) {
     const { load } = useContext(KitchenContext);
     const { person } = useContext(HouseholdContext);
     const methodKey = 'jl_device_' + week + '_' + recipe.id, cookKey = 'jl_cook_' + week + '_' + recipe.id;
@@ -23305,9 +23305,9 @@ function FamilyRecipe({ recipe, week }) {
     const serving = recipe.portions[person]?.serving;
     const meal = mealWithMethod({ ...recipe, methods, methodKey, cookKey, yieldCount: recipe.servings,
         ingredients: recipe.ingredients.map(item => ({ item })), serving: { comparison: serving ? 'Your portion · ' + serving : '', instructions: recipe.serve } }, load(methodKey));
-    return React.createElement("article", { className: "choice-card family-meal" },
+    return React.createElement("article", { className: "choice-card family-meal", id: recipe.boxes && batchPage ? 'batch-' + recipe.id : undefined, tabIndex: recipe.boxes && batchPage ? -1 : undefined },
         React.createElement("div", { className: "shire-eyebrow" },
-            recipe.boxes ? 'Meal prep · ' : '',
+            recipe.boxes ? 'Batch meal prep · ' : '',
             recipe.slot,
             " \u00B7 ",
             recipe.servings,
@@ -23396,7 +23396,73 @@ function FamilyShopping({ week }) {
             React.createElement("button", { className: "shire-button" }, "Add")),
         React.createElement(ReceiptPanel, { week: week.id }));
 }
-function FamilyWeek({ week, tab }) {
+// ISO week one contains January 4. Use UTC for labels, even across a DST or year boundary.
+function familyRange(id) {
+    const [year, n] = id.split('-W').map(Number);
+    const jan4 = new Date(Date.UTC(year, 0, 4));
+    const first = new Date(Date.UTC(year, 0, 4 - (jan4.getUTCDay() + 6) % 7 + 7 * (n - 1)));
+    const last = new Date(+first + 6 * 86400000);
+    const month = d => d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short' });
+    return month(first) + ' ' + first.getUTCDate() + '–' + (first.getUTCMonth() === last.getUTCMonth() ? '' : month(last) + ' ') + last.getUTCDate();
+}
+function FamilyWeekPicker({ menu }) {
+    const current = menu.week.id;
+    const list = useRef(null);
+    const group = (title, test) => {
+        const rows = menu.weeks.filter(w => test(w.week));
+        if (!rows.length)
+            return null;
+        return React.createElement("section", { "aria-label": title },
+            React.createElement("h3", null, title),
+            rows.map(({ week }) => React.createElement("button", { type: "button", key: week, disabled: menu.busy, onClick: () => {
+                    list.current.open = false;
+                    list.current.querySelector('summary').focus({ preventScroll: true });
+                    menu.check(week);
+                } },
+                React.createElement("span", null, familyRange(week)),
+                React.createElement("small", null, week))));
+    };
+    return React.createElement("details", { className: "family-week-picker", ref: list, onKeyDown: e => {
+            if (e.key === 'Escape') {
+                list.current.open = false;
+                list.current.querySelector('summary').focus();
+            }
+        } },
+        React.createElement("summary", { "aria-label": 'Menu week · ' + current + ' · ' + familyRange(current) },
+            React.createElement("b", null, familyRange(current)),
+            " ",
+            React.createElement("span", null, current)),
+        group('Later weeks', id => id > current),
+        group('Previous weeks', id => id < current),
+        !menu.weeks.some(w => w.week !== current) && React.createElement("p", null, "This is the only menu published so far."),
+        React.createElement("small", null, "Open another week while connected. The last menu you opened is saved on this device."));
+}
+function BatchShortcuts({ batches, onOpen }) {
+    if (!batches?.length)
+        return null;
+    const days = dates => {
+        const label = d => familyLabel(d).split(',')[0];
+        return dates.length >= 3 && Date.parse(dates.at(-1)) - Date.parse(dates[0]) === (dates.length - 1) * 86400000 ?
+            label(dates[0]) + '–' + label(dates.at(-1)) : dates.map(label).join(', ');
+    };
+    return React.createElement("section", { className: "batch-shortcuts", "aria-label": "Batch meal prep" }, batches.map(m => React.createElement("button", { type: "button", key: m.id, onClick: () => onOpen(m.id) },
+        React.createElement("span", { className: "shire-eyebrow" },
+            "Batch meal prep \u00B7 ",
+            m.servings,
+            " ",
+            m.servings === 1 ? 'container' : 'containers'),
+        React.createElement("strong", null, m.name),
+        m.boxes.map(b => React.createElement("span", { className: "batch-person", key: b.id },
+            b.name,
+            " \u00B7 ",
+            m.slot,
+            " \u00B7 ",
+            days(b.dates))),
+        React.createElement("span", { className: "batch-link" },
+            "Open batch recipe ",
+            React.createElement("span", { "aria-hidden": "true" }, "\u2192")))));
+}
+function FamilyWeek({ week, tab, onBatch }) {
     const home = useContext(HouseholdContext);
     const [date, setDate] = useState(() => week.dates.includes(familyDate()) ? familyDate() : week.meals[0]?.date || week.dates[0]);
     const [filter, setFilter] = useState('');
@@ -23412,30 +23478,27 @@ function FamilyWeek({ week, tab }) {
                 m.forNames.join(', '),
                 " \u00B7 ",
                 m.forNames.length === 1 ? 'One container' : 'One container each'),
-            React.createElement("details", null,
-                React.createElement("summary", null,
-                    "View weekly batch \u00B7 ",
-                    m.batch.servings,
-                    " ",
-                    m.batch.servings === 1 ? 'container' : 'containers'),
-                React.createElement(FamilyRecipe, { recipe: m.batch, week: week.id }))) : React.createElement(FamilyRecipe, { key: m.id, recipe: m, week: week.id }));
+            React.createElement("button", { className: "quiet-button", type: "button", onClick: () => onBatch(m.batch.id) }, "Open batch recipe")) : React.createElement(FamilyRecipe, { key: m.id, recipe: m, week: week.id }));
     const recipes = [...week.meals.filter(m => !m.batch), ...(week.batches || [])];
     const favorites = recipes.filter(m => home.rows[favoriteId(home.person, m.name)]?.starred);
     if (tab === 'Provisions')
         return React.createElement(FamilyShopping, { week: week });
+    const shortcuts = React.createElement(BatchShortcuts, { batches: week.batches, onOpen: onBatch });
     if (tab === 'Prep')
         return React.createElement(React.Fragment, null,
-            cards(week.batches || []),
+            week.batches?.map(m => React.createElement(FamilyRecipe, { key: m.id, recipe: m, week: week.id, batchPage: true })),
             React.createElement("div", { className: "choice-card" },
                 React.createElement("h3", null, "Plan ahead"),
                 week.prep.map((p, i) => React.createElement("p", { key: i }, p)),
-                week.meals.filter(m => m.advancePrep).map(m => React.createElement("p", { key: m.id },
-                    React.createElement("b", null,
-                        familyLabel(m.date),
-                        " \u00B7 ",
-                        m.name),
-                    React.createElement("br", null),
-                    m.advancePrep)),
+                week.meals.some(m => m.advancePrep) && React.createElement("details", null,
+                    React.createElement("summary", null, "Recipe reminders"),
+                    week.meals.filter(m => m.advancePrep).map(m => React.createElement("p", { key: m.id },
+                        React.createElement("b", null,
+                            familyLabel(m.date),
+                            " \u00B7 ",
+                            m.name),
+                        React.createElement("br", null),
+                        m.advancePrep))),
                 !week.prep.length && !week.meals.some(m => m.advancePrep) && React.createElement("p", null, "No advance prep listed.")));
     if (tab === 'Recipe Book')
         return React.createElement(React.Fragment, null,
@@ -23446,17 +23509,20 @@ function FamilyWeek({ week, tab }) {
                 React.createElement("h3", null, "All recipes")),
             cards(recipes.filter(m => m.name.toLowerCase().includes(filter.trim().toLowerCase()))));
     if (tab === 'The week')
-        return week.dates.map(d => {
-            const items = week.meals.filter(m => m.date === d), open = !!expanded[d];
-            return React.createElement("section", { key: d, className: "family-day" },
-                React.createElement("button", { type: "button", "aria-expanded": open, "aria-controls": 'day-' + d, onClick: () => expand(old => ({ ...old, [d]: !old[d] })) },
-                    React.createElement("span", null,
-                        familyLabel(d),
-                        d === familyDate() ? ' · Today' : ''),
-                    React.createElement("small", null, items.length === 1 ? '1 meal' : items.length + ' meals')),
-                React.createElement("div", { id: 'day-' + d, hidden: !open }, open && (items.length ? cards(items) : React.createElement("p", null, "No meals scheduled."))));
-        });
+        return React.createElement(React.Fragment, null,
+            shortcuts,
+            week.dates.map(d => {
+                const items = week.meals.filter(m => m.date === d), open = !!expanded[d];
+                return React.createElement("section", { key: d, className: "family-day" },
+                    React.createElement("button", { type: "button", "aria-expanded": open, "aria-controls": 'day-' + d, onClick: () => expand(old => ({ ...old, [d]: !old[d] })) },
+                        React.createElement("span", null,
+                            familyLabel(d),
+                            d === familyDate() ? ' · Today' : ''),
+                        React.createElement("small", null, items.length === 1 ? '1 meal' : items.length + ' meals')),
+                    React.createElement("div", { id: 'day-' + d, hidden: !open }, open && (items.length ? cards(items) : React.createElement("p", null, "No meals scheduled."))));
+            }));
     return React.createElement(React.Fragment, null,
+        tab === 'Meals' && shortcuts,
         React.createElement("div", { className: "family-days" }, week.dates.map(d => React.createElement("button", { key: d, "aria-pressed": d === date, "aria-label": familyLabel(d), onClick: () => setDate(d) },
             familyLabel(d).slice(0, 2),
             React.createElement("b", null, Number(d.slice(-2)))))),
@@ -23516,6 +23582,17 @@ function FamilyApp() {
     const service = useFamilyPlates(fb.config, measured);
     const week = measured === !!menu.week?.family ? FamilyPlan.resolve(menu.week, service.state) : null;
     const family = enabled ? { actor, week, service, revision: menu.revision } : null;
+    const hasBatch = !!week?.batches?.length;
+    const tabs = hasBatch ? ['Meals', 'The week', 'Prep', 'Provisions', 'Nourishment', 'Recipe Book'] :
+        ['Meals', 'The week', 'Provisions', 'Nourishment', 'Recipe Book', 'Prep'];
+    const openBatch = id => {
+        setTab('Prep');
+        requestAnimationFrame(() => {
+            const panel = document.getElementById('batch-' + id);
+            panel?.focus({ preventScroll: true });
+            panel?.scrollIntoView({ block: 'start' });
+        });
+    };
     useEffect(() => { document.body.className = dark ? 'dark' : 'light'; }, [dark]);
     return React.createElement(DarkCtx.Provider, { value: dark },
         React.createElement(HouseholdContext.Provider, { value: { ...home, targets, family } },
@@ -23534,7 +23611,7 @@ function FamilyApp() {
                             React.createElement(DarkToggle, { dark: dark, setDark: setDark }),
                             React.createElement(TableSettings, { config: fb.config, familyMenu: menu }))),
                     React.createElement("div", { className: "family-bar" },
-                        week && React.createElement("select", { "aria-label": "Menu week", value: week.id, disabled: menu.busy, onChange: e => menu.check(e.target.value) }, menu.weeks.map(w => React.createElement("option", { key: w.week, value: w.week }, w.week))),
+                        menu.week && React.createElement(FamilyWeekPicker, { key: menu.week.id, menu: menu }),
                         React.createElement("span", { role: "status" }, menu.status),
                         React.createElement("button", { className: "quiet-button", disabled: menu.busy, onClick: () => { service.refresh(); menu.check(); } }, "Refresh")),
                     service.status && React.createElement("p", { role: "status" }, service.status),
@@ -23543,9 +23620,9 @@ function FamilyApp() {
                     menu.week && !week && React.createElement("p", { role: "alert" }, measured && !service.state ? 'Connect to load current family settings.' : 'Menu paused. Ask the planner to review the roster and restrictions and republish.'),
                     !young && React.createElement(WaterTracker, null),
                     week ? React.createElement(FeedbackWeekContext.Provider, { value: week.id },
-                        React.createElement("nav", { className: "family-tabs" }, ['Meals', 'The week', 'Provisions', 'Nourishment', 'Recipe Book', 'Prep'].filter(t => !young || t !== 'Nourishment').map(t => React.createElement("button", { key: t, "aria-pressed": t === tab, onClick: () => setTab(t) }, t))),
+                        React.createElement("nav", { className: "family-tabs" }, tabs.filter(t => !young || t !== 'Nourishment').map(t => React.createElement("button", { key: t, "aria-pressed": t === tab, onClick: () => setTab(t) }, hasBatch && t === 'Prep' ? 'Batch prep' : t))),
                         tab === 'Nourishment' && React.createElement(MemberTargets, null),
-                        React.createElement(FamilyWeek, { key: week.id, week: week, tab: tab })) : React.createElement("section", { className: "choice-card" },
+                        React.createElement(FamilyWeek, { key: week.id, week: week, tab: tab, onBatch: openBatch })) : React.createElement("section", { className: "choice-card" },
                         React.createElement("h2", null,
                             "Welcome, ",
                             memberName(home.person)),

@@ -7,7 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-APK = ROOT / "mobile/out/The-Shire-Table.apk"
+APK = Path(os.environ.get("SHIRE_PHONE_ASSETS", ROOT / "mobile/out/The-Shire-Table.apk"))
 PHONE = "https://appassets.androidplatform.net/"
 ADMIN = "https://planner.invalid/"
 child = subprocess.Popen(["node", "tests/service-fixture.mjs"], cwd=ROOT, stdin=subprocess.PIPE,
@@ -410,6 +410,48 @@ try:
         visit(admin,'Refresh')
         visit(admin,'Open week')
         expect(admin.locator('#preview')).to_contain_text('322.5 g')
+        # A new week adds a batch for Kit. The prior week's groceries stay independent.
+        draft['id']='2027-W01'
+        draft['meals'][0]['date']='2027-01-04'
+        box=dict(chicken=100,rice=60)
+        draft['mealPrep']=[dict(id='five-boxes',name='Chicken lunch boxes',date='2027-01-04',
+            slot='Lunch',recipeKey='test-boxes',servings=1,base=box,plates={},
+            portions=dict(m2=dict(items=box,serving='One box')),serve='One container per day.',
+            methods=[dict(id='pan',label='Stovetop',workingMinutes=10,totalMinutes=30,
+                          steps=['Cook chicken to 165°F. Divide with cooked rice and chill promptly.'])])]
+        admin.locator('#upload').set_input_files(dict(name='second.json',mimeType='application/json',
+                                                    buffer=json.dumps(draft).encode()))
+        expect(admin.locator('.batch-preview>summary')).to_contain_text('5 containers')
+        expect(admin.locator('.batch-preview>summary')).to_contain_text('Kit')
+        admin.locator('#reviewed').check()
+        admin.locator('#publish').click()
+        expect(admin.locator('#published details')).to_contain_text('2026-W53')
+        visit(phone,'Refresh')
+        picker=phone.locator('.family-week-picker')
+        expect(picker).to_contain_text('2027-W01')
+        if '2027-W01' not in picker.locator('summary').inner_text():
+            picker.locator('summary').click()
+            picker.get_by_text('2027-W01',exact=True).click()
+        expect(picker.locator('summary')).to_contain_text('2027-W01')
+        visit(phone,'Meals')
+        shortcut=phone.locator('.batch-shortcuts button')
+        expect(shortcut).to_contain_text('5 containers')
+        expect(shortcut).to_contain_text('Kit · Lunch · Mon–Fri')
+        visit(phone,'The week')
+        expect(shortcut).to_have_count(1)
+        shortcut.click()
+        expect(phone.locator('#batch-five-boxes')).to_contain_text('Chicken lunch boxes')
+        expect(phone.locator('#batch-five-boxes .cook-open')).to_be_visible()
+        visit(phone,'Provisions')
+        expect(phone.locator('.family-groceries')).to_contain_text('822.5 g')
+        picker.locator('summary').click()
+        prior=picker.locator('section[aria-label="Previous weeks"]')
+        expect(prior).to_contain_text('Dec 28–Jan 3')
+        prior.locator('button').click()
+        expect(picker.locator('summary')).to_contain_text('2026-W53')
+        expect(phone.locator('.family-groceries')).to_contain_text('322.5 g')
+        visit(phone,'The week')
+        expect(shortcut).to_have_count(0)
         visit(phone,'Settings')
         visit(phone,'Log out')
         phone.locator('#login').wait_for()

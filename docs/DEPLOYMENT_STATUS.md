@@ -2,6 +2,10 @@
 
 Last verified December 12, 2026. **The Worker is live. Jake has synced feedback. GitHub Actions imports and analysis are verified.** Update this file with every infrastructure change, including the date, verification results and outstanding work. Record secret names only.
 
+## December 31, 2026 · Android 1.0.17 and planner
+
+Prepared locally for the existing Android signing workflow. Family menus display active batches on Meals and The week. The phone and planner show previous weeks. A local Worker and the phone web bundle were tested with two menu weeks, separate shopping state, a batch opening in Cook and an offline restart. No customer data or schema changes are included. Device signing, deployment and on-device verification are pending.
+
 ## December 31, 2026 · Copy week
 
 Prepared for the desktop planner. Copy one recurring week between eligible members, review differences and adjust the recipient before saving. Local Firefox and Chromium tests covered cancellation, edits, independent profiles, dates, alternating weeks, adult prep and child restrictions. Run `python3 tests/copy-week-browser.py` with Playwright and CHROMIUM_PATH, or set ENGINE=firefox. The signed 1.0.16 APK is unchanged. Deployment is pending.

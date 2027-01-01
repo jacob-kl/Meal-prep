@@ -338,8 +338,13 @@ async function refresh(savedMember){
     add(row,'strong',member.name+' · '+(p.allergies?'Allergies · '+p.allergies:p.allergyStatus==='none'?'No known allergies':'Allergies not reviewed'));
   }
   $('review').replaceChildren();$('published').replaceChildren();
+  let history;
   for(const w of review.weeks){
-    const row=add($('published'),'div','');row.className='actions';
+    if(w!==review.weeks[0]&&!history){
+      history=add($('published'),'details','');
+      add(history,'summary','Previous weeks · '+(review.weeks.length-1));
+    }
+    const row=add(history||$('published'),'div','');row.className='actions';
     add(row,'span',w.week+' · '+new Date(w.published).toLocaleDateString());
     button(row,'Open week',async()=>{
       const data=await request(selected.home+'/week/'+w.week);
@@ -399,9 +404,17 @@ function show(){
   add(dest,'p',data.meals.length+' meals · '+data.groceries.length+' groceries');
   for(const note of data.notices||[])add(dest,'strong',note).className='alert';
   if(!data.family)add(dest,'p','This fixed menu keeps the original portions and shopping list. Use the measured template for schedule changes.');
-  for(const m of [...(data.batches||[]),...data.meals.filter(m=>!m.batch)]){
+  const batches=data.batches||[],daily=data.meals.filter(m=>!m.batch);
+  if(batches.length)add(dest,'h3','Batch meal prep');
+  for(const m of [...batches,...daily]){
+    if(batches.length&&m===daily[0])add(dest,'h3','Daily meals');
     const panel=add(dest,'details','');
-    add(panel,'summary',(m.boxes?'Meal prep · '+m.servings+' containers':m.date)+' · '+m.slot+' · '+m.name);
+    if(m.boxes){
+      panel.className='batch-preview';
+      const title=add(panel,'summary',m.slot+' · '+m.servings+(m.servings===1?' container':' containers'));
+      add(title,'b',m.name);
+      for(const line of m.packing)add(title,'small',line);
+    }else add(panel,'summary',m.date+' · '+m.slot+' · '+m.name);
     add(panel,'p',m.servings+(m.servings===1?' serving':' servings'));
     if(m.packed?.length)add(panel,'p','Pack to go for '+m.packed.join(', '));
     if(m.plating){

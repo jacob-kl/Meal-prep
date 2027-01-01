@@ -4,22 +4,22 @@ The Android app serves individual households. You manage access, member preferen
 
 ## Release on Fedora
 
-For an existing 1.0.15 installation, keep the current household, PIN, planner credentials and app data. Run the sequence below. Reopen the planner and update both phones through **Settings → App updates**. You can skip the initial household linking instructions.
+For an existing 1.0.16 installation, keep the current household, PIN, planner credentials and app data. Run the sequence below. Reopen the planner and update both phones through **Settings → App updates**. You can skip the initial household linking instructions.
 
 Download the release script to Downloads. Close other builds. From a terminal run the commands below in order.
 
 ```bash
-bash ~/Downloads/shire-1.0.16.sh
-bash ~/Downloads/shire-1.0.16.sh --publish
+bash ~/Downloads/shire-1.0.17.sh
+bash ~/Downloads/shire-1.0.17.sh --publish
 git -C "$HOME/Documents/Projects/Meal-prep" pull --ff-only "$HOME/Documents/ChatGPT/meal prep/Meal-prep" week-53
-bash ~/Downloads/shire-1.0.16.sh --planner
+bash ~/Downloads/shire-1.0.17.sh --planner
 ```
 
 The first command verifies a clean checkout and builds with your original Android key. Use `--check` for a local check without signing or merging. A successful build writes `~/Downloads/The-Shire-Table-1.0.16.apk`. Only send a verified household release to customers. The Git pull updates the other checkout. It does not push.
 
 **Publication changes the live service.** It uses your existing Cloudflare account, D1 binding and Worker configuration, adds separate service tables, and deploys updated code, the signed app, the protected personal menu and the planner. The first deploy creates `~/.config/shire-table/planner.json` on this computer. Back up this file privately, separately from the APK, repository and Android signing key. Its admin key controls every customer account. Losing or replacing the second secret breaks verification of existing sign-ins and PINs. Keep the original Worker access codes, bindings and cleanup schedule in place. Use a current Wrangler with support for deploy secrets files. Restore the private config from backup if the computer changes. Never post it into chat or a support ticket.
 
-**Open the planner** with `--planner`. It opens [the computer planner](https://shire-meal-feedback.jacob-kl.workers.dev/manage) and tries to copy the private planner key for one paste on Wayland or X11. Paste into **Private planner key**. If clipboard support is unavailable, in a private terminal run `bash ~/Downloads/shire-1.0.16.sh --planner-key` and copy only that output. Avoid screen sharing or clipboard history. Sign out when done. The phone has no management UI or admin key.
+**Open the planner** with `--planner`. It opens [the computer planner](https://shire-meal-feedback.jacob-kl.workers.dev/manage) and tries to copy the private planner key for one paste on Wayland or X11. Paste into **Private planner key**. If clipboard support is unavailable, in a private terminal run `bash ~/Downloads/shire-1.0.17.sh --planner-key` and copy only that output. Avoid screen sharing or clipboard history. Sign out when done. The phone has no management UI or admin key.
 
 ### Migrate the original two phones
 
@@ -34,6 +34,14 @@ The first command verifies a clean checkout and builds with your original Androi
 3. Ask members to use **Settings → Set my PIN** promptly. Each person chooses 4–8 digits and may change or remove the PIN. Before enrollment anyone with the key can select the profile. A PIN guards profile selection, including member switching. It does not lock a phone that is already signed in. Shared ratings, notes, groceries and portions are visible within the household. Protect the phone with its own screen lock.
 4. Members stay signed in for up to 30 days. If a PIN is forgotten, verify the member's identity privately, open the member on the computer, and select **Reset PIN**. It clears the PIN and revokes that member's sessions. Arrange immediate reenrollment. No plaintext PIN is shown or recoverable. **Manage access** replaces a lost household key or pauses the household. Session revocation takes effect on the next authorized service check. It cannot erase an offline device remotely.
 5. **Settings → Log out** removes the saved customer session and downloaded customer data and stops local cooking timers. Sync before logging out. Unsynced customer edits can be lost at logout or expiration. Automatic menu checks occur at launch, reconnection, foreground and about every 15 minutes of app use. The last opened week is available offline while signed in.
+
+## Batch prep and previous weeks in 1.0.17
+
+Open **Meals** or **The week**. The card above the days shows each active batch, who gets it, the planned days and the total container count. Use **Open batch recipe** to jump directly to that recipe, or **Batch prep** to see all batches. A daily lunch points to the batch. Packing a box does not add a second batch to Provisions. Without a batch the regular **Prep** tab stays in place.
+
+Tap the date range above the menu to see **Later weeks** and **Previous weeks** relative to the open week. Connect to change weeks. Only the last opened menu is cached offline. When starting online the phone uses the most recent posted week at or before the current week, or the earliest available one if all are upcoming. Choose a future menu manually to preview it. Switching back uses the older recipe and checkmarks with current household schedules and safety checks. A change to the roster or restrictions can pause a menu until it is reviewed.
+
+On the computer the latest posted week by menu date is first. Earlier entries are in **Previous weeks**. To roll forward, load a file with a new ISO week and matching dates. Check that the preview says **New week** and confirm the household. The preview lists active batches separately above the daily meals.
 
 ## Adult meal schedules in 1.0.16
 
@@ -106,7 +114,7 @@ Both the planner and member can edit the same profile. In the app open **Setting
 
 ## Weekly workflow
 
-1. Use **Refresh** on the selected customer or run `bash ~/Downloads/shire-1.0.16.sh --pull`. The command collects active customers into separate owner-only folders in `~/Documents/ChatGPT/meal prep/Households/`. It leaves the original household on its existing workflow. Each folder has `planning.json`, a copy of the newest posted menu under `published/`, and a working `drafts/` folder. Pulling never replaces working drafts. The review includes individual ratings and notes, starred dishes, a summary of high (8–10) and low (0–4) ratings, preferences and targets. The planner can show submitted receipts for 14 days. Pulling saves metadata only. Keep downloads private and remove obsolete local copies.
+1. Use **Refresh** on the selected customer or run `bash ~/Downloads/shire-1.0.17.sh --pull`. The command collects active customers into separate owner-only folders in `~/Documents/ChatGPT/meal prep/Households/`. It leaves the original household on its existing workflow. Each folder has `planning.json`, a copy of the newest posted menu under `published/`, and a working `drafts/` folder. Pulling never replaces working drafts. The review includes individual ratings and notes, starred dishes, a summary of high (8–10) and low (0–4) ratings, preferences and targets. The planner can show submitted receipts for 14 days. Pulling saves metadata only. Keep downloads private and remove obsolete local copies.
 2. Open the selected household, check the ID and roster, choose the ISO week and use **Start from template**. Save the draft. Prepare the menu in that household's private folder with only its preferences, feedback, allergies and schedule. Use feedback as context for a varied next week. A highly rated dish is a preference signal, not a request for an automatic repeat.
 3. Load the completed JSON or paste it into the editor. **Preview menu**, expand the recipes and check portions, alternatives, ingredients, cross-contact and groceries. Resolve unknown allergies directly before publishing. Verify the six displayed ID characters and names, tick the review checkbox and confirm the destination. Published weeks can be reopened, edited and replaced. Changes to profiles or the same week since preview require a refresh. Publishing a customer menu needs no app build, Git commit or Worker deployment.
 4. On a test phone confirm the new week, rate a dish, check an item and verify the review on the computer. Check a second household and confirm that it has its own menu. New households use the weekly roster, portions, nutrition, recipes, timers, shared groceries, receipts and review tools. The original household retains its specialized guest, swap, budget and personal schedule logic.

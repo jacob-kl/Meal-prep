@@ -120,7 +120,7 @@ function useFamilyMenu(config){
   },[check,config]);
   return {week:pack?.week,revision:pack?.revision,weeks,status,busy,check};
 }
-function FamilyRecipe({recipe,week}){
+function FamilyRecipe({recipe,week,batchPage=false}){
   const {load}=useContext(KitchenContext);
   const {person}=useContext(HouseholdContext);
   const methodKey='jl_device_'+week+'_'+recipe.id,cookKey='jl_cook_'+week+'_'+recipe.id;
@@ -129,8 +129,8 @@ function FamilyRecipe({recipe,week}){
   const serving=recipe.portions[person]?.serving;
   const meal=mealWithMethod({...recipe,methods,methodKey,cookKey,yieldCount:recipe.servings,
     ingredients:recipe.ingredients.map(item=>({item})),serving:{comparison:serving?'Your portion · '+serving:'',instructions:recipe.serve}},load(methodKey));
-  return <article className="choice-card family-meal">
-    <div className="shire-eyebrow">{recipe.boxes?'Meal prep · ':''}{recipe.slot} · {recipe.servings} {recipe.boxes?(recipe.servings===1?'container':'containers'):(recipe.servings===1?'portion':'portions')}</div>
+  return <article className="choice-card family-meal" id={recipe.boxes&&batchPage?'batch-'+recipe.id:undefined} tabIndex={recipe.boxes&&batchPage?-1:undefined}>
+    <div className="shire-eyebrow">{recipe.boxes?'Batch meal prep · ':''}{recipe.slot} · {recipe.servings} {recipe.boxes?(recipe.servings===1?'container':'containers'):(recipe.servings===1?'portion':'portions')}</div>
     {recipe.packing?.map(line=><p key={line}>{line}</p>)}
     {!!recipe.packed?.length&&<small>Pack to go for {recipe.packed.join(', ')}</small>}
     <h3><Favorite name={recipe.name}/>{recipe.name}</h3>
@@ -176,7 +176,61 @@ function FamilyShopping({week}){
     <ReceiptPanel week={week.id}/>
   </div>;
 }
-function FamilyWeek({week,tab}){
+// ISO week one contains January 4. Use UTC for labels, even across a DST or year boundary.
+function familyRange(id){
+  const [year,n]=id.split('-W').map(Number);
+  const jan4=new Date(Date.UTC(year,0,4));
+  const first=new Date(Date.UTC(year,0,4-(jan4.getUTCDay()+6)%7+7*(n-1)));
+  const last=new Date(+first+6*86400000);
+  const month=d=>d.toLocaleDateString('en-US',{timeZone:'UTC',month:'short'});
+  return month(first)+' '+first.getUTCDate()+'–'+(first.getUTCMonth()===last.getUTCMonth()?'':month(last)+' ')+last.getUTCDate();
+}
+function FamilyWeekPicker({menu}){
+  const current=menu.week.id;
+  const list=useRef(null);
+  const group=(title,test)=>{
+    const rows=menu.weeks.filter(w=>test(w.week));
+    if(!rows.length)return null;
+    return <section aria-label={title}>
+      <h3>{title}</h3>
+      {rows.map(({week})=><button type="button" key={week} disabled={menu.busy} onClick={()=>{
+        list.current.open=false;
+        list.current.querySelector('summary').focus({preventScroll:true});
+        menu.check(week);
+      }}>
+        <span>{familyRange(week)}</span><small>{week}</small>
+      </button>)}
+    </section>;
+  };
+  return <details className="family-week-picker" ref={list} onKeyDown={e=>{
+    if(e.key==='Escape'){list.current.open=false;list.current.querySelector('summary').focus();}
+  }}>
+    <summary aria-label={'Menu week · '+current+' · '+familyRange(current)}>
+      <b>{familyRange(current)}</b> <span>{current}</span>
+    </summary>
+    {group('Later weeks',id=>id>current)}
+    {group('Previous weeks',id=>id<current)}
+    {!menu.weeks.some(w=>w.week!==current)&&<p>This is the only menu published so far.</p>}
+    <small>Open another week while connected. The last menu you opened is saved on this device.</small>
+  </details>;
+}
+function BatchShortcuts({batches,onOpen}){
+  if(!batches?.length)return null;
+  const days=dates=>{
+    const label=d=>familyLabel(d).split(',')[0];
+    return dates.length>=3&&Date.parse(dates.at(-1))-Date.parse(dates[0])===(dates.length-1)*86400000?
+      label(dates[0])+'–'+label(dates.at(-1)):dates.map(label).join(', ');
+  };
+  return <section className="batch-shortcuts" aria-label="Batch meal prep">
+    {batches.map(m=><button type="button" key={m.id} onClick={()=>onOpen(m.id)}>
+      <span className="shire-eyebrow">Batch meal prep · {m.servings} {m.servings===1?'container':'containers'}</span>
+      <strong>{m.name}</strong>
+      {m.boxes.map(b=><span className="batch-person" key={b.id}>{b.name} · {m.slot} · {days(b.dates)}</span>)}
+      <span className="batch-link">Open batch recipe <span aria-hidden="true">→</span></span>
+    </button>)}
+  </section>;
+}
+function FamilyWeek({week,tab,onBatch}){
   const home=useContext(HouseholdContext);
   const [date,setDate]=useState(()=>week.dates.includes(familyDate())?familyDate():week.meals[0]?.date||week.dates[0]);
   const [filter,setFilter]=useState('');
@@ -186,20 +240,23 @@ function FamilyWeek({week,tab}){
     <article className="choice-card family-prepped" key={m.id}>
       <div className="shire-eyebrow">{m.slot} · Meal prep</div>
       <h3>{m.name}</h3><p>{m.forNames.join(', ')} · {m.forNames.length===1?'One container':'One container each'}</p>
-      <details><summary>View weekly batch · {m.batch.servings} {m.batch.servings===1?'container':'containers'}</summary>
-        <FamilyRecipe recipe={m.batch} week={week.id}/>
-      </details>
+      <button className="quiet-button" type="button" onClick={()=>onBatch(m.batch.id)}>Open batch recipe</button>
     </article>:<FamilyRecipe key={m.id} recipe={m} week={week.id}/>);
   const recipes=[...week.meals.filter(m=>!m.batch),...(week.batches||[])];
   const favorites=recipes.filter(m=>home.rows[favoriteId(home.person,m.name)]?.starred);
   if(tab==='Provisions')return <FamilyShopping week={week}/>;
-  if(tab==='Prep')return <>{cards(week.batches||[])}<div className="choice-card"><h3>Plan ahead</h3>{week.prep.map((p,i)=><p key={i}>{p}</p>)}
-    {week.meals.filter(m=>m.advancePrep).map(m=><p key={m.id}><b>{familyLabel(m.date)} · {m.name}</b><br/>{m.advancePrep}</p>)}
-    {!week.prep.length&&!week.meals.some(m=>m.advancePrep)&&<p>No advance prep listed.</p>}</div></>;
+  const shortcuts=<BatchShortcuts batches={week.batches} onOpen={onBatch}/>;
+  if(tab==='Prep')return <>
+    {week.batches?.map(m=><FamilyRecipe key={m.id} recipe={m} week={week.id} batchPage/>)}
+    <div className="choice-card"><h3>Plan ahead</h3>{week.prep.map((p,i)=><p key={i}>{p}</p>)}
+      {week.meals.some(m=>m.advancePrep)&&<details><summary>Recipe reminders</summary>
+        {week.meals.filter(m=>m.advancePrep).map(m=><p key={m.id}><b>{familyLabel(m.date)} · {m.name}</b><br/>{m.advancePrep}</p>)}
+      </details>}
+      {!week.prep.length&&!week.meals.some(m=>m.advancePrep)&&<p>No advance prep listed.</p>}</div></>;
   if(tab==='Recipe Book')return <><input className="family-search" placeholder="Search this week’s recipes" value={filter} onChange={e=>setFilter(e.target.value)}/>
     {favorites.length>0&&!filter&&<><h3>Your favorites</h3>{cards(favorites)}<h3>All recipes</h3></>}
     {cards(recipes.filter(m=>m.name.toLowerCase().includes(filter.trim().toLowerCase())))}</>;
-  if(tab==='The week')return week.dates.map(d=>{
+  if(tab==='The week')return <>{shortcuts}{week.dates.map(d=>{
     const items=week.meals.filter(m=>m.date===d),open=!!expanded[d];
     return <section key={d} className="family-day">
       <button type="button" aria-expanded={open} aria-controls={'day-'+d}
@@ -209,8 +266,9 @@ function FamilyWeek({week,tab}){
       </button>
       <div id={'day-'+d} hidden={!open}>{open&&(items.length?cards(items):<p>No meals scheduled.</p>)}</div>
     </section>;
-  });
+  })}</>;
   return <>
+    {tab==='Meals'&&shortcuts}
     <div className="family-days">{week.dates.map(d=><button key={d} aria-pressed={d===date} aria-label={familyLabel(d)} onClick={()=>setDate(d)}>
       {familyLabel(d).slice(0,2)}<b>{Number(d.slice(-2))}</b></button>)}</div>
     {!dishes.length&&<p className="choice-card">No meals scheduled for {familyLabel(date)}.</p>}
@@ -258,6 +316,17 @@ function FamilyApp(){
   const service=useFamilyPlates(fb.config,measured);
   const week=measured===!!menu.week?.family?FamilyPlan.resolve(menu.week,service.state):null;
   const family=enabled?{actor,week,service,revision:menu.revision}:null;
+  const hasBatch=!!week?.batches?.length;
+  const tabs=hasBatch?['Meals','The week','Prep','Provisions','Nourishment','Recipe Book']:
+    ['Meals','The week','Provisions','Nourishment','Recipe Book','Prep'];
+  const openBatch=id=>{
+    setTab('Prep');
+    requestAnimationFrame(()=>{
+      const panel=document.getElementById('batch-'+id);
+      panel?.focus({preventScroll:true});
+      panel?.scrollIntoView({block:'start'});
+    });
+  };
   useEffect(()=>{document.body.className=dark?'dark':'light';},[dark]);
   return <DarkCtx.Provider value={dark}><HouseholdContext.Provider value={{...home,targets,family}}><KitchenProvider>
     <main className="shire-app family-app">
@@ -265,8 +334,7 @@ function FamilyApp(){
         <h1>{account.surname} <i>household</i></h1></div><div className="header-tools">
           <DarkToggle dark={dark} setDark={setDark}/><TableSettings config={fb.config} familyMenu={menu}/></div></div>
       <div className="family-bar">
-        {week&&<select aria-label="Menu week" value={week.id} disabled={menu.busy} onChange={e=>menu.check(e.target.value)}>
-          {menu.weeks.map(w=><option key={w.week} value={w.week}>{w.week}</option>)}</select>}
+        {menu.week&&<FamilyWeekPicker key={menu.week.id} menu={menu}/>}
         <span role="status">{menu.status}</span>
         <button className="quiet-button" disabled={menu.busy} onClick={()=>{service.refresh();menu.check()}}>Refresh</button>
       </div>
@@ -276,9 +344,9 @@ function FamilyApp(){
       {menu.week&&!week&&<p role="alert">{measured&&!service.state?'Connect to load current family settings.':'Menu paused. Ask the planner to review the roster and restrictions and republish.'}</p>}
       {!young&&<WaterTracker/>}
       {week?<FeedbackWeekContext.Provider value={week.id}>
-        <nav className="family-tabs">{['Meals','The week','Provisions','Nourishment','Recipe Book','Prep'].filter(t=>!young||t!=='Nourishment').map(t=>
-          <button key={t} aria-pressed={t===tab} onClick={()=>setTab(t)}>{t}</button>)}</nav>
-        {tab==='Nourishment'&&<MemberTargets/>}<FamilyWeek key={week.id} week={week} tab={tab}/>
+        <nav className="family-tabs">{tabs.filter(t=>!young||t!=='Nourishment').map(t=>
+          <button key={t} aria-pressed={t===tab} onClick={()=>setTab(t)}>{hasBatch&&t==='Prep'?'Batch prep':t}</button>)}</nav>
+        {tab==='Nourishment'&&<MemberTargets/>}<FamilyWeek key={week.id} week={week} tab={tab} onBatch={openBatch}/>
       </FeedbackWeekContext.Provider>:<section className="choice-card"><h2>Welcome, {memberName(home.person)}</h2>
         <p>Your weekly meals and grocery list will appear here when your planner publishes them.</p></section>}
       <footer className="shire-footer"><FooterArt viewBox="460 33 240 204"/><span>May every road lead back to the Shire in time for supper.</span><FooterArt viewBox="36 20 240 204"/></footer>
